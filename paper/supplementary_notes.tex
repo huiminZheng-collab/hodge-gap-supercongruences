@@ -1,0 +1,112 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!50!black,urlcolor=blue!60!black]{hyperref}
+
+% Content-anonymous supplementary draft.
+\newcommand{\AuthorName}{Anonymous}
+
+\hypersetup{
+  pdftitle={Supplementary Verification Notes for All-Layer Modulo p\^{}(2s) Supercongruences},
+  pdfauthor={\AuthorName},
+  pdfsubject={Supplementary verification sketch and finite-prime computation}
+}
+
+\newcommand{\Zp}{\mathbb{Z}_p}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\alt}{\mathrm{alt}}
+\newcommand{\Frob}{\mathrm{Frob}}
+
+\title[Supplementary Verification Notes]{Supplementary Verification Notes: Explicit Modulo $p^6$ Bernoulli Ledger Sketch and Finite-Prime Frobenius-Lift Calculation}
+\author{\AuthorName}
+\date{November 16, 2026 (anonymous research draft)}
+
+\begin{document}
+
+\begin{abstract}
+These supplementary notes record two auxiliary items separated from the main preprint \emph{All-Layer Modulo $p^{2s}$ Supercongruences for Truncated ${}_dF_{d-1}\bigl((1/2)^d; 1^{d-1}; z\bigr)$ Series at $z=\pm 1$}. Neither item is a dependency of its main proof:
+(1) a verification sketch of the explicit Carlitz--Lehmer--Sun Bernoulli ledger at $s = 3$ modulo $p^6$ ($d \ge 6, p \ge 5$), which is superseded in full generality by Theorem~1.1 of the main text; and
+(2) an exact modular computation on seven ordinary primes ($13 \le p \le 61$) showing that the MUM-centered excellent Frobenius lift for $d = 7$ does not fix $z_0 = -1$ modulo $p^2$.
+\end{abstract}
+
+\maketitle
+
+\section{Verification Sketch: Explicit Modulo \texorpdfstring{$p^6$}{p\^{}6} Bernoulli Ledger \texorpdfstring{($d \ge 6, p \ge 5, s = 3$)}{(d >= 6, p >= 5, s = 3)}}
+
+\noindent\textbf{Status note.} \emph{This section is a verification sketch rather than a standalone complete proof; the complete, Bernoulli-free proof for all $d \ge 2$, all odd primes $p \ge 3$, and all layers $s \ge 1$ is given in Sections~2--4 of the main paper.}
+
+\medskip
+Assume $d \ge 6$, $p \ge 5$, $\varepsilon \in \{\pm 1\}$, and $F_p^{(d)}(\varepsilon) \in \Zp^\times$, with $n = (p-1)/2$. For $0 \le t \le n$, put $u_t := \alpha_t^d \varepsilon^t$, $L_p := \log_p(4^{-(p-1)})$, $H_m^{\alt,(k)} := \sum_{j=1}^m \frac{(-1)^{j-1}}{j^k}$, $b_1(t) := d(L_p + 2pH_{2t}^{\alt})$, and $b_k(t) := d\frac{(-1)^{k-1}(2p)^k}{k}H_{2t}^{\alt,(k)}$ ($k \ge 2$). Writing $\alpha_{pr+t} = \alpha_r \alpha_t W_p(r) 4^{-r(p-1)} R_t(r)$ with $W_p(r) = \binom{2pr}{pr}/\binom{2r}{r}$ and expanding elementary symmetric polynomials of $\{1^{-1}, \dots, (p-1)^{-1}\}$ via Wolstenholme's theorem and Newton's identities gives, for all $p \ge 5$ and all integers $r \ge 0$,
+\[
+W_p(r)^d \equiv 1 + p^3(w_2 r^2 + w_3 r^3) + p^4\sum_{j=1}^5 \tilde{w}_j r^j \pmod{p^6} \qquad (\tilde{w}_j \in d\Zp),
+\]
+where $w_2 = d\bigl(\frac{H_{p-1}}{p^2} + \frac{H_{p-1}^{(2)}}{2p}\bigr)$ and $w_3 = -d\frac{H_{p-1}^{(2)}}{p}$. Combining with $4^{-dr(p-1)}R_t(r)^d = 1 + \sum_{m=1}^\infty e_m(t)r^m$ gives the schematic expansion
+\[
+F_{p^{s+1}}^{(d)}(\varepsilon) - F_p^{(d)}(\varepsilon)F_{p^s}^{(d)}(\varepsilon) \equiv \sum_{m=1}^6 C_m^{\mathrm{tot}} S_{r^m}^{(s)}(\varepsilon) \pmod{p^6} \qquad (s \ge 1),
+\]
+with $C_m^{\mathrm{tot}} \in p^{\min(m,4)}d\Zp$ (in particular $p^4 \mid C_m^{\mathrm{tot}}$ for $m \ge 4$). Hence for $E_4 = F_{p^4}F_{p^2} - F_{p^3}^2$, using $p^2 \mid D_{r^m}^{(3)}$ for all $m \ge 1$,
+\[
+E_4 \equiv C_1^{\mathrm{tot}}\bigl(D_r^{(3)} + 2D_{r^2}^{(3)}\bigr) + \bigl(C_2^{\mathrm{tot}} - 2C_1^{\mathrm{tot}}\bigr)D_{r^2}^{(3)} + C_3^{\mathrm{tot}} D_{r^3}^{(3)} \pmod{p^6}.
+\]
+Each of the three surviving combinations vanishes modulo $p^4$ via classical Bernoulli congruences ($B_{p-3} \in \Zp$ for $p \ge 5$):
+\begin{enumerate}[leftmargin=2em]
+\item \emph{$C_3^{\mathrm{tot}} \equiv 0 \pmod{p^4}$:} Pairing $t \leftrightarrow n - t$ cancels the odd $d^3$ and $d^2$ harmonic sums modulo $p$, leaving the $d^1$ residue $d\bigl(-\frac{1}{3}H_n^{(3)} - \frac{H_{p-1}^{(2)}}{p}\bigr)F_p(\varepsilon) \equiv 0 \pmod p$ by Lehmer--Sun \cite{Lehmer1938,Sun2000}: $H_n^{(3)} \equiv -2B_{p-3} \pmod p$ and $H_{p-1}^{(2)} \equiv \frac{2}{3}pB_{p-3} \pmod{p^2}$.
+\item \emph{$C_2^{\mathrm{tot}} - 2C_1^{\mathrm{tot}} \equiv 0 \pmod{p^4}$:} Using Morley's congruence \cite{Morley1895} to expand $u_{n-t}/u_t \equiv 1 - \frac{1}{2}b_1(t) + \frac{1}{8}b_1(t)^2 + \frac{1}{4}b_2(t) \pmod{p^3}$ and $\bigl(\frac{2p}{k}+\frac{2p}{p-k}\bigr) + \bigl(\frac{p^2}{k^2}+\frac{p^2}{(p-k)^2}\bigr) = \frac{p^4}{k^2(p-k)^2} \equiv 0 \pmod{p^4}$ ($p \nmid k$), the paired summand reduces modulo $p^4$ to $2d(-4L_p + 4pH_n + p^2 H_n^{(2)})u_t$. By Carlitz's modulo $p^4$ refinement of Morley's congruence \cite{Carlitz1953}, $(-1)^n\binom{p-1}{n} \equiv 4^{p-1}(1 + \frac{1}{12}p^3 B_{p-3}) \pmod{p^4}$, together with $H_n^{(2)} \equiv \frac{7}{3}pB_{p-3} \pmod{p^2}$ and $H_n^{(3)} \equiv -2B_{p-3} \pmod p$ \cite{Sun2000}, one finds
+\[
+-4L_p + 4pH_n + p^2 H_n^{(2)} \equiv \left(-\frac{1}{3} - \frac{7}{3} + \frac{8}{3}\right)p^3 B_{p-3} = 0 \pmod{p^4}.
+\]
+\item \emph{$D_r^{(3)} + 2D_{r^2}^{(3)} = D_w^{(3)} \equiv 0 \pmod{p^4}$:} Propagating $P(r) = w(r) = r(1+2r)$ through the modulo $p^4$ difference-quotient recurrence reduces $p^4 \mid D_w^{(3)}$ to $\kappa_2(w) - 2\kappa_1(w) \equiv 0 \pmod{p^3}$, which follows from $w(n-t) = w(t) - \frac{p}{2}(1+4t) + \frac{p^2}{2}$ and item~(2).
+\end{enumerate}
+
+\section{Finite-Prime Modular Computation: Excellent Frobenius Lifts at \texorpdfstring{$d = 7, z = -1$}{d = 7, z = -1}}
+
+\noindent\textbf{Status note.} \emph{This section records an exact modular computation on seven primes; it rules out only the local MUM-centered fixed-point sub-route on those primes.}
+
+\medskip
+In Beukers--Vlasenko's theory of excellent Frobenius lifts for completely symmetric Laurent polynomials \cite[Section~7]{BeukersVlasenko2023}, the matching completely symmetric model for the half-parameter family is the hypercubic polynomial $g_{\mathrm{hc}}(\mathbf{x}) = \prod_{i=1}^d (x_i + x_i^{-1})$ under $z = 4^d t^2$ (whereas $4^{-d}\prod_{i=1}^d (x_i + x_i^{-1})^2$ fails \cite[Definition~7.1]{BeukersVlasenko2023} because its interior Newton-polytope coefficients are unequal).
+
+For $d = 7$ at $z_0 = 4^7 t_0^2 = -1$, exact zero-float modular arithmetic via \cite[Lemma~7.2 and Theorem~7.15]{BeukersVlasenko2023} over the seven ordinary primes $p \in \{13, 17, 29, 37, 41, 53, 61\}$ ($p \equiv 1 \pmod 4$) verifies that both Hasse--Witt determinants $\mathrm{hw}^{(1)}(t_0), \mathrm{hw}^{(2)}(t_0)$ are invertible modulo $p$, so the unique MUM-centered excellent Frobenius lift $\sigma$ of \cite[Theorem~7.3]{BeukersVlasenko2023} is defined at $t_0$. By \cite[Theorem~7.15]{BeukersVlasenko2023}, $t_0^\sigma \equiv t_0^p\bigl(1 + \lambda_1^{\Frob}(t_0)\bigr) \pmod{p^2}$, so fixing $z_0 = 4^7 t_0^2 = -1$ modulo $p^2$ requires
+\[
+\lambda_1^{\Frob}(t_0) \equiv h_{\mathrm{fix}} := \frac{4^{7(p-1)} - 1}{2} \pmod{p^2}.
+\]
+Across $p \in \{13, 17, 29, 37, 41, 53, 61\}$, exact modular evaluation yields
+\[
+\lambda_1^{\Frob}(t_0) - h_{\mathrm{fix}} \equiv 78,\, 85,\, 261,\, 444,\, 1025,\, 954,\, 2745 \not\equiv 0 \pmod{p^2},
+\]
+respectively, so $z_0^\sigma \not\equiv -1 \pmod{p^2}$ on each of these seven primes.
+
+\begin{thebibliography}{9}
+
+\bibitem{BeukersVlasenko2023}
+F.~Beukers and M.~Vlasenko,
+\emph{Dwork crystals III: from excellent Frobenius lifts towards supercongruences},
+Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2023}, no.~24, 20433--20483; arXiv:2105.14841.
+
+\bibitem{Carlitz1953}
+L.~Carlitz,
+\emph{A theorem of Glaisher},
+Canad.\ J.\ Math.\ \textbf{5} (1953), 306--316.
+
+\bibitem{Lehmer1938}
+E.~Lehmer,
+\emph{On congruences involving Bernoulli numbers and the quotients of Fermat and Wilson},
+Ann.\ of Math.\ (2) \textbf{39} (1938), no.~2, 350--360.
+
+\bibitem{Morley1895}
+F.~Morley,
+\emph{Note on congruence $2^{4n} \equiv (-1)^n (2n)!/(n!)^2$, where $2n+1$ is a prime},
+Ann.\ of Math.\ \textbf{9} (1895), no.~1/6, 168--170.
+
+\bibitem{Sun2000}
+Z.-H.~Sun,
+\emph{Congruences concerning Bernoulli numbers and Bernoulli polynomials},
+Discrete Appl.\ Math.\ \textbf{105} (2000), no.~1--3, 193--223.
+
+\end{thebibliography}
+
+\end{document}

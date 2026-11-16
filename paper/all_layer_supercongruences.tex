@@ -1,0 +1,579 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!50!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\Zp}{\mathbb{Z}_p}
+\newcommand{\Qp}{\mathbb{Q}_p}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ordp}{v_p}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\tail}{\mathrm{tail}}
+\newcommand{\alt}{\mathrm{alt}}
+
+% Content-anonymous research draft. Hosting-account anonymity is not asserted.
+\newcommand{\AuthorName}{Anonymous}
+
+\hypersetup{
+  pdftitle={All-Layer Modulo p\^{}(2s) Supercongruences for Truncated d\_F\_(d-1)((1/2)\^{}d; 1\^{}(d-1); z) Series at z = +-1},
+  pdfauthor={\AuthorName},
+  pdfsubject={Primary 11F33, 33C20; Secondary 11B65, 11S80, 14J32},
+  pdfkeywords={Hypergeometric supercongruences, Dwork unit root, central binomial coefficients, Mazur measure, Dieudonne-Dwork lemma, Beukers-Delaygue conjectures}
+}
+
+\title[All-Layer Modulo $p^{2s}$ Supercongruences at $z=\pm 1$]{All-Layer Modulo $p^{2s}$ Supercongruences for Truncated ${}_dF_{d-1}\bigl((1/2)^d; 1^{d-1}; z\bigr)$ Series at $z=\pm 1$}
+
+\author{\AuthorName}
+\date{November 16, 2026 (anonymous research draft)}
+
+\subjclass[2020]{Primary 11F33, 33C20; Secondary 11B65, 11S80, 14J32}
+\keywords{Hypergeometric supercongruences, Dwork unit root, central binomial coefficients, Mazur measure, Dieudonn\'e--Dwork lemma, Beukers--Delaygue conjectures}
+
+\begin{document}
+
+\begin{abstract}
+For an integer $d \ge 2$ and an odd prime $p$, consider the prime-power truncations
+\[
+F_{p^s}^{(d)}(z) := \sum_{k=0}^{p^s-1} \left(\frac{(1/2)_k}{k!}\right)^d z^k \qquad (s \ge 0).
+\]
+When $\varepsilon \in \{\pm 1\}$ and $F_p^{(d)}(\varepsilon) \in \Zp^\times$, Dwork's congruences show that $Q_s^{(d)}(\varepsilon) := F_{p^s}^{(d)}(\varepsilon)/\allowbreak F_{p^{s-1}}^{(d)}(\varepsilon)$ converges $p$-adically to a unit root $f_p^{(d)}(\varepsilon) \in \Zp^\times$ satisfying $Q_{s+1}^{(d)}(\varepsilon) \equiv Q_s^{(d)}(\varepsilon) \pmod{p^s}$. Beukers and Delaygue (2022) proved $F_p^{(d)}(\epsilon_p) \equiv f_p^{(d)}(\epsilon_p) \pmod{p^2}$ for $\epsilon_p = (-1)^{d(p-1)/2}$, conjectured that $F_p^{(d)}(\varepsilon) \equiv f_p^{(d)}(\varepsilon) \pmod{p^2}$ holds for both signs $\varepsilon \in \{\pm 1\}$ (Conjecture~1.2), and further asked whether $F_{p^s}^{(d)}(\varepsilon) \equiv f_p^{(d)}(\varepsilon) F_{p^{s-1}}^{(d)}(\varepsilon)$ holds modulo $p^{2s}$ for all $s \ge 1$ (Conjecture~1.5).
+
+In this paper we prove both conjectures in full generality: for every integer $d \ge 2$, every odd prime $p \ge 3$ (including $p = 3$ and primes dividing $d$), every sign $\varepsilon \in \{\pm 1\}$ with $F_p^{(d)}(\varepsilon) \in \Zp^\times$, and every integer $s \ge 1$,
+\begin{align*}
+Q_{s+1}^{(d)}(\varepsilon) &\equiv Q_s^{(d)}(\varepsilon) \pmod{p^{2s}},\\
+F_{p^s}^{(d)}(\varepsilon) &\equiv f_p^{(d)}(\varepsilon)\, F_{p^{s-1}}^{(d)}(\varepsilon) \pmod{p^{2s}}.
+\end{align*}
+We give a self-contained proof of the main congruence using $p$-adic power series and exact finite-sum identities. Alongside the carry-free block involution centered at $-\frac{1}{4}$ in the quadratic invariant $w(r) = r(1+2r)$, we establish an exact shifted $p$-adic involution of the carry-tail power series centered at $-\frac{3}{4}$. Every surviving parity-allowed centered carry-tail polynomial $P_m(r) = (1+2r)^d(r + \frac{3}{4})^m$ decomposes into a polynomial in $w(r)$ plus an exact telescoping difference $(\mathcal{T}R_m)(r)$. The corresponding moment differences lie in $p^{d(j-1)}\Zp \subseteq p^{2j-2}\Zp$, closing the induction at full order $p^{2s}$ across all layers.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+Fix an integer $d \ge 2$ and define the normalized central binomial sequence
+\begin{equation}\label{eq:alpha-def}
+\alpha_k := \frac{(1/2)_k}{k!} = \frac{\binom{2k}{k}}{4^k} \in \QQ \qquad (k \ge 0),
+\end{equation}
+where $(x)_k = x(x+1)\cdots(x+k-1)$ denotes the rising factorial. For an odd prime $p \ge 3$ and an integer $s \ge 0$, consider the truncated generalized hypergeometric series associated with ${}_dF_{d-1}\bigl((1/2)^d; 1^{d-1}; z\bigr)$:
+\begin{equation}\label{eq:Fps-def}
+F_{p^s}^{(d)}(z) := \sum_{k=0}^{p^s-1} \alpha_k^d z^k.
+\end{equation}
+In particular, $F_1^{(d)}(z) = 1$. Throughout this paper we specialize $z$ to a sign $\varepsilon \in \{\pm 1\}$, which satisfies the Teichm\"uller fixed-point relation $\varepsilon^p = \varepsilon$ for every odd prime $p$.
+
+Assume the ordinary (unit) hypothesis $F_p^{(d)}(\varepsilon) \in \Zp^\times$. By Lucas's congruence $\alpha_{pr+t} \equiv \alpha_r \alpha_t \pmod p$ ($0 \le t < p$), one has $F_{p^s}^{(d)}(\varepsilon) \equiv F_p^{(d)}(\varepsilon)^s \in \Zp^\times$ for every $s \ge 0$. A foundational theorem of Dwork \cite{Dwork1969,Dwork1973} states that the successive truncation quotients
+\begin{equation}\label{eq:Qs-def}
+Q_s^{(d)}(\varepsilon) := \frac{F_{p^s}^{(d)}(\varepsilon)}{F_{p^{s-1}}^{(d)}(\varepsilon)} \in \Zp^\times \qquad (s \ge 1)
+\end{equation}
+satisfy the baseline congruence
+\begin{equation}\label{eq:dwork-base}
+Q_{s+1}^{(d)}(\varepsilon) \equiv Q_s^{(d)}(\varepsilon) \pmod{p^s} \qquad (s \ge 1),
+\end{equation}
+so that the $p$-adic unit root limit
+\begin{equation}\label{eq:fp-def}
+f_p^{(d)}(\varepsilon) := \lim_{s \to \infty} Q_s^{(d)}(\varepsilon) \in \Zp^\times
+\end{equation}
+exists and satisfies $f_p^{(d)}(\varepsilon) \equiv F_p^{(d)}(\varepsilon) \pmod p$.
+
+At the special points $\varepsilon \in \{\pm 1\}$, congruences substantially stronger than \eqref{eq:dwork-base} emerge. Beukers and Delaygue \cite[Theorem~1.1]{BeukersDelaygue2022} proved that for the parity-determined sign $\epsilon_p := (-1)^{d(p-1)/2}$, if $F_p^{(d)}(\epsilon_p) \in \Zp^\times$, then $F_p^{(d)}(\epsilon_p) \equiv f_p^{(d)}(\epsilon_p) \pmod{p^2}$. Because $F_p^{(d)}(-\epsilon_p) \equiv 0 \pmod p$ whenever $p \equiv 3 \pmod 4$ \cite[Corollary~2.4]{BeukersDelaygue2022}, whereas $\epsilon_p = +1$ for every $d \ge 2$ when $p \equiv 1 \pmod 4$, the ordinary instances left open at $s = 1$ occur at $\varepsilon = -1$ for primes $p \equiv 1 \pmod 4$. Beukers and Delaygue formulated two conjectures regarding general signs and prime-power truncations:
+\begin{itemize}[leftmargin=2em]
+\item \textbf{Conjecture~1.2 of \cite{BeukersDelaygue2022} ($s = 1$):} For $\varepsilon \in \{\pm 1\}$, if $F_p^{(d)}(\varepsilon) \in \Zp^\times$, then $F_p^{(d)}(\varepsilon) \equiv f_p^{(d)}(\varepsilon) \pmod{p^2}$.
+\item \textbf{Conjecture~1.5 of \cite{BeukersDelaygue2022} (all layers $s \ge 1$):} For $\varepsilon \in \{\pm 1\}$, if $F_p^{(d)}(\varepsilon) \in \Zp^\times$, then for every integer $s \ge 1$,
+\begin{equation}\label{eq:bd-conj15}
+F_{p^s}^{(d)}(\varepsilon) \equiv f_p^{(d)}(\varepsilon)\, F_{p^{s-1}}^{(d)}(\varepsilon) \pmod{p^{2s}}.
+\end{equation}
+\end{itemize}
+Independently, from the perspective of hypergeometric motives, Roberts and Rodriguez-Villegas \cite{RRV2019} proposed a relation between a distinguished submotive $A$, its first Hodge gap $r$, and approximation of its unit Frobenius eigenvalue $\gamma_p(A)$ by truncation quotients modulo $p^{rs}$. The degree of $A$ need not be two. In their equal-length datum notation $\bigl((1/2)^d; 1^d\bigr)$ (where the last lower parameter $1$ accounts for the factorial $k!$ in the denominator of ${}_dF_{d-1}\bigl((1/2)^d; 1^{d-1}; z\bigr)$), at $z = (-1)^d$ with $d \ge 7$ they expected gap $r = 2$ and hence modulo $p^{2s}$ supercongruences \cite[Section~4]{RRV2019}.
+
+Our main theorem resolves both Conjecture~1.2 and Conjecture~1.5 of Beukers and Delaygue completely across all dimensions $d \ge 2$, all odd primes $p \ge 3$, both signs $\varepsilon \in \{\pm 1\}$, and all layers $s \ge 1$. For $\ell \ge 0$ and $P(r) \in \Zp[r]$, write $S_P^{(\ell)}(\varepsilon) := \sum_{r=0}^{p^\ell-1} P(r)\alpha_r^d\varepsilon^r$, $D_P^{(j)}(\varepsilon) := F_{p^{j-1}}^{(d)}(\varepsilon) S_P^{(j)}(\varepsilon) - F_{p^j}^{(d)}(\varepsilon) S_P^{(j-1)}(\varepsilon)$, $E_{j+1}(\varepsilon) := F_{p^{j+1}}^{(d)}(\varepsilon) F_{p^{j-1}}^{(d)}(\varepsilon) - F_{p^j}^{(d)}(\varepsilon)^2$, and $w(r) := r(1 + 2r)$.
+
+\begin{theorem}[Complete all-layer modulo $p^{2s}$ supercongruences]\label{thm:main}
+Let $d \ge 2$ be an integer, let $p \ge 3$ be any odd prime (including $p = 3$ and primes dividing $d$), and let $\varepsilon \in \{\pm 1\}$. Suppose that $F_p^{(d)}(\varepsilon) \in \Zp^\times$. Then for every integer $s \ge 1$ and every integer $k \ge 1$,
+\begin{equation}\label{eq:main-EDw}
+E_{s+1}(\varepsilon) \in p^{2s}\Zp \qquad\text{and}\qquad D_{w^k}^{(s+1)}(\varepsilon) \in p^{2s}\Zp.
+\end{equation}
+Consequently, for every integer $s \ge 1$,
+\begin{equation}\label{eq:main-quotient}
+Q_{s+1}^{(d)}(\varepsilon) \equiv Q_s^{(d)}(\varepsilon) \pmod{p^{2s}},
+\end{equation}
+and the Dwork unit root limit $f_p^{(d)}(\varepsilon) = \lim_{t \to \infty} Q_t^{(d)}(\varepsilon) \in \Zp^\times$ satisfies
+\begin{equation}\label{eq:main-limit}
+\begin{aligned}
+f_p^{(d)}(\varepsilon) &\equiv Q_s^{(d)}(\varepsilon) \pmod{p^{2s}},\\
+F_{p^s}^{(d)}(\varepsilon) &\equiv f_p^{(d)}(\varepsilon)\, F_{p^{s-1}}^{(d)}(\varepsilon) \pmod{p^{2s}}.
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+Theorem~\ref{thm:main} yields three immediate consequences.
+
+\begin{corollary}[Resolution of Beukers--Delaygue Conjecture~1.2]\label{cor:bd12}
+Let $d \ge 2$ be an integer, let $p \ge 3$ be an odd prime, and let $\varepsilon \in \{\pm 1\}$. If $F_p^{(d)}(\varepsilon) \in \Zp^\times$, then
+\begin{equation}\label{eq:bd12}
+F_p^{(d)}(\varepsilon) \equiv f_p^{(d)}(\varepsilon) \pmod{p^2},
+\end{equation}
+and $F_{p^s}^{(d)}(\varepsilon) \equiv F_p^{(d)}(\varepsilon)\, F_{p^{s-1}}^{(d)}(\varepsilon) \pmod{p^2}$ for every $s \ge 2$.
+\end{corollary}
+
+\begin{corollary}[All-layer modulo $p^{2s}$ supercongruences on the $\varepsilon = (-1)^d$ branch and highest-moment bound]\label{cor:d7}
+Let $d \ge 2$ be an integer, and let $p \ge 3$ be any odd prime such that $F_p^{(d)}\bigl((-1)^d\bigr) \in \Zp^\times$ (in particular, for the Roberts--Rodriguez-Villegas benchmark $d = 7, z = -1$). Then for every integer $s \ge 1$,
+\begin{equation}\label{eq:d7-all-layer}
+F_{p^s}^{(d)}\bigl((-1)^d\bigr) \equiv f_p^{(d)}\bigl((-1)^d\bigr)\, F_{p^{s-1}}^{(d)}\bigl((-1)^d\bigr) \pmod{p^{2s}},
+\end{equation}
+and the highest-degree monomial difference quotient satisfies
+\begin{equation}\label{eq:drd-bound}
+D_{r^d}^{(s)}\bigl((-1)^d\bigr) \in p^{2s-2}\Zp \qquad (s \ge 1).
+\end{equation}
+\end{corollary}
+
+\begin{corollary}[Explicit unit-root refinement at $d = 3, \varepsilon = +1$]\label{cor:d3-gamma}
+Let $p \equiv 1 \pmod 4$ be a prime, and let $\Gamma_p$ denote Morita's $p$-adic Gamma function. Then $F_p^{(3)}(1) \in \Zp^\times$ and, for every integer $s \ge 1$,
+\begin{equation}\label{eq:d3-gamma}
+F_{p^s}^{(3)}(1) \equiv -\Gamma_p\!\left(\frac{1}{4}\right)^4 F_{p^{s-1}}^{(3)}(1) \pmod{p^{2s}}.
+\end{equation}
+\end{corollary}
+
+\begin{remark}[Literature comparison and scope]\label{rem:lit}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item Related results include the case $d = 2, \varepsilon = +1$: Guo and Zudilin \cite[Theorem~3.12, eq.~(3.52) with their truncation parameter $d=1$]{GuoZudilin2021} proved $F_{p^s}^{(2)}(1) \equiv \bigl(\frac{-1}{p}\bigr) F_{p^{s-1}}^{(2)}(1) \pmod{p^{2s}}$ via $q$-microscoping. For $d = 3, \varepsilon = +1$ and $p \equiv 1 \pmod 4$, Guo \cite[eq.~(1.10)]{Guo2025} proved the full-length congruence $F_{p^s}^{(3)}(1) \equiv -\Gamma_p(1/4)^4 F_{p^{s-1}}^{(3)}(1)$ modulo $p^{s+1}$ for all $s \ge 1$. Its $s=1$ case gives $F_p^{(3)}(1)\in\Zp^\times$; dividing by the unit $F_{p^{s-1}}^{(3)}(1)$ and letting $s\to\infty$ identifies $f_p^{(3)}(1)=-\Gamma_p(1/4)^4$. Theorem~\ref{thm:main} then gives Corollary~\ref{cor:d3-gamma}. Swisher's (H.3) \cite{Swisher2015} concerns the half-length truncation through $(p^s-1)/2$ at $z=1$; Guo's eq.~(1.9) proves its weaker modulo $p^{s+1}$ form. These truncation conventions are kept distinct here.
+\item Theorem~\ref{thm:main} is purely $p$-adic analytic and arithmetic, and addresses only the half-parameter family \eqref{eq:Fps-def}. We make no claim on general hypergeometric motives \cite{RRV2019}, the motivic construction of a distinguished submotive $A$ or identification $f_p^{(d)}(\varepsilon) = \gamma_p(A)$, or higher Hodge-gap slopes. Moreover, the hypothesis $d \ge 2$ is sharp: at $d = 1, p = 5, \varepsilon = -1$, one has $F_5^{(1)}(-1) \in \ZZ_5^\times$ yet $E_2(-1) \not\equiv 0 \pmod{25}$ (Section~\ref{sec:discussion}).
+\end{enumerate}
+\end{remark}
+
+\subsection*{Overview of the proof}
+Direct $p$-adic expansion of $\alpha_{pr+t}^d$ in terms of harmonic sums and Bernoulli numbers becomes unwieldy beyond low layers, while naive termwise valuation bounds on the carry range $n + 1 \le t \le p - 1$ ($n := (p-1)/2$) stall at $\min(2s,\, s + d - 1)$ because individual linear moments only satisfy $\ordp(D_r^{(j)}) \ge j - 1$. Our proof of Theorem~\ref{thm:main} overcomes both obstacles simultaneously via three elementary steps valid for all odd primes $p \ge 3$:
+\begin{enumerate}[leftmargin=2em]
+\item \textbf{Integral power series interpolation of $\alpha_{pr}/\alpha_r$ (Section~\ref{sec:f0}):} Using the fiber additivity of Mazur's $\pm\frac{1}{2}$ signed weights on $(\ZZ/p^M\ZZ)^\times$, finite shift telescoping across $p^M/2$, and Dieudonn\'e--Dwork integrality, Lemma~\ref{lem:f0} constructs a unique power series $f_0(X) \in 1 + X\Zp[[X]]$ satisfying $\alpha_{pr}/\alpha_r = f_0(pr)$ for all integers $r \ge 0$, without invoking external $p$-adic Gamma function machinery.
+\item \textbf{Dual local block involutions centered at $-\frac{1}{4}$ and $-\frac{3}{4}$ (Section~\ref{sec:involution}):} On the carry-free range $0 \le t \le n$, writing $U_t(r) = f_t(pr)$ and taking $p$-adic limits along $M_L = \frac{p^L-1}{2}$ gives $f_{n-t}(-\frac{p}{2} - X) = (-1)^n f_t(X)$, which forces the $w$-basis expansion of $\mathcal{B}_{w^k}^{\tr}(r)$ ($w(r) = r(1+2r)$) to have doubled $p$-adic valuations $\gamma_{k,a} \in p^{2a}\Zp$ (Lemma~\ref{lem:involution}). On the carry-tail range $n + 1 \le t \le p - 1$, writing $U_t(r) = p(1 + 2r)h_t(pr)$ and shifting the index identity to $M_{L+1} - (pr + t) = p(M_L - r - 1) + \iota(t)$ ($\iota(t) = p + n - t$) reveals an exact shifted involution $h_{\iota(t)}(-\frac{3p}{2} - X) = (-1)^{n+1} h_t(X)$ (Lemma~\ref{lem:tail-involution}). Expanding around $X = -\frac{3p}{4}$ kills all wrong-parity coefficients and expresses $\mathcal{B}_{w^k}^{\tail}(r)$ strictly in terms of $p^{d+m} P_m(r)$, where $P_m(r) = (1 + 2r)^d(r + \frac{3}{4})^m$ and $(-1)^m = (-1)^d\varepsilon$.
+\item \textbf{Exact telescoping endpoint control and finite-system induction (Section~\ref{sec:induction}):} Introducing the difference operator $(\mathcal{T}R)(r) = r^d R(r) - \varepsilon(r + \frac{1}{2})^d R(r + 1)$, the identity $(r + \frac{1}{2})\alpha_r = (r + 1)\alpha_{r+1}$ collapses $\sum_{r=0}^{p^\ell-1}(\mathcal{T}R)(r)\alpha_r^d\varepsilon^r$ to the single upper boundary term $-\varepsilon p^{\ell d}\alpha_{p^\ell}^d R(p^\ell)$, whence $D_{\mathcal{T}R}^{(j)}(\varepsilon) \in p^{d(j-1)}\Zp \subseteq p^{2j-2}\Zp$ for all $j \ge 1$ ($d \ge 2$). Crucially, for every parity-allowed $m$, $P_m(r)$ decomposes as $Q_m(w(r)) - \varepsilon 2^{d-1}(\mathcal{T}R_m)(r)$ with $R_m(r) = (r - \frac{1}{4})^m$ and $Q_m \in \Zp[w]$ (Lemma~\ref{lem:telescoping}). Thus the inductive bound $D_{w^a}^{(j)} \in p^{2j-2}\Zp$ at layer $j$ immediately implies $D_{P_m}^{(j)} \in p^{2j-2}\Zp$; multiplying by $p^{d+m}$ ($d \ge 2, m \ge 0$) reaches $p^{2j}$ and closes the finite-precision induction at full order $p^{2s}$.
+\end{enumerate}
+
+Section~\ref{sec:discussion} discusses the sharpness of $d \ge 2$, the relationship with ungrouped moment obstructions, and remaining higher-slope and motivic questions. Appendix~\ref{app:companion} records auxiliary low-layer companion-ODE arguments and states their dependencies explicitly.
+
+\section{Mazur's Signed Measure and the Integral Power Series \texorpdfstring{$f_0(X)$}{f0(X)}}\label{sec:f0}
+
+Let $p \ge 3$ be an arbitrary odd prime and put $n := (p-1)/2$. For every integer $r \ge 0$, define the carry-free central binomial ratio
+\begin{equation}\label{eq:U0-def}
+U_0(r) := \frac{\alpha_{pr}}{\alpha_r} = 4^{-(p-1)r} \frac{\binom{2pr}{pr}}{\binom{2r}{r}} \in \QQ \cap \Zp^\times.
+\end{equation}
+
+\begin{lemma}[Self-contained integral power series representation of $U_0(r)$]\label{lem:f0}
+Let $p \ge 3$ be any odd prime. There exists a unique formal power series
+\[
+f_0(X) = 1 + \sum_{m=1}^{\infty} c_m X^m \in 1 + X\Zp[[X]]
+\]
+such that for every integer $r \ge 0$, the series $f_0(pr)$ converges in $1 + p\Zp$ and satisfies $U_0(r) = f_0(pr)$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step~1 (Single-step rational product and $p$-adic logarithm).}
+For any integer $r \ge 0$, we have $\frac{\alpha_{r+1}}{\alpha_r} = \frac{2r+1}{2(r+1)}$. Separating the factors $i \in \{p, 2p\}$ in the numerator and $j = p$ in the denominator of $\frac{\alpha_{p(r+1)}}{\alpha_{pr}} = 4^{-p}\frac{\prod_{i=1}^{2p}(2pr+i)}{\prod_{j=1}^p (pr+j)^2}$, and noting that $\frac{p(2r+1)\cdot 2p(r+1)}{4(pr+p)^2} = \frac{2r+1}{2(r+1)} = \frac{\alpha_{r+1}}{\alpha_r}$, we obtain the exact rational identity
+\begin{equation}\label{eq:U0-step}
+\frac{U_0(r+1)}{U_0(r)} = 4^{-(p-1)} \prod_{j=1}^{p-1} \frac{(j + 2pr)(j + p + 2pr)}{(j + pr)^2} \qquad (r \ge 0).
+\end{equation}
+Since $p \ge 3$ is odd, $4^{-(p-1)} = (2^{p-1})^{-2} \in 1 + p\Zp$, and for $1 \le j \le p-1$ each factor $\frac{j+2pr}{j}, \frac{j+p+2pr}{j}, \frac{j+pr}{j}$ lies in $1 + p\Zp$. Since $U_0(0) = 1$, induction on $r$ gives $U_0(r) \in 1 + p\Zp$ for all $r \ge 0$.
+
+For $y \in 1 + p\Zp$, put $\log(y) := \sum_{m=1}^\infty \frac{(-1)^{m-1}}{m}(y-1)^m$. Because $p \ge 3$, every $m \ge 2$ with $v = \ordp(m) \ge 0$ satisfies $m - 1 > v$ (for $v = 0$, $m - 1 \ge 1 > 0$; for $v \ge 1$, $m \ge p^v \ge 3^v \ge 2v + 1 > v + 1$). Hence for any $k \ge 1$, $u \in \Zp^\times$, and $m \ge 2$, $\ordp\bigl(\frac{(p^k u)^m}{m}\bigr) = mk - v > k$, so $\log(1 + p^k u) \equiv p^k u \not\equiv 0 \pmod{p^{k+1}}$. Thus $\log : 1 + p\Zp \to p\Zp$ is an \emph{injective} group homomorphism. Extending to $\Zp^\times$ via the Iwasawa logarithm $\log_p(x) := \frac{1}{p-1}\log(x^{p-1}) \in p\Zp$ (using $p - 1 \in \Zp^\times$), we have $\log_p|_{1+p\Zp} = \log$, $\log_p(xy) = \log_p(x) + \log_p(y)$ for all $x, y \in \Zp^\times$, and $\log_p(x + h) - \log_p(x) = \log(1 + hx^{-1}) \in p^M\Zp$ whenever $x \in \Zp^\times$ and $h \in p^M\Zp$ ($M \ge 1$).
+
+\emph{Step~2 (Fiber additivity of Mazur's $\pm\frac{1}{2}$ weights and moment series).}
+For each integer $M \ge 1$ and each integer $u$ with $1 \le u < p^M$ and $p \nmid u$ (since $p^M$ is odd, $u \neq p^M/2$), define
+\[
+\varepsilon_M(u) := \begin{cases}
++\frac{1}{2}, & 1 \le u < \frac{p^M}{2},\\[4pt]
+-\frac{1}{2}, & \frac{p^M}{2} < u < p^M,
+\end{cases} \quad\in \Zp^\times.
+\]
+Fix $1 \le u_0 < p^M$ with $p \nmid u_0$ and inspect its $p$ lifts $u_0 + jp^M$ ($0 \le j \le p-1$) modulo $p^{M+1}$. Writing $\frac{p^{M+1}}{2} = np^M + \frac{p^M}{2}$: for $0 \le j \le n-1$, $u_0 + jp^M < np^M < \frac{p^{M+1}}{2}$ gives $+\frac{1}{2}$ ($n$ terms); for $n+1 \le j \le p-1$, $u_0 + jp^M > (n+1)p^M > \frac{p^{M+1}}{2}$ gives $-\frac{1}{2}$ ($n$ terms canceling the first $n$); and for $j = n$, $u_0 + np^M < \frac{p^{M+1}}{2} \iff u_0 < \frac{p^M}{2}$, giving $\varepsilon_M(u_0)$. Hence
+\begin{equation}\label{eq:mazur-add}
+\sum_{j=0}^{p-1} \varepsilon_{M+1}(u_0 + jp^M) = \varepsilon_M(u_0).
+\end{equation}
+For any map $\phi : \Zp^\times \to \Zp$, put $I_M(\phi) := \sum_{1 \le u < p^M,\, p \nmid u} \varepsilon_M(u)\phi(u) \in \Zp$. If $\phi(u+h) - \phi(u) \in h\Zp$ for all $u \in \Zp^\times$ and $h \in p\Zp$, then \eqref{eq:mazur-add} implies
+\[
+I_{M+1}(\phi) - I_M(\phi) = \sum_{\substack{1 \le u_0 < p^M \\ p \nmid u_0}} \sum_{j=0}^{p-1} \varepsilon_{M+1}(u_0 + jp^M)\bigl(\phi(u_0 + jp^M) - \phi(u_0)\bigr) \in p^M\Zp.
+\]
+In particular, for each integer $m \ge 1$, $u \mapsto u^{-m}$ satisfies $(u+h)^{-m} - u^{-m} = \sum_{k=1}^\infty \binom{-m}{k} u^{-m-k}h^k \in h\Zp$, so the moment $\mu_m := \lim_{M\to\infty} I_M(u^{-m}) \in \Zp$ exists and satisfies $I_M(u^{-m}) - \mu_m \in p^M\Zp$ \emph{uniformly} for all $m \ge 1$. Define
+\[
+g_0(X) := \sum_{m=1}^\infty \frac{(-1)^{m-1}\mu_m}{m} X^m \in X\Qp[[X]].
+\]
+For any $X \in p\Zp$, $\ordp(X^m/m) \ge m - \ordp(m) \to +\infty$, so $g_0(X)$ converges in $p\Zp$. Setting $\phi_X(u) := \log_p(1 + X/u) = \log_p(u+X) - \log_p(u) = \sum_{m=1}^\infty \frac{(-1)^{m-1}X^m}{m} u^{-m}$ and interchanging the finite $u$-sum with the $m$-series gives
+\begin{equation}\label{eq:IM-g0}
+I_M(\phi_X) - g_0(X) = \sum_{m=1}^\infty \frac{(-1)^{m-1}X^m}{m}\bigl(I_M(u^{-m}) - \mu_m\bigr) \in p^{M+1}\Zp \subseteq p^M\Zp.
+\end{equation}
+
+\emph{Step~3 (Finite shift telescoping across $p^M/2$).}
+Fix an integer $r \ge 0$, put $X = pr \in p\Zp$, and let $M \ge 2$. Observe that $\phi_{X+p}(u) - \phi_X(u) = \log_p(u+X+p) - \log_p(u+X)$. Substituting $u' = u + p$ in the first sum of $I_M(\phi_{X+p} - \phi_X) = \sum_{p \nmid u < p^M} \varepsilon_M(u)\log_p(u+X+p) - \sum_{p \nmid u' < p^M} \varepsilon_M(u')\log_p(u'+X)$ (noting that $M \ge 2, p \ge 3 \implies p - 1 < \frac{p^M}{2}$ and $\frac{p^M}{2} + p < p^M$), we partition the range of $u'$ into three parts:
+\begin{itemize}[leftmargin=2em]
+\item \emph{Lower boundary $1 \le u' \le p-1$:} Present only in the second sum, with $\varepsilon_M(u') = +\frac{1}{2}$, contributing $-\frac{1}{2}\sum_{j=1}^{p-1}\log_p(j+X)$.
+\item \emph{Upper boundary $p^M < u' < p^M + p$, $p \nmid u'$:} Writing $u' = p^M + j$ ($1 \le j \le p-1$), we have $u = p^M + j - p > \frac{p^M}{2}$, so $\varepsilon_M(u) = -\frac{1}{2}$. Since $j + X \in \Zp^\times$, $\log_p(j + X + p^M) \equiv \log_p(j + X) \pmod{p^M}$, contributing $-\frac{1}{2}\sum_{j=1}^{p-1}\log_p(j+X) \pmod{p^M}$. Together, the two boundaries yield $-\sum_{j=1}^{p-1}\log_p(j+X) \pmod{p^M}$.
+\item \emph{Interior overlap $p+1 \le u' < p^M$, $p \nmid u'$:} The weight difference $\varepsilon_M(u'-p) - \varepsilon_M(u')$ is nonzero if and only if $u' - p < \frac{p^M}{2} < u'$, where it equals $(+\frac{1}{2}) - (-\frac{1}{2}) = +1$ (even for $p = 3, M = 2$, $4.5 < u' < 7.5$ gives $u' \in \{5,7\} \subset [4,9)$). Setting $b := 2u' - p^M$, parity and $p \nmid u' \iff p \nmid b$ show that $b$ ranges bijectively over the $p - 1$ odd integers in $\{1, 3, \dots, 2p-1\}\setminus\{p\}$. Since $b + 2X \equiv b \not\equiv 0 \pmod p$ and $2 \in \Zp^\times$, we have
+\[
+\log_p(u' + X) = \log_p\!\left(\frac{b + 2X + p^M}{2}\right) \equiv \log_p(b + 2X) - \log_p 2 \pmod{p^M}.
+\]
+\end{itemize}
+Splitting $\{1, 2, \dots, 2p\}\setminus\{p, 2p\} = \{j : 1 \le j \le p-1\} \sqcup \{j+p : 1 \le j \le p-1\}$ by parity into $\{1, 3, \dots, 2p-1\}\setminus\{p\} \sqcup \{2j : 1 \le j \le p-1\}$ and using $\log_p(2j + 2X) = \log_p 2 + \log_p(j + X)$ yields
+\[
+\sum_{\substack{1 \le b \le 2p-1 \\ b\text{ odd},\, b \neq p}} \log_p(b + 2X)
+= \sum_{j=1}^{p-1}\bigl[\log_p(j + 2X) + \log_p(j + p + 2X)\bigr] - (p-1)\log_p 2 - \sum_{j=1}^{p-1}\log_p(j + X).
+\]
+Combining the boundary and interior contributions (with $2\log_p 2 = \log_p 4$) gives, by \eqref{eq:U0-step},
+\begin{align*}
+I_M(\phi_{X+p} - \phi_X)
+&\equiv -(p-1)\log_p 4 + \sum_{j=1}^{p-1}\bigl[\log_p(j + 2X) + \log_p(j + p + 2X) - 2\log_p(j + X)\bigr]\\
+&= \log_p\frac{U_0(r+1)}{U_0(r)} \pmod{p^M}.
+\end{align*}
+Letting $M \to \infty$ via \eqref{eq:IM-g0} gives $g_0(p(r+1)) - g_0(pr) = \log_p U_0(r+1) - \log_p U_0(r)$ for all $r \ge 0$. Since $g_0(0) = 0 = \log_p U_0(0)$, induction on $r$ yields $\log_p U_0(r) = g_0(pr)$ for all $r \ge 0$.
+
+\emph{Step~4 (Dieudonn\'e--Dwork integrality, evaluation, and uniqueness).}
+In $\Qp[[X]]$, put $f_0(X) := \exp(g_0(X)) = \sum_{m=0}^\infty c_m X^m$ ($c_0 = 1$) and $\psi(X) := p g_0(X) - g_0(X^p)$.
+\begin{itemize}[leftmargin=2em]
+\item If $p \nmid m$, then $[X^m]\psi(X) = p\frac{(-1)^{m-1}\mu_m}{m} \in p\Zp$ since $\mu_m \in \Zp$ and $m \in \Zp^\times$.
+\item If $m = pk$ ($k \ge 1$), then $(-1)^{pk-1} = (-1)^{k-1}$ ($p$ odd), so $[X^{pk}]\psi(X) = \frac{(-1)^{k-1}(\mu_{pk} - \mu_k)}{k}$. Let $v = \ordp(k) \ge 0$. By Euler's theorem, $u^{(p-1)k} \equiv 1 \pmod{p^{v+1}}$ for every $u \in \Zp^\times$, so $u^{-pk} - u^{-k} = u^{-pk}(1 - u^{(p-1)k}) \in p^{v+1}\Zp$. Applying $I_M$ and letting $M \to \infty$ gives $\mu_{pk} - \mu_k \in p^{v+1}\Zp$, whence $[X^{pk}]\psi(X) \in p\Zp$.
+\end{itemize}
+Thus $\psi(X) \in pX\Zp[[X]]$. Because $p \ge 3$, Legendre's formula gives $\ordp(j!) = \frac{j - s_p(j)}{p-1} \le \frac{j-1}{2} \le j - 1$ for every $j \ge 1$, so $\frac{\psi(X)^j}{j!} \in pX^j\Zp[[X]]$ and $H(X) := \exp(\psi(X)) = 1 + p\tilde{H}(X)$ with $\tilde{H}(X) \in X\Zp[[X]]$. Formally, $f_0(X)^p = f_0(X^p)H(X)$. We prove $c_m \in \Zp$ by strong induction on $m \ge 0$. The base $c_0 = 1$ holds. Suppose $m \ge 1$ and $c_0, \dots, c_{m-1} \in \Zp$, and set $P_{m-1}(X) := \sum_{j=0}^{m-1} c_j X^j \in 1 + X\Zp[X]$. Since $2m \ge m + 1$, $[X^m]f_0(X)^p = [X^m]P_{m-1}(X)^p + pc_m$. Moreover, $pk \le m \implies k \le m/p < m$, so $f_0(X^p) - P_{m-1}(X^p) \in X^{m+1}\Qp[[X]]$ and $[X^m](f_0(X^p)H(X)) = [X^m]P_{m-1}(X^p) + p[X^m](P_{m-1}(X^p)\tilde{H}(X))$. Since $P_{m-1}(X)^p - P_{m-1}(X^p) \in p\Zp[X]$, comparing $[X^m]$ in $f_0(X)^p = f_0(X^p)H(X)$ gives
+\[
+pc_m = p[X^m]\bigl(P_{m-1}(X^p)\tilde{H}(X)\bigr) - [X^m]\bigl(P_{m-1}(X)^p - P_{m-1}(X^p)\bigr) \in p\Zp \implies c_m \in \Zp.
+\]
+Hence $f_0(X) \in 1 + X\Zp[[X]]$. For any $X \in p\Zp$, expanding the $k$-th term of $\sum_{k=1}^\infty \frac{(-1)^{k-1}}{k}(f_0(X)-1)^k = g_0(X)$ as $\sum_{m=k}^\infty b_{k,m}X^m$ ($b_{k,m} \in \frac{1}{k}\Zp$) gives $\ordp(b_{k,m}X^m) \ge m - \ordp(k) \ge m - \frac{k-1}{2} \ge \frac{m+1}{2} \to +\infty$ uniformly in $1 \le k \le m$; non-Archimedean double summation then yields $\log_p(f_0(X)) = g_0(X)$. Taking $X = pr$ ($r \in \ZZ_{\ge 0}$) gives $\log_p(f_0(pr)) = g_0(pr) = \log_p(U_0(r))$, and injectivity of $\log_p$ on $1 + p\Zp$ yields $U_0(r) = f_0(pr)$.
+
+Finally, for uniqueness: if $\tilde{f}_0(X) \in 1 + X\Zp[[X]]$ also satisfies $\tilde{f}_0(pr) = U_0(r)$ for all $r \ge 0$, put $\delta(X) := f_0(X) - \tilde{f}_0(X) = \sum_{m=1}^\infty d_m X^m \in X\Zp[[X]]$. If some $d_m \neq 0$, let $m_0 \ge 1$ be minimal with $d_{m_0} \neq 0$, set $v := \ordp(d_{m_0}) < \infty$, and evaluate at $r = p^{v+1}$: the $m = m_0$ term $d_{m_0}(p^{v+2})^{m_0}$ has valuation $v + m_0(v+2)$, whereas every $m > m_0$ term has valuation $\ge (m_0+1)(v+2) = v + m_0(v+2) + 2 > v + m_0(v+2)$, contradicting $\delta(p^{v+2}) = 0$. Thus $d_m = 0$ for all $m \ge 1$.
+\end{proof}
+
+\section{Dual Carry-Free and Carry-Tail Block Involutions}\label{sec:involution}
+
+Throughout this section, $p \ge 3$ is an odd prime, $n = (p-1)/2$, $d \ge 2$, $\varepsilon \in \{\pm 1\}$, $\eta := (-1)^d\varepsilon \in \{\pm 1\}$, and
+\begin{equation}\label{eq:w-def}
+w(r) := r(1 + 2r) = r + 2r^2, \qquad J(r) := -\frac{1}{2} - r.
+\end{equation}
+For each integer $r \ge 0$ and $0 \le t \le p-1$, set $U_t(r) := \alpha_{pr+t}/\alpha_r \in \QQ \cap \Zp$.
+
+We first record the standard formal substitution rule in complete local power series rings. The ring $\Zp[[X]]$ is complete and separated in the $\mathfrak{m}$-adic topology for $\mathfrak{m} := (p, X)$. Hence for any $c \in p\Zp$ and $\sigma \in \{\pm 1\}$, the element $c + \sigma X$ lies in $\mathfrak{m}$ and induces a unique continuous $\Zp$-algebra automorphism $g(X) \mapsto g(c + \sigma X)$ of $\Zp[[X]]$, given explicitly for $g(X) = \sum_{m=0}^\infty a_m X^m$ by
+\begin{equation}\label{eq:pX-shift}
+g(c + \sigma X) := \sum_{j=0}^\infty \left(\sigma^j \sum_{m=j}^\infty a_m \binom{m}{j} c^{m-j}\right) X^j \in \Zp[[X]],
+\end{equation}
+where each inner sum converges in $\Zp$. Because $\Zp[X]$ is $\mathfrak{m}$-adically dense in $\Zp[[X]]$, these substitutions compose associatively and commute with evaluation $\mathrm{ev}_{x_0} : \Zp[[X]] \to \Zp$ at every $x_0 \in p\Zp$. Likewise, if $F(r) = \sum_{j=0}^\infty \tilde{a}_j r^j \in \Zp[[r]]$ satisfies $\tilde{a}_j \in p^j\Zp$ for all $j \ge 0$ (i.e.\ $F(r) = g(pr)$ for $g(X) = \sum_{j=0}^\infty (\tilde{a}_j p^{-j})X^j \in \Zp[[X]]$), we set $F(-\frac{1}{2} - r) := g(-\frac{p}{2} - pr) \in \Zp[[r]]$.
+
+\begin{lemma}[Carry-free block involution and $w$-basis valuation doubling]\label{lem:involution}
+With notation as above:
+\begin{enumerate}[label=(\arabic*)]
+\item For each $0 \le t \le n$, set
+\begin{equation}\label{eq:ft-def}
+f_t(X) := \alpha_t f_0(X) \prod_{i=1}^t \frac{1 + \frac{2}{2i-1}X}{1 + \frac{1}{i}X} \in \alpha_t + X\Zp[[X]] \subseteq \Zp[[X]].
+\end{equation}
+Then $U_t(r) = f_t(pr)$ for every integer $r \ge 0$, and in $\Zp[[X]]$ (via \eqref{eq:pX-shift} with $c = -\frac{p}{2} \in p\Zp$) we have the exact formal power series identity
+\begin{equation}\label{eq:ft-involution}
+f_{n-t}\!\left(-\frac{p}{2} - X\right) = (-1)^n f_t(X) \qquad (0 \le t \le n).
+\end{equation}
+\item Suppose $(-1)^{dn}\varepsilon^n = 1$ (which holds automatically whenever $F_p^{(d)}(\varepsilon) \in \Zp^\times$). Then for each integer $k \ge 0$, the carry-free block series $\mathcal{B}_{w^k}^{\tr}(r) := \sum_{t=0}^n w(pr+t)^k f_t(pr)^d \varepsilon^t \in \Zp[[r]]$ admits a unique expansion in $\{w(r)^a\}_{a \ge 0}$,
+\begin{equation}\label{eq:Btr-w}
+\mathcal{B}_{w^k}^{\tr}(r) = c_k + \sum_{a=1}^\infty \gamma_{k,a}\, w(r)^a \qquad \left(c_k := \sum_{t=0}^n w(t)^k \alpha_t^d \varepsilon^t \in \Zp\right),
+\end{equation}
+satisfying $\gamma_{k,a} \in p^{2a}\Zp$ for every $a \ge 1$, and converging to $\sum_{t=0}^n w(pr+t)^k U_t(r)^d \varepsilon^t$ at every $r \in \ZZ_{\ge 0}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+First note why $F_p^{(d)}(\varepsilon) \in \Zp^\times$ forces $(-1)^{dn}\varepsilon^n = 1$: for $0 \le t \le n$, $\alpha_{n-t} \equiv (-1)^n \alpha_t \pmod p$ \cite[Lemma~2.3]{BeukersDelaygue2022}, while $\alpha_t \equiv 0 \pmod p$ for $n < t < p$, so $F_p^{(d)}(\varepsilon) \equiv \sum_{t=0}^n \alpha_{n-t}^d \varepsilon^{n-t} \equiv (-1)^{dn}\varepsilon^n F_p^{(d)}(\varepsilon) \pmod p$; since $p$ is odd and $F_p^{(d)}(\varepsilon) \not\equiv 0 \pmod p$, we obtain $(-1)^{dn}\varepsilon^n = 1$.
+
+(1) For $0 \le t \le n$, every $1 \le i \le t$ satisfies $1 \le 2i - 1 < 2i \le p - 1$, so $2i - 1, i, \alpha_t \in \Zp^\times$ and $f_t(X) \in \alpha_t + X\Zp[[X]]$. From $\frac{\alpha_{pr+t}}{\alpha_{pr}} = \alpha_t \prod_{i=1}^t \frac{1 + \frac{2}{2i-1}pr}{1 + \frac{1}{i}pr}$ and Lemma~\ref{lem:f0}, we get $U_t(r) = f_t(pr)$. Put $M_L := \frac{p^L-1}{2}$ for $L \ge 1$. Since $M_{L+1} = pM_L + n$, we have $\frac{\alpha_{M_{L+1}}}{\alpha_{M_L}} = U_n(M_L) = f_n(pM_L) \equiv \alpha_n \equiv (-1)^n \pmod p$, so $\alpha_{M_L} \in \Zp^\times$. For any fixed integer $q \ge 0$, put $B_q := \max_{1 \le m \le 2q}\ordp(m)$ ($B_0 := 0$). When $L > B_q$ and $M_L \ge q$, the single-step relation $\frac{\alpha_{m-1}}{\alpha_m} = \frac{2m}{2m-1}$ gives
+\begin{equation}\label{eq:ML-limit}
+\frac{\alpha_{M_L - q}}{\alpha_{M_L}} = \prod_{j=1}^q \frac{p^L - (2j-1)}{p^L - 2j} = \alpha_q \prod_{j=1}^q \frac{1 - p^L/(2j-1)}{1 - p^L/(2j)} \equiv \alpha_q \pmod{p^{L - B_q}}.
+\end{equation}
+Fix integers $r \ge 0$ and $0 \le t \le n$. For all $L$ with $M_L \ge r$, using $M_{L+1} - (pr+t) = p(M_L - r) + (n - t)$ gives
+\[
+f_{n-t}\bigl(p(M_L - r)\bigr) = \frac{\alpha_{p(M_L - r) + (n - t)}}{\alpha_{M_L - r}} = f_n(pM_L)\cdot\frac{\alpha_{M_{L+1}-(pr+t)}/\alpha_{M_{L+1}}}{\alpha_{M_L - r}/\alpha_{M_L}}.
+\]
+Letting $L \to \infty$ in $\Qp$ (as $\alpha_r \in \QQ^\times \subset \Qp^\times$, $pM_L \to -\frac{p}{2}$, and $f_s$ is continuous on $p\Zp$) gives $f_{n-t}(-\frac{p}{2} - pr) = C_p f_t(pr)$ for all $r \in \ZZ_{\ge 0}$, where $C_p := f_n(-\frac{p}{2}) \in \Zp$. Put $\Delta_t(X) := f_{n-t}(-\frac{p}{2} - X) - C_p f_t(X) = \sum_{a=0}^\infty \delta_{t,a} X^a \in \Zp[[X]]$; then $\Delta_t(pr) = 0$ for all $r \in \ZZ_{\ge 0}$. Since $\delta_{t,0} = \Delta_t(0) = 0$, if some $\delta_{t,a} \neq 0$, let $a_0 \ge 1$ be minimal with $\delta_{t,a_0} \neq 0$, put $v := \ordp(\delta_{t,a_0}) < \infty$, and evaluate at $X = p^{v+2}$ ($r = p^{v+1}$): the $a_0$-th term has valuation $v + a_0(v+2)$, whereas every $a > a_0$ term has valuation $\ge (a_0+1)(v+2) > v + a_0(v+2)$, a contradiction. Hence $\Delta_t(X) = 0$ in $\Zp[[X]]$. Setting $t = n$ and evaluating at $X = -\frac{p}{2} \in p\Zp$ gives $1 = f_0(0) = C_p f_n(-\frac{p}{2}) = C_p^2$; since $C_p \equiv \alpha_n \equiv (-1)^n \pmod p$ and $p$ is odd, $C_p = (-1)^n$.
+
+(2) Let $F(r) = \sum_{j=0}^\infty \tilde{a}_j r^j \in \Zp[[r]]$ be any series with $\tilde{a}_j \in p^j\Zp$ and $F(-\frac{1}{2} - r) = F(r)$ in $\Zp[[r]]$. Because $w(r) = r + 2r^2$ has leading term $1\cdot r$, $F(r)$ expands uniquely as $\sum_{a=0}^\infty \gamma_a w(r)^a$ ($\gamma_a \in \Zp$). Fix any integer $M \ge 1$ and put $P_{2M}(r) := \sum_{j=0}^{2M-1} \tilde{a}_j r^j \in \Zp[r]$. Reducing $F(-\frac{1}{2}-r) = F(r)$ modulo $p^{2M}\Zp[[r]]$ gives $P_{2M}(-\frac{1}{2}-r) \equiv P_{2M}(r)$ in $(\Zp/p^{2M}\Zp)[r]$. Since $2, 4, 8 \in \Zp^\times$, substituting $y = 1 + 4r$ ($r = \frac{y-1}{4}$, $-\frac{1}{2}-r = \frac{-y-1}{4}$) into $Q_{2M}(y) := P_{2M}(\frac{y-1}{4}) = \sum_{j=0}^{2M-1} q_j y^j \in \Zp[y]$ yields $Q_{2M}(-y) \equiv Q_{2M}(y) \pmod{p^{2M}\Zp[y]}$, so $q_{2j+1} \in p^{2M}\Zp$. Rewriting $y^{2j} = (1 + 8w(r))^j$ ($0 \le j \le M-1$) produces $\tilde{\gamma}_0, \dots, \tilde{\gamma}_{M-1} \in \Zp$ such that
+\[
+\sum_{a=0}^{M-1}(\gamma_a - \tilde{\gamma}_a)w(r)^a + \sum_{a=M}^\infty \gamma_a w(r)^a = F(r) - \sum_{a=0}^{M-1}\tilde{\gamma}_a w(r)^a \in p^{2M}\Zp[[r]].
+\]
+Inspecting $[r^0], \dots, [r^{M-1}]$ inductively gives $\gamma_a - \tilde{\gamma}_a \in p^{2M}\Zp$ ($0 \le a \le M-1$), and inspecting $[r^M]$ gives $\gamma_M \in p^{2M}\Zp$. Applying this to $F(r) := \mathcal{B}_{w^k}^{\tr}(r) = H_k^{\tr}(pr)$, where $H_k^{\tr}(X) := \sum_{t=0}^n w(X+t)^k f_t(X)^d \varepsilon^t \in \Zp[[X]]$, using $-\frac{p}{2} - pr + t = -\frac{1}{2} - (pr + n - t)$, $w(-\frac{1}{2}-z) = w(z)$, \eqref{eq:ft-involution}, and $(-1)^{dn}\varepsilon^t = \varepsilon^{n-t}$ yields $F(-\frac{1}{2}-r) = F(r)$, whence $\gamma_{k,a} \in p^{2a}\Zp$ for all $a \ge 1$ and $\gamma_{k,0} = F(0) = c_k$.
+\end{proof}
+
+We now establish the companion shifted involution on the carry-tail range $n + 1 \le t \le p - 1$, governed by the involution $\iota(t) := p + n - t$ of $\{n+1, \dots, p-1\}$.
+
+\begin{lemma}[Carry-tail shifted involution around $-\frac{3}{4}$ and parity expansion]\label{lem:tail-involution}
+For each $n + 1 \le t \le p - 1$, define the formal power series
+\begin{equation}\label{eq:ht-def}
+h_t(X) := \frac{\alpha_t}{p} f_0(X) \frac{\prod_{1 \le i \le t,\, i \neq n+1}\bigl(1 + \frac{2}{2i-1}X\bigr)}{\prod_{i=1}^t \bigl(1 + \frac{1}{i}X\bigr)} \in \Zp[[X]].
+\end{equation}
+Then:
+\begin{enumerate}[label=(\arabic*)]
+\item For every $n + 1 \le t \le p - 1$ and every integer $r \ge 0$, we have
+\begin{equation}\label{eq:Ut-ht}
+U_t(r) = p(1 + 2r)\, h_t(pr),
+\end{equation}
+and in $\Zp[[X]]$ (via \eqref{eq:pX-shift} with $c = -\frac{3p}{2} \in p\Zp$) we have the exact formal power series identity
+\begin{equation}\label{eq:ht-involution}
+h_{\iota(t)}\!\left(-\frac{3p}{2} - X\right) = (-1)^{n+1} h_t(X) \qquad (n + 1 \le t \le p - 1).
+\end{equation}
+\item Suppose $(-1)^{dn}\varepsilon^n = 1$, and put $\eta = (-1)^d\varepsilon$. For each integer $k \ge 0$, set $H_k(X) := \sum_{t=n+1}^{p-1} w(X+t)^k h_t(X)^d \varepsilon^t \in \Zp[[X]]$. Then $H_k(-\frac{3p}{2} - X) = \eta\, H_k(X)$ in $\Zp[[X]]$. Expanding around $-\frac{3p}{4} \in p\Zp$ via \eqref{eq:pX-shift},
+\begin{equation}\label{eq:Hk-centered}
+H_k\!\left(Y - \frac{3p}{4}\right) = \sum_{m=0}^\infty b_{k,m} Y^m \in \Zp[[Y]] \qquad (b_{k,m} \in \Zp),
+\end{equation}
+we have $b_{k,m} = 0$ for every $m \ge 0$ with $(-1)^m \neq \eta$, and hence for every integer $r \ge 0$,
+\begin{equation}\label{eq:Btail-centered}
+\mathcal{B}_{w^k}^{\tail}(r) := \sum_{t=n+1}^{p-1} w(pr+t)^k U_t(r)^d \varepsilon^t = \sum_{\substack{m \ge 0 \\ (-1)^m = \eta}} p^{d+m} b_{k,m}\, P_m(r),
+\end{equation}
+where $P_m(r) := (1 + 2r)^d\bigl(r + \frac{3}{4}\bigr)^m \in \Zp[r]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) For $n + 1 \le t \le p - 1$, in $\frac{\alpha_{pr+t}}{\alpha_{pr}} = \prod_{i=1}^t \frac{2pr + 2i - 1}{2pr + 2i}$ every denominator has $2i \in \Zp^\times$, while among the odd integers $1 \le 2i - 1 \le 2p - 3 < 3p$ the unique multiple of $p$ is $2(n+1) - 1 = p$, giving $2pr + p = p(1 + 2r)$. Thus $\frac{\alpha_t}{p} \in \Zp^\times$, $h_t(X) \in \Zp[[X]]$, and \eqref{eq:Ut-ht} holds for all $r \in \ZZ_{\ge 0}$.
+
+To prove \eqref{eq:ht-involution}, fix an integer $r \ge 0$ and $n + 1 \le t \le p - 1$, and let $L \ge 1$ be large enough that $M_L = \frac{p^L-1}{2} \ge r + 1$. From $M_{L+1} = pM_L + n$ we obtain the exact integer identity
+\[
+M_{L+1} - (pr + t) = p(M_L - r - 1) + \iota(t).
+\]
+Since $M_L - r - 1 \in \ZZ_{\ge 0}$ and $n + 1 \le \iota(t) \le p - 1$, applying \eqref{eq:Ut-ht} at the non-negative integer $M_L - r - 1$ gives
+\[
+p\bigl(1 + 2(M_L - r - 1)\bigr)\, h_{\iota(t)}\bigl(p(M_L - r - 1)\bigr) = \frac{\alpha_{M_{L+1}-(pr+t)}}{\alpha_{M_L-r-1}} = \frac{\alpha_{M_{L+1}}}{\alpha_{M_L}}\cdot\frac{\alpha_{M_{L+1}-(pr+t)}/\alpha_{M_{L+1}}}{\alpha_{M_L-(r+1)}/\alpha_{M_L}}.
+\]
+Let $L \to \infty$ in $\Qp$. Because $r \ge 0 \implies r + 1 \ge 1$, the rational number $\alpha_{r+1} = \binom{2r+2}{r+1}/4^{r+1} > 0$ is nonzero in $\Qp$; by \eqref{eq:ML-limit} and $\frac{\alpha_{M_{L+1}}}{\alpha_{M_L}} \to (-1)^n$, the right-hand side converges in $\Qp$ to
+\[
+(-1)^n \frac{\alpha_{pr+t}}{\alpha_{r+1}} = (-1)^n \frac{2(r+1)}{2r+1} U_t(r) = (-1)^n \cdot 2p(r + 1)\, h_t(pr),
+\]
+where we substituted \eqref{eq:Ut-ht}. Meanwhile, $M_L \to -\frac{1}{2}$ in $\Zp$ and continuity of $h_{\iota(t)}$ on $p\Zp$ show that the left-hand side converges to $-2p(r + 1)\, h_{\iota(t)}(-\frac{3p}{2} - pr)$. Dividing by $-2p(r + 1) \neq 0$ in $\Qp$ yields $h_{\iota(t)}(-\frac{3p}{2} - pr) = (-1)^{n+1} h_t(pr)$ for every integer $r \ge 0$. Applying the minimal-degree valuation dominance argument from the proof of Lemma~\ref{lem:involution}(1) to $h_{\iota(t)}(-\frac{3p}{2} - X) - (-1)^{n+1}h_t(X) \in \Zp[[X]]$ at $X = p^{v+2}$ yields \eqref{eq:ht-involution}.
+
+(2) Since $\iota(t) = p + n - t$ and $p = 2n + 1$, we have $-\frac{3p}{2} - X + t = -\frac{1}{2} - (X + \iota(t))$, whence $w(-\frac{3p}{2} - X + t) = w(X + \iota(t))$. Because $p$ is odd and $\varepsilon \in \{\pm 1\}$, $\varepsilon^{\iota(t)+t} = \varepsilon^{p+n} = \varepsilon^{n+1}$, so $\varepsilon^t = \varepsilon^{n+1}\varepsilon^{\iota(t)}$. Applying the $\Zp$-algebra automorphism $X \mapsto -\frac{3p}{2} - X$ to $H_k(X)$, using \eqref{eq:ht-involution}, and reindexing $\iota(t)$ over $\{n+1, \dots, p-1\}$ gives
+\[
+H_k\!\left(-\frac{3p}{2} - X\right) = (-1)^{d(n+1)}\varepsilon^{n+1} H_k(X) = \bigl((-1)^{dn}\varepsilon^n\bigr)\bigl((-1)^d\varepsilon\bigr) H_k(X) = \eta\, H_k(X).
+\]
+Since $p \ge 3$ is odd, $4 \in \Zp^\times$, so $-\frac{3p}{4} \in p\Zp$ and $P_m(r) \in \Zp[r]$. Put $\widetilde{H}_k(Y) := H_k(Y - \frac{3p}{4}) = \sum_{m=0}^\infty b_{k,m} Y^m \in \Zp[[Y]]$. By associative composition of \eqref{eq:pX-shift} ($-\frac{3p}{2} - (Y - \frac{3p}{4}) = -Y - \frac{3p}{4}$), we have $\widetilde{H}_k(-Y) = \eta\,\widetilde{H}_k(Y)$ in $\Zp[[Y]]$, so $\bigl((-1)^m - \eta\bigr)b_{k,m} = 0$ for every $m \ge 0$. Whenever $(-1)^m \neq \eta$, $(-1)^m - \eta = \pm 2 \neq 0$ in $\Zp$, forcing $b_{k,m} = 0$. Evaluating at $X = pr \in p\Zp$ (i.e.\ $Y = p(r + \frac{3}{4}) \in p\Zp$) and multiplying by $p^d(1 + 2r)^d$ via \eqref{eq:Ut-ht} yields \eqref{eq:Btail-centered}.
+\end{proof}
+
+\begin{remark}[Direct rational-product proof of \eqref{eq:ht-involution}]\label{rem:rational-tail}
+Identity \eqref{eq:ht-involution} also follows purely algebraically from \eqref{eq:U0-step} and \eqref{eq:ft-involution} without a second $M_L$ limit: rewriting \eqref{eq:U0-step} at $X = pr$ via parity splitting gives $f_0(X+p)/f_0(X) = \prod_{1\le i\le p,\,i\neq n+1}(X+i-\frac{1}{2})/\prod_{1\le i\le p-1}(X+i)$ in $\Qp(X)\cap\Zp[[X]]$. Combining this with $f_0(-\frac{3p}{2}-X) = f_0(-\frac{p}{2}-(X+p)) = (-1)^n f_n(X+p)$ from \eqref{eq:ft-involution} and $h_t(X)/f_0(X) = \frac{1}{2}\prod_{1\le i\le t,\,i\neq n+1}(X+i-\frac{1}{2})/\prod_{1\le i\le t}(X+i)$, reindexing $j = p + n + 1 - i$ cancels all linear factors in $\Qp(X)$ and recovers \eqref{eq:ht-involution}.
+\end{remark}
+
+\section{Exact Telescoping Decomposition and Proof of Theorem~\ref{thm:main}}\label{sec:induction}
+
+Let $d \ge 2$, let $p \ge 3$ be an odd prime, and let $\varepsilon \in \{\pm 1\}$, with $\eta = (-1)^d\varepsilon$, $w(r) = r(1 + 2r)$, and $J(r) = -\frac{1}{2} - r$. Write $F_\ell := F_{p^\ell}^{(d)}(\varepsilon)$ ($\ell \ge 0$, $F_0 = 1$, $F_1 = F_p^{(d)}(\varepsilon)$). Note that $S_P^{(0)}(\varepsilon) = P(0)$ for any $P \in \Zp[r]$, and $D_1^{(j)}(\varepsilon) = F_{j-1}F_j - F_j F_{j-1} = 0$ for every $j \ge 1$.
+
+For any polynomial $R(r) \in \Zp[r]$, define the linear difference operator
+\begin{equation}\label{eq:T-def}
+(\mathcal{T}R)(r) := r^d R(r) - \varepsilon\left(r + \frac{1}{2}\right)^d R(r + 1) \in \Zp[r].
+\end{equation}
+
+\begin{lemma}[Exact telescoping endpoint bound and $w$-decomposition of $P_m$]\label{lem:telescoping}
+With notation as above:
+\begin{enumerate}[label=(\arabic*)]
+\item For every polynomial $R(r) \in \Zp[r]$ and every integer $L \ge 1$, we have the exact identity
+\begin{equation}\label{eq:T-sum}
+\sum_{r=0}^{L-1} (\mathcal{T}R)(r)\, \alpha_r^d \varepsilon^r = -\varepsilon^L L^d \alpha_L^d R(L).
+\end{equation}
+In particular, taking $L = p^\ell$ for any integer $\ell \ge 0$ (including $\ell = 0$) gives $S_{\mathcal{T}R}^{(\ell)}(\varepsilon) = -\varepsilon p^{\ell d}\alpha_{p^\ell}^d R(p^\ell)$, and hence for every integer $j \ge 1$,
+\begin{equation}\label{eq:DTR-bound}
+D_{\mathcal{T}R}^{(j)}(\varepsilon) = -\varepsilon F_{j-1} p^{jd}\alpha_{p^j}^d R(p^j) + \varepsilon F_j p^{(j-1)d}\alpha_{p^{j-1}}^d R(p^{j-1}) \in p^{d(j-1)}\Zp \subseteq p^{2j-2}\Zp.
+\end{equation}
+\item Let $m \ge 0$ be any integer satisfying $(-1)^m = \eta$ (equivalently, $(-1)^{d+m} = \varepsilon$), and put $R_m(r) := (r - \frac{1}{4})^m \in \Zp[r]$. Then for $P_m(r) = (1 + 2r)^d(r + \frac{3}{4})^m$, there exists a unique polynomial $Q_m(w) \in \Zp[w]$ of degree $\deg_w Q_m \le \lfloor (d + m)/2 \rfloor$ such that
+\begin{equation}\label{eq:Pm-decomp}
+P_m(r) = Q_m\bigl(w(r)\bigr) - \varepsilon 2^{d-1}(\mathcal{T}R_m)(r) \quad\text{in }\Zp[r].
+\end{equation}
+Consequently, if at some layer $j \ge 1$ one has $D_{w^a}^{(j)}(\varepsilon) \in p^{2j-2}\Zp$ for all $1 \le a \le \lfloor (d + m)/2 \rfloor$, then $D_{P_m}^{(j)}(\varepsilon) \in p^{2j-2}\Zp$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) For every integer $r \ge 0$, the division-free recurrence $(r + \frac{1}{2})\alpha_r = (r + 1)\alpha_{r+1}$ and $\varepsilon\cdot\varepsilon^r = \varepsilon^{r+1}$ imply
+\[
+(\mathcal{T}R)(r)\,\alpha_r^d\varepsilon^r = r^d R(r)\alpha_r^d\varepsilon^r - (r + 1)^d R(r + 1)\alpha_{r+1}^d\varepsilon^{r+1} = G(r) - G(r + 1),
+\]
+where $G(r) := r^d R(r)\alpha_r^d\varepsilon^r$. Because $d \ge 2 \implies 0^d = 0$, the lower boundary vanishes ($G(0) = 0$), and telescoping over $0 \le r \le L - 1$ gives $-G(L) = -\varepsilon^L L^d\alpha_L^d R(L)$, proving \eqref{eq:T-sum}. For every $\ell \ge 0$, $p^\ell$ is odd so $\varepsilon^{p^\ell} = \varepsilon$ (at $\ell = 0$, $L = 1$ gives $-\varepsilon(1/2)^d R(1) = (\mathcal{T}R)(0) = S_{\mathcal{T}R}^{(0)}(\varepsilon)$). Since $F_{j-1}, F_j, \alpha_{p^j}, \alpha_{p^{j-1}}, R(p^j), R(p^{j-1}) \in \Zp$ and $d \ge 2, j \ge 1 \implies d(j - 1) \ge 2(j - 1) = 2j - 2$, \eqref{eq:DTR-bound} follows.
+
+(2) Since $4 \in \Zp^\times$, $R_m(r) \in \Zp[r]$. Using $R_m(r + 1) = (r + \frac{3}{4})^m$, we have $P_m(r) = 2^d(r + \frac{1}{2})^d R_m(r + 1)$. Substituting $J(r) = -\frac{1}{2} - r$ gives $1 + 2J(r) = -2r$ and $J(r) + \frac{3}{4} = -(r - \frac{1}{4})$, so $(-1)^{d+m} = \varepsilon$ yields
+\[
+P_m\bigl(J(r)\bigr) = (-1)^{d+m} 2^d r^d R_m(r) = \varepsilon 2^d r^d R_m(r).
+\]
+Subtracting $P_m(r)$ (using $\varepsilon^2 = 1$) gives $P_m(J(r)) - P_m(r) = \varepsilon 2^d(\mathcal{T}R_m)(r)$. Since $2 \in \Zp^\times$, the $J$-invariant polynomial $S_m(r) := \frac{1}{2}\bigl(P_m(r) + P_m(J(r))\bigr) \in \Zp[r]$ has degree $\le d + m$. Under $r = \frac{y-1}{4}$ ($J(r) = \frac{-y-1}{4}$), $S_m(\frac{y-1}{4}) \in \Zp[y]$ is even in $y$, hence a $\Zp$-linear combination of $y^{2a} = (1 + 8w(r))^a$ for $0 \le a \le \lfloor (d + m)/2 \rfloor$, producing a unique $Q_m(w) \in \Zp[w]$ of degree $\le \lfloor (d + m)/2 \rfloor$ with $S_m(r) = Q_m(w(r))$. Since $d \ge 2 \implies 2^{d-1} \in \ZZ$, writing $P_m = S_m - \frac{1}{2}(P_m\circ J - P_m)$ gives \eqref{eq:Pm-decomp}. Applying the $\Zp$-linear map $P \mapsto D_P^{(j)}(\varepsilon)$ and using $D_1^{(j)}(\varepsilon) = 0$ together with \eqref{eq:DTR-bound} yields $D_{P_m}^{(j)}(\varepsilon) \in p^{2j-2}\Zp$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} and Corollaries~\ref{cor:bd12}--\ref{cor:d3-gamma}]
+Assume $F_p^{(d)}(\varepsilon) \in \Zp^\times$. Then $F_\ell \equiv F_1^\ell \in \Zp^\times$ for all $\ell \ge 0$, and $(-1)^{dn}\varepsilon^n = 1$ by Lemma~\ref{lem:involution}.
+
+Fix an arbitrary integer $s_0 \ge 1$ and choose the finite working precision exponent $N := 2s_0 + 2 \ge 4$. For each integer $k \ge 0$, retain $c_k, \gamma_{k,a}$ from Lemma~\ref{lem:involution}(2) and $b_{k,m}, P_m$ from Lemma~\ref{lem:tail-involution}(2), and define the truncated block polynomial
+\begin{equation}\label{eq:Ak-def}
+A_k(r) := \sum_{a=1}^{s_0} \gamma_{k,a} w(r)^a + \sum_{\substack{m \ge 0,\; d+m \le 2s_0+1 \\ (-1)^m = \eta}} p^{d+m} b_{k,m}\, P_m(r) \in \Zp[r].
+\end{equation}
+For $a \ge s_0 + 1$, $2a \ge 2s_0 + 2 = N \implies \gamma_{k,a} \in p^N\Zp$; for $d + m \ge N$, $p^{d+m}b_{k,m}P_m(r') \in p^N\Zp$ at every $r' \in \ZZ_{\ge 0}$. Hence \eqref{eq:Btr-w} and \eqref{eq:Btail-centered} imply the pointwise congruence
+\[
+\mathcal{B}_{w^k}(r') := \sum_{t=0}^{p-1} w(pr'+t)^k U_t(r')^d \varepsilon^t \equiv c_k + A_k(r') \pmod{p^N} \qquad (\forall r' \in \ZZ_{\ge 0}).
+\]
+For every integer $\ell \ge 0$, grouping $r = pr' + t$ ($0 \le r' < p^\ell$, $0 \le t \le p - 1$) and using $\varepsilon^{pr'+t} = (\varepsilon^p)^{r'}\varepsilon^t = \varepsilon^{r'}\varepsilon^t$ gives $S_{w^k}^{(\ell+1)}(\varepsilon) = \sum_{r'=0}^{p^\ell-1} \alpha_{r'}^d\varepsilon^{r'}\mathcal{B}_{w^k}(r')$, and therefore
+\begin{equation}\label{eq:Sw-step}
+S_{w^k}^{(\ell+1)}(\varepsilon) \equiv c_k F_\ell + S_{A_k}^{(\ell)}(\varepsilon) \pmod{p^N} \qquad (\forall \ell \ge 0,\; \forall k \ge 0).
+\end{equation}
+(Note that \eqref{eq:Sw-step} holds at $\ell = 0$ as well: $F_0 = 1$ and $S_{A_k}^{(0)}(\varepsilon) = A_k(0)$, so $c_k + A_k(0) \equiv \mathcal{B}_{w^k}(0) = S_{w^k}^{(1)}(\varepsilon) \pmod{p^N}$, automatically retaining the carry-tail constant at $r' = 0$.)
+
+For every $j \ge 1$: taking $k = 0$ ($w^0 = 1$, $S_1^{(\ell)} = F_\ell$) and subtracting $F_j$ times \eqref{eq:Sw-step} at $\ell = j - 1$ from $F_{j-1}$ times \eqref{eq:Sw-step} at $\ell = j$ cancels $c_0 F_{j-1}F_j$ and yields
+\begin{equation}\label{eq:Ej-rec}
+E_{j+1}(\varepsilon) = F_{j-1}F_{j+1} - F_j^2 \equiv D_{A_0}^{(j)}(\varepsilon) \pmod{p^N}.
+\end{equation}
+Similarly, for every $k \ge 1$, applying the ring identity $F_{j-1}(F_j X - F_{j+1}Y) = F_j(F_{j-1}X - F_j Y) - E_{j+1}Y$ to $X = S_{w^k}^{(j+1)}(\varepsilon)$ and $Y = S_{w^k}^{(j)}(\varepsilon)$ via \eqref{eq:Sw-step} at $\ell = j$ and $\ell = j - 1$ yields
+\begin{equation}\label{eq:Dw-rec}
+F_{j-1} D_{w^k}^{(j+1)}(\varepsilon) \equiv F_j D_{A_k}^{(j)}(\varepsilon) - E_{j+1}(\varepsilon) S_{w^k}^{(j)}(\varepsilon) \pmod{p^N}.
+\end{equation}
+
+Observe that in \eqref{eq:Ak-def}, every carry-tail index satisfies $d + m \le 2s_0 + 1$, so the polynomial $Q_m(w)$ in Lemma~\ref{lem:telescoping}(2) has degree $\deg_w Q_m \le \lfloor (d + m)/2 \rfloor \le \lfloor (2s_0 + 1)/2 \rfloor = s_0$. Thus the finite $s_0$-tuple $\bigl(D_{w^1}^{(j)}(\varepsilon), \dots, D_{w^{s_0}}^{(j)}(\varepsilon)\bigr)$ forms a closed system across $1 \le j \le s_0$. We prove by induction on $1 \le j \le s_0$ that
+\[
+E_{j+1}(\varepsilon) \in p^{2j}\Zp \qquad\text{and}\qquad D_{w^k}^{(j+1)}(\varepsilon) \in p^{2j}\Zp \quad (1 \le k \le s_0).
+\]
+Fix $1 \le j \le s_0$, and check that $D_{w^a}^{(j)}(\varepsilon) \in p^{2j-2}\Zp$ holds for every $1 \le a \le s_0$: for $j = 1$, $D_{w^a}^{(1)}(\varepsilon) = S_{w^a}^{(1)}(\varepsilon) \in \Zp = p^0\Zp$; for $2 \le j \le s_0$, this is the induction hypothesis from step $j - 1$. Now inspect $D_{A_k}^{(j)}(\varepsilon)$ for any $0 \le k \le s_0$:
+\begin{itemize}[leftmargin=2em]
+\item For each $1 \le a \le s_0$, Lemma~\ref{lem:involution}(2) gives $\gamma_{k,a} \in p^{2a}\Zp$, so $\ordp\bigl(\gamma_{k,a} D_{w^a}^{(j)}(\varepsilon)\bigr) \ge 2a + (2j - 2) \ge 2j$.
+\item For each $m \ge 0$ in \eqref{eq:Ak-def} with $d + m \le 2s_0 + 1$ and $(-1)^m = \eta$, since $\deg_w Q_m \le s_0$, Lemma~\ref{lem:telescoping}(2) gives $D_{P_m}^{(j)}(\varepsilon) \in p^{2j-2}\Zp$. Because $b_{k,m} \in \Zp$, $d \ge 2$, and $m \ge 0$, we obtain
+\[
+\ordp\bigl(p^{d+m} b_{k,m} D_{P_m}^{(j)}(\varepsilon)\bigr) \ge (d + m) + (2j - 2) = 2j + (d - 2) + m \ge 2j.
+\]
+\end{itemize}
+Hence $D_{A_k}^{(j)}(\varepsilon) \in p^{2j}\Zp$ for every $0 \le k \le s_0$. Since $2j \le 2s_0 < 2s_0 + 2 = N$, \eqref{eq:Ej-rec} yields $E_{j+1}(\varepsilon) \in p^{2j}\Zp$. Then $E_{j+1}(\varepsilon) S_{w^k}^{(j)}(\varepsilon) \in p^{2j}\Zp$, so the right-hand side of \eqref{eq:Dw-rec} lies in $p^{2j}\Zp$; dividing by $F_{j-1} \in \Zp^\times$ yields $D_{w^k}^{(j+1)}(\varepsilon) \in p^{2j}\Zp$ for all $1 \le k \le s_0$, completing the induction.
+
+Given arbitrary integers $s \ge 1$ and $k \ge 1$, applying the conclusion above with $s_0 := \max(s, k)$ at $j = s$ establishes \eqref{eq:main-EDw}. Dividing $E_{s+1}(\varepsilon) \in p^{2s}\Zp$ by the unit $F_s F_{s-1} \in \Zp^\times$ proves \eqref{eq:main-quotient}:
+\[
+Q_{s+1}^{(d)}(\varepsilon) - Q_s^{(d)}(\varepsilon) = \frac{E_{s+1}(\varepsilon)}{F_s F_{s-1}} \in p^{2s}\Zp.
+\]
+Telescoping over $t = s, \dots, T - 1$ gives $Q_T^{(d)}(\varepsilon) - Q_s^{(d)}(\varepsilon) \in p^{2s}\Zp$ for all $T > s$; letting $T \to \infty$ and multiplying by $F_{s-1} \in \Zp^\times$ proves \eqref{eq:main-limit}.
+
+Corollary~\ref{cor:bd12} is the $s = 1$ case of \eqref{eq:main-limit} (and for $s \ge 2$, $Q_s^{(d)}(\varepsilon) \equiv f_p^{(d)}(\varepsilon) \equiv F_p^{(d)}(\varepsilon) \pmod{p^2}$). For \eqref{eq:drd-bound} in Corollary~\ref{cor:d7}, when $\varepsilon = (-1)^d$ we have $J(r)^d = (-1)^d(r + \frac{1}{2})^d = \varepsilon(r + \frac{1}{2})^d$, so $(\mathcal{T}1)(r) = r^d - J(r)^d$ and
+\[
+r^d = \frac{r^d + J(r)^d}{2} + \frac{1}{2}(\mathcal{T}1)(r).
+\]
+The first term is $J$-invariant, hence lies in $\Zp[w(r)]$ by the proof of Lemma~\ref{lem:telescoping}(2); its $D^{(s)}$-value lies in $p^{2s-2}\Zp$ by \eqref{eq:main-EDw} for $s\ge2$ and by integrality for $s=1$, using $D_1^{(s)} = 0$. Lemma~\ref{lem:telescoping}(1) gives $D_{\mathcal{T}1}^{(s)} \in p^{d(s-1)}\Zp \subseteq p^{2s-2}\Zp$. Finally, Corollary~\ref{cor:d3-gamma} follows from Theorem~\ref{thm:main} and $f_p^{(3)}(1) = -\Gamma_p(1/4)^4$, identified from \cite[eq.~(1.10)]{Guo2025} as explained in Remark~\ref{rem:lit}.
+\end{proof}
+
+\section{Sharpness of \texorpdfstring{$d \ge 2$}{d >= 2} and Concluding Remarks}\label{sec:discussion}
+
+\subsection*{Sharpness of the dimension hypothesis \texorpdfstring{$d \ge 2$}{d >= 2}}
+The assumption $d \ge 2$ enters our proof at two exact places: (i) in Lemma~\ref{lem:telescoping}(1), where the telescoping boundary bound $\ordp(D_{\mathcal{T}R}^{(j)}) \ge d(j - 1)$ satisfies $d(j - 1) \ge 2j - 2$ for all $j \ge 1$ if and only if $d \ge 2$; and (ii) in the inductive step, where the carry-tail gain $(d + m) + (2j - 2) = 2j + (d - 2) + m$ reaches $2j$ at $m = 0$ if and only if $d \ge 2$. Indeed, Theorem~\ref{thm:main} fails at $d = 1$: for $d = 1$, $p = 5$, and $\varepsilon = -1$, direct arithmetic gives
+\begin{align*}
+F_5^{(1)}(-1) &= \sum_{k=0}^4 \frac{\binom{2k}{k}}{(-4)^k} = \frac{107}{128} \equiv 4 \not\equiv 0 \pmod 5,\\
+E_2(-1) &= F_{25}^{(1)}(-1) - F_5^{(1)}(-1)^2 \equiv 20 \not\equiv 0 \pmod{25},
+\end{align*}
+so $Q_2^{(1)}(-1) \equiv Q_1^{(1)}(-1) \pmod 5$ holds only to Dwork's first-order modulus $p^1$.
+
+\subsection*{Comparison with ungrouped moment bounds and Dwork crystals}
+If one expands $\mathcal{B}_1^{\tail}(r)$ in the standard monomials $r^m$ rather than the centered basis $P_m(r)$ and estimates each $D_{r^m}^{(j)}(\varepsilon)$ individually via $\ordp(D_{r^m}^{(j)}) \ge j - 1$, triangle-inequality bounds stall at $\min(2s,\, s + d - 1)$, because generically $\ordp(D_r^{(j)}) = j - 1$. Lemma~\ref{lem:tail-involution} and Lemma~\ref{lem:telescoping} explain why the full $p^{2s}$ congruence nevertheless persists across all supercritical layers $s \ge d$: the carry-tail reflection around $-\frac{3}{4}$ forces all surviving polynomials $P_m(r)$ into the $\Zp$-span of $\{w(r)^a\}_{a \ge 0}$ and the exact telescoping image $\mathcal{T}(\Zp[r])$. Working directly with these dual local block involutions also bypasses the open Cartier-to-truncation bridge in the theory of excellent Frobenius lifts for Dwork crystals \cite[Section~7 and Conjecture~7.5]{BeukersVlasenko2023}.
+
+\subsection*{Open problems}
+Several natural questions remain open beyond Theorem~\ref{thm:main}:
+\begin{enumerate}[leftmargin=2em]
+\item \emph{Higher Hodge-gap slopes:} The half-length conjecture (H.3) at $d=3,z=1$ \cite{Swisher2015}, the corresponding full-length conjecture discussed after eq.~(1.10) of \cite{Guo2025}, and the modulo $p^{5s}$ prediction for $d=6,z=1$ in \cite[Section~3]{RRV2019} motivate stronger congruences in special cases. A possible next step is to study extra divisibility of the carry-free coefficients $\gamma_{k,1}\in p^2\Zp$ and the coupled carry-tail contributions. Divisibility of a single coefficient does not by itself establish a stronger all-layer modulus.
+\item \emph{General hypergeometric data:} Extending the dual shifted-involution and telescoping method to general hypergeometric motives \cite{RRV2019}, and identifying $f_p^{(d)}(\varepsilon)$ motivically for general $d$, remain open.
+\end{enumerate}
+
+\appendix
+
+\section{Companion Differential Symmetry and Low-Layer Cross-Checks}\label{app:companion}
+
+Theorem~\ref{thm:main} establishes all-layer modulo $p^{2s}$ supercongruences without invoking differential equations or harmonic sum identities. This appendix gives two auxiliary companion-ODE derivations at low layers: (1) a reciprocity proof of Corollary~\ref{cor:bd12} using the local expansion of Beukers and Delaygue, and (2) a proof of $D_r^{(2)}(+1)\in p^2\Zp$ at $d=2$, followed by the deduction of $D_{r^2}^{(2)}(+1)\in p^2\Zp$ from Theorem~\ref{thm:main}.
+
+\subsection{Direct companion-ODE reciprocity proof of Corollary~\ref{cor:bd12}}\label{app:thmT}
+Let $d \ge 2$, let $p \ge 3$ be an odd prime, put $n = (p-1)/2$ and $\epsilon_p = (-1)^{dn}$, and define $A(z) := \sum_{t=0}^n a_t z^t \in \Fp[z]$ with $a_t = \alpha_t^d \bmod p$. Since $\frac{a_t}{a_{t-1}} = \bigl(\frac{t - 1/2}{t}\bigr)^d$ ($1 \le t \le n$) and $n \equiv -\frac{1}{2} \pmod p$, the reversed coefficients $c_t := a_{n-t}$ satisfy the identical first-order recurrence $\frac{c_t}{c_{t-1}} = \bigl(\frac{n-t+1}{n-t+1/2}\bigr)^d = \bigl(\frac{t-1/2}{t}\bigr)^d$ in $\Fp$, with initial value $c_0 = a_n = \bigl(\binom{p-1}{n}/4^n\bigr)^d \equiv (-1)^{dn} = \epsilon_p \pmod p$. Hence $z^n A(1/z) = \epsilon_p A(z)$ holds unconditionally in $\Fp[z]$ (cf.\ \cite[Section~3]{BeukersDelaygue2022}).
+
+By \cite[Lemma~2.5 and the proof of Theorem~1.1]{BeukersDelaygue2022}, for $s \ge 2$ and $\varepsilon \in \{\pm 1\}$,
+\begin{equation}\label{eq:bd-p2}
+F_{p^s}^{(d)}(\varepsilon) \equiv F_p^{(d)}(\varepsilon) F_{p^{s-1}}^{(d)}(\varepsilon) + pd\bigl(B(\varepsilon) - \gamma A(\varepsilon)\bigr)\sum_{r'=0}^{p^{s-1}-1} r'\varepsilon^{r'}\alpha_{r'}^d \pmod{p^2},
+\end{equation}
+where $\gamma = (4^{p-1}-1)/p$ and $B(z) = 2\sum_{t=0}^n H_{2t}^{\alt} a_t z^t \in \Fp[z]$ with $H_m^{\alt} = \sum_{j=1}^m \frac{(-1)^{j-1}}{j}$. If $p \mid d$, then $p^2 \mid pd$ and \eqref{eq:bd-p2} holds immediately. If $p \nmid d$, let $L = \theta^d - z(\theta + 1/2)^d$ ($\theta = z\frac{d}{dz}$). In $\Fp[z, z^{-1}, \log z]$, direct coefficient comparison (using $(n + 1/2)^{d-1} \equiv 0 \pmod p$ for $d \ge 2$) shows that $\ker L \cap \Fp[z]_{\le n} = \Fp\cdot A(z)$ and that $Y(z) := d^{-1}A(z)\log z + B(z)$ satisfies $L(Y) = 0$. Since $L(z^n Y(1/z)) = 0$ and $z^n A(1/z)\log(1/z) = -\epsilon_p A(z)\log z$, the combination $B(z) + \epsilon_p z^n B(1/z) = Y(z) + \epsilon_p z^n Y(1/z)$ lies in $\ker L \cap \Fp[z]_{\le n}$, hence equals $\mu A(z)$. Evaluating at $z = 0$ via $H_{p-1}^{\alt} \equiv \gamma \pmod p$ \cite[Lemma~2.2]{BeukersDelaygue2022} gives $\mu = \epsilon_p b_n = 2\gamma$. Specializing $B(z) + \epsilon_p z^n B(1/z) = 2\gamma A(z)$ at $z = \varepsilon \in \{\pm 1\}$ when $A(\varepsilon) \neq 0$ (which forces $\epsilon_p \varepsilon^n = 1$) gives $2B(\varepsilon) = 2\gamma A(\varepsilon)$, so $B(\varepsilon) = \gamma A(\varepsilon)$ in $\Fp$, completing \eqref{eq:bd-p2}.
+
+\subsection{Moment vanishing at \texorpdfstring{$d = 2, \varepsilon = +1$}{d = 2, eps = +1}}\label{app:d2}
+
+\begin{proposition}[Companion-ODE vanishing at $d = 2, \varepsilon = +1$]\label{prop:d2-calibration}
+Let $p \ge 3$ be an odd prime such that $F_p^{(2)}(+1) \in \Zp^\times$. Then
+\[
+D_r^{(2)}(+1) \in p^2\Zp \qquad\text{and}\qquad D_{r^2}^{(2)}(+1) \in p^2\Zp.
+\]
+\end{proposition}
+
+\begin{proof}
+Since $p \ge 3$ is odd, $p \nmid 2$ and $\epsilon_p = (-1)^{2n} = 1$. Retain $A(z) = \sum_{t=0}^n a_t z^t \in \Fp[z]$ ($a_t = \alpha_t^2 \bmod p$) and $B(z) = 2\sum_{t=0}^n H_{2t}^{\alt} a_t z^t \in \Fp[z]$ from Section~\ref{app:thmT}. For $d = 2$, $L = \theta^2 - z(\theta + \frac{1}{2})^2 = (1 - z)\theta^2 - z\theta - \frac{1}{4}z$. Using $\theta(A\log z) = (\theta A)\log z + A$, $\theta^2(A\log z) = (\theta^2 A)\log z + 2\theta A$, and $L(A) = 0$, expanding $L\bigl(\frac{1}{2}A(z)\log z + B(z)\bigr) = 0$ in $\Fp[z, z^{-1}, \log z]$ yields the polynomial identity
+\[
+\theta A(z) - z\bigl(\theta + \tfrac{1}{2}\bigr)A(z) + (1 - z)\theta^2 B(z) - z\theta B(z) - \tfrac{1}{4}z B(z) = 0 \quad\text{in }\Fp[z].
+\]
+Applying $\theta = z\frac{d}{dz}$ to $z^n A(1/z) = A(z)$ at $z = 1$ with $n \equiv -\frac{1}{2} \pmod p$ yields $2\theta A(1) = -\frac{1}{2}A(1)$, so $\theta A(1) = -\frac{1}{4}A(1)$ in $\Fp$, while Section~\ref{app:thmT} gives $B(1) = \gamma A(1)$. Specializing the polynomial identity above at $z = 1$ eliminates $(1 - z)\theta^2 B(z)$ and cancels $\theta A(1) - \theta A(1)$, leaving $-\frac{1}{2}A(1) - \theta B(1) - \frac{1}{4}B(1) = 0$, so $\theta B(1) = -\frac{1}{2}A(1) - \frac{1}{4}\gamma A(1)$ and hence
+\[
+A(1) + 2\bigl(\theta B(1) - \gamma\theta A(1)\bigr) = A(1) + 2\left(-\frac{1}{2}A(1) - \frac{1}{4}\gamma A(1) + \frac{1}{4}\gamma A(1)\right) = 0 \quad\text{in }\Fp.
+\]
+On the carry-tail range $n + 1 \le t \le p - 1$, \eqref{eq:Ut-ht} gives $U_t(r')^2 \in p^2\Zp[[r']]$. On $0 \le t \le n$, \cite[Lemma~2.5]{BeukersDelaygue2022} gives $U_t(r')^2 \equiv \alpha_t^2\bigl(1 + 2pr'(2H_{2t}^{\alt} - \gamma)\bigr) \pmod{p^2\Zp[[r']]}$, so for every integer $r' \ge 0$,
+\[
+\sum_{t=0}^{p-1} (pr' + t)U_t(r')^2 \equiv S_r^{(1)}(+1) + pr'\sum_{t=0}^n\Bigl(\alpha_t^2 + 2t\alpha_t^2(2H_{2t}^{\alt} - \gamma)\Bigr) \equiv S_r^{(1)}(+1) \pmod{p^2}.
+\]
+Multiplying by $\alpha_{r'}^2$ and summing over $0 \le r' < p$ gives $S_r^{(2)}(+1) \equiv F_p^{(2)}(+1) S_r^{(1)}(+1) \pmod{p^2}$. Since $F_{p^2}^{(2)}(+1) \equiv F_p^{(2)}(+1)^2 \pmod{p^2}$ by Corollary~\ref{cor:bd12}, it follows that
+\[
+D_r^{(2)}(+1) = F_p^{(2)}(+1)S_r^{(2)}(+1) - F_{p^2}^{(2)}(+1)S_r^{(1)}(+1) \equiv 0 \pmod{p^2}.
+\]
+Finally, Theorem~\ref{thm:main} at $s = 1$ gives $D_w^{(2)}(+1) = D_r^{(2)}(+1) + 2D_{r^2}^{(2)}(+1) \in p^2\Zp$; since $2 \in \Zp^\times$, we conclude that $D_{r^2}^{(2)}(+1) \in p^2\Zp$.
+\end{proof}
+
+\section*{Computational checks and AI assistance}
+Exact Python and PARI/GP checks accompanying this draft verify finite power-series identities, telescoping endpoints, and ordinary prime-power towers, including supercritical layers. They are reproducibility checks rather than substitutes for the proofs above. The release includes their source, observed output, and a SHA-256 manifest.
+
+Large language models, including Codex and collaborating agents, assisted with mathematical exploration, proof development, code, drafting, and internal review. These internal checks are not external peer review. This content-anonymous research draft is released for independent mathematical scrutiny; no claim of journal acceptance is made.
+
+\begin{thebibliography}{99}
+
+\bibitem{BeukersDelaygue2022}
+F.~Beukers and \'E.~Delaygue,
+\emph{Some supercongruences of arbitrary length},
+Indag.\ Math.\ (N.S.) \textbf{33} (2022), no.~5, 946--955; arXiv:1805.02467v2.
+
+\bibitem{BeukersVlasenko2023}
+F.~Beukers and M.~Vlasenko,
+\emph{Dwork crystals III: from excellent Frobenius lifts towards supercongruences},
+Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2023}, no.~24, 20433--20483; arXiv:2105.14841.
+
+\bibitem{Dwork1969}
+B.~Dwork,
+\emph{$p$-adic cycles},
+Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{37} (1969), 27--115.
+
+\bibitem{Dwork1973}
+B.~Dwork,
+\emph{On $p$-adic differential equations IV: generalized hypergeometric functions as $p$-adic analytic functions in one variable},
+Ann.\ Sci.\ \'Ec.\ Norm.\ Sup\'er.\ (4) \textbf{6} (1973), no.~3, 295--316.
+
+\bibitem{Guo2025}
+V.~J.~W.~Guo,
+\emph{Dwork-type $q$-congruences through the $q$-Lucas theorem},
+Rev.\ R.\ Acad.\ Cienc.\ Exactas F\'{\i}s.\ Nat.\ Ser.\ A Mat.\ RACSAM \textbf{119} (2025), no.~2, Paper No.~97,
+\href{https://doi.org/10.1007/s13398-025-01762-9}{doi:10.1007/s13398-025-01762-9}; arXiv:2310.15207.
+
+\bibitem{GuoZudilin2021}
+V.~J.~W.~Guo and W.~Zudilin,
+\emph{Dwork-type supercongruences through a creative $q$-microscope},
+J.\ Combin.\ Theory Ser.\ A \textbf{178} (2021), Paper No.~105362, 38~pp.; arXiv:2001.02311.
+
+\bibitem{RRV2019}
+D.~P.~Roberts and F.~Rodriguez-Villegas,
+\emph{Hypergeometric supercongruences},
+in: \emph{2017 MATRIX Annals}, MATRIX Book Ser., vol.~2, Springer, Cham, 2019, pp.~435--439,
+\href{https://doi.org/10.1007/978-3-030-04161-8_33}{doi:10.1007/978-3-030-04161-8\_33}; arXiv:1803.10834.
+
+\bibitem{Swisher2015}
+H.~Swisher,
+\emph{On the supercongruence conjectures of van Hamme},
+Res.\ Math.\ Sci.\ \textbf{2} (2015), Art.~18, 21~pp.
+
+\end{thebibliography}
+
+\end{document}
