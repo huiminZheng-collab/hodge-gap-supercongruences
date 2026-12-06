@@ -1,0 +1,2 @@
+MAZUR_SERIES_AUDIT tail_reflections=6 centered_parity_coeffs=216 stage2_congruences=180 FAILURES=0
+EXPANDED_P2S_TOWER_AUDIT ordinary_towers=77 E_assertions=142 Dw_assertions=284 Drd_assertions=104 COUNTEREXAMPLES=0

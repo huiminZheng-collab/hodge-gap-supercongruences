@@ -1,0 +1,2 @@
+GP_MAZUR_SERIES_AUDIT tail_reflections=11 centered_parity_coeffs=270 FAILURES=0
+GP_SUPERCRITICAL_P2S_AUDIT ordinary_towers=21 E_assertions=69 Dw_assertions=138 Drd_assertions=57 COUNTEREXAMPLES=0

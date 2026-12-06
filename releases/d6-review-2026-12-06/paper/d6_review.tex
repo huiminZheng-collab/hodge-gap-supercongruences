@@ -1,0 +1,503 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[margin=1.08in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!50!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\Zp}{\mathbb{Z}_p}
+\newcommand{\Qp}{\mathbb{Q}_p}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\Rp}{\mathcal{R}_p}
+\newcommand{\ORp}{\mathcal{O}_{\mathcal{R}_p}}
+\newcommand{\ordp}{v_p}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\tail}{\mathrm{tail}}
+\newcommand{\full}{\mathrm{full}}
+
+% Content-anonymous research draft for independent mathematical review.
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newcommand{\AuthorName}{Anonymous}
+
+\hypersetup{
+  pdftitle={All-Layer Modulo p\^{}(5s) Supercongruences for Truncated 6F5((1/2)\^{}6; 1\^{}5; 1) Series},
+  pdfauthor={\AuthorName},
+  pdfsubject={Primary 11F33, 33C20; Secondary 11B65, 11S80},
+  pdfkeywords={Hypergeometric supercongruences, Truncation quotient limit, Hodge gap, modular identification criterion}
+}
+
+\title[All-Layer Modulo $p^{5s}$ Supercongruences for ${}_6F_5((1/2)^6; 1^5; 1)$]{All-Layer Modulo $p^{5s}$ Supercongruences for Truncated ${}_6F_5\bigl((1/2)^6; 1^5; 1\bigr)$ Series}
+
+\author{\AuthorName}
+\date{December 6, 2026 (anonymous review draft, v3; not peer reviewed)}
+
+\subjclass[2020]{Primary 11F33, 33C20; Secondary 11B65, 11S80}
+\keywords{Hypergeometric supercongruences, central binomial coefficients, Hodge gap, $p$-adic Banach Laurent algebras, modular identification criterion}
+
+\begin{document}
+
+
+\begin{abstract}
+Put $F_s=\sum_{0\le r<p^s}((1/2)_r/r!)^6$, with $F_0=1$.
+We give a proof that, for every odd prime $p$ with $F_1\in\Zp^\times$ and every $s\ge1$,
+$F_{s+1}F_{s-1}-F_s^2\in p^{5s}\Zp$ and
+$F_s/F_{s-1}\equiv f_p\pmod{p^{5s}}$, where $f_p$ is the limit of these quotients.
+The proof combines a prime-independent dyadic residue functional, an all-order identity on a $p$-adic annulus, and a projected moment filtration; it includes $p=3,5$.
+The first-layer Hankel congruence also holds without ordinarity.
+We separate this arithmetic limit from the unit root of the weight-$6$ modular factor in the Roberts--Rodriguez-Villegas prediction: their equality is not established in this draft.
+An explicit three-term residual gives an equivalent all-layer criterion and a finite-precision test for that remaining identification.
+This is a candidate proof for independent review, relying on the separately bundled companion proof for the local block expansions. Finite exact computations support, but do not replace, the proofs.
+\end{abstract}
+\maketitle
+\section{Introduction and Main Results}\label{sec:intro}
+
+\subsection{Background and truncation conventions}
+For $r \ge 0$, write $\alpha_r := (1/2)_r / r! = \binom{2r}{r}/4^r \in \QQ$. Given an integer $d \ge 2$, an odd prime $p \ge 3$, $\varepsilon \in \{\pm 1\}$, and $s \ge 0$, let
+\begin{equation}\label{eq:Fps-def}
+F_{p^s}^{(d)}(\varepsilon) := \sum_{r=0}^{p^s-1} \alpha_r^d \varepsilon^r, \qquad F_1^{(d)}(\varepsilon) = 1,
+\end{equation}
+denote the \emph{full-length} prime-power truncation of ${}_dF_{d-1}\bigl((1/2)^d; 1^{d-1}; \varepsilon\bigr)$, and define the $2 \times 2$ Hankel determinant
+\begin{equation}\label{eq:Es-def}
+E_{s+1}^{(d)}(\varepsilon) := F_{p^{s+1}}^{(d)}(\varepsilon)F_{p^{s-1}}^{(d)}(\varepsilon) - F_{p^s}^{(d)}(\varepsilon)^2 \qquad (s \ge 1).
+\end{equation}
+Whenever the ordinary (unit) condition $F_p^{(d)}(\varepsilon) \in \Zp^\times$ holds, Lucas's theorem implies $F_{p^s}^{(d)}(\varepsilon) \equiv F_p^{(d)}(\varepsilon)^s \in \Zp^\times$ for all $s \ge 0$, and the Dwork ratios $Q_s^{(d)}(\varepsilon) := F_{p^s}^{(d)}(\varepsilon)/F_{p^{s-1}}^{(d)}(\varepsilon)$ converge in $\Zp^\times$ to the quotient limit $f_p^{(d)}(\varepsilon) := \lim_{t\to\infty} Q_t^{(d)}(\varepsilon)$~\cite{Dwork1969,Dwork1973}.
+
+The companion draft~\cite{AnonV2} supplies the local carry-free and carry-tail expansions and the baseline moment estimates recalled below. Its source and PDF are bundled with this release so that these dependencies can be reviewed. We make no appeal to external acceptance of that draft.
+
+Roberts and Rodriguez-Villegas~\cite[Section 3, equation (4)]{RRV2019} already predict an all-layer $p^{5s}$ congruence for this $d=6$, positive-sign family, with a specific modular unit root on the right. Our arithmetic theorem identifies the depth of convergence to the truncation quotient limit. Section~\ref{sec:bridge} isolates the additional modular identification needed to deduce that precise conjectural formula. We do not claim a proof of the general Hodge-gap conjecture or a completed modular identification.
+
+All sums here have the full length $p^s$. There is no general replacement by half-length sums at the claimed precision. For example,
+\[
+\sum_{r=13}^{24}\left(\frac{\binom{2r}{r}}{4^r}\right)^6
+\equiv 2\cdot5^6\pmod{5^7},
+\]
+so this omitted tail has valuation $6$, less than $5s=10$ at $p=5,s=2$.
+
+\subsection{Statement of main results}
+Our first main theorem establishes the unconditional all-layer modulo $p^{5s}$ supercongruence for ${}_6F_5\bigl((1/2)^6; 1^5; 1\bigr)$ across all ordinary odd primes $p \ge 3$, with no small-prime exceptions.
+
+\begin{theorem}[All-layer modulo $p^{5s}$ supercongruences for $d = 6$, including $p = 3, 5$]\label{thm:main-p5s}
+Let $p \ge 3$ be any odd prime satisfying the ordinary condition $F_p^{(6)}(1) \in \Zp^\times$ (in particular, $p = 3$ and $p = 5$ are ordinary and included). Then for every integer $s \ge 1$,
+\begin{equation}\label{eq:main-p5s}
+E_{s+1}^{(6)}(1) \in p^{5s}\Zp \qquad\text{and}\qquad F_{p^s}^{(6)}(1) \equiv f_p^{(6)}(1)\,F_{p^{s-1}}^{(6)}(1) \pmod{p^{5s}}.
+\end{equation}
+In particular, at $s = 1$, $F_p^{(6)}(1) \equiv f_p^{(6)}(1) \pmod{p^5}$ holds unconditionally for every ordinary odd prime $p \ge 3$.
+\end{theorem}
+
+Our second main theorem shows that at the critical first layer $s = 1$, the Hankel supercongruence modulo $p^5$ requires no ordinarity hypothesis at all.
+
+\begin{theorem}[Unconditional first-layer modulo $p^5$ Hankel supercongruence]\label{thm:first-layer-all}
+For \emph{every} odd prime $p \ge 3$ (whether $F_p^{(6)}(1) \bmod p$ is nonzero or zero; e.g.\ the non-ordinary primes $p \in \{23, 109, 2029\}$), one has
+\begin{equation}\label{eq:E2-all-p}
+E_2^{(6)}(1) = F_{p^2}^{(6)}(1) - F_p^{(6)}(1)^2 \equiv 0 \pmod{p^5}.
+\end{equation}
+\end{theorem}
+
+\subsection{Local inputs and proof architecture}\label{subsec:arch}
+Fix $d = 6$, $\varepsilon = +1$, and an odd prime $p \ge 3$, and set $n := (p - 1)/2$. For any polynomial $P(r) \in \Qp[r]$ and $j \ge 1$, write $F_j := F_{p^j}^{(6)}(1)$ and set
+\begin{equation}\label{eq:SP-DP}
+S_P^{(j)} := \sum_{r=0}^{p^j-1} P(r)\alpha_r^6, \qquad D_P^{(j)} := F_{j-1} S_P^{(j)} - F_j S_P^{(j-1)} \qquad \bigl(S_P^{(0)} := P(0)\bigr).
+\end{equation}
+We recall from~\cite[Sections~2--4]{AnonV2} three foundational properties at $d = 6$ and $\varepsilon = +1$ (note that $(-1)^{6n}(+1)^n = 1$ holds unconditionally for every odd prime $p \ge 3$):
+\begin{enumerate}[label=(V\arabic*),leftmargin=2.4em]
+\item\label{it:v1} \emph{Carry-free local series and $w$-expansion (\cite[Lemmas~2.1 and 3.1]{AnonV2}):} There exist power series $f_t(X) \in \alpha_t + X\Zp[[X]]$ ($0 \le t \le n$) satisfying $U_t(r) := \alpha_{pr+t}/\alpha_r = f_t(pr)$ for all $r \in \ZZ_{\ge 0}$ and $f_{n-t}(-\frac{p}{2} - X) = (-1)^n f_t(X)$ in $\Zp[[X]]$. Specifically, $f_0(X) = \exp\bigl(\sum_{m=1}^\infty \frac{(-1)^{m-1}\mu_m}{m}X^m\bigr)$ where $\mu_m = \lim_{M\to\infty} I_M(u^{-m}) \in \Zp$ is the $m$-th moment of Mazur's measure $I_M(g) := \frac{1}{2}\sum_{1 \le u < p^M/2,\, p \nmid u}(g(u) - g(p^M - u))$, and $f_t(X) = f_0(X)\frac{(1/2+X)_t}{(1+X)_t}$. Under $w(r) = r(1 + 2r)$, the carry-free block $H_k^{\tr}(pr) := \sum_{t=0}^n w(pr+t)^k U_t(r)^6$ expands uniquely in $\Zp[[r]]$ as
+\begin{equation}\label{eq:Btr-w}
+\mathcal{B}_{w^k}^{\tr}(r) = c_k + \sum_{a=1}^\infty \gamma_{k,a} w(r)^a, \qquad c_k := \sum_{t=0}^n w(t)^k \alpha_t^6 \in \Zp,\quad \gamma_{k,a} \in p^{2a}\Zp.
+\end{equation}
+\item\label{it:v2} \emph{Centered carry-tail expansion (\cite[Lemma~3.2]{AnonV2}):} Since $\eta = (-1)^6(+1) = +1$, there exist $b_{k,m} \in \Zp$ ($m \ge 0$ even) such that for every integer $r \ge 0$,
+\begin{equation}\label{eq:Btail}
+\mathcal{B}_{w^k}^{\tail}(r) := \sum_{t=n+1}^{p-1} w(pr+t)^k U_t(r)^6 = \sum_{\substack{m \ge 0 \\ m\text{ even}}} p^{6+m} b_{k,m}\, P_m(r), \qquad P_m(r) := (1 + 2r)^6\Bigl(r + \frac{3}{4}\Bigr)^m.
+\end{equation}
+\item\label{it:v3} \emph{Telescoping decomposition and endpoint bound (\cite[Lemma~4.1 and Theorem~1.1]{AnonV2}):} For $(\mathcal{T}R)(r) := r^6 R(r) - (r + \frac{1}{2})^6 R(r + 1)$ and every even $m \ge 0$, there is a unique polynomial $Q_m(w) = \sum_{a=0}^{3+m/2} q_{m,a} w^a \in \Zp[w]$ such that $P_m(r) = Q_m(w(r)) - 32(\mathcal{T}R_m)(r)$ with $R_m(r) = (r - \frac{1}{4})^m$, and $D_{\mathcal{T}R_m}^{(j)} \in p^{6(j-1)}\Zp$ for all $j \ge 1$. Moreover, when $F_p^{(6)}(1) \in \Zp^\times$, one has $E_{j+1}^{(6)}(1) \in p^{2j}\Zp$ and $D_{w^a}^{(j)} \in p^{2j-2}\Zp$ for all $j, a \ge 1$.
+\end{enumerate}
+
+
+The proof projects away from the slow moment $D_w$ using the dyadic sequence $v_a=L_1(w^a)$. An annular norm and a prime-to-$p$ tower ratio establish the needed eigenfunctional identity at every precision. The last step is a finite projected-moment induction at each requested layer. These arguments concern the explicit arithmetic sums; they do not supply a comparison isomorphism with a modular Galois representation.
+
+\section{Second-Order Carry-Free Vanishing and the Dyadic Functional \texorpdfstring{$L_1$}{L\_1}}\label{sec:pf}
+
+Write $H_k^{\tr}(X) := \sum_{t=0}^n w(t + X)^k f_t(X)^6 = \sum_{j=0}^\infty h_{k,j} X^j \in \Zp[[X]]$ ($k \ge 0$).
+
+\begin{proposition}[Two-digit $w$-coefficient extraction]\label{prop:w-extract}
+Let $p \ge 3$ be an odd prime. For all integers $a \ge 1$ and $k \ge 0$, one has in $\Zp$:
+\begin{equation}\label{eq:w-extract}
+2^a \gamma_{k,a} \equiv p^{2a} h_{k,2a} \pmod{p^{2a+2}}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Compare the $[r^{2a}]$ coefficient on both sides of $\sum_{j=0}^\infty p^j h_{k,j} r^j = c_k + \sum_{b=1}^\infty \gamma_{k,b}(r + 2r^2)^b$ in $\Zp[[r]]$. Terms with $1 \le b \le a - 1$ have $\deg_r(r + 2r^2)^b = 2b < 2a$; the $b = a$ term contributes $2^a\gamma_{k,a}$; terms with $b > 2a$ lie in $r^{2a+1}\ZZ[r]$; and terms with $a + 1 \le b \le 2a$ satisfy $\gamma_{k,b} \in p^{2b}\Zp \subseteq p^{2a+2}\Zp$ by~\ref{it:v1}.
+\end{proof}
+
+\begin{lemma}[Mazur even-moment vanishing and mod-$(p, X^{2a+1})$ interpolation]\label{lem:mazur-even}
+\leavevmode
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item For every odd prime $p \ge 3$ and every even integer $2j \ge 2$, Mazur's moment satisfies $\mu_{2j} = 0$ in $\Zp$, and hence $f_0(X)f_0(-X) = 1$ in $\Zp[[X]]$.
+\item Fix $a \ge 1$, let $p \ge 2a + 3$ be a prime, put $n = (p - 1)/2$, and define $L(Z) := \prod_{j=0}^n (Z - j)$ and $M(Z) := \prod_{u=1}^n (Z - u + \frac{1}{2})$ in $\Fp[Z]$. Then for every $0 \le t \le n$, in $\Fp[X]/(X^{2a+1})$,
+\begin{equation}\label{eq:LM-modp}
+\frac{L(t + X)}{X} \equiv \Bigl(\frac{1}{2}\Bigr)_n f_t(X)^{-1} \pmod{X^{2a+1}}, \qquad M(t + X) \equiv n!\, f_t(X) \pmod{X^{2a+1}}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) For every $M \ge 1$ and $u \in \Zp^\times$, $(p^M - u)^{-2j} \equiv (-u)^{-2j} = u^{-2j} \pmod{p^M}$, so $I_M(u^{-2j}) \in p^M\Zp$. Letting $M \to \infty$ gives $\mu_{2j} = 0$, so $\log f_0(X) + \log f_0(-X) = 0$ in $\Qp[[X]]$ and $f_0(X)f_0(-X) = 1$.
+
+(ii) Since $p - 1 \ge 2a + 2 > 2a$, summing $u^{-2j}$ over $\Fp^\times$ using a primitive root gives $H_n^{(2j)} := \sum_{u=1}^n u^{-2j} = 0$ in $\Fp$ for $1 \le j \le a$, while for odd $2j - 1 \le 2a - 1$ one has $\mu_{2j-1} \equiv I_1(u^{-(2j-1)}) \equiv H_n^{(2j-1)} \pmod p$. Because $(2a)! \in \Zp^\times$, we obtain $(1 + X)_n = n!\prod_{u=1}^n(1 + X/u) \equiv n!\exp\bigl(\sum_{j=1}^a \frac{H_n^{(2j-1)}}{2j-1}X^{2j-1}\bigr) \equiv n! f_0(X) \pmod{(p, X^{2a+1})}$, and substituting $u = n + 1 - i$ ($2i - 1 = p - 2u \equiv -2u \pmod p$) in $(\frac{1}{2} + X)_n = (\frac{1}{2})_n\prod_{i=1}^n(1 + \frac{2X}{2i-1})$ gives $(\frac{1}{2} + X)_n \equiv (\frac{1}{2})_n f_0(X)^{-1} \pmod{(p, X^{2a+1})}$. Finally, in $\Fp[X]$, splitting $L(t + X)/X = \prod_{i=1}^t(i + X)\prod_{m=1}^{n-t}(-m + X)$ and substituting $k = n + 1 - m$ ($-m \equiv k - \frac{1}{2} \pmod p$) in $\prod_{m=n-t+1}^n(-m + X) \equiv (\frac{1}{2} + X)_t \pmod p$ yields
+\[
+\frac{L(t + X)}{X} = (-1)^n(1 - X)_n \frac{(1 + X)_t}{(-n + X)_t} \equiv \Bigl(\frac{1}{2} + X\Bigr)_n \frac{(1 + X)_t}{\bigl(\frac{1}{2} + X\bigr)_t} \equiv \Bigl(\frac{1}{2}\Bigr)_n f_t(X)^{-1} \pmod{X^{2a+1}}
+\]
+(using $-j \equiv n + \frac{1}{2} - j \pmod p$ to match $(-1)^n(1-X)_n \equiv (\frac{1}{2}+X)_n$), and similarly $M(t + X) = (\frac{1}{2} + X)_t\prod_{v=1}^{n-t}(-v + \frac{1}{2} + X) \equiv (1 + X)_n \frac{(1/2 + X)_t}{(1 + X)_t} \equiv n! f_t(X) \pmod{X^{2a+1}}$.
+\end{proof}
+
+\begin{theorem}[Second-order carry-free vanishing and threshold at $d = 6$]\label{thm:pf-a2}
+Let $p \ge 7$ be a prime and put $n = (p - 1)/2$. Then $\gamma_{k,2} \in p^5\Zp$ (equivalently $h_{k,4} \in p\Zp$) for every integer $0 \le k \le p$, while at the threshold $k = p + 1$,
+\begin{equation}\label{eq:pf-thresh}
+\Bigl(\frac{\gamma_{p+1,2}}{p^4}\Bigr) \bmod p = (-1)^n (n!)^4 \in \Fp^\times.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Apply Lemma~\ref{lem:mazur-even}(ii) with $a = 2$ ($p \ge 7$), and consider in $\Fp(Z)$ the rational function
+\[
+F_k(Z) := \frac{w(Z)^k M(Z)}{L(Z)^5} \in \Fp(Z),
+\]
+whose partial-fraction decomposition in $\Fp(Z)$ is $F_k(Z) = Q(Z) + \sum_{t=0}^n\sum_{m=1}^5 r_{t,m}(Z - t)^{-m}$. By~\eqref{eq:LM-modp} and $(\frac{1}{2})_n \equiv (-1)^n n! \pmod p$, the simple-pole residue at $t$ is
+\begin{align*}
+r_{t,1} = [X^4]\bigl(X^5 F_k(t + X)\bigr) &= n!\Bigl(\frac{1}{2}\Bigr)_n^{-5} [X^4]\bigl(w(t + X)^k f_t(X)^6\bigr)\\
+&= (-1)^n (n!)^{-4} [X^4]\bigl(w(t + X)^k f_t(X)^6\bigr).
+\end{align*}
+Summing over $0 \le t \le n$, applying Proposition~\ref{prop:w-extract} ($a = 2$), and comparing with the expansion at $Z = W^{-1} \to \infty$ gives
+\[
+4(-1)^n (n!)^{-4} \Bigl(\frac{\gamma_{k,2}}{p^4} \bmod p\Bigr) = \sum_{t=0}^n r_{t,1} = [W^1] F_k(W^{-1}).
+\]
+Since $\deg(w^k M) = 2k + n$ and $\deg(L^5) = 5n + 5$, we have $F_k(W^{-1}) = 2^k W^{4n + 5 - 2k}(1 + O(W)) = 2^k W^{2p + 3 - 2k}(1 + O(W))$. For $0 \le k \le p$, the lowest exponent $2p + 3 - 2k \ge 3 > 1$, so $[W^1] F_k(W^{-1}) = 0$ and $\gamma_{k,2} \in p^5\Zp$. At $k = p + 1$, the lowest exponent is $1$, so $[W^1] F_{p+1}(W^{-1}) = 2^{p+1} = 4 \cdot 2^{p-1} \equiv 4 \pmod p$, proving~\eqref{eq:pf-thresh}.
+\end{proof}
+
+\begin{remark}[Small-prime boundary $p = 5$]\label{rem:p5-boundary}
+At $p = 5 = 2a + 1$, $H_2^{(4)} \not\equiv 0 \pmod 5$ violates Lemma~\ref{lem:mazur-even}(ii) for $a = 2$; indeed, exact computation gives $\gamma_{0,1} \equiv 4 \cdot 5^4 \pmod{5^5}$ and $\gamma_{0,2} \equiv 2 \cdot 5^4 \pmod{5^5}$. We handle $p = 5$ across all layers via the shifted filtration in Section~\ref{sec:closure}.
+\end{remark}
+
+\begin{proposition}[Universal dyadic Laurent series $\Psi(Z)$ and functional $L_1$]\label{prop:dyadic-v}
+\leavevmode
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item The formal difference equation $(Z + 1)^2 S(Z + 1) = (Z + \frac{1}{2})^2 S(Z)$ admits a unique monic solution $S(Z) = Z^{-1} + \sum_{m=2}^\infty s_m Z^{-m} \in \QQ((Z^{-1}))$, and $\Psi(Z) := S(Z)^3 = Z^{-3} + \sum_{m=4}^\infty \psi_m Z^{-m}$ is the unique monic solution of $(Z + 1)^6 \Psi(Z + 1) = (Z + \frac{1}{2})^6 \Psi(Z)$. Every coefficient $s_m$ and $\psi_m$ belongs to the dyadic ring $\ZZ[\frac{1}{2}]$.
+\item Define $L_1 : \Qp[Z] \to \Qp$ by $L_1(P) := \frac{1}{2}[Z^{-1}]\bigl(P(Z)\Psi(Z)\bigr)$, and set $v_a := L_1(w(Z)^a)$ ($a \ge 0$). Then $v_a \in \ZZ[\frac{1}{2}]$ for all $a \ge 0$ ($v_0 = 0, v_1 = 1, v_2 = -\frac{7}{16}, v_3 = \frac{99}{512}, \dots$), $L_1(p^N\Zp[Z]) \subseteq p^N\Zp$ for every odd prime $p \ge 3$ and $N \ge 1$, and $L_1(\mathcal{T}R) = 0$ for every polynomial $R \in \Qp[Z]$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Comparing $[Z^{1-m}]$ in $(Z + 1)^2 S(Z + 1) - (Z + \frac{1}{2})^2 S(Z) = 0$ expresses $(1 - m)s_m$ ($m \ge 2$) uniquely in terms of $s_1, \dots, s_{m-1}$. Fix any odd prime $p \ge 3$; for each integer $L \ge 1$, put $M_L := (p^L - 1)/2$ and consider the monic rational ratio
+\begin{equation}\label{eq:RpL-def}
+R_{p^L}(Z) := \frac{\prod_{u=1}^{M_L}\bigl(Z - u + \frac{1}{2}\bigr)}{\prod_{j=0}^{M_L}(Z - j)} = Z^{-1} + \sum_{m=2}^\infty r_m^{(L)} Z^{-m} \in Z^{-1}\Zp[[Z^{-1}]]
+\end{equation}
+(long division by a monic polynomial in $\Zp[Z]$ keeps $r_m^{(L)} \in \Zp$). Shifting $Z \mapsto Z + 1$ yields the exact identity
+\begin{equation}\label{eq:RpL-step}
+(Z + 1)\Bigl(Z + 1 - \frac{p^L}{2}\Bigr) R_{p^L}(Z + 1) = \Bigl(Z + \frac{1}{2}\Bigr)\Bigl(Z + \frac{1}{2} - \frac{p^L}{2}\Bigr) R_{p^L}(Z).
+\end{equation}
+Subtracting $(Z + 1)^2 S(Z + 1) = (Z + \frac{1}{2})^2 S(Z)$ from~\eqref{eq:RpL-step} gives
+\begin{align*}
+(Z + 1)^2\bigl(R_{p^L}(Z + 1) - S(Z + 1)\bigr) &- \Bigl(Z + \frac{1}{2}\Bigr)^2\bigl(R_{p^L}(Z) - S(Z)\bigr)\\
+&= \frac{p^L}{2}\Bigl((Z + 1)R_{p^L}(Z + 1) - \Bigl(Z + \frac{1}{2}\Bigr)R_{p^L}(Z)\Bigr),
+\end{align*}
+whose right-hand side lies in $p^L\Zp[[Z^{-1}]]$. Setting $\delta_m^{(L)} := r_m^{(L)} - s_m$ ($\delta_1^{(L)} = 0$) and comparing $[Z^{1-m}]$ ($m \ge 2$) gives $(1 - m)\delta_m^{(L)} \in \Zp\text{-span}(\delta_2^{(L)}, \dots, \delta_{m-1}^{(L)}) + p^L\Zp$. Multiplying by $(m - 2)!$ and inducting on $m$ yields
+\begin{equation}\label{eq:rm-sm-bound}
+(m - 1)!\,\bigl(r_m^{(L)} - s_m\bigr) \in p^L\Zp \qquad (\forall m \ge 2).
+\end{equation}
+Letting $L \to \infty$ shows $s_m = \lim_{L\to\infty} r_m^{(L)} \in \QQ \cap \Zp$ for every odd prime $p \ge 3$, whence $s_m \in \bigcap_{p \ge 3}(\QQ \cap \Zp) = \ZZ[\frac{1}{2}]$, and cubing gives $\psi_m \in \ZZ[\frac{1}{2}]$.
+
+(ii) Since $\psi_m \in \ZZ[\frac{1}{2}] \subset \Zp$ ($p \ge 3$ odd), $L_1(Z^i) = \frac{1}{2}\psi_{i+1} \in \ZZ[\frac{1}{2}] \subset \Zp$ ($L_1(1) = L_1(Z) = 0$), proving $v_a \in \ZZ[\frac{1}{2}]$ and $L_1(p^N\Zp[Z]) \subseteq p^N\Zp$. Direct computation gives $v_0 = 0$ and $v_1 = \frac{1}{2}[Z^{-1}]\bigl((2Z^2 + Z)(Z^{-3} + \cdots)\bigr) = 1$. Finally, for $R \in \Qp[Z]$, put $G(Z) := Z^6 R(Z)\Psi(Z) \in \Qp((Z^{-1}))$; then $(\mathcal{T}R)(Z)\Psi(Z) = G(Z) - G(Z + 1)$, and $[Z^{-1}]((Z + 1)^k - Z^k) = 0$ for every $k \in \ZZ$, so $L_1(\mathcal{T}R) = 0$.
+\end{proof}
+
+\section{The Annular Banach Laurent Space \texorpdfstring{$\Rp$}{R\_p} and the All-Order Eigenfunctional Theorem}\label{sec:banach}
+
+For any precision $N \ge 7$ and $K_0 \ge \lfloor(N - 1)/2\rfloor$, combine~\eqref{eq:Btr-w}, \eqref{eq:Btail}, and~\ref{it:v3} by defining
+\begin{equation}\label{eq:Mq-def}
+M_{q,a}^{(N)} := \gamma_{q,a} + \sum_{\substack{m \ge 0\text{ even} \\ 6+m \le N-1}} p^{6+m} b_{q,m} q_{m,a} \qquad (q \ge 0,\; 0 \le a \le K_0,\; \gamma_{q,0} := c_q),
+\end{equation}
+and the truncated block polynomial $\mathcal{B}_{w^q}^{(N, K_0)}(r) := \sum_{a=0}^{K_0} M_{q,a}^{(N)} w(r)^a - 32(\mathcal{T}\widetilde{R}_{q,N})(r) \in \Zp[r]$, where $\widetilde{R}_{q,N}(r) := \sum_{m \ge 0\text{ even},\, 6+m \le N-1} p^{6+m} b_{q,m}(r - \frac{1}{4})^m \in p^6\Zp[r]$. Since $q_{m,a} \neq 0 \implies a \le 3 + m/2 \iff 6 + m \ge 2a$ and $\gamma_{q,a} \in p^{2a}\Zp$, we have $M_{q,a}^{(N)} \in p^{2a}\Zp$ for every $a \ge 1$. Applying $L_1$ and using $L_1(1) = 0$, $L_1(\mathcal{T}\widetilde{R}_{q,N}) = 0$ gives $L_1(\mathcal{B}_{w^q}^{(N, K_0)}) = \sum_{a=1}^{K_0} M_{q,a}^{(N)} v_a$.
+
+\begin{lemma}[Unified full-block local series and mod-$p^N$ polynomial reduction]\label{lem:Hq-unified}
+Let $p \ge 3$ be an odd prime. For $0 \le t \le p - 1$, set $\mathcal{U}_t(X) := f_0(X)\frac{(1/2 + X)_t}{(1 + X)_t} \in \Zp[[X]]$ and define
+\begin{equation}\label{eq:Hq-def}
+\mathcal{H}_q(X) := \sum_{t=0}^{p-1} w(t + X)^q\,\mathcal{U}_t(X)^6 = \sum_{s=0}^\infty h_{q,s}^{\full} X^s \in \Zp[[X]], \quad \mathcal{H}_q(pZ) = \sum_{s=0}^\infty \lambda_{q,s} Z^s,
+\end{equation}
+where $\lambda_{q,s} := p^s h_{q,s}^{\full}$.
+Then $\lambda_{q,s} \in p^s\Zp$ for all $s \ge 0$, $\mathcal{H}_q(pr) = \mathcal{B}_{w^q}^{\tr}(r) + \mathcal{B}_{w^q}^{\tail}(r)$ for all $r \in \ZZ_{\ge 0}$, and for every $N \ge 7$ and $K_0 \ge \lfloor(N - 1)/2\rfloor$,
+\begin{equation}\label{eq:L1-Bq-sum}
+\mathcal{B}_{w^q}^{(N, K_0)}(r) \equiv \sum_{s=0}^{N-1} \lambda_{q,s}\, r^s \pmod{p^N\Zp[r]} \quad\text{and}\quad \sum_{a=1}^{K_0} M_{q,a}^{(N)} v_a \equiv \frac{1}{2}\sum_{s=2}^{N-1} \lambda_{q,s}\,\psi_{s+1} \pmod{p^N}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For every $0 \le t \le p - 1$, $(1 + X)_t \in t! + X\ZZ[X]$ has constant term $t! \in \Zp^\times$, so $(1 + X)_t^{-1} \in \Zp[[X]]$, $\mathcal{U}_t(X) \in \Zp[[X]]$, and $\lambda_{q,s} \in p^s\Zp$. At $X = pr$ ($r \in \ZZ_{\ge 0}$), $\mathcal{U}_t(pr) = \frac{\alpha_{pr}}{\alpha_r}\prod_{i=0}^{t-1}\frac{pr + i + 1/2}{pr + i + 1} = \frac{\alpha_{pr+t}}{\alpha_r} = U_t(r)$, whence $\mathcal{H}_q(pr) = \mathcal{B}_{w^q}^{\tr}(r) + \mathcal{B}_{w^q}^{\tail}(r)$. Next, in $\mathcal{F}_q(r) := c_q + \sum_{a=1}^\infty \gamma_{q,a}(r + 2r^2)^a + \sum_{\ell \ge 0\text{ even}} p^{6+\ell} b_{q,\ell} P_\ell(r) = \sum_{s=0}^\infty \mu_{q,s} r^s \in \Zp[[r]]$, each term contributing to $r^s$ has either $2a \ge s$ or $6 + \ell \ge s$, so $\mu_{q,s} \in p^s\Zp$. Since $\sum_{s=0}^\infty (\mu_{q,s} - \lambda_{q,s})r^s$ converges on $\Zp$ and vanishes for all $r \in \ZZ_{\ge 0}$, substituting $r = p^{v+2}$ at the first hypothetical nonzero coefficient of valuation $v$ forces $\mathcal{F}_q(r) = \mathcal{H}_q(pr)$ in $\Zp[[r]]$. Reducing modulo $p^N\Zp[[r]]$ drops $a > K_0$ ($2a \ge N$), $6 + \ell \ge N$, and $s \ge N$ ($\lambda_{q,s} \in p^N\Zp$), yielding the first congruence in~\eqref{eq:L1-Bq-sum}; applying $L_1$ gives the second.
+\end{proof}
+
+We now construct the annular convergence space over $\Qp$. Fix an odd prime $p \ge 3$ and set
+\begin{equation}\label{eq:Rp-space}
+\Rp := \left\{ F(Z) = \sum_{k \in \ZZ} c_k Z^k \in \Qp[[Z, Z^{-1}]] \;:\; \lim_{|k| \to \infty} |c_k|_p\, p^{k/2} = 0 \right\}, \qquad \|F\| := \sup_{k \in \ZZ} \bigl(|c_k|_p\, p^{k/2}\bigr).
+\end{equation}
+By the ultrametric inequality, Cauchy convolution $(FG)_m := \sum_{k \in \ZZ} c_k d_{m-k}$ makes $(\Rp, \|\cdot\|)$ a commutative normed $\Qp$-algebra with $\|FG\| \le \|F\|\cdot\|G\|$. Its unit ball $\ORp := \{F \in \Rp : \|F\| \le 1\}$ is a $\Zp$-subalgebra satisfying the telescoping product bound
+\begin{equation}\label{eq:prod-bound}
+\left\|\prod_{i=1}^r A_i - \prod_{i=1}^r B_i\right\| \le \max_{1 \le i \le r} \|A_i - B_i\| \qquad (A_i, B_i \in \ORp).
+\end{equation}
+Moreover, $|[Z^{-1}]F|_p = (|c_{-1}|_p p^{-1/2})p^{1/2} \le p^{1/2}\|F\|$; because nonzero elements of $\Qp$ have integral valuations, $\|F - G\| \le p^{-(N+1)}$ implies $|[Z^{-1}](F - G)|_p \le p^{-N-1/2} < p^{-N}$ and hence $[Z^{-1}]F \equiv [Z^{-1}]G \pmod{p^{N+1}}$.
+
+Let $\mathcal{S} \subset \QQ[Z]$ be the multiplicative set generated by two families of linear polynomials:
+\begin{itemize}[leftmargin=2em]
+\item \emph{Type I (inner factors):} $Z - m$ with $m \in \ZZ[\frac{1}{2}]$ ($|m|_p \le 1$), invertible in $\Rp$ via $(Z - m)^{-1} = \sum_{j=0}^\infty m^j Z^{-j-1} \in \ORp$ ($\|(Z - m)^{-1}\| = p^{-1/2}$);
+\item \emph{Type II (outer factors):} $pZ - a$ with $a \in \ZZ[\frac{1}{2}] \cap \Zp^\times$ ($|a|_p = 1$), invertible in $\Rp$ via $(pZ - a)^{-1} = -\sum_{j=0}^\infty a^{-j-1} p^j Z^j \in \ORp$ ($\|(pZ - a)^{-1}\| = 1$).
+\end{itemize}
+By the universal property of localization, there exists a unique $\QQ$-algebra homomorphism $\iota : \mathcal{S}^{-1}\QQ[Z] \to \Rp$ sending $Z \mapsto Z$. Notice that $R_{p^L}(Z)$ and $R_{p^{L+1}}(pZ + t)$ ($0 \le t \le p - 1$) are units in $\mathcal{S}^{-1}\QQ[Z]$: every factor $pZ + t - k$ is $p(Z - m)$ (Type I) if $k = pm + t$ and $pZ - (k - t)$ (Type II) if $k \not\equiv t \pmod p$, and similarly for half-integer numerator shifts.
+
+\begin{lemma}[Inner/outer pole separation in $\Rp$]\label{lem:pole-sep}
+For every $q \ge 0$ and $L \ge 1$, define in $\mathcal{S}^{-1}\QQ[Z]$ the rescaled sum
+\begin{equation}\label{eq:GqL-def}
+G_{q,L}(Z) := p^3 \sum_{t=0}^{p-1} w(pZ + t)^q\, R_{p^{L+1}}(pZ + t)^3 \in \mathcal{S}^{-1}\QQ[Z].
+\end{equation}
+Then in $\QQ$ one has the exact identity $[Z^{-1}]\bigl(\iota(G_{q,L})\bigr) = p^2\,[W^{-1}]\bigl(w(W)^q R_{p^{L+1}}(W)^3\bigr)$, where $[W^{-1}]$ denotes the formal residue in $\QQ((W^{-1}))$.
+\end{lemma}
+
+\begin{proof}
+Write the partial-fraction decomposition of $F_{q,L+1}(W) := w(W)^q R_{p^{L+1}}(W)^3$ in $\QQ(W)$ as
+\[
+F_{q,L+1}(W) = P_\infty(W) + \sum_{k=0}^{M_{L+1}}\left(\frac{A_{k,3}}{(W - k)^3} + \frac{A_{k,2}}{(W - k)^2} + \frac{A_{k,1}}{W - k}\right),
+\]
+so $\sum_{k=0}^{M_{L+1}} A_{k,1} = [W^{-1}]F_{q,L+1}(W)$. Substituting $W = pZ + t$ and applying $\iota$: $\iota(P_\infty(pZ + t)) \in \QQ[Z]$ has $[Z^{-1}] = 0$; when $k \not\equiv t \pmod p$, $W - k = pZ - (k - t)$ is Type II so $\iota((W - k)^{-j}) \in \Qp[[Z]]$ contains only nonnegative powers of $Z$ and contributes $0$ to $[Z^{-1}]$; when $k = pm + t$, $W - k = p(Z - m)$ gives $\iota(p^3(W - k)^{-j}) = p^{3-j}(\sum_{i=0}^\infty m^i Z^{-i-1})^j$, whose $[Z^{-1}]$ coefficient is $p^2$ for $j = 1$ and $0$ for $j = 2, 3$. Since $\{0 \le k \le M_{L+1}\}$ is partitioned disjointly by $t = k \bmod p \in \{0, \dots, p - 1\}$, summing over $t$ yields $\sum_{k=0}^{M_{L+1}} p^2 A_{k,1} = p^2[W^{-1}]F_{q,L+1}(W)$.
+\end{proof}
+
+\begin{lemma}[Prime-to-$p$ tower factorization and quantitative norm bounds]\label{lem:tower-bounds}
+Let $p \ge 3$ be an odd prime and $n = (p - 1)/2$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item For every integer $L \ge 1$, one has the exact identity in $\QQ(Z)$:
+\begin{equation}\label{eq:tower-fac}
+\frac{p\, R_{p^{L+1}}(pZ)}{R_{p^L}(Z)} = (-1)^n \prod_{\substack{1 \le k < p^{L+1}/2 \\ p \nmid k}} \frac{k + pZ - \frac{p^{L+1}}{2}}{k - pZ}.
+\end{equation}
+\item For any integers $M \ge 3$ and $L \ge 1$, put $e_p(M) := \ordp\bigl((M - 1)!\bigr)$. Then in $(\Rp, \|\cdot\|)$:
+\begin{align}
+\bigl\|\iota\bigl(R_{p^L}(Z)\bigr) - S(Z)\bigr\| &\le \max\bigl(p^{-M/2},\; p^{-L + e_p(M)}\bigr), \label{eq:bd1}\\
+\left\|\iota\!\left(\frac{p\,R_{p^{L+1}}(pZ)}{R_{p^L}(Z)}\right) - (-1)^n f_0(pZ)^2\right\| &\le \max\bigl(p^{-M/2},\; p^{-(L+1) + e_p(M)}\bigr), \label{eq:bd2}\\
+\left\|\iota\!\left(\frac{R_{p^{L+1}}(pZ + t)}{R_{p^{L+1}}(pZ)}\right) - \left(\frac{\mathcal{U}_t(pZ)}{f_0(pZ)}\right)^2\right\| &\le p^{-(L+1)} \qquad (0 \le t \le p - 1). \label{eq:bd3}
+\end{align}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Note $M_{L+1} = p M_L + n$. In the denominator $\prod_{k=0}^{M_{L+1}}(pZ - k)$ of $R_{p^{L+1}}(pZ)$, multiples of $p$ are $k = pj$ ($0 \le j \le M_L$), giving $p^{M_L+1}\prod_{j=0}^{M_L}(Z - j)$. In the numerator $\prod_{k'=0}^{M_{L+1}-1}(pZ - k' - \frac{1}{2}) = \prod_{1 \le m < p^{L+1},\, m\text{ odd}}(pZ - \frac{m}{2})$, odd multiples of $p$ are $m = p(2u - 1)$ ($1 \le u \le M_L$), giving $p^{M_L}\prod_{u=1}^{M_L}(Z - u + \frac{1}{2})$. The remaining $\frac{1}{2}p^L(p - 1)$ odd prime-to-$p$ integers $1 \le m < p^{L+1}$ correspond bijectively to $\{1 \le k < p^{L+1}/2 : p \nmid k\}$ via $m = p^{L+1} - 2k$, under which $pZ - \frac{m}{2} = k + pZ - \frac{p^{L+1}}{2}$. Cancelling $R_{p^L}(Z)$ and factoring $(-1)^{p^L n} = (-1)^n$ from the denominator gives~\eqref{eq:tower-fac}.
+
+(ii) Truncating $\iota(R_{p^L}(Z)) - S(Z) = \sum_{m=2}^\infty (r_m^{(L)} - s_m)Z^{-m}$ at $m = M$ gives tail norm $\le p^{-M/2}$ and head norm $\le p^{-L + e_p(M)}$ by~\eqref{eq:rm-sm-bound}, proving~\eqref{eq:bd1}. In~\eqref{eq:tower-fac}, every factor has $k \in \Zp^\times$ (Type II denominator), lies in $\ORp$, and differs from $\frac{1 + pZ/k}{1 - pZ/k} \in \ORp$ by $\frac{-p^{L+1}}{2}\iota((k - pZ)^{-1})$ of norm $p^{-(L+1)}$; thus~\eqref{eq:prod-bound} bounds the distance to $(-1)^n Q_L(pZ)$ by $p^{-(L+1)}$, where $Q_L(X) := \prod_{1 \le k < p^{L+1}/2,\, p \nmid k}\frac{1 + X/k}{1 - X/k} \in 1 + X\Zp[[X]]$.
+
+To compare $Q_L(X)$ with $f_0(X)^2$ without infinite exponential denominators, differentiate logarithmically in $\Zp[[X]]$: by Lemma~\ref{lem:mazur-even}(i), $Q_L' = Q_L g_L'$ and $(f_0^2)' = f_0^2 g'$, where in $\Zp[[X]]$
+\[
+g_L'(X) = 2\sum_{j=1}^\infty \Sigma_{L,2j-1} X^{2j-2}, \qquad g'(X) = 2\sum_{j=1}^\infty \mu_{2j-1} X^{2j-2}, \qquad \Sigma_{L,m} := \sum_{\substack{1 \le k < p^{L+1}/2 \\ p \nmid k}} k^{-m}.
+\]
+For any $B \ge 1$ and odd $m = 2j - 1$, splitting $1 \le u < p^{B+1}/2$ ($p \nmid u$) as $u = c p^B + v$ ($0 \le c \le n$) and pairing $v$ with $p^B - v$ for $0 \le c < n$ shows $\Sigma_{B,m} \equiv \Sigma_{B-1,m} \pmod{p^B}$; iterating for $B \ge L + 1$ gives $\Sigma_{L,2j-1} \equiv \mu_{2j-1} \pmod{p^{L+1}}$, i.e.\ $g_L' - g' \in p^{L+1}\Zp[[X]]$. Setting $\Delta_L := Q_L - f_0^2 = \sum_{s=1}^\infty d_{L,s}X^s$, $\Delta_L' = \Delta_L g_L' + f_0^2(g_L' - g')$ implies $s!\,d_{L,s} \in p^{L+1}\Zp$ by induction on $s \ge 1$; substituting $X = pZ$ and truncating at $s = M$ gives~\eqref{eq:bd2}. Finally, iterating~\eqref{eq:RpL-step} at level $L + 1$ for $W = pZ + s$ ($0 \le s < t$, where $s + 1 \in \{1, \dots, p - 1\} \subset \Zp^\times$ makes all denominators Type II) and applying~\eqref{eq:prod-bound} yields~\eqref{eq:bd3}.
+\end{proof}
+
+\begin{theorem}[All-order eigenfunctional congruence]\label{thm:EF-all}
+For every odd prime $p \ge 3$, every integer $q \ge 0$, and every precision $N \ge 7$ (with $K_0 \ge \lfloor(N - 1)/2\rfloor$), one has $\frac{1}{2}\sum_{s=2}^\infty \lambda_{q,s}\psi_{s+1} = (-1)^n p^2 v_q$ in $\Zp$, and consequently
+\begin{equation}\label{eq:EF-all}
+\sum_{a=1}^{K_0} M_{q,a}^{(N)}\, v_a \equiv (-1)^n p^2\, v_q \pmod{p^N}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix $p \ge 3$, $q \ge 0$, and $N \ge 7$, and choose the explicit finite integers
+\[
+M := \max(2N + 4,\; 2q + 3), \qquad L := N + 2 + \ordp\bigl((M - 1)!\bigr).
+\]
+Then $M/2 \ge N + 2$ and $L - e_p(M) = N + 2$. All factors in Lemma~\ref{lem:tower-bounds}(ii) and $w(pZ + t)^q$ belong to $\ORp$ (since $\|pZ\| = p^{-1/2} < 1 \implies \|w(pZ + t)\| \le 1$). Multiplying~\eqref{eq:bd1}--\eqref{eq:bd3} via~\eqref{eq:prod-bound}, cubing, multiplying by $w(pZ + t)^q$, and summing over $0 \le t \le p - 1$ gives $\|\iota(G_{q,L}) - (-1)^n \mathcal{H}_q(pZ)\Psi(Z)\| \le p^{-(N+2)}$. Applying $[Z^{-1}]$ gives $[Z^{-1}](\iota(G_{q,L})) \equiv (-1)^n\sum_{s=2}^\infty \lambda_{q,s}\psi_{s+1} \pmod{p^{N+2}}$. Meanwhile, by Lemma~\ref{lem:pole-sep} and~\eqref{eq:rm-sm-bound} at level $L + 1$ (since $2q + 1 < M$),
+\begin{align*}
+[Z^{-1}]\bigl(\iota(G_{q,L})\bigr) &= p^2[W^{-1}]\bigl(w(W)^q R_{p^{L+1}}(W)^3\bigr)\\
+&\equiv p^2[W^{-1}]\bigl(w(W)^q \Psi(W)\bigr) = 2 p^2 v_q \pmod{p^{N+2}}.
+\end{align*}
+Dividing by $2(-1)^n \in \Zp^\times$ and letting $N$ vary proves $\frac{1}{2}\sum_{s=2}^\infty \lambda_{q,s}\psi_{s+1} = (-1)^n p^2 v_q$, and~\eqref{eq:L1-Bq-sum} then yields~\eqref{eq:EF-all}.
+\end{proof}
+
+\section{Proofs of Theorems \texorpdfstring{\ref{thm:main-p5s}}{1.1} and \texorpdfstring{\ref{thm:first-layer-all}}{1.2}}\label{sec:closure}
+
+\subsection{Proof of Theorem \texorpdfstring{\ref{thm:main-p5s}}{1.1}}
+Fix any target layer $s_0 \ge 1$, set $N := 5s_0 + 2 \ge 7$ and $K_0 := \max\bigl(p + 1, \lfloor(5s_0 + 1)/2\rfloor\bigr)$, and define the projected moments $\widetilde{w}^k := w^k - v_k w \in \Zp[r]$ ($k \ge 2$). For every integer $r' \ge 0$, $\mathcal{B}_{w^q}^{\tr}(r') + \mathcal{B}_{w^q}^{\tail}(r') \equiv \mathcal{B}_{w^q}^{(N, K_0)}(r') \pmod{p^N}$. Summing over $0 \le r' \le p^\ell - 1$ and taking $2 \times 2$ determinants as in~\cite[Section~4]{AnonV2} (with $\widetilde{M}_{k,a}^{(N)} := M_{k,a}^{(N)} - v_k M_{1,a}^{(N)}$ and $\widehat{R}_{k,N} := \widetilde{R}_{k,N} - v_k \widetilde{R}_{1,N} \in p^6\Zp[r]$) gives, for all $1 \le j \le s_0$:
+\[
+E_{j+1}^{(6)}(1) \equiv \sum_{a=1}^{K_0} M_{0,a}^{(N)} D_{w^a}^{(j)} - 32 D_{\mathcal{T}\widetilde{R}_{0,N}}^{(j)} \pmod{p^N},
+\]
+\[
+F_{j-1} D_{\widetilde{w}^k}^{(j+1)} \equiv F_j\left(\sum_{a=1}^{K_0} \widetilde{M}_{k,a}^{(N)} D_{w^a}^{(j)} - 32 D_{\mathcal{T}\widehat{R}_{k,N}}^{(j)}\right) - E_{j+1}^{(6)}(1) S_{\widetilde{w}^k}^{(j)} \pmod{p^N}.
+\]
+Substituting $D_{w^a}^{(j)} = D_{\widetilde{w}^a}^{(j)} + v_a D_w^{(j)}$ ($a \ge 2$, $v_1 = 1$), the total coefficient of $D_w^{(j)}$ in the first congruence is $\sum_{a=1}^{K_0} M_{0,a}^{(N)} v_a \equiv (-1)^n p^2 v_0 = 0 \pmod{p^N}$ by Theorem~\ref{thm:EF-all}, and in the second is $F_j\bigl(\sum_{a=1}^{K_0} M_{k,a}^{(N)} v_a - v_k\sum_{a=1}^{K_0} M_{1,a}^{(N)} v_a\bigr) \equiv F_j(-1)^n p^2(v_k - v_k) = 0 \pmod{p^N}$. Hence $D_w^{(j)}$ cancels identically modulo $p^N$:
+\begin{align}
+E_{j+1}^{(6)}(1) &\equiv \sum_{a=2}^{K_0} M_{0,a}^{(N)} D_{\widetilde{w}^a}^{(j)} - 32 D_{\mathcal{T}\widetilde{R}_{0,N}}^{(j)} \pmod{p^N}, \label{eq:E-proj}\\
+F_{j-1} D_{\widetilde{w}^k}^{(j+1)} &\equiv F_j\left(\sum_{a=2}^{K_0} \widetilde{M}_{k,a}^{(N)} D_{\widetilde{w}^a}^{(j)} - 32 D_{\mathcal{T}\widehat{R}_{k,N}}^{(j)}\right) - E_{j+1}^{(6)}(1) S_{\widetilde{w}^k}^{(j)} \pmod{p^N}. \label{eq:D-proj}
+\end{align}
+By~\ref{it:v3}, $D_{\mathcal{T}\widetilde{R}_{0,N}}^{(j)}$ and $D_{\mathcal{T}\widehat{R}_{k,N}}^{(j)}$ belong to $p^6 \cdot p^{6(j-1)}\Zp = p^{6j}\Zp \subseteq p^{5j+1}\Zp$ for all $j \ge 1$.
+
+\emph{Case 1 ($p \ge 7$, graded filtration):} By Theorem~\ref{thm:pf-a2}, $M_{q,2}^{(N)} \equiv \gamma_{q,2} \in p^5\Zp$ for $0 \le q \le p$ (while $\widetilde{M}_{k,2}^{(N)} \in p^4\Zp$ for $k \ge p + 1$), and $M_{q,a}^{(N)} \in p^{2a}\Zp \subseteq p^6\Zp$ for $a \ge 3$. Induct on $1 \le j \le s_0$ for the graded statement
+\begin{equation}\label{eq:graded-filt}
+E_{j+1}^{(6)}(1) \in p^{5j}\Zp, \qquad D_{\widetilde{w}^k}^{(j+1)} \in p^{5j}\Zp \;\;(2 \le k \le p), \qquad D_{\widetilde{w}^k}^{(j+1)} \in p^{5j-1}\Zp \;\;(p + 1 \le k \le K_0).
+\end{equation}
+At $j = 1$, $D_{\widetilde{w}^a}^{(1)} \in \Zp$ gives $E_2^{(6)}(1) \in p^5\Zp$ and the $j = 1$ bounds in~\eqref{eq:graded-filt} (dividing~\eqref{eq:D-proj} by $F_0 = 1$). If~\eqref{eq:graded-filt} holds at $j - 1 \ge 1$, then $D_{\widetilde{w}^a}^{(j)} \in p^{5j-5}\Zp$ ($2 \le a \le p$) and $D_{\widetilde{w}^a}^{(j)} \in p^{5j-6}\Zp$ ($a \ge p + 1$): the $a = 2$ term has valuation $\ge 5 + (5j - 5) = 5j$ in~\eqref{eq:E-proj} and for $2 \le k \le p$ (and $\ge 4 + (5j - 5) = 5j - 1$ for $k \ge p + 1$); terms with $a \ge 3$ have valuation $\ge 6 + (5j - 6) = 5j$; and endpoints lie in $p^{6j}\Zp \subset p^{5j}\Zp$. Dividing~\eqref{eq:D-proj} by $F_{j-1} \in \Zp^\times$ (and noting $5j < N$) completes the induction.
+
+\emph{Case 2 ($p \in \{3, 5\}$, shifted filtration):} Direct rational summation gives $F_3^{(6)}(1) = \frac{266969}{262144} \equiv 2 \pmod 3$ and $F_5^{(6)}(1) \equiv 1 \pmod 5$ (both units), together with the finite initial certificates (proved in Lemma~\ref{lem:small-cert} below):
+\begin{equation}\label{eq:p35-cert}
+c_2 - v_2 c_1 \in p\Zp \qquad\text{and}\qquad \gamma_{2,2} - v_2\gamma_{1,2} \in p^5\Zp \qquad \bigl(p \in \{3, 5\}\bigr).
+\end{equation}
+We prove by induction on $1 \le j \le s_0$ that $D_{\widetilde{w}^2}^{(j)} \in p^{5j-4}\Zp$, $D_{\widetilde{w}^k}^{(j)} \in p^{5j-5}\Zp$ ($3 \le k \le K_0$), and $E_{j+1}^{(6)}(1) \in p^{5j}\Zp$. At $j = 1$, $D_{\widetilde{w}^k}^{(1)} = S_{\widetilde{w}^k}^{(1)} \equiv c_k - v_k c_1 \pmod{p^6}$, so~\eqref{eq:p35-cert} gives $D_{\widetilde{w}^2}^{(1)} \in p\Zp$. Given the moment bounds at $j \ge 1$: in~\eqref{eq:E-proj} (and in~\eqref{eq:D-proj} for $k \ge 3$), $M_{0,2}^{(N)}, \widetilde{M}_{k,2}^{(N)} \in p^4\Zp$ give $4 + (5j - 4) = 5j$ and $a \ge 3$ gives $6 + (5j - 5) = 5j + 1$, proving $E_{j+1}^{(6)}(1) \in p^{5j}\Zp$ and $D_{\widetilde{w}^k}^{(j+1)} \in p^{5j}\Zp$ ($k \ge 3$). For $k = 2$ in~\eqref{eq:D-proj},~\eqref{eq:p35-cert} gives $\widetilde{M}_{2,2}^{(N)} \in p^5\Zp$, so $a = 2$ gives $5 + (5j - 4) = 5j + 1$; $a \ge 3$ gives $6 + (5j - 5) = 5j + 1$; the endpoint gives $6j \ge 5j + 1$; and Lucas's congruence $S_{\widetilde{w}^2}^{(j)} \equiv F_1^{j-1}(c_2 - v_2 c_1) \equiv 0 \pmod p$ implies $E_{j+1}^{(6)}(1)S_{\widetilde{w}^2}^{(j)} \in p^{5j+1}\Zp$. Since $5j + 1 < 5s_0 + 2 = N$, dividing by $F_{j-1} \in \Zp^\times$ gives $D_{\widetilde{w}^2}^{(j+1)} \in p^{5j+1}\Zp$.
+
+Finally, telescoping $Q_{t+1} - Q_t = E_{t+1}^{(6)}(1)/(F_t F_{t-1}) \in p^{5t}\Zp \subseteq p^{5s}\Zp$ over $t \ge s$ gives $f_p^{(6)}(1) - F_s/F_{s-1} \in p^{5s}\Zp$, completing the proof of Theorem~\ref{thm:main-p5s}. \qed
+
+\begin{lemma}[Monic integer $w$-node remainder bound]\label{lem:monic-node}
+Let $p \ge 3$ be an odd prime and $R \ge 1$ an integer. Let $\sum_{b=0}^{R-1} \widetilde{\gamma}_{q,b}^{(R)} W^b \in \QQ[W]$ be the unique polynomial of degree $< R$ interpolating $\bigl(w(i), H_q^{\tr}(pi)\bigr)$ for $0 \le i \le R - 1$. Then $\widetilde{\gamma}_{q,b}^{(R)} \in \QQ \cap \Zp$ and $\widetilde{\gamma}_{q,b}^{(R)} \equiv \gamma_{q,b} \pmod{p^{2R}}$ for all $0 \le b \le R - 1$ ($\gamma_{q,0} := c_q$). In particular, for $R = 3$ ($w(0) = 0, w(1) = 3, w(2) = 10$):
+\begin{equation}\label{eq:3node}
+\gamma_{q,2} \equiv \frac{3 H_q^{\tr}(2p) - 10 H_q^{\tr}(p) + 7 H_q^{\tr}(0)}{210} \pmod{p^6} \qquad (\forall\text{ odd prime } p \ge 3,\; \forall q \ge 0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $W_i := w(i) \in \ZZ$, $\Omega_R(W) := \prod_{i=0}^{R-1}(W - W_i) \in \ZZ[W]$ is monic over $\ZZ$. For every $a \ge 0$, monic division in $\ZZ[W]$ gives $W^a = Q_{R,a}(W)\Omega_R(W) + \sum_{b=0}^{R-1}\ell_{R,a,b} W^b$ with $\ell_{R,a,b} \in \ZZ$ ($\ell_{R,a,b} = \delta_{a,b}$ for $a < R$). Evaluating at $W = W_i$ and summing against $\gamma_{q,a} \in p^{2a}\Zp$ identifies $\widetilde{\gamma}_{q,b}^{(R)} = \gamma_{q,b} + \sum_{a=R}^\infty \ell_{R,a,b}\gamma_{q,a} \equiv \gamma_{q,b} \pmod{p^{2R}}$. Setting $R = 3$ gives~\eqref{eq:3node}.
+\end{proof}
+
+
+\begin{lemma}[Explicit small-prime certificates]\label{lem:small-cert}
+For $p=3,5$, the two assertions in~\eqref{eq:p35-cert} hold.
+\end{lemma}
+\begin{proof}
+Set $\widetilde H(X)=H_2^{\tr}(X)+\frac7{16}H_1^{\tr}(X)$ and
+$C=\widetilde H(0)$, $G=(3\widetilde H(2p)-10\widetilde H(p)+7\widetilde H(0))/210$.
+At these three arguments all entries are explicit rationals:
+\[
+\widetilde H(pi)=\sum_{t=0}^{(p-1)/2}
+\left(w(pi+t)^2+\frac7{16}w(pi+t)\right)
+\left(\frac{\alpha_{pi+t}}{\alpha_i}\right)^6 \quad (i=0,1,2).
+\]
+Direct substitution gives
+\[
+\begin{array}{c|cc}
+p&C\bmod p^2&G\bmod p^6\\\hline
+3&3&486=2\cdot3^5\\
+5&5&9375=3\cdot5^5
+\end{array}
+\]
+Lemma~\ref{lem:monic-node} identifies $G$ modulo $p^6$ with
+$\gamma_{2,2}+\frac7{16}\gamma_{1,2}$. Its monic-division argument justifies the precision even when $p$ divides $210$; no division by $210$ in a truncated residue ring is used.
+\end{proof}
+
+\subsection{Proof of the first-layer theorem without ordinarity}
+For $p\ge7$, take $j=1$ in~\eqref{eq:E-proj}. Its derivation uses no division by $F_1$ at this stage. All moments are integral, $M_{0,2}^{(N)}\in p^5\Zp$, all $a\ge3$ columns are in $p^6\Zp$, and the endpoint is in $p^6\Zp$. Thus $E_2\in p^5\Zp$ for every such prime. The primes $3,5$ are ordinary, so Theorem~\ref{thm:main-p5s} covers them. This proves Theorem~\ref{thm:first-layer-all}.
+
+
+\section{The modular identification: a precise remaining criterion}\label{sec:bridge}
+Let $a_p$ be the coefficient of $q^p$ in
+\[
+g(\tau)=\eta(2\tau)^{12}+32\eta(2\tau)^4\eta(8\tau)^8,
+\qquad q=e^{2\pi i\tau}.
+\]
+This weight-$6$ form is the modular factor occurring in~\cite[Section 3]{RRV2019}. The first-layer modular supercongruence of~\cite[Theorem 1.1]{OSZ2018} gives $F_1\equiv a_p\pmod{p^3}$ for odd $p$. In particular our ordinarity condition agrees with $p\nmid a_p$. Let $\gamma_p$ denote the unique unit root of $T^2-a_pT+p^5$; the other root is $\beta_p=p^5/\gamma_p\in p^5\Zp$.
+
+\begin{proposition}[Accelerated trace and residual criterion]\label{prop:trace-criterion}
+Assume $p$ is ordinary and write $f=f_p^{(6)}(1)$ and $Q_s=F_s/F_{s-1}$.
+For $s\ge1$ set
+\[
+A_s=\frac{F_{s+1}+p^5F_{s-1}}{F_s},\qquad
+R_s=F_{s+1}-a_pF_s+p^5F_{s-1}.
+\]
+Then
+\begin{align}
+A_s&\equiv f+p^5/f\pmod{p^{5(s+1)}},\label{eq:trace-accuracy}\\
+R_s/F_s&\equiv (f-\gamma_p)(f-\beta_p)/f\pmod{p^{5(s+1)}}.\label{eq:residual-accuracy}
+\end{align}
+Consequently, for every integer $1\le m\le5(s+1)$,
+\[
+R_s\in p^m\Zp\quad\Longleftrightarrow\quad f-\gamma_p\in p^m\Zp.
+\]
+In particular, the following are equivalent:
+\begin{enumerate}[label=(\roman*)]
+\item $f=\gamma_p$;
+\item $R_s\to0$ in $\Zp$ as $s\to\infty$;
+\item $R_s\in p^{5(s+1)}\Zp$ for every $s\ge1$;
+\item $F_s\equiv\gamma_pF_{s-1}\pmod{p^{5s}}$ for every $s\ge1$.
+\end{enumerate}
+If $v_p(R_s)<5(s+1)$ at any one layer, then $v_p(f-\gamma_p)=v_p(R_s)$, providing a finite certificate against the identification.
+\end{proposition}
+\begin{proof}
+By Theorem~\ref{thm:main-p5s}, $Q_{s+1}-f\in p^{5(s+1)}\Zp$ and $Q_s-f\in p^{5s}\Zp$. All three numbers are units, so
+\[
+A_s-(f+p^5/f)=(Q_{s+1}-f)+p^5(1/Q_s-1/f)\in p^{5(s+1)}\Zp.
+\]
+Subtracting $a_p$ and factoring $f^2-a_pf+p^5$ proves~\eqref{eq:residual-accuracy}. Both $F_s$ and $(f-\beta_p)/f$ are units. Reduction modulo $p^m$ proves the finite criterion and the claimed equality of valuations. Letting $s\to\infty$ proves the equivalence of (i)--(iii); (i) implies (iv) by the main theorem, and (iv) implies (i) because $Q_s\to f$.
+\end{proof}
+
+\begin{remark}[Status of the interface]
+The arithmetic convergence theorem does not prove that $f$ is a root of a prescribed modular polynomial. The motive decomposition in~\cite{RRV2019} and the modular traces in~\cite{FOP2004} are relevant, but a theorem identifying this exact truncation quotient at the singular specialization $z=1$ must still be applied with its hypotheses checked. Beukers--Delaygue~\cite[Sections 1 and 4]{BeukersDelaygue2022} explicitly discuss some such identifications conjecturally. Long--Tu~\cite[Proposition 4.24]{LongTu2021} give an identification for the fourteen rank-$4$ Calabi--Yau families; this is not by itself a rank-$6$ comparison theorem. We leave the rank-$6$ comparison unproved here, without asserting that no such theorem exists. Proposition~\ref{prop:trace-criterion} is an elementary but exact reduction of that remaining question. Passing finitely many residual tests establishes only the corresponding finite precision.
+\end{remark}
+
+\section*{Computations and review status}
+The package provides Python and PARI/GP checks using exact rational or modular arithmetic, with explicit prime, layer and precision bounds and saved output. They test finite instances of the local identities, eigenfunctional congruences, small-prime certificates, full sums and modular residuals. They do not prove universal identities by experiment. The supporting companion draft is also a proof subject to independent review. Large language models, including Codex and earlier collaborating agents, assisted with exploration, proof development, code, drafting and internal auditing. No independent external peer review or formal proof-assistant verification is claimed.
+
+\begin{thebibliography}{99}
+
+\bibitem{AnonV2}
+\AuthorName,
+\emph{All-layer modulo $p^{2s}$ supercongruences for truncated ${}_dF_{d-1}\bigl((1/2)^d; 1^{d-1}; z\bigr)$ series at $z = \pm 1$},
+anonymous research preprint v2, November 2026; source and PDF in the companion directory of this review package.
+
+\bibitem{BeukersDelaygue2022}
+F.~Beukers and \'E.~Delaygue,
+\emph{Some supercongruences of arbitrary length},
+Indag.\ Math.\ (N.S.) \textbf{33} (2022), no.~5, 946--955; arXiv:1805.02467v2.
+
+\bibitem{BeukersVlasenko2023}
+F.~Beukers and M.~Vlasenko,
+\emph{Dwork crystals III: from excellent Frobenius lifts towards supercongruences},
+Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2023}, no.~24, 20433--20483; arXiv:2105.14841.
+
+\bibitem{Dwork1969}
+B.~Dwork,
+\emph{$p$-adic cycles},
+Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{37} (1969), 27--115.
+
+\bibitem{Dwork1973}
+B.~Dwork,
+\emph{On $p$-adic differential equations IV: generalized hypergeometric functions as $p$-adic analytic functions in one variable},
+Ann.\ Sci.\ \'Ec.\ Norm.\ Sup\'er.\ (4) \textbf{6} (1973), no.~3, 295--316.
+
+\bibitem{RRV2019}
+D.~P.~Roberts and F.~Rodriguez-Villegas,
+\emph{Hypergeometric supercongruences},
+in: \emph{2017 MATRIX Annals}, MATRIX Book Ser., vol.~2, Springer, Cham, 2019, pp.~435--439; arXiv:1803.10834.
+
+
+\bibitem{OSZ2018}
+R.~Osburn, A.~Straub and W.~Zudilin,
+\emph{A modular supercongruence for ${}_6F_5$: an Ap\'ery-like story},
+Ann. Inst. Fourier \textbf{68} (2018), 1987--2004, Theorem 1.1.
+
+\bibitem{FOP2004}
+S.~Frechette, K.~Ono and M.~Papanikolas,
+\emph{Gaussian hypergeometric functions and traces of Hecke operators},
+Int. Math. Res. Not. \textbf{2004}, 3233--3262.
+
+\bibitem{LongTu2021}
+L.~Long and F.-T.~Tu,
+\emph{Hypergeometric functions, character sums and applications},
+Part IV, lecture notes (2021), Proposition 4.24.
+
+\end{thebibliography}
+
+\end{document}
