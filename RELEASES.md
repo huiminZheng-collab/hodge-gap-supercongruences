@@ -1,5 +1,13 @@
 # Research releases
 
+## 15 December 2026 — Alternating fifth powers and a twisted symmetric square
+
+[Paper](releases/d5-unweighted-2026-12-15/paper/d5_unweighted.pdf) · [TeX](releases/d5-unweighted-2026-12-15/paper/d5_unweighted.tex) · [Review package](releases/d5-unweighted-2026-12-15/README.md) · [Six-prime supplement](releases/d5-unweighted-2026-12-15/comparison.md) · [RFC 3161](releases/d5-unweighted-2026-12-15/timestamp/VERIFICATION.md) · [ZIP](archives/d5-unweighted-2026-12-15.zip) · [Checksum](archives/d5-unweighted-2026-12-15.zip.sha256)
+
+This anonymous draft treats **unweighted** alternating fifth powers. It compares the even summand of an explicit double cover with a twisted symmetric square at level 256. It gives an all-layer unit-root congruence, an improvement after removing the middle root and a two-step formula at vanishing modular coefficients. The literal fifth-power expression in [Beukers–Delaygue, Conjecture 1.4](https://arxiv.org/pdf/1805.02467#page=3) fails at 3 and 7. The paper states a corrected version and treats the corresponding alternating case of Conjecture 1.5. These AI-assisted results await independent review.
+
+The signed release manifest has SHA-256 88b287e2ac3ed38601570041c9b08d62d789d8382fbf10d9514140f62a549bea. Sigstore dated this digest to 2026-12-14 17:14:13 UTC. Archive SHA-256 is 7c571a2f4160e3a63ac216aabdc58da8f224001ead5e798769611575953b2963. The earlier frozen versions are unchanged.
+
 ## 15 December 2026 — Alternating fifth powers and boundary terms
 
 [Review package](releases/alternating-and-boundary-2026-12-15/README.md) · [Fifth powers and the pairing](releases/alternating-and-boundary-2026-12-15/general-pairing.md) · [Cubic setup](releases/alternating-and-boundary-2026-12-15/d3-pairing.md) · [Sixth-power extensions](releases/alternating-and-boundary-2026-12-15/d6-extensions.md) · [RFC 3161](releases/alternating-and-boundary-2026-12-15/timestamp/VERIFICATION.md) · [ZIP](archives/alternating-and-boundary-2026-12-15.zip) · [Checksum](archives/alternating-and-boundary-2026-12-15.zip.sha256)

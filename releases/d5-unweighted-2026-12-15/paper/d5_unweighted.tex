@@ -1,0 +1,680 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[letterpaper,margin=1.06in,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{19,62,103}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\hypersetup{pdftitle={Alternating fifth powers and a twisted symmetric square},
+pdfauthor={Anonymous},pdfsubject={Unweighted alternating sums, Frobenius, and a level 256 newform},
+pdfkeywords={supercongruences, hypergeometric series, Jacobi sums, Frobenius trace}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Zp}{\mathbb Z_p}
+\newcommand{\Qp}{\mathbb Q_p}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\Fq}{\mathbb F_q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\T}{\mathcal T}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\I}{\mathcal I}
+\newcommand{\K}{\mathcal K}
+\newcommand{\E}{\mathcal E}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\ord}{v_p}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ha}{\tfrac12}
+\newcommand{\qa}{\tfrac14}
+\newcommand{\ind}[1]{\mathbf1_{\{#1\}}}
+\newcommand{\sfrac}[1]{\left\{#1\right\}}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\J}{\mathcal J}
+\newcommand{\B}{\mathcal B}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\dR}{\mathcal R}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ssm}{\mathrm{ss}}
+\newcommand{\lam}{\lambda}
+\title[Alternating fifth powers]{Alternating fifth powers of normalized central binomial coefficients and a twisted symmetric square}
+\author{Anonymous}
+\date{15 December 2026. Research draft for independent review}
+\subjclass[2020]{Primary 11F33, 11F80. Secondary 11T24, 11S80, 14F20}
+\keywords{Hypergeometric supercongruence, symmetric square, quadratic twist, unit root}
+\begin{document}
+\begin{abstract}
+We study unweighted alternating sums of fifth powers of $\binom{2k}{k}/4^k$.
+A rank-three summand of the compactly supported cohomology of a double cover is identified, up to semisimplification, with a quadratic twist of the symmetric square of a weight-three representation of level 256.
+We prove compatibility with reduction at every odd prime and give a six-prime characteristic-polynomial certificate.
+For ordinary primes this identifies the unit root and gives a corrected version of the fifth-power prediction of Beukers and Delaygue. Removing the intermediate root improves the precision from $2r$ to $4r+2$.
+Both estimates apply to full and half truncations. We give a four-term relation at every odd prime and a two-step relation at primes with zero modular coefficient.
+\end{abstract}
+\maketitle
+
+\section{The sign and the main results}
+For $m\ge1$ let
+\[
+ \alpha_j=4^{-j}\binom{2j}{j},\qquad a_j=(-1)^j\alpha_j^5,\qquad
+ S(m)=\sum_{0\le j<m}a_j,\qquad
+ F(m)=\sum_{0\le j\le (m-1)/2}a_j .
+\]
+We use $F$ only for odd $m$, and write $W$ for either $S$ or $F$. There is no linear weight on the summands.
+Write $k_S(m)=m$ and $k_F(m)=(m-1)/2$.
+Throughout, $p$ is an odd prime. Put
+\[
+ \eps=\left(\frac{-1}{p}\right),\quad
+ \delta=\left(\frac{2}{p}\right),\quad
+ \nu=\eps\delta,\qquad \theta=\nu p^2 .
+\]
+For $A=\eta(8\tau), B=\eta(16\tau), C=\eta(32\tau)$, where $\eta$ is the Dedekind eta function, and $b=-2\sqrt{-2}$, define
+\begin{equation}\label{eq:f}
+ f=\frac{B^{12}}{AC^5}+b A^5 C+4\frac{B^{12}}{A^5 C}-4b AC^5
+    =\sum_{n\ge1}c_n e^{2\pi i n\tau}.
+\end{equation}
+In Section~\ref{sec:mod} we verify the eigenform property by a finite calculation. The four terms have exponents congruent to $1,3,5,7$ modulo $8$, respectively. Thus $\overline{c_p}=\eps c_p$. Define the rational integers
+\begin{equation}\label{eq:DE}
+ D_p=\delta(c_p^2-2\eps p^2)=\nu(|c_p|^2-2p^2),\qquad
+ E_p=D_p+\theta=\delta(c_p^2-\eps p^2).
+\end{equation}
+
+\subsection*{A sign check}
+The $d=5$ clause of Beukers and Delaygue \cite[Conjecture 1.4]{BD} prints $\nu(c_p^2-2p^2)$ in the notation above. The coefficients of \eqref{eq:f} agree at the odd prime indices through 29 with their displayed expansion, up to the choice of the square root. There is a separate discrepancy at index $25$. The display has $+9$, whereas the eigenform in Lemma~\ref{lem:form} has $c_{25}=c_5^2-\chi_{-4}(5)5^2=-9$.
+The distinction between a square and an absolute square affects ordinary primes $p\equiv3\bmod4$. For example,
+\[
+ S(3)=1-1/32+(3/8)^5\equiv8\pmod9,\qquad
+ \nu(c_3^2-18)=-26\equiv1\pmod9.
+\]
+Here $D_3=-10\equiv8\bmod9$. Also $S(7)\equiv19\bmod49$, while the printed expression gives $226\equiv30\bmod49$ and $D_7=-30\equiv19\bmod49$. We retain the character on the newform determinant throughout.
+
+\begin{theorem}\label{thm:arith}
+Let $X$ act by $(XW)(m)=W(pm)$ and put $Y=(X-\theta)W$.
+For both truncations and every admissible $m$,
+\begin{equation}\label{eq:four}
+ v_p\big(W(p^3m)-E_pW(p^2m)+\theta E_p W(pm)-\nu p^6W(m)\big)
+ \ \ge\ 11+5v_p(m\alpha_{k_W(m)}).
+\end{equation}
+Ordinarity, defined by $p\nmid S(p)$, is equivalent to $p\nmid F(p)$ and to $p\nmid E_p$. At such a prime let $\gamma$ be the unit root of $T^2-D_pT+p^4$. For $r\ge1$ and $j=r+v_p(m)$,
+\begin{align}
+ W(mp^r)&\equiv\gamma W(mp^{r-1})\pmod {p^{2j}},\label{eq:raw}\\
+ Y(mp^r)&\equiv\gamma Y(mp^{r-1})\pmod {p^{4j+2}}.\label{eq:filtered}
+\end{align}
+At $p=7$ and $m=1$ the valuations of both differences equal the displayed exponents for every $r$. In particular $S(p)\equiv D_p\bmod p^2$ at ordinary primes, and the ratios for $m=1$ converge to $\gamma$.
+Thus $\gamma$ is the limit denoted by $f_p(-1)$ in \cite{BD}, with $\gamma\equiv D_p\bmod p^4$. For $S$ and $m=1$, \eqref{eq:raw} gives exactly the $d=5$, alternating case of their Conjecture~1.5.
+\end{theorem}
+
+\begin{theorem}\label{thm:nonord}
+If $p\mid E_p$ then $W(mp^r)\in p^{2r}\Zp$ for every admissible $m$ and $r\ge1$.
+If $c_p=0$ then for $r\ge2$,
+\begin{equation}\label{eq:zero}
+ v_p\big(W(mp^r)-p^4 W(mp^{r-2})\big)
+ \ \ge\ 5r-1+5v_p(m\alpha_{k_W(m)}).
+\end{equation}
+The nonordinary primes below $20000$ are $31,2111,14591$.
+At all three $c_p=0$, equality holds in \eqref{eq:zero} for every admissible $m,r$, and
+$v_p(W(p^r))=2r+2(r\bmod2)$.
+\end{theorem}
+
+\subsection*{The global identification}
+Over $\ZZ[1/2]$ consider
+\begin{equation}\label{eq:U}
+ U=\{(x_1,\ldots,x_5)\mid x_i\ne0,1,\ \prod x_i=-1\},\quad
+ \widetilde U:\ s^2=\prod_i(1-x_i)\quad\text{over }U .
+\end{equation}
+Let $\sigma$ change the sign of $s$. The simultaneous inversion $\iota$ of the $x_i$ fixes $s$, since $\prod(1-1/x_i)=\prod(1-x_i)$.
+Set
+\[
+ V=H_c^4(\widetilde U_{\overline{\QQ}},\QQ_2)^{\sigma=-1},\qquad V^+=V^{\iota=1}.
+\]
+Use geometric Frobenius, so $\QQ_2(-1)$ has eigenvalue $p$. Write $\rho_f$ for the two-dimensional modular representation with polynomial $T^2-c_pT+\eps p^2$ at odd primes, taking the dual if starting from arithmetic Frobenius.
+Let $\chi_2$ be the character of $\QQ(\sqrt2)$.
+
+\begin{theorem}\label{thm:global}
+The dimensions of $V,V^+$ are $5,3$. Both representations are unramified at every odd prime. Over $\QQ_2(\sqrt{-2})$ one has
+\[
+ (V^+)^{\ssm}\ \simeq\ \big(\chi_2\otimes\Sym^2\rho_f\big)^{\ssm}.
+\]
+In particular the geometric Frobenius polynomial on $V^+$ is
+$(T-\theta)(T^2-D_pT+p^4)$.
+\end{theorem}
+
+Beukers and Delaygue \cite[Conjecture~1.4, p.~948]{BD} attribute the proposed modular description to Zudilin and Roberts. Liu \cite[\S\S12--14, 17.3]{Liu} studies the inversion splitting at the same parameter and suggests a twisted symmetric square. Theorem~\ref{thm:global} concerns semisimplified $2$-adic representations for the explicit open cover \eqref{eq:U}. It makes no assertion of an algebraic correspondence. The comparison uses the characteristic-polynomial criterion of Greni\'e \cite[\S4.2]{Grenie}. In particular the finite comparison requires a global representation, control of ramification and a coefficient field with the specified residue field.
+
+The argument for the arithmetic results uses the digit transfer of the companion notes \cite{Notes}. We include its construction and the pairing here. Related work on congruences via operators and quotient traces includes \cite{BG,Shvets}. The recent withdrawn abstract \cite{Withdrawn} reports an overlapping general depth-$2r$ result. We use no theorem from that submission. The modular identification and \eqref{eq:filtered} are separate from the depth-$2r$ estimate.
+
+\section{A rank-three representation at all odd primes}\label{sec:geo}
+
+Write $S_0=\operatorname{Spec}\ZZ[1/2]$ and $D(x)=\prod_i(1-x_i)$.
+For $q=p^a$ let $\phi_q$ be the quadratic character of $\F_q$, with value zero at zero. Set
+\begin{align}
+ H_q&=\sum_{x\in U(\F_q)}\phi_q(D(x)),\label{eq:H}\\
+ C_q&=\sum_{\substack{x\in U(\F_{q^2})\\x_i^{q+1}=1\ (1\le i\le5)}}\phi_q(D(x)),\qquad
+ E(q)=\tfrac12(H_q+C_q).\label{eq:C}
+\end{align}
+The argument of $\phi_q$ in the second sum is fixed by Frobenius. We shall prove $E(p)=E_p$.
+
+\begin{proposition}\label{prop:rank}
+The $\sigma=-1$ summands of compactly supported cohomology vanish outside degree four. The dimensions and unramifiedness in Theorem~\ref{thm:global} hold. On $V^+$ there is a perfect symmetric pairing with values in $\QQ_2(-4)$, and
+\begin{equation}\label{eq:geomtr}
+ \tr(\Fr_p^a\mid V^+)=E(p^a)\qquad(a\ge1).
+\end{equation}
+\end{proposition}
+
+\subsection{The boundary in characteristic zero}
+Write $y_5=-y_0$ and $x_i=y_i/y_{i-1}$ for $1\le i\le5$. This realizes $U$ as the complement in $\mathbb P^4$ of five coordinate hyperplanes and five signed equality hyperplanes. In particular
+\[
+ D=\frac{\prod_{i=1}^5(y_{i-1}-y_i)}{\prod_{i=0}^4 y_i}.
+\]
+The order along every original hyperplane is odd, so the cover is geometrically connected.
+
+Over the complex numbers let $\LL$ denote the negative summand of the direct image of the rational constant sheaf of the cover and let $j$ be the inclusion of the complement into $\mathbb P^4$. We show that the natural map $j_!\LL\to Rj_*\LL$ is an isomorphism. Fix a boundary point and normalize a nonzero homogeneous coordinate to one.
+
+If there are zero coordinates, choose a maximal string of $k$ consecutive zeros in the cycle. In a small polydisc centered at the point, rotate the coordinates of this string simultaneously once around zero. Each of its $k$ denominator factors and the $k-1$ internal signed differences rotate together. The two adjacent differences stay nonzero, and all initially nonvanishing factors can be kept in discs avoiding zero. This loop of maps preserves the local complement and the winding number of $D$ is $-1$. The argument also covers a string crossing the negative edge.
+
+If all coordinates are nonzero, the vanishing signed differences form a forest, since the full cycle would imply $y_0=-y_0$. Use a root variable in each tree, with the normalized coordinate chosen in its tree, and the differences on the edges as affine coordinates. On a small polydisc in these coordinates rotate one vanishing difference once. The winding number is now one.
+
+In both cases the isotopy lifts on the local cover to a homotopy from the identity to $\sigma$. Thus the ordinary rational cohomology of that cover has zero negative summand. Such polydiscs form a neighborhood basis, proving the stalk assertion on the boundary. In particular the natural map from compactly supported to ordinary cohomology is an isomorphism on the negative summand. By comparison this applies also with $\QQ_2$ coefficients over $\overline{\QQ}$, compatibly with the natural map and automorphisms \cite[Exp.~XVI and Exp.~XVII, \S5.3]{SGA4}. We use this argument only in characteristic zero with rational coefficients.
+
+The smooth affine variety $\widetilde U$ has dimension four. Affine vanishing and Poincar\'e duality \cite[Exp.~XIV, Cor.~3.2 and Exp.~XVIII, Th.~3.2.5]{SGA4} give ordinary vanishing above degree four and compactly supported vanishing below it. The preceding comparison leaves only degree four on the negative part. The natural map and duality give there a nondegenerate Galois-equivariant symmetric form to $\QQ_2(-4)$. The automorphisms preserve the form, so its restriction to the simultaneous eigenspace $V^+$ is nondegenerate.
+
+\subsection{Dimensions}
+The compactly supported Euler characteristic of $U$ is five. In the torus $\prod x_i=-1$, inclusion-exclusion for $x_i=1$ leaves just the five intersections of four such equations. The lower intersections are positive-dimensional tori and the fivefold intersection is empty. The double cover has twice this Euler characteristic. This follows by additivity over a finite semialgebraic decomposition into open cells, on each of which the topological covering is trivial. The negative summand therefore has dimension five.
+
+For a complex quasi-projective variety with an involution, the alternating trace on rational compactly supported cohomology equals the compactly supported Euler characteristic of the fixed locus. Indeed, remove the fixed locus. On the remaining free double cover the invariant cohomology is that of the quotient and the total Euler characteristic is twice that of the quotient. The alternating trace there is zero, and additivity proves the assertion. For inversion on $U$ the only fixed point has every coordinate $-1$. There are two fixed points above it in $\widetilde U$. Subtracting the trace on the deck-invariant part gives $\tr(\iota\mid V)=2-1=1$. Thus $\dim V^+=3$.
+
+\subsection{An integral compactification}
+We describe the construction over $S_0$ in order to control all odd primes. Blow up the distinct nonempty intersections of the original hyperplanes of codimension at least two in increasing dimension, using strict transforms. This is the full intersection construction for an arrangement, cf.\ \cite{Li}. Here is a relative chart verification.
+
+In a standard affine chart each member of the intersection family is described by signed equalities of variables to one another or to $0,1,-1$. A class of variables tied together with an inconsistent sign around a cycle is forced to zero because $2$ is invertible. A conflict between distinct constants gives the empty scheme. Thus the nonempty intersections and their dimensions are unchanged in every fiber.
+
+Inductively, the previous exceptional divisors are separate coordinate hyperplanes and the remaining members use the other variables. They are closed under nonempty intersection. Near a minimal remaining center all members meeting it contain it. In each class of its defining equalities choose an anchor, using a constant for fixed classes. Replace the other variables by their differences from signed copies of the anchor. This is a change of coordinates over the base. The center is given by vanishing of all these differences $v_i$. Each member containing the center imposes only signed equalities between the $v_i$ or their vanishing. For a free class the anchor terms cancel because the equation holds on the whole center. For a zero class one uses the fixed anchor zero.
+
+In a blowup chart $v_i=t u_i$ with one $u_j=1$, the strict transforms have the corresponding equations on the $u_i$. If an intersection was exactly the center, all differences would have to vanish and the transforms are disjoint. Other intersections are strict transforms of the old intersections. The new exceptional coordinate is $t$, and earlier exceptional coordinates have not been changed. This proves the induction, including on open subsets away from the center. At the end the remaining distinct hyperplanes are disjoint and are transverse to the exceptional coordinates. All charts commute with base change. We have a smooth proper relative compactification with simple normal crossings boundary.
+
+Next blow up the full intersection of any two meeting boundary components having odd orders of $D$. The strict transforms separate, and each new component has even order, the sum of the two old orders. These coordinate blowups preserve relative simple normal crossings and terminate with the odd components disjoint.
+Locally write $D=u\prod t_i^{e_i}$ with $u$ a unit. Removing the square of $\prod t_i^{\lfloor e_i/2\rfloor}$ gives $s'^2=u$ or $s'^2=u t_1$. The models are finite and normal, so they glue as the normalization. After adjoining a square root of $u$ \'etale locally one sees smoothness over $S_0$ and a relative simple normal crossings boundary. Each labeled reduced inverse boundary component and each intersection of distinct labels is smooth and proper over $S_0$, with disconnected inverse images allowed. Write $\overline Y$ for this compactification of $\widetilde U$.
+
+\subsection{Specialization and the inversion}
+First work on the entire double cover with coefficients $\Lambda_n=\ZZ/2^n$. Let $j':\widetilde U\hookrightarrow\overline Y$ and let $D_i'$ be its boundary labels. A resolution of $j'_!\Lambda_n$ is
+\[
+ \Lambda_{n,\overline Y}\ \longrightarrow\
+ \bigoplus_i \Lambda_{n,D_i'}\ \longrightarrow\
+ \bigoplus_{i<j}\Lambda_{n,D_i'\cap D_j'}\ \longrightarrow\cdots,
+\]
+starting in degree zero, with closed direct images understood. Stalkwise at a boundary point this is the augmented simplex complex. The result of applying the proper derived direct image computes $Rf_!\Lambda_n$ for the structure morphism $f$ of the open cover \eqref{eq:U} (here $f$ denotes a morphism only in this paragraph).
+On the first page of the resulting spectral sequence each term is finite locally constant by smooth proper base change. Every specialization map of geometric stalks is therefore an isomorphism on this page, hence on the abutment by finite filtration. It follows that the cohomology sheaves are finite locally constant \cite[Tags 0GLI, 0GKC]{Stacks}.
+
+The canonical base change for direct image with proper supports is compatible with composition \cite[Tag 0F7L]{Stacks}. Thus the identifications with fiber cohomology are natural for both automorphisms of the \emph{open} cover. Inversion need not extend to the chosen compactification. Passing to inverse limits is justified by finiteness of the stalk groups. We invert $2$ before applying the two projectors. This proves unramifiedness at each odd prime and identifies Frobenius on both summands with its action on the special fiber.
+
+\subsection{The two point counts}
+The compactly supported trace formula \cite[Tag 03UY]{Stacks} for the cover minus the base gives $\tr(\Fr_p^a\mid V)=H_q$, $q=p^a$. For the other trace, descend over $\F_{q^2}/\F_q$ with descent involution $\iota$. Explicitly set $v_i=1/(1-x_i)$. Then
+$\prod v_i=\prod(1-v_i)$, $D=1/\prod v_i$, and inversion sends $v_i$ to $1-v_i$. Choose $b_0\in\F_{q^2}^\times$ with $b_0^q=-b_0$ and write $v_i=1/2+b_0t_i$.
+The equation
+\[
+ \frac{\prod v_i-\prod(1-v_i)}{2b_0}=0
+\]
+and the nonvanishing of $P_0=(\prod v_i+\prod(1-v_i))/2$ are defined over $\F_q$ in the $t_i$. The cover has equation $s^2=P_0^{-1}$. This is the twist since conjugation changes the coordinate identification by $\iota$ and leaves $s$ fixed. Its rational points downstairs have $v_i^q=1-v_i$, equivalently $x_i^q=x_i^{-1}$. Applying the same trace formula to the twist gives $\tr(\iota\Fr_p^a\mid V)=C_q$. In particular the twist uses the quadratic extension of the \emph{current} field even when $a$ is even. Projecting by $(1+\iota)/2$ proves \eqref{eq:geomtr} and finishes Proposition~\ref{prop:rank}.
+
+\section{A six-prime comparison}\label{sec:mod}
+
+\subsection{The modular side}
+We include the identification of the form to avoid relying on database labels or an unproved match of a few coefficients. Compare the two level-256 orbits in \cite[Table~1, row~7]{Rosen}.
+
+\begin{lemma}\label{lem:form}
+The form \eqref{eq:f} is a normalized newform of weight three, level $256$, character $\chi_{-4}$ and coefficient field $\QQ(\sqrt{-2})$.
+\end{lemma}
+\begin{proof}
+For each of its four eta quotients with exponents $r_d$ the sum of the exponents is six, $\prod d^{r_d}$ is a square, and $\sum d r_d$ and $\sum(256/d)r_d$ are multiples of $24$. By the eta quotient criterion \cite[Thms.~1.64--1.65]{Ono}, the weight and character are as claimed and the cusp order for denominator $c\mid256$ is
+\[
+ \frac{\sum_{d\in\{8,16,32\}}(256/d)\gcd(c,d)^2 r_d}{24c\gcd(c,256/c)} .
+\]
+In order of the four summands, with columns indexed by $c=2^i$ for $0\le i\le8$, we obtain
+\[
+ \begin{pmatrix}
+ 5&5&5&5&6&1&1&1&1\\
+ 7&7&7&7&2&3&3&3&3\\
+ 1&1&1&1&6&5&5&5&5\\
+ 3&3&3&3&2&7&7&7&7
+ \end{pmatrix}.
+\]
+In particular $f$ is cuspidal. We have $c_1=1$ and $c_3=b$.
+
+The index is $384$, so vanishing through coefficient $96$ implies vanishing. Indeed the product of the weight-six translates of the square over the cosets would otherwise have order at least $194$ at infinity, exceeding $6\cdot384/12$. Here are the exact finite computations, with integer implementation in \texttt{check\_eta\_hecke.py}. Using an indeterminate $s$, put
+\[
+ P(s)=1+\sum_{j\ge1}(-1)^j(s^{j(3j-1)/2}+s^{j(3j+1)/2}).
+\]
+By Euler's identity the coefficients $c_{8k+j}$, $j=1,3,5,7$, are the coefficients of $s^k$ in
+\[
+ \frac{P(s^2)^{12}}{P(s)P(s^4)^5},\quad b P(s)^5P(s^4),\quad
+ 4\frac{P(s^2)^{12}}{P(s)^5P(s^4)},\quad -4bP(s)P(s^4)^5.
+\]
+Expand through index $8k+j\le8544$ by series division, setting even coefficients to zero. For each of the $24$ primes $\ell\le96$ and each $1\le n\le96$, subtraction gives
+\[
+ c_{\ell n}+\chi_{-4}(\ell)\ell^2 c_{n/\ell}-c_\ell c_n=0
+\]
+with the nonintegral index term zero. For reproduction, store the coefficient divided by $b$ at indices $3\bmod4$ and multiply the last product by $-8$ when both indices are $3\bmod4$. This procedure also checks the twist by $\chi_{-8}$, obtained by reversing the signs of the last two summands. The two forms have identical squares at odd primes.
+
+The coefficient formula and the bound give $T_\ell f=c_\ell f$ for these primes, including $T_2=U_2$. The prime-power recurrence and multiplicativity give $T_n f=c_n f$ for $n\le96$, with the scalar determined by the first coefficient. Now the $n$th coefficient of $T_m f$ for any $m$ equals the first coefficient of $T_m T_n f$ by commutativity. Thus it is $c_m c_n$ for $n\le96$. The bound proves the assertion for all $m$.
+
+For newness use
+\[
+ L_0=\begin{pmatrix}1&1/2\\0&1\end{pmatrix},\quad
+ W_0=\begin{pmatrix}0&-1\\256&0\end{pmatrix},\quad
+ R_0=W_0^{-1}L_0W_0=\begin{pmatrix}1&0\\-128&1\end{pmatrix}.
+\]
+The first and third matrices normalize $\Gamma_0(256)$ and preserve the character. In conjugating, the diagonal entries of the original matrix have even difference and the new lower right entry is unchanged modulo four. Both slash actions are Petersson isometries. Odd support gives $f|L_0=-f$. The eta transformation under $W_0$ interchanges the exponents at $8$ and $32$ up to a constant on each term. Thus $f|W_0^{-1}$ also has odd support, giving $f|R_0=-f$. From level 128 with the induced character, $g(\tau)$ is fixed by $R_0$ and $g(2\tau)$ by $L_0$. These images span the old space. The two sign identities give orthogonality.
+\end{proof}
+
+\subsection{The geometric polynomials}
+For a generator $g$ of $\F_q^\times$, $H_q$ is the coefficient of $Z^{(q-1)/2}$ in
+\[
+ \Big(\sum_{i=0}^{q-2}\phi_q(1-g^i)Z^i\Big)^5\pmod{Z^{q-1}-1}.
+\]
+For $C_q$ set $n=q+1$, $h=n/2$ and choose $a\in\F_{q^2}^\times$ such that $\xi=a^{q-1}$ has order $n$. Then $a^n$ is a nonsquare in $\F_q$ since $\xi^h=-1$. The elements $B_i=(1-\xi^i)a^{i-h}$ are fixed by $q$-power Frobenius. Now $C_q$ is the coefficient of $Z^h$ in
+\[
+ \Big(\sum_{i=0}^{n-1}\phi_q(B_i)Z^i\Big)^5\pmod{Z^n+1}.
+\]
+Indeed, for a sum of indices $h+kn$, the product of the five factors $1-\xi^i$ equals the product of the $B_i$ times $(a^n)^{2-k}$. The sign $(-1)^k$ accounts for the plus in the modulus.
+
+Using these two reductions for $q=p,p^2$ gives the following table. The last column is calculated independently from \eqref{eq:f}. The finite field arithmetic is supplied in \texttt{point\_counts.py}.
+\begin{center}
+\small
+\begin{tabular}{rrrrrrrr}
+\toprule
+$p$&$H_p$&$C_p$&$H_{p^2}$&$C_{p^2}$&$E(p)$&$E(p^2)$&$c_p^2$\\
+\midrule
+5&$-21$&39&181&881&9&531&16\\
+7&$-79$&$-79$&3301&$-6303$&$-79$&$-1501$&$-128$\\
+11&79&79&16405&$-42159$&79&$-12877$&$-200$\\
+17&$-699$&321&238021&51905&$-189$&144963&100\\
+23&401&401&1144741&25377&401&585059&$-128$\\
+31&961&961&4617605&923521&961&2770563&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}[Proof of Theorem~\ref{thm:global}]
+By Proposition~\ref{prop:rank}, $M=\Fr_p|V^+$ has determinant $d p^6$, $d=\pm1$, and $M^{-1}$ is conjugate to $p^{-4}M^\top$. Thus its second elementary symmetric function is $d p^2 E(p)$. Equivalently,
+\[
+ E(p)^2-E(p^2)=2d p^2 E(p).
+\]
+In the six rows $E(p)\ne0$. The equation gives $d=-1,-1,1,1,-1,-1$, respectively, precisely $\nu$. Also $E(p)=\delta(c_p^2-\eps p^2)$ in every row.
+
+By Lemma~\ref{lem:form} and the modular Galois representation theorem \cite{Deligne}, $\rho_f$ is defined over $K=\QQ_2(\sqrt{-2})$ and unramified away from $2$. If its roots at $p$ are $\lambda,\lambda'$, the twisted symmetric square has roots $\delta\lambda^2,\theta,\delta(\lambda')^2$. Its polynomial is exactly the one asserted. In particular all three coefficients agree in the six tests.
+
+Both three-dimensional representations are continuous over $K$ after scalar extension, unramified outside $2$ and infinity. The residue field is $\F_2$ by Eisenstein's criterion. They admit stable lattices by compactness. The six characteristic polynomials at $5,7,11,17,23,31$ suffice by Greni\'e \cite[\S4.2]{Grenie}. Equality is unchanged if both Frobenius conventions are inverted. This proves the semisimplified identification, hence the equality of all the odd-prime polynomials.
+\end{proof}
+
+\section{Digit transfer and its pairing}\label{sec:paired}
+
+The remaining task is to connect these point counts with the truncated sums. We do this by an explicit $p$-adic calculation. In particular no comparison of a $p$-adic differential equation with an \'etale realization will be assumed.
+
+\subsection{Digit weights}
+Put $n=(p-1)/2$, $d_i=\ind{i>n}$ for $0\le i<p$. Write $\Gamma$ for Morita's gamma function. On positive integers it is $(-1)^m\prod_{1\le j<m,\ p\nmid j}j$. The product of all units modulo $p^h$ is $-1$, giving uniform continuity and the extension to $\Zp$. For $a(v)$ the representative modulo $p$ in $1,\ldots,p$,
+\[
+ \Gamma(v+1)/\Gamma(v)=
+ \begin{cases}-v&v\in\Zp^\times,\\-1&v\in p\Zp,\end{cases}
+ \qquad \Gamma(v)\Gamma(1-v)=(-1)^{a(v)}.
+\]
+The reflection formula follows by the recurrence starting at zero and continuity. On $X\in p\Zp$ we have
+\[
+ f_0(X)=\frac{\Gamma(1)\Gamma(1/2+X)}{\Gamma(1/2)\Gamma(1+X)}
+ \in 1+X\Zp[[X]],\qquad f_0(X)f_0(-X)=1 .
+\]
+Indeed, with $m_h=(p^h-1)/2$ take a coefficientwise convergent subsequence of
+$\prod_{1\le j\le m_h,\ p\nmid j}(1+X/j)$. The convergence is uniform on $p\Zp$. The recurrence writes the product as
+$\Gamma(1)\Gamma(1+m_h+X)/(\Gamma(1+m_h)\Gamma(1+X))$.
+Take limits and apply reflection. Identities of analytic functions used here give coefficient identities by considering the lowest nonzero term near zero.
+
+Define, using rising factorials,
+\begin{equation}\label{eq:digits}
+ U_i(z)=f_0(pz)\frac{(1/2+pz)_i}{(1+pz)_i}
+ =\frac{\Gamma(1)\Gamma(1/2+i+pz)}{\Gamma(1/2)\Gamma(1+i+pz)}
+    \big(p(z+1/2)\big)^{d_i}.
+\end{equation}
+Then $[z^j]U_i\in p^j\Zp$. For $i>n$ the quotient by $p(z+1/2)$ is still an integral restricted series. Removing the multiples of $p$ from numerator and denominator gives $U_i(k)=\alpha_{pk+i}/\alpha_k$ for $k\ge0$.
+
+\subsection{Division}
+Let $R$ be the $p$-adic completion of $\Zp[t,(1-t)^{-1}]$, and take restricted series $\A=R\langle z\rangle$ whose coefficients tend to zero. The expansion $R\to\Zp[[t]]$ is injective by reduction modulo each $p^h$. Since $1-t^p\equiv(1-t)^p\bmod p$, the substitutions $t\mapsto t^p$ and $t\mapsto-1$ are defined, and $\partial=t\,d/dt$ is continuous.
+Define $R$-linear operators
+\begin{align*}
+ \T_t g&=z^5g(z)-t(z+1/2)^5g(z+1),\\
+ \U(t)g&=\sum_{i=0}^{p-1}t^i U_i(z)^5g(i+pz),\qquad
+ \V g=p^5 U_0(z)^5g(pz).
+\end{align*}
+The digit ratios satisfy $(pz+i)U_i=(pz+i-1/2)U_{i-1}$ for $1\le i<p$, and
+$(pz+p-1/2)U_{p-1}(z)=p(z+1/2)U_0(z+1)$, the latter also following at every integer $z\ge0$. Cancellation gives
+\begin{equation}\label{eq:UT}
+ \U(t)\T_t=\T_{t^p}\V .
+\end{equation}
+On polynomials the leading term of $\T_t z^j$ is $(1-t)z^{j+5}$.
+Long division without loss of precision extends by density to a unique decomposition
+\[
+ g=\Pi_t g+\T_t\Delta_t g,\quad \Pi_t g\in P=R[z]_{<5}.
+\]
+Here $\Delta_t\T_t=1$ and $\Pi_t\T_t=0$ by continuity. The same holds with $t^p$. Set
+\[
+ \Phi(t)=\Pi_{t^p}\U(t)|_P,\qquad h_g=\Delta_{t^p}\U(t)g .
+\]
+For $g\in\A$ we have
+\begin{equation}\label{eq:rows}
+ [z^j]\U(t)g,\ [z^j]\Pi_{t^p}\U(t)g\ \in p^j R,\qquad
+ [z^j]h_g\in p^{5+j}R .
+\end{equation}
+In fact substitution of $i+pz$ gives the first estimate before division, and $\Delta_{t^p}z^k$ has degree at most $k-5$ when nonzero.
+
+\subsection{A horizontal form}
+Use columns in the increasing monomial basis. Let $A_t$ be the matrix of multiplication by $z$ reduced modulo
+$R_t(z)=z^5-t(z+1/2)^5$. On inputs of degree less than five the reduction of $zg$ requires only the relation $\T_t1=R_t$.
+The identities
+\[
+ (\partial+z)\T_t=\T_t(\partial+z),\quad
+ (\partial+pz)\T_{t^p}=\T_{t^p}(\partial+pz),\quad
+ (\partial+pz)\U(t)=\U(t)(\partial+z)
+\]
+and \eqref{eq:UT} induce
+\begin{equation}\label{eq:connection}
+ \partial\Phi=\Phi A_t-p A_{t^p}\Phi .
+\end{equation}
+In two variables put $P_0(X,Y)=(X^5+Y^5)/(X+Y)$, $Q_0=P_0(X+1/2,Y+1/2)$.
+Let $B_t$ be the coefficient matrix of $P_0-tQ_0$ and $G_t=B_t^{-1}$. This inverse exists since the anti-diagonal entries alternate between $1-t$ and $t-1$ and the terms of degree above four vanish.
+The identity
+\[
+ (X+Y)(P_0-tQ_0)=R_t(X)+R_t(Y)+tQ_0
+\]
+gives $\partial B_t+A_t B_t+B_t A_t^\top=0$ by reduction in each variable. Hence $\partial G_t=A_t^\top G_t+G_t A_t$. We claim
+\begin{equation}\label{eq:pair}
+ \Phi(t)^\top G_{t^p}\Phi(t)=p^4 G_t.
+\end{equation}
+Indeed the left side satisfies the same differential equation by \eqref{eq:connection}. At zero we have
+\[
+ G_0(g,h)=[z^4]g(-z)h(z),\qquad
+ \Phi(0)g=U_0(z)^5g(pz)\bmod z^5 .
+\]
+Now use $U_0(z)U_0(-z)=1$ for the initial value. In $\Qp[[t]]$ the coefficient of degree $k\ge1$ is uniquely determined since $X\mapsto A_0^\top X+X A_0$ is nilpotent, a sum of commuting nilpotents. Injectivity brings the identity back to $R$.
+
+We have $\det G_t=(1-t)^{-5}$, so
+\[
+ \det\Phi(t)=p^{10}(1-t)^{5n}
+    \left(\frac{1-t^p}{(1-t)^p}\right)^{5/2}.
+\]
+Indeed the last power is the binomial series on $1+pR$, the squares agree by \eqref{eq:pair} and both sides start at $p^{10}$. At $t=-1$ the determinant divided by $p^{10}$ has square one and reduces to $2^{5n}\equiv\delta\bmod p$. Thus
+\begin{equation}\label{eq:det}
+ \det\Phi(-1)=\delta p^{10}.
+\end{equation}
+
+\subsection{Reflection and the endpoints}
+Specialize at $t=-1$ and omit $t$ from the notation. Write
+$Jg(z)=g(-1/2-z)$ and $Kg(z)=g(1/2-z)$, so $J\T=-\T K$. For $g\in\Zp[z]_{<5}$ with $Jg=\xi g$, $\xi=\pm1$, let
+\[
+ M_g=\sum_{i>n}(-1)^i U_i(z)^5g(i+pz)=(z+1/2)^5 Q_g(z),
+\]
+where $Q_g$ is integral and restricted. We have $J(\U g-M_g)=\xi(\U g-M_g)$ and $Q_g(-3/2-z)=\xi Q_g(z)$. To see this, let $v=i+pz$. For $D_0(v)=\Gamma(1)\Gamma(1/2+v)/(\Gamma(1/2)\Gamma(1+v))$, reflection gives
+\[
+ D_0(-1/2-v)/D_0(v)=(-1)^{a(-v)-a(1/2-v)}=(-1)^{n-pd_i}.
+\]
+Use $(i,z)\mapsto(n-i,-1/2-z)$ for $i\le n$. After extracting the linear factor in \eqref{eq:digits}, use $(i,z)\mapsto(p+n-i,-3/2-z)$ for $i>n$. Each sends $v$ to $-1/2-v$ and the fifth power sign cancels the change of $(-1)^i$. Therefore
+\begin{equation}\label{eq:reflect}
+ \U g-\xi J\U g=\T(Q_g(z-1)),\qquad
+ J\Phi g=\xi\Phi g,\quad h_g+\xi Kh_g=Q_g(z-1).
+\end{equation}
+The last two identities follow by uniqueness of division.
+
+Let $W_g(m)$ insert the factor $g(k)$ in the summands of $W(m)$, and put $u_m=(m-1)/2$ for odd $m$. Define
+\[
+ \begin{array}{c|ccc}
+ W& b_W(m)& x_W(m)&\xi_W\\ \hline
+ S & a_m m^5&m&1\\
+ F & a_{u_m}(m/2)^5&-m/2&\xi
+ \end{array}
+\]
+Then
+\begin{align}
+ W_g(pm)-W_{\Phi g}(m)&=-\xi_W b_W(m)h_g(x_W(m)),\label{eq:end}\\
+ b_W(pm)&=p^5 U_0(x_W(m))^5 b_W(m).\label{eq:lift}
+\end{align}
+For $S$, group the sum by digits and telescope $\T h_g$ using $a_{k+1}(k+1)^5=-a_k(k+1/2)^5$. For $F$ one must also remove the tail $a_{u_m} M_g(u_m)$. The resulting factor in brackets is
+$h_g(u_m+1)-Q_g(u_m)=-\xi h_g(-m/2)$ by \eqref{eq:reflect}. For the second identity use $i=0$ for $S$, and the reflection between $i=n$ and $i=0$ for $F$. The values of $U_0$ are units throughout.
+
+\section{Trace and determinant of the even block}\label{sec:trace}
+
+Write $x=z+1/4$. The even space for $J$ has integral basis
+\[
+ e=1,\qquad u=x^2,\qquad v=x^4+x^2/4+1/512 .
+\]
+Let $L$ denote $\Phi$ on this space. Its three rows are divisible by $1,p^2,p^4$, respectively, by \eqref{eq:rows} and triangular change of basis. In centered coordinates the coefficient polynomial of the inverse pairing is
+$P_0(X-1/4,Y-1/4)+P_0(X+1/4,Y+1/4)$. Its even part is
+\[
+ 2\big(v(X-1/4)+v(Y-1/4)+X^2 Y^2\big).
+\]
+There are no mixed parity terms. Thus
+\begin{equation}\label{eq:anti}
+ L^\top I_0 L=p^4 I_0,\qquad
+ I_0=\begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix},
+\end{equation}
+as the pairing on this basis is $I_0/2$. In the odd basis $x,x^3$ the pairing itself is
+$\left(\begin{smallmatrix}0&-1/2\\-1/2&1/16\end{smallmatrix}\right)$.
+In particular the two isotropic lines have generators
+\[
+ o=4z+1,\qquad b'=8(x^3+x/16),\qquad G(o,b')=-16.
+\]
+
+\begin{lemma}\label{lem:detL}
+We have $\det L=\nu p^6$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:pair} and \eqref{eq:reflect} the odd action either fixes both lines or interchanges them. The product of the two nonzero matrix entries in this basis is $p^4$. By \eqref{eq:rows} the entries on the $o,b'$ rows have valuations at least $1,3$, respectively, hence exactly $1,3$. Since $o(0)=1$ and $b'(0)=1/4$, \eqref{eq:end} gives $v_p(F_o(p))=1$ in the first case and $3$ in the second. The prime-level result of McCarthy and Osburn \cite[Thm.~1.2]{MO} gives
+\[
+ F_o(p)\equiv
+ \begin{cases}
+ -p\Gamma(1/4)^4 & p\equiv1\bmod4,\\
+ 0 & p\equiv3\bmod4
+ \end{cases}\pmod{p^3}.
+\]
+For instance $F_o(3)=27/32$. Thus the odd determinant is $\eps p^4$ and \eqref{eq:det} proves the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:tr}
+One has $\tr\Phi=H_p$ and $\tr(\Phi J)=C_p$.
+\end{lemma}
+\begin{proof}
+On $\Qp\langle z\rangle$ compute the trace in the monomial basis. The row norms of $\U,\V,\Delta\U$ tend to zero by \eqref{eq:rows}. For such a matrix $B$ and any bounded operator $A$, $\tr(AB)=\tr(BA)$ since the products $A_{ij}B_{ji}$ tend to zero outside finite subsets, first by the rows of $B$, then by the columns of $A$ for finitely many $j$. Using $\U=\Pi\U+\T\Delta\U$, $\Delta\U\T=\V$ and $J\T=-\T K$, we find
+\[
+ \tr\Phi=\tr\U-\tr\V,\qquad
+ \tr(\Phi J)=\tr(\U J)+\tr(\V K).
+\]
+The finite-rank terms have image in polynomials of degree below five. For $|a|_p\le1$, $|b_0|_p<1$, the operator $g\mapsto W(z)g(a+b_0z)$ with $W\in\Qp\langle z\rangle$ has trace $W(a/(1-b_0))/(1-b_0)$, by summing the diagonal coefficients
+$\sum_{k=0}^j W_k\binom jk a^k b_0^{j-k}$ over $j$.
+
+Let $\phi=\phi_p$, and use Teichm\"uller characters $\omega,\omega_2$ over $\Fp,\F_{p^2}$. Extend all multiplicative characters by zero at zero. Use compatible Gauss sums $g_q$ with additive character pulled back by trace from $u\mapsto\zeta_p^u$, choosing $\pi^{p-1}=-p$ with $\pi\equiv\zeta_p-1\bmod(\zeta_p-1)^2$. We use Gross--Koblitz \cite[Thm.~1.7]{GK}.
+
+\smallskip
+\noindent\emph{First trace.}
+For $\J(\chi,\phi)=\sum_x\chi(x)\phi(1-x)$,
+\begin{equation}\label{eq:jac}
+ U_i(-i/(p-1))=-\J(\omega^{-i},\phi)\quad(0\le i<p-1),\qquad
+ U_{p-1}(-1)=p .
+\end{equation}
+For $0<i<p-1$, $i\ne n$, put $y=i/(p-1)$ and $B_y=\Gamma(y)\Gamma(1/2)/\Gamma(1/2+y)$. In \eqref{eq:digits} use reflection with $a(y)=p-i$ and $a(1/2-y)=n+1+i-pd_i$. This gives $B_y[p(y-1/2)]^{d_i}$. On the other hand $g_p(\omega^{-i})=-\pi^i\Gamma(y)$, and the Jacobi quotient gives
+\[
+ \J(\omega^{-i},\phi)=-(-p)^{d_i}
+ \frac{\Gamma(y)\Gamma(1/2)}{\Gamma(y+1/2-d_i)}
+ =-B_y[p(y-1/2)]^{d_i}.
+\]
+For $i=0,n$ the weights are $1,-1/\Gamma(1/2)^2=\eps$, respectively, the negatives of the two special Jacobi sums. The recurrence at $-1/2$ gives the last endpoint in \eqref{eq:jac}. Its contribution cancels $\tr\V$. By the affine trace formula and character orthogonality,
+\[
+ \tr\Phi=\frac1{p-1}\sum_\chi\chi(-1)\J(\chi,\phi)^5=H_p .
+\]
+
+\smallskip
+\noindent\emph{Reflected trace.}
+Set $y_i=(i+1/2)/(p+1)$ for $0\le i\le p$. The trace formula gives
+\[
+ (p+1)\tr(\Phi J)=\sum_{i=0}^{p-1}(-1)^i U_i(-y_i)^5+p^5 U_0(y_0)^5.
+\]
+The characters $\chi_i=\omega_2^{-(p^2-1)y_i}$ exhaust the extensions of $\phi$. With braces denoting real fractional part, Gross--Koblitz gives
+\[
+ A_i=\frac{g_{p^2}(\chi_i)}{g_p(\phi)}
+   =(-p)^{\ind{y_i>1/2}}\,
+   \frac{\Gamma(y_i)\Gamma(\sfrac{1/2-y_i})}{\Gamma(1/2)}
+\]
+since $\sfrac{p y_i}=\sfrac{1/2-y_i}$. For $i<p$, write $w=1/2-y_i$. Then $i-py_i=y_i-1/2$ and $a(w)=p-i$. By reflection
+\[
+ U_i(-y_i)=(-1)^i\frac{\Gamma(y_i)\Gamma(w)}{\Gamma(1/2)}
+                  (pw)^{d_i}.
+\]
+When $w<0$ it is a $p$-adic unit and $\Gamma(1+w)=-w\Gamma(w)$. Thus $A_i=(-1)^i U_i(-y_i)$. Finally $y_p=1-y_0$ and $1/2-y_0=py_0$ is a nonunit, so
+$\Gamma(3/2-y_0)=-\Gamma(1/2-y_0)=1/\Gamma(1/2+y_0)$.
+Substitution, using $\Gamma(1-y_0)\Gamma(y_0)=(-1)^{n+1}$ and $\Gamma(1/2)^2=(-1)^{n+1}$, gives $A_p=pU_0(y_0)$.
+
+On the other hand $A_i=\sum_{\tr v=1}\chi_i(v)$ by summing first over field traces. The trace-zero fiber contributes zero since the restricted character is nontrivial. Orthogonality on $\F_{p^2}^\times/\Fp^\times$ gives
+\[
+ \tr(\Phi J)=\frac1{p+1}\sum_{i=0}^p A_i^5
+ =\sum_{\substack{\tr v_j=1\\ \prod v_j\in\Fp^\times}}
+     \phi\big(\prod v_j\big).
+\]
+The substitution $x_j=1-1/v_j$ identifies this expression with $C_p$ as in Section~\ref{sec:geo}. Indeed $\prod x_j=-(\prod v_j)^{p-1}$ and the quadratic character is unchanged by inversion.
+\end{proof}
+
+We have now proved
+\begin{equation}\label{eq:char}
+ \tr L=E(p)=E_p,\qquad
+ q(T)=\det(T-L)=(T-\theta)(T^2-D_pT+p^4)
+       =T^3-E_pT^2+\theta E_p T-\nu p^6 .
+\end{equation}
+Indeed the trace follows by projection and Theorem~\ref{thm:global}. By \eqref{eq:anti} and Lemma~\ref{lem:detL} the second elementary symmetric function is $\theta E_p$. This obtains the same polynomial for the two realizations by explicit traces and pairings.
+
+\section{The four-term relation and the ordinary case}\label{sec:ordinary}
+
+For even inputs \eqref{eq:end} has $\xi_W=1$. For a monic polynomial $P(T)$ of degree $d$ use
+\[
+ Z_P=\sum_{i=0}^{d-1}\V^i h_{g_i},\qquad
+ \frac{P(T)-P(L)}{T-L}\,e=\sum_{i=0}^{d-1} T^i g_i ,
+\]
+where the divided difference denotes the polynomial obtained term by term. By \eqref{eq:end} and \eqref{eq:lift}, telescoping gives
+\begin{equation}\label{eq:pol}
+ (P(X)W)(m)=W_{P(L)e}(m)-b_W(m)Z_P(x_W(m)).
+\end{equation}
+Indeed applying $X$ to the endpoint $b_W(m)h(x_W(m))$ replaces $h$ by $\V h$.
+
+Write $E=E_p$. The row divisibilities give
+\begin{equation}\label{eq:adj}
+ (L-E)e\in p^2\Zp^3,\qquad
+ (L^2-EL+\theta E)e=\adj(L)e\in p^6\Zp^3.
+\end{equation}
+Each relevant minor deletes the first row. For $P=q$ from \eqref{eq:char},
+\[
+ Z_q=h_{\adj(L)e}+\V h_{(L-E)e}+\V^2 h_e,\qquad
+ [z^j]Z_q\in p^{11+j}\Zp .
+\]
+In fact the three lower bounds on valuations are $11+j,12+j,15+j$ by \eqref{eq:rows}. Since $q(L)=0$, \eqref{eq:pol} proves \eqref{eq:four}. In particular at $mp^i$ its bound gains $5i$ by \eqref{eq:lift}.
+
+Taking $m=1$ in \eqref{eq:end} gives $W(p)\equiv E\bmod p^2$ for both sums. Suppose now that $p\nmid E$. The roots of $T^2-D_pT+p^4$ are the unique unit root $\gamma$ and $\beta=p^4/\gamma$. We have $E=\theta+\gamma+\beta$. Put
+\[
+ R_r=W(mp^r)-\gamma W(mp^{r-1}),\qquad
+ B_r=Y(mp^r)-\gamma Y(mp^{r-1}).
+\]
+First $R_1\in p^2\Zp$ by \eqref{eq:adj} and \eqref{eq:end}. For $P(T)=(T-\theta)(T-\gamma)$,
+\[
+ P(L)e=\adj(L)e+\beta(L-(\theta+\gamma))e\in p^6\Zp^3,\qquad
+ Z_P=h_{(L-(\theta+\gamma))e}+\V h_e\in p^7\Zp\langle z\rangle .
+\]
+This gives $B_1\in p^6\Zp$. For $r\ge1$ we have
+\[
+ B_{r+1}-\beta B_r=(q(X)W)(mp^{r-1})\in p^{5r+6}\Zp,\qquad
+ R_{r+1}-\theta R_r=B_r .
+\]
+Induction gives $B_r\in p^{4r+2}\Zp$, $R_r\in p^{2r}\Zp$. Absorbing the power of $p$ in $m$ into $r$ proves \eqref{eq:raw} and \eqref{eq:filtered}. When $m=1$ the sums are units by induction, giving the ratio assertion.
+
+For sharpness at $p=7$, $m=1$, the finite initial calculation gives
+\[
+ R_1/7^2\equiv4,\qquad B_1/7^6\equiv6\pmod7
+\]
+for both truncations. One may compute $\gamma$ modulo $7^7$ by iterating $t\mapsto -30-7^4/t$ twice from $-30$ and sum the defining rational terms up to $W(49)$. The two displayed recursions propagate the nonzero leading digits because $5r+6>4(r+1)+2$ and $4r+2>2(r+1)$. This completes Theorem~\ref{thm:arith}.
+
+\section{Nonordinary primes}\label{sec:nonord}
+
+\begin{proof}[Proof of Theorem~\ref{thm:nonord}]
+Assume $p\mid E$. Put $N=\operatorname{diag}(1,p^2,p^4)^{-1}L$. Then $N$ is an integral isometry of $I_0$ by \eqref{eq:anti}. Index the rows and columns from zero. Since $N_{00}\equiv E\equiv0\bmod p$, isotropy of the first row and first column gives $N_{01},N_{10}\in p\Zp$. Thus $N_{02},N_{20}$ are units and $2N_{00}N_{20}=-N_{10}^2$ implies $N_{00}\in p^2\Zp$. With $A=\operatorname{diag}(1,p,p^2)$ it follows that $A^{-1}LA/p^2$ is integral and invertible. Hence $L^j e\in p^{2j}\Zp^3$. By \eqref{eq:pol} for $P(T)=T^r$, the endpoint terms have valuations at least $5(i+1)+2(r-1-i)$ for $0\le i<r$. This proves the first assertion.
+
+If $c_p=0$ then $E=-\theta$ and $L/\theta$ is an isometry with eigenvalues $1,-1,-1$. Its primary spaces are orthogonal and nondegenerate, since an isometry pairs generalized eigenvalues only with their inverses. On the two-dimensional primary space the determinant is one. Over an algebraic closure such an isometry fixes the two isotropic lines separately, as exchanging them has determinant $-1$. It is therefore diagonalizable. This gives $L^2=p^4$ and $L=I_0 L^\top I_0$. In particular $Le$, the reversal of the last row, is divisible by $p^4$. Consequently
+\begin{equation}\label{eq:two}
+ Z_{T^2-p^4}=h_{Le}+\V h_e=:Z_*,\qquad
+ [z^j]Z_*\in p^{9+j}\Zp .
+\end{equation}
+Use \eqref{eq:pol} at $mp^{r-2}$ and \eqref{eq:lift} to obtain \eqref{eq:zero}.
+
+For the finite range, $\alpha_k\equiv(-1)^k\binom{n}{k}\bmod p$ for $0\le k<p$, $n=(p-1)/2$. Enumerating the $2261$ odd primes below $20000$ and adding $\binom nk^5$ modulo $p$ for $0\le k\le n$ gives just the three zeros in the table. Computing the four eta expansions of Section~\ref{sec:mod} through degree $20000$ independently gives $c_p=0$ at each. The last two columns are residues modulo $p$.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$p$ & $E_p$ & $W(p)/p^4$ & $Z_*(0)/p^9$\\
+\midrule
+31 &961 &28 &4\\
+2111 &4456321 &1171 &1498\\
+14591 &212897281 &8825 &6866\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here are details for reproducing the last two columns without summing to $p^2$.
+All three primes exceed five. For $0\le j\le5$ form the digit blocks
+\[
+ (\U g)(j)=\sum_{i=0}^{p-1}(a_{pj+i}/a_j)g(pj+i)
+\]
+modulo $p^6$, cancelling powers of $p$ before inversion. By division, $B=Le/p^4$ modulo $p$ is the polynomial of degree at most four obtained by interpolating $(\U e)(j)/p^4$ for $j=0,\ldots,4$. Its constant term gives the third column by \eqref{eq:end}. Lift its coefficients arbitrarily and denote the lift by $\widehat B$. Using the fifth forward difference $\nabla^5$ at zero,
+\[
+ \frac{Z_*(0)}{p^9}\equiv
+ \frac{h_{\widehat B}(0)}{p^5}
+ \equiv\frac{\nabla^5(\U\widehat B)(0)}{240p^5}\pmod p.
+\]
+Indeed the term $\V h_e$ is divisible by $p^{10}$ and the lift is immaterial by \eqref{eq:rows}. Degrees above five in $\U\widehat B$ vanish modulo $p^6$. The fifth difference multiplies the degree-five coefficient by $120$ and division by $\T1$ divides that coefficient by two. The implementation is in \texttt{check\_even\_arithmetic.py}.
+
+The last column implies that $Z_*(z)/p^9$ is a unit throughout $\Zp$, proving exactness for every multiplier and layer. Finally $W(1)=1$ and $v_p(W(p))=4$. For even $r\ge2$ the error valuation $5r-1$ exceeds $2r$, and for odd $r\ge3$ it exceeds $2r+2$. Induction by steps of two proves the claimed valuations.
+\end{proof}
+
+\subsection*{Scope and reproducibility}
+This is an anonymous, AI-assisted draft for independent mathematical review. The group computation and supplementary numerical tests in the accompanying archive provide checks on individual steps. The finite comparisons used in the proofs are the Hecke calculation, the six Frobenius polynomials, the sharpness calculation and the stated finite sieve and residues. Only the six polynomials are used to invoke Greni\'e. No claim of priority, formal verification, or resolution of a general Hodge-gap conjecture is intended.
+
+\begin{thebibliography}{99}
+\bibitem{Notes} Anonymous, \emph{Alternating sums and boundary terms}, companion research notes, 15 December 2026, files \texttt{d3-pairing.md} and \texttt{general-pairing.md} in \texttt{alternating-and-boundary-2026-12-15}.
+\bibitem{BD} F. Beukers and E. Delaygue, Some supercongruences of arbitrary length, \emph{Indag. Math.} \textbf{33} (2022), 946--955, \href{https://arxiv.org/abs/1805.02467}{arXiv:1805.02467}.
+\bibitem{BG} R. Blanco G\'omez, A three-term relation for truncated hypergeometric sums at $z=1$ and the supercongruences of Roberts and Rodriguez Villegas modulo $p^{3s}$, preprint (2026), \href{https://doi.org/10.5281/zenodo.25032501}{doi:10.5281/zenodo.25032501}.
+\bibitem{Deligne} P. Deligne, Formes modulaires et repr\'esentations $\ell$-adiques, \emph{S\'eminaire Bourbaki}, Exp.~355, Lecture Notes in Math. 179, Springer (1971), 139--172.
+\bibitem{Grenie} L. Greni\'e, Comparison of semi-simplifications of Galois representations, \emph{J. Algebra} \textbf{316} (2007), 608--618, \href{https://arxiv.org/abs/math/0506053}{arXiv:math/0506053}.
+\bibitem{GK} B. H. Gross and N. Koblitz, Gauss sums and the $p$-adic $\Gamma$-function, \emph{Ann. of Math.} \textbf{109} (1979), 569--581.
+\bibitem{Li} L. Li, Wonderful compactification of an arrangement of subvarieties, \emph{Michigan Math. J.} \textbf{58} (2009), 535--563, \href{https://arxiv.org/abs/math/0611412}{arXiv:math/0611412}.
+\bibitem{Liu} V. Liu, Alien Hodge motives and Grothendieck's standard conjectures, preprint, version 1 (2026), \href{https://doi.org/10.5281/zenodo.24618111}{doi:10.5281/zenodo.24618111}.
+\bibitem{MO} D. McCarthy and R. Osburn, A $p$-adic analogue of a formula of Ramanujan, \emph{Arch. Math.} \textbf{91} (2008), 492--504, \href{https://arxiv.org/abs/0708.3307}{arXiv:0708.3307}.
+\bibitem{Ono} K. Ono, \emph{The Web of Modularity}, CBMS Regional Conference Series in Mathematics 102, AMS (2004).
+\bibitem{Rosen} E. Rosen, $L$-values of certain weight 3 modular forms and transformations of hypergeometric series, \href{https://arxiv.org/abs/2412.07054}{arXiv:2412.07054}, version 3.
+\bibitem{SGA4} M. Artin, A. Grothendieck and J.-L. Verdier (eds.), \emph{Th\'eorie des topos et cohomologie \'etale des sch\'emas}, SGA 4, Lecture Notes in Math. 269, 270 and 305, Springer (1972--73).
+\bibitem{Shvets} A. Shvets, Mortenson's supercongruence modulo $p^5$ for the weight-six newform of level eight, preprint (2026), \href{https://doi.org/10.5281/zenodo.25080237}{doi:10.5281/zenodo.25080237}.
+\bibitem{Withdrawn} A. Shvets, withdrawn preprint on supercongruences (2026), \href{https://api.datacite.org/dois/10.5281/zenodo.25078524}{DataCite abstract for 10.5281/zenodo.25078524}. Only the metadata and abstract were available for comparison.
+\bibitem{Stacks} The Stacks Project Authors, \emph{The Stacks Project},
+\href{https://stacks.math.columbia.edu/tag/0F7L}{0F7L},
+\href{https://stacks.math.columbia.edu/tag/0GLI}{0GLI},
+\href{https://stacks.math.columbia.edu/tag/0GKC}{0GKC},
+\href{https://stacks.math.columbia.edu/tag/03UY}{03UY}.
+\end{thebibliography}
+\end{document}

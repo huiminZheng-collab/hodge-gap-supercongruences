@@ -1,0 +1,8 @@
+p,sign_sqrt2,sign_i,cycles,candidates,covered_by_powers_and_conjugacy
+5,-1,1,224,16,21
+7,1,-1,11114,4,7
+11,-1,-1,44,16,21
+17,1,1,44,4,6
+23,1,-1,224,4,7
+31,1,-1,11222,8,9
+SIX_PRIMES_OK group=64 exponent=4 frattini=16 classes=13 primes=6 covered=64
