@@ -1,5 +1,13 @@
 # Research releases
 
+## 15 December 2026 — Sixth powers and the weight-six unit root
+
+[Paper](releases/d6-unit-root-2026-12-15/paper/d6_unit_root.pdf) · [Source](releases/d6-unit-root-2026-12-15/paper/d6_unit_root.tex) · [Package](releases/d6-unit-root-2026-12-15/README.md) · [Review notes](releases/d6-unit-root-2026-12-15/REVIEW.md) · [RFC 3161](releases/d6-unit-root-2026-12-15/timestamp/VERIFICATION.md) · [ZIP](archives/d6-unit-root-2026-12-15.zip) · [Checksum](archives/d6-unit-root-2026-12-15.zip.sha256)
+
+This AI-assisted review draft combines the December 6 arithmetic result with an extension-field trace comparison. It gives a candidate proof of the modular identification and the full-truncation depth $5s$ congruence at ordinary odd primes with arbitrary positive multiplier. It also gives a three-term identity for all odd primes, with a separate bound at 5, and five exact valuation formulas. The scope is the positive-sign sixth-power case in §3 of Roberts and Rodriguez Villegas. Independent mathematical review remains welcome.
+
+The signed release manifest has SHA-256 a5118763929bb30674afec0072a84b145e7d7fd1866c18e8a6ea09e1635f809e. A Sigstore RFC 3161 response dates that digest to 2026-12-14 16:31:33 UTC. The archive has SHA-256 d072a5e6682afc9f0544f20a384f25b6b591b4a710680666190a01ee481a2224. The public repository account remains visible. To verify the release, work inside its version directory.
+
 ## 6 December 2026 — d=6 focused review draft
 
 [Read the package](releases/d6-review-2026-12-06/README.md) · [PDF](releases/d6-review-2026-12-06/paper/d6_review.pdf) · [Download ZIP](archives/d6-review-2026-12-06.zip) · [ZIP SHA-256](archives/d6-review-2026-12-06.zip.sha256)

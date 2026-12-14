@@ -1,0 +1,13 @@
+LONG p=3 r=2 k=5 v=2 Wunit=5 minusJunit=5
+LONG p=3 r=3 k=14 v=3 Wunit=4 minusJunit=4
+LONG p=3 r=4 k=41 v=4 Wunit=23 minusJunit=23
+LONG p=3 r=5 k=122 v=5 Wunit=4 minusJunit=4
+LONG p=3 r=6 k=365 v=6 Wunit=23 minusJunit=23
+LONG p=3 r=7 k=1094 v=7 Wunit=4 minusJunit=4
+LONG p=5 r=2 k=13 v=2 Wunit=12 minusJunit=12
+LONG p=5 r=3 k=63 v=3 Wunit=62 minusJunit=62
+LONG p=5 r=4 k=313 v=4 Wunit=62 minusJunit=62
+LONG p=7 r=2 k=25 v=2 Wunit=254 minusJunit=254
+LONG p=7 r=3 k=172 v=3 Wunit=334 minusJunit=334
+LONG p=11 r=2 k=61 v=2 Wunit=343 minusJunit=343
+OK fields=16 terms=4574 carried=4074 propagated=2221

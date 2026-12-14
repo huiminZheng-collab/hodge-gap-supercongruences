@@ -1,0 +1,626 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[letterpaper,margin=1.06in,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{19,62,103}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\hypersetup{pdftitle={A three-term relation for sixth powers of normalized central binomial coefficients},
+pdfauthor={Anonymous},pdfsubject={A weight-six modular unit root and full truncations},
+pdfkeywords={supercongruences, hypergeometric series, Jacobi sums, Frobenius trace}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Zp}{\mathbb Z_p}
+\newcommand{\Qp}{\mathbb Q_p}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\Fq}{\mathbb F_q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\T}{\mathcal T}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\I}{\mathcal I}
+\newcommand{\K}{\mathcal K}
+\newcommand{\E}{\mathcal E}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\ord}{v_p}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ha}{\tfrac12}
+\newcommand{\qa}{\tfrac14}
+\newcommand{\ind}[1]{\mathbf1_{\{#1\}}}
+\newcommand{\sfrac}[1]{\left\{#1\right\}}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\title[Sixth powers and the weight-six unit root]{A three-term relation for sixth powers of normalized central binomial coefficients\\ and the weight-six unit root}
+\author{Anonymous}
+\date{15 December 2026. Research draft for independent review}
+\subjclass[2020]{Primary 11F33, 11S80. Secondary 11T24, 33C20}
+\keywords{Hypergeometric supercongruence, unit root, Jacobi sum, Frobenius trace}
+\begin{document}
+\begin{abstract}
+Write $\alpha_k=4^{-k}\binom{2k}{k}$ and $F(N)=\sum_{0\le k<N}\alpha_k^6$.
+Let $a_p$ be the coefficient at $p$ of the normalized newform of weight six and level eight.
+We give an argument for the identity
+$F(p^2N)-a_pF(pN)+p^5F(N)=N^6\alpha_N^6\,g_p(N)$
+for every odd prime and every positive integer $N$.
+The restricted series $g_p$ has coefficients divisible by $p^{11}$, with $p^{10}$ in place of $p^{11}$ at $5$.
+At ordinary primes this implies the depth-$5s$ congruence of Roberts and Rodriguez Villegas and a version with arbitrary positive multiplier.
+The proof uses a residue functional to single out a plane in a five-dimensional polynomial space.
+A comparison of periodic digit weights with Jacobi sums identifies the spectrum.
+A reflected trace treats the nonordinary case.
+\end{abstract}
+\maketitle
+
+\section{The statement and the two comparisons}\label{sec:intro}
+
+Put $F(0)=0$ and, for $N\ge1$, set
+\[
+ \alpha_k=\frac{(1/2)_k}{k!},\qquad A_k=\alpha_k^6,\qquad
+ F(N)=\sum_{k=0}^{N-1} A_k,\qquad F_s=F(p^s).
+\]
+Thus $F_0=1$. We use full truncations of \({}_6F_5((1/2)^6;1^5;1)\) throughout.
+With $u=e^{2\pi i\tau}$ and $\eta$ the Dedekind eta function, define
+\begin{align*}
+ g_6(\tau)&=\eta(2\tau)^{12}+32\eta(2\tau)^4\eta(8\tau)^8=\sum_{j\ge1}a_j u^j,\\
+ g_4(\tau)&=\eta(2\tau)^4\eta(4\tau)^4=\sum_{j\ge1}b_j u^j.
+\end{align*}
+These are the normalized level-eight newforms of weights six and four with trivial character.
+The equivalent expression $\eta(\tau)^8\eta(4\tau)^4+8\eta(4\tau)^{12}$ for $g_6$ appears in the trace literature \cite[(1.4)]{OSZ}.
+Write $e_p=11-\ind{p=5}$ and $\Zp\langle z\rangle$ for series with integral coefficients tending to zero.
+
+\begin{theorem}\label{thm:main}
+For every odd prime $p$ there is $g_p\in p^{e_p}\Zp\langle z\rangle$ such that, for every $N\ge1$,
+\begin{equation}\label{eq:ASD}
+ F(p^2N)-a_p F(pN)+p^5F(N)=N^6 A_N g_p(N).
+\end{equation}
+In addition $F(pN)\equiv a_p F(N)\pmod {p^5}$ for all $N\ge1$.
+\end{theorem}
+\begin{corollary}\label{cor:ordinary}
+Suppose $p$ is odd and $p\nmid a_p$, equivalently $F_1$ is a unit. Let $\gamma_p$ be the unit root of $X^2-a_p X+p^5$.
+For every $m,s\ge1$,
+\begin{equation}\label{eq:rrv}
+ F(mp^s)\equiv\gamma_p F(mp^{s-1})\pmod{p^{5s}}.
+\end{equation}
+In particular $F_s/F_{s-1}\equiv\gamma_p\bmod p^{5s}$ and
+$F_{s+1}F_{s-1}-F_s^2\in p^{5s}\Zp$.
+\end{corollary}
+\begin{proof}[Deduction from Theorem~\ref{thm:main}]
+Set $\beta_p=p^5/\gamma_p$ and $d_s=F(mp^s)-\gamma_p F(mp^{s-1})$.
+The initial congruence gives $d_1\in p^5\Zp$.
+At $N=mp^{s-1}$ the left side of \eqref{eq:ASD} is $d_{s+1}-\beta_p d_s$.
+Its valuation is at least $6(s-1)+e_p\ge 5(s+1)$ for $s\ge1$.
+Induction proves \eqref{eq:rrv}. Taking $m=1$ gives units at all levels and the two assertions by division and subtraction.
+\end{proof}
+
+\subsection*{Scope and antecedents}
+The case $m=1$ is the prediction in \cite[\S3, (4)]{RRV}. The general Hodge-gap conjecture in \cite[\S4]{RRV} includes other parameters and remains outside this argument.
+Beukers and Delaygue \cite{BD} discuss the problem of identifying the limit with a modular unit root.
+Osburn, Straub and Zudilin \cite[Theorem 1.1]{OSZ} proved $F_1\equiv a_p\bmod p^3$.
+Shvets \cite[Theorem 1]{Shvets} gives the first-level congruence modulo $p^5$ for all odd primes.
+His use of the split and norm-one groups motivates the reflected trace in Section~\ref{sec:identify}.
+Blanco G\'omez \cite[\S\S4--6, Remark 10.4]{BG} develops a three-term relation and a quotient trace for fourteen weight-four cases and discusses the weight-six question. We use the idea of a transfer acting on the summation index and of removing telescoping terms. The two recent preprints are methodological sources. Neither is needed as a theorem in the proof. We prove the needed transfer and trace identities here.
+
+\subsection*{Plan}
+Sections~\ref{sec:digit}--\ref{sec:plane} give the arithmetic reduction. They refine an earlier argument with projected moments by performing division modulo a difference operator. Sections~\ref{sec:cycles} and \ref{sec:geometry} identify the full characteristic polynomial from traces over extensions of the prime field. In Section~\ref{sec:identify} the ordinary case follows just from valuations. A separate rationality argument identifies the same plane for the other primes. Section~\ref{sec:finish} recovers the exact boundary term.
+No choice of a smooth specialization of a hypergeometric family at $1$ is required.
+
+\section{Integral digit weights}\label{sec:digit}
+Fix an odd prime $p$, and write $n=(p-1)/2$, $\eps=(-1)^n$.
+Let $\Gamma=\Gamma_p$ be Morita's continuous gamma function on $\Zp$, normalized by
+$\Gamma(m)=(-1)^m\prod_{1\le j<m,\,p\nmid j}j$ for positive integers.
+For $x\in\Zp$ and $a(x)\in\{1,\ldots,p\}$ the representative of $x\bmod p$, we use
+\begin{equation}\label{eq:morita}
+ \frac{\Gamma(x+1)}{\Gamma(x)}=
+ \begin{cases}-x & x\in\Zp^\times,\\-1&x\in p\Zp,\end{cases}
+ \qquad \Gamma(x)\Gamma(1-x)=(-1)^{a(x)}.
+\end{equation}
+The first identity follows by continuity, and the second follows by stepping from $x=0$ using the first. Continuity follows directly by grouping $p^h$ consecutive factors, since the product of all units modulo $p^h$ is $-1$ for $h\ge1$.
+
+\begin{lemma}\label{lem:digits}
+There is a series $f\in1+X\Zp[[X]]$ such that, for $X\in p\Zp$,
+\[
+ f(X)=\frac{\Gamma(1)\Gamma(1/2+X)}{\Gamma(1/2)\Gamma(1+X)}.
+\]
+For $0\le t<p$, define
+\[
+ f_t(X)=f(X)\frac{(1/2+X)_t}{(1+X)_t},\quad
+ U_t(z)=f_t(pz),\quad d_t=\ind{t>n}.
+\]
+Then $f_t\in\Zp[[X]]$, $U_t(k)=\alpha_{pk+t}/\alpha_k$ for $k\ge0$, and
+\begin{equation}\label{eq:U}
+ U_t(z)=\frac{\Gamma(1)}{\Gamma(1/2)}
+ \frac{\Gamma(1/2+t+pz)}{\Gamma(1+t+pz)}
+ \bigl(p(z+1/2)\bigr)^{d_t}\quad(z\in\Zp).
+\end{equation}
+Moreover, with $m_l=(p^l-1)/2$,
+\begin{equation}\label{eq:prod}
+ Q_l(X)=\prod_{\substack{1\le j\le m_l\\ p\nmid j}}\frac{j+X}{j-X}
+ \equiv f(X)^2\pmod{p^l\Zp[[X]]}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The polynomials $D_l(X)=\prod_{1\le j\le m_l,\,p\nmid j}(1+X/j)$ are integral.
+On $p\Zp$ their values are
+$\Gamma(1)\Gamma(1+m_l+X)/(\Gamma(1+m_l)\Gamma(1+X))$.
+A coefficientwise convergent subsequence exists by compactness and converges uniformly on $p\Zp$. Since $m_l\to-1/2$, its limit represents the stated $f$.
+Power series converging there are determined by their values, as a nonzero first term dominates sufficiently near zero.
+Equation \eqref{eq:morita} gives $f(X)f(-X)=1$ there.
+Modulo $p^l$, split the product for $Q_{l+1}$ into $n$ full blocks of length $p^l$ and a final half block. In a full block the factors for $j$ and $-j\bmod p^l$ cancel coefficientwise. The last block gives $Q_l$. Hence the coefficientwise limit is congruent to $Q_l$ modulo $p^l$, and the subsequence above identifies it with $f(X)/f(-X)=f(X)^2$.
+Finally $(1+X)_t$ has unit constant term. Removing multiples of $p$ from the numerator and denominator of $\alpha_{pk+t}$ gives $\alpha_k$ and the extra factor $p(k+1/2)$ exactly when $t>n$. The remaining factors give \eqref{eq:U} by \eqref{eq:morita}.
+\end{proof}
+
+Let $\A=\Qp\langle z\rangle$, with the supremum norm of the coefficients.
+Introduce the operators
+\begin{align}
+ (\U h)(z)&=\sum_{t=0}^{p-1}U_t(z)^6 h(t+pz),&
+ (\V h)(z)&=p^6 U_0(z)^6 h(pz),\label{eq:ops}\\
+ (\T h)(z)&=z^6h(z)-(z+1/2)^6h(z+1).\nonumber
+\end{align}
+For $S_h(N)=\sum_{k=0}^{N-1}A_k h(k)$, we have
+\begin{equation}\label{eq:boundary}
+ S_{\U h}(N)=S_h(pN),\quad S_{\T h}(N)=-N^6A_N h(N),\quad
+ \U\T=\T\V .
+\end{equation}
+The first two follow by grouping and telescoping. The last follows by telescoping a single digit block, since $(k+1)^6 A_{k+1}=(k+1/2)^6 A_k$, and then using continuity.
+On the unit ball of $\A$, the coefficient of $z^j$ in $\U h$ belongs to $p^j\Zp$, by expanding each $h(t+pz)$ and using Lemma~\ref{lem:digits}. For $\V$ the bound is $p^{6+j}$.
+
+\section{Five-dimensional reduction and trace}\label{sec:division}
+
+Write $\mathcal P=\Qp[z]_{\le4}$. On polynomials there is a unique decomposition
+\begin{equation}\label{eq:division}
+ h=\Pi h+\T\D h,\qquad \Pi h\in\mathcal P.
+\end{equation}
+Indeed $\T z^k=-(k+3)z^{k+5}+\cdots$ and all lower coefficients are integral.
+Dividing $z^j$ in descending degree for $j\ge5$ costs at most
+\[
+ b(j)=v_p\big((j-2)!/2\big)
+\]
+digits in both outputs, since the successive divisors are $j-2,j-3,\ldots,3$. Put $b(j)=0$ for $j<5$.
+
+For $p^{1/(p-1)}<\rho<p$, use the space $\A_\rho$ of series with $|h_j|_p\rho^j\to0$, in the weighted supremum norm. By the row bounds in Section~\ref{sec:digit}, $\U,\V:\A\to\A_\rho$ are bounded. The factorial estimate gives continuous maps $\Pi:\A_\rho\to\mathcal P$ and $\D:\A_\rho\to\A$ by summing the polynomial outputs. Both $\A$ and $\A_\rho$ are preserved by $\T$. Polynomial density extends \eqref{eq:division} to $\A_\rho$ as an equality in $\A$, and gives $\Pi\T=0$ and $\D\T=1$ on $\A_\rho$. We use the extra radius whenever applying division.
+
+Set $\Phi=\Pi\U|_{\mathcal P}$ and let $\I h(z)=h(-1/2-z)$, $\K h(z)=h(1/2-z)$.
+From \eqref{eq:boundary}, $\Pi\U\T=0$ on $\A$, $\D\U^r\T=\V^r$ for $r\ge1$, and $\I\T=-\T\K$.
+Applying $\Pi\U$ to the decomposition of $\U^{r-1}h$ for $r\ge2$ gives
+$\Pi\U^r|_{\mathcal P}=\Phi^r$.
+
+\begin{lemma}\label{lem:trace}
+For $r\ge1$ the following traces on $\A$ are sums of diagonal entries in the monomial basis.
+\begin{align}
+ \tr(\Phi^r)&=\tr(\U^r)-\tr(\V^r),\label{eq:trace}\\
+ \tr(\Phi\I|_{\mathcal P})&=\tr(\U\I)+\tr(\V\K).\label{eq:twist}
+\end{align}
+For $Lh(z)=W(z)h(a+bz)$, $W\in\A$, $a\in\Zp$ and $b\in p\Zp$, one has
+\begin{equation}\label{eq:fix}
+ \tr(L)=\frac{W(a/(1-b))}{1-b}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+In each case the row norms tend to zero. This follows for $\U^r,\V^r$ from the bounds already proved. For $B=\D\U^r$ the $i$th row norm is at most $\sup_{j\ge i+5}p^{-j+b(j)}$, since $\deg\D z^j\le j-5$ when nonzero.
+For any operator $B$ with this row decay and a bounded operator $T$ on $\A$, one has $\tr(TB)=\tr(BT)$. Indeed the entries $T_{ij}B_{ji}$ tend to zero outside finite sets of pairs, first using row decay for large $j$, then column decay of $T$ for each of the finitely many remaining $j$. Thus the double sum converges unconditionally. Both products have row decay by the same argument.
+Applying this to $\U^r=\Pi\U^r+\T\D\U^r$ yields \eqref{eq:trace}. In the reflected calculation, $\D\U\I\T=-\V\K$, giving \eqref{eq:twist}.
+
+For \eqref{eq:fix} the $j$th diagonal entry is
+$\sum_{i=0}^j W_i\binom ji a^i b^{j-i}$. The row norms tend to zero by the same bound with $\binom ji$ replaced by an arbitrary integral binomial coefficient. Summing first over $j\ge i$ gives $(1-b)^{-i-1}$ as the factor multiplying $W_i a^i$, proving the formula.
+\end{proof}
+
+\section{A residue functional and a stable plane}\label{sec:plane}
+
+\subsection{An integral series at infinity}
+Use the convention $\res H=[z^{-1}]H$.
+The monic formal solution $S=z^{-1}+\sum_{i\ge2}s_i z^{-i}$ of
+\[
+ (z+1)^2 S(z+1)=(z+1/2)^2 S(z)
+\]
+is unique over $\QQ$, since the coefficient of $s_i$ at $z^{1-i}$ in the difference is $1-i$. It is integral at each odd prime. Indeed, put
+\[
+ R_l(z)=\frac{\prod_{u=1}^{m_l}(z-u+1/2)}{\prod_{j=0}^{m_l}(z-j)}.
+\]
+Its coefficients at infinity are integral and its leading term is $z^{-1}$. Cancellation gives
+\begin{equation}\label{eq:step}
+ (z+1)(z+1-p^l/2)R_l(z+1)
+ =(z+1/2)(z+1/2-p^l/2)R_l(z).
+\end{equation}
+Every coefficientwise convergent subsequence has limit $S$ by the recurrence, so compactness and uniqueness give $R_l\to S$ coefficientwise. In particular $s_i\in\ZZ[1/2]$.
+
+Put $\Psi=S^3$ and define a continuous functional on $\A$ by
+\[
+ L(h)=\tfrac12\res(h\Psi)=\tfrac12\sum_{j\ge0}h_j[z^{-j-1}]\Psi .
+\]
+It kills $\T\A$. For a polynomial $h$ the product $(\T h)\Psi$ is the difference of $z^6h(z)\Psi(z)$ and its translate by $1$, with vanishing residue. Use density for the general case.
+Set
+\[
+ w=z(1+2z),\qquad P=w^2+\tfrac7{16} w .
+\]
+One has $L(1)=L(z)=0$, $L(z^2)=1/2$, $L(w)=1$, $L(P)=0$. For the last value one may substitute $S=z^{-1}-\frac14 z^{-2}+\frac1{32}z^{-3}+\cdots$ in $w^2 S^3$.
+
+\begin{lemma}\label{lem:res}
+For every $h\in\A$ one has $L(\U h)=\eps p^2L(h)$.
+\end{lemma}
+\begin{proof}
+It suffices to consider polynomials. Work in the completion of Laurent polynomials for the norm $\|\sum c_j z^j\|=\sup_j |c_j|_p p^{j/2}$. The residue is continuous. In this algebra expand $(z-b)^{-1}$ in negative powers for $|b|_p\le1$, and $(pz-b)^{-1}$ in nonnegative powers for $|b|_p=1$.
+For fixed $l$ partial fractions give
+\begin{equation}\label{eq:poles}
+ \res_z\sum_{t=0}^{p-1}h(pz+t)\big(pR_{l+1}(pz+t)\big)^3
+ =p^2\res_y h(y)R_{l+1}(y)^3,
+\end{equation}
+where the right side uses the expansion at infinity. Indeed a pole at an integer $b$ contributes only for $t\equiv b\bmod p$. There, only the simple-pole term contributes, with scaling $p^3/p$.
+
+Integral coefficients and coefficientwise convergence imply $R_l(z)\to S(z)$ in the indicated norm. Separating the multiples of $p$ gives the rational identity
+\[
+ \frac{pR_{l+1}(pz)}{R_l(z)}
+ =\eps\prod_{\substack{1\le j\le m_{l+1}\\p\nmid j}}
+             \frac{j+pz-p^{l+1}/2}{j-pz}.
+\]
+Indeed the remaining odd numerator indices are $p^{l+1}-2j$, and $m_{l+1}-m_l=np^l$. Each factor has norm at most one. Dropping $p^{l+1}/2$ changes the product by at most $p^{-l-1}$ in norm. Thus the ratio tends to $\eps f(pz)^2$ by \eqref{eq:prod}. Iterating \eqref{eq:step} at level $l+1$ from $pz$ to $pz+t$ shows that
+\[
+ \frac{R_{l+1}(pz+t)}{R_{l+1}(pz)}
+ \ \longrightarrow\ \left(\frac{(1/2+pz)_t}{(1+pz)_t}\right)^2 .
+\]
+All the denominator factors here have unit constant term. Multiplying the three limits gives $pR_{l+1}(pz+t)\to\eps S(z)U_t(z)^2$. In \eqref{eq:poles} the left side therefore tends to $2\eps L(\U h)$ and the right side to $2p^2L(h)$.
+\end{proof}
+
+\subsection{Reflection and integral division}
+The fixed subspace of $\I$ in $\mathcal P$ is
+$\mathcal P^+=\langle1,w,w^2\rangle$, since $w=2(z+1/4)^2-1/8$.
+Here and below a span is over $\Qp$.
+We show that $\Phi$ preserves $\mathcal P^+$ and that
+\begin{equation}\label{eq:plane}
+ \E=\mathcal P^+\cap\ker L=\langle1,P\rangle
+\end{equation}
+is stable. The argument will also control the integral size of the telescoping correction.
+
+For $h\in\ZZ[1/2][w]$, let
+\[
+ \mathcal H_h(X)=\sum_{t=0}^{p-1} f_t(X)^6 h(X+t),\qquad
+ \U h(z)=\mathcal H_h(pz).
+\]
+The portion with $t\le n$ is even about $X=-p/4$. Indeed $X\mapsto-p/2-X$, $t\mapsto n-t$ send $X+t$ to $-1/2-X-t$ and preserve the sixth power of the gamma quotient in \eqref{eq:U} by \eqref{eq:morita}. In the other portion remove $(X+p/2)^6$ first, which is allowed in $\Zp[[X]]$ by the factor at index $n+1$ in the numerator. The remaining sum is even about $-3p/4$, by $X\mapsto-3p/2-X$ and $t\mapsto p+n-t$.
+For the second reflection, the two arguments $X+t$ and $-3p/2-X+p+n-t$ again sum to $-1/2$. After removing the sixth power, the gamma quotient is unchanged up to sign before taking powers. The identities on $p\Zp$ are series identities. Translation by elements of $p\Zp$ preserves coefficient integrality. Expanding about these centers gives
+\begin{equation}\label{eq:centers}
+ \U h=\sum_{a\ge0}\gamma_{h,a}w^a
+       +\sum_{\substack{m\ge0\\m\ {\rm even}}}p^{6+m}b_{h,m}P_m,\qquad
+ P_m=(1+2z)^6(z+3/4)^m,
+\end{equation}
+where $\gamma_{h,a}\in p^{2a}\Zp$, $b_{h,m}\in\Zp$. In fact the first centered powers are $p^{2j}(w/2+1/16)^j$. Both expansions converge in $\A_\rho$.
+
+For even $m$, put $R=(z-1/4)^m$. Then
+\[
+ P_m=32\big(z^6R(z)+(z+1/2)^6R(z+1)\big)-32\T R .
+\]
+The parenthesized polynomial is invariant under $\I$ and belongs to $\Zp[w]$ of degree at most $3+m/2$ in $w$. Also $\Pi$ commutes with $\I$ on polynomials, by $\I\T=-\T\K$ and uniqueness. Thus $\Phi$ preserves $\mathcal P^+$. Since $L\Pi=L$ on $\A_\rho$, Lemma~\ref{lem:res} proves stability of \eqref{eq:plane} and gives the eigenvalue $\eps p^2$ on $\mathcal P^+/\E$.
+
+For $a\ge3$ the polynomial $\T((z-1/4)^{2a-5})$ is fixed by $\I$ and has leading coefficient $-(2a-2)/2^a$ in degree $a$ of $w$.
+Descending division in $w$ therefore bounds the loss in $\Pi w^a$ and $\D w^a$ by $v_p((a-1)!)$. In particular
+\begin{equation}\label{eq:loss}
+ 2a-v_p((a-1)!)\ge6\quad(a\ge3),
+\end{equation}
+with a bound tending to infinity. At $a=3$ it is $6$, and for $a\ge4$ use $v_p((a-1)!)\le(a-2)/2$.
+For the second sum of \eqref{eq:centers} use $6+m\ge2a$ for every $w^a$ occurring in its invariant part and keep the explicit $\T R$ term.
+Consequently, writing
+\begin{equation}\label{eq:matrix}
+ \U1=A+DP+\T G,\qquad
+ \U P=C+EP+\T K,\qquad
+ M=\Phi|_{\E}=\begin{pmatrix} A&C\\ D&E\end{pmatrix},
+\end{equation}
+we have $G,K\in p^6\Zp\langle z\rangle$, $A,C,D,E\in\Zp$ and
+\begin{equation}\label{eq:leading}
+ (A,C,D,E)\equiv (F_1,S_P(p),\gamma_{1,2},\gamma_{P,2})\pmod{p^6}.
+\end{equation}
+Here $\gamma_{1,2}$ has constant input $h=1$. Indeed in the basis $1,w,w^2$ the coefficient of $P$ for a vector in $\E$ is its coefficient of $w^2$. The first two congruences follow also by evaluating \eqref{eq:matrix} at zero.
+
+\subsection{The first surviving coefficient}
+We use the residue identity to control a coefficient even at the small primes. In this paragraph $h=1$ or $P$. In $\Fp[[X]]$ we claim
+\begin{equation}\label{eq:modp}
+ \mathcal H_h(X)\equiv \mathcal H_h(0)(1-X^{p-1})^{-3}\pmod p .
+\end{equation}
+Indeed $D_1(X)D_1(-X)=1-X^{p-1}$ in $\Fp[X]$.
+Equation \eqref{eq:prod} gives $f^2\equiv D_1(X)^2/(1-X^{p-1})$, and
+\[
+ D_1(X)\frac{(1/2+X)_t}{(1+X)_t}\equiv
+ \frac{(1+X+t)_n}{n!}\pmod p
+\]
+by $n+1\equiv1/2\bmod p$. Thus the numerator of the proposed expression is
+\[
+ B(X)=\sum_{t\in\Fp} h(X+t)\left(\frac{(1+X+t)_n}{n!}\right)^6.
+\]
+It is invariant under $X\mapsto X+1$, of degree at most $3p+1$, and even.
+For evenness use $y\mapsto-1/2-y$ on the summands, which preserves $h(y)$ and sends $(1+y)_n$ to $(-1)^n(1+y)_n$ in $\Fp[y]$.
+A translation-invariant polynomial is a polynomial in $X^p-X$ by successive division by this monic invariant, since an invariant of degree less than $p$ is constant.
+It follows that $B(X)=b_0+b_2(X^p-X)^2$.
+
+Now $L(\U h)=0$. Since $L(1)=L(z)=0$ and $L(z^2)=1/2$, reduction modulo $p^3$ yields $[X^2]\mathcal H_h\equiv0\bmod p$.
+The coefficient of $X^2$ in $(1-X^{p-1})^{-3}$ vanishes in $\Fp$ even at $p=3$, where it is $3$. Hence $b_2=0$, proving \eqref{eq:modp}.
+
+Comparing the $z^4$ coefficient in \eqref{eq:centers} gives
+$4\gamma_{h,2}\equiv p^4[X^4]\mathcal H_h\bmod p^6$.
+The coefficient on the right after removing $p^4$ vanishes modulo $p$ except possibly at $p=5$, when it is $3\mathcal H_h(0)$. At $p=3$ it is $6\mathcal H_h(0)$ modulo $3$.
+For $p=5$ we have $P(k)A_k\equiv0\bmod5$ for every $k\ge0$.
+Indeed $k\bmod5$ in $\{0,1,2\}$ gives $w(k)$ equal to $0$ or $3$ and $P(k)=w(k)(w(k)+7/16)\equiv0$. In the other two classes the central binomial coefficient is divisible by $5$.
+Combining this with \eqref{eq:leading} proves
+\begin{equation}\label{eq:bounds}
+ E\in p^5\Zp,\quad D\in p^{5-\ind{p=5}}\Zp,\quad
+ CD\in p^5\Zp,\quad \det M\in p^5\Zp,\quad
+ \tr M\equiv F_1\pmod{p^5}.
+\end{equation}
+
+\section{Periodic digits and finite-field sums}\label{sec:cycles}
+Let $q=p^r$ with $r\ge1$. Write $\phi_q$ for the quadratic character, $\omega$ for the Teichm\"uller character of $\Fq^\times$, and extend every multiplicative character by zero, including the trivial one.
+Define
+\begin{equation}\label{eq:Hq}
+ J(\chi,\phi_q)=\sum_{x\in\Fq}\chi(x)\phi_q(1-x),\qquad
+ H_q=\frac1{1-q}\sum_\chi J(\chi,\phi_q)^6 .
+\end{equation}
+Fix a compatible embedding of character values into $\overline{\Qp}$. Gauss sums use the standard additive character via the absolute trace. We use Gross--Koblitz \cite[Theorem 1.7]{GK} in the following convention. For $\pi^{p-1}=-p$ with the usual choice $\pi\equiv\zeta_p-1\bmod(\zeta_p-1)^2$,
+\begin{equation}\label{eq:GK}
+ g_q(\omega^{-k})=-\pi^{(p-1)\sum_{i=0}^{r-1}\{p^i x\}}
+ \prod_{i=0}^{r-1}\Gamma(\{p^i x\}),\qquad x=k/(q-1).
+\end{equation}
+Braces indicate fractional parts.
+
+Write $k=\sum_{i=0}^{r-1} t_i p^i$, $0\le k<q$. In the corresponding term of $\U^r$ the map on the argument is $z\mapsto k+qz$. Its digits act starting with $t_{r-1}$ and ending with $t_0$.
+Put $x_0=k/(q-1)$ and $x_{i+1}=(x_i+t_i)/p$. Then $x_r=x_0$ and the fixed point is $-x_0$. Each step maps $-x_{i+1}$ to $-x_i$. The weight before taking the sixth power is
+\[
+ W_k=\prod_{i=0}^{r-1} U_{t_i}(-x_{i+1}).
+\]
+
+\begin{lemma}\label{lem:W}
+One has $W_k=-J(\omega^{-k},\phi_q)$ for $0\le k\le q-2$ and $W_{q-1}=q$.
+\end{lemma}
+\begin{proof}
+First take $0<k<q-1$ and $k\ne(q-1)/2$. The $x_i$ are in $(0,1)$ and avoid $1/2$.
+Since $\{p x_{i+1}\}=x_i$, these values are the fractional parts in \eqref{eq:GK}, counted with multiplicity.
+Write $\delta_i=x_i-1/2$, $c_i=\ind{\delta_i>0}$ and
+\[
+ B_i=\frac{\Gamma(x_i)\Gamma(1/2)}{\Gamma(1/2+x_i)} .
+\]
+The inequalities here are in the real order. Reflection in \eqref{eq:U} gives
+\begin{equation}\label{eq:sign}
+ U_{t_i}(-x_{i+1})=B_i(p\delta_{i+1})^{d_{t_i}}.
+\end{equation}
+Indeed $a(x_i)=p-t_i$ and $a(1/2-x_i)=n+1+t_i-pd_{t_i}$.
+The sign of the gamma ratio relative to $B_i$ is
+$(-1)^{1+a(1/2)+a(1/2-x_i)+a(x_i)}=(-1)^{d_{t_i}}$, cancelling the sign of the extra factor.
+
+Since $\delta_i=p\delta_{i+1}+n-t_i$, the element $\delta_i$ is a nonunit exactly when $t_i=n$.
+The Gauss quotient for the Jacobi sum and \eqref{eq:GK} now give
+\begin{align*}
+ J(\omega^{-k},\phi_q)
+ &=-(-p)^{\sum c_i}\prod_i
+ \frac{\Gamma(x_i)\Gamma(1/2)}{\Gamma(x_i+1/2-c_i)}\\
+ &=-\left(\prod_i B_i\right)p^{\sum c_i}
+ \prod_{\substack{c_i=1\\t_i\ne n}}\delta_i .
+\end{align*}
+Each $c_i=1$ contributes a minus sign by the step in \eqref{eq:morita}, also at nonunits.
+For $t_i\ne n$ we have $c_{i+1}=d_{t_i}$, while for $t_i=n$ we have $c_i=c_{i+1}$ and $\delta_i=p\delta_{i+1}$. Thus cyclic indexing gives
+\[
+ \prod_{t_i>n}p\delta_{i+1}
+ =\frac{\prod_{c_i=1} p\delta_i}
+        {\prod_{t_i=n,\ c_i=1}p\delta_{i+1}}
+ =p^{\sum c_i}\prod_{\substack{c_i=1\\t_i\ne n}}\delta_i.
+\]
+This proves the formula, including runs of the middle digit.
+
+At $k=0$ the weight is $1$ and the Jacobi sum is $-1$.
+At $k=(q-1)/2$ every digit is $n$, each factor is $-1/\Gamma(1/2)^2=\eps$, and $J(\phi_q,\phi_q)=-\phi_q(-1)=-\eps^r$.
+At $k=q-1$ every factor is $U_{p-1}(-1)=p$, by \eqref{eq:U} and the gamma step at $-1/2$.
+\end{proof}
+
+\begin{proposition}\label{prop:trace}
+For every $r\ge1$, $\tr(\Phi^r)=H_{p^r}$.
+\end{proposition}
+\begin{proof}
+By \eqref{eq:fix} and Lemma~\ref{lem:W},
+$\tr(\U^r)=H_q+q^6/(1-q)$.
+The only branch of $\V^r$ fixes zero and has weight $q^6$ there. Its trace cancels the extra term in \eqref{eq:trace}.
+\end{proof}
+
+\section{From prime traces to all extension fields}\label{sec:geometry}
+Let $P_r(a,d)$ be the sum of the $r$th powers of the two roots of $X^2-aX+d$. Thus $P_0=2$, $P_1=a$ and $P_r=aP_{r-1}-dP_{r-2}$.
+\begin{proposition}\label{prop:geometric}
+For every odd prime and $r\ge1$,
+\begin{equation}\label{eq:frob}
+ H_{p^r}=P_r(a_p,p^5)+p^r P_r(b_p,p^3)+\eps^r p^{2r}.
+\end{equation}
+Consequently
+\begin{equation}\label{eq:char}
+ \det(X-\Phi)=(X-\eps p^2)(X^2-a_p X+p^5)(X^2-pb_p X+p^5).
+\end{equation}
+\end{proposition}
+\begin{proof}
+\emph{Prime fields.}
+If $H_p^{(4)}$ denotes \eqref{eq:Hq} with exponent four, the formulas of Frechette, Ono and Papanikolas \cite[(1.12) and Corollary 1.2 in the authors' version]{FOP} give
+\[
+ H_p^{(4)}=b_p+p,\qquad
+ a_p=H_p-p H_p^{(4)}+(1-\eps)p^2 .
+\]
+See also the first display in the proof of \cite[Theorem 1.1]{OSZ}.
+For clarity, in Greene's normalization the character binomial satisfies
+\[
+ p\binom{\phi_p\chi}{\chi}
+  =\chi(-1)J(\phi_p\chi,\bar\chi)=\eps J(\phi_p\chi,\phi_p).
+\]
+The second equality follows by $x=y/(y-1)$ and holds also for trivial characters with our convention at zero. Raising to the even power $d$ and reindexing gives $H_p^{(d)}=-p^{d-1}\,{}_dF_{d-1}(1)_p$ with all top characters quadratic and lower characters trivial.
+Thus $H_p=a_p+p b_p+\eps p^2$. In particular the one-dimensional term for this normalization has a quadratic character.
+
+\emph{A uniform model.}
+To use equality of traces at primes we need a single virtual Galois representation whose traces at powers are precisely \eqref{eq:Hq}. We construct it over $S_0=\operatorname{Spec}\ZZ[1/2]$.
+In $\mathbb P^5$ with coordinates $y_1,\ldots,y_6$ and $y_7=y_1$, remove the hyperplanes $y_i=0$ and $y_{i+1}=y_i$ to obtain $X_0$. Put
+\[
+ D_0=\prod_i(y_{i+1}-y_i)/\prod_i y_i,\qquad Y_0=\{v^2=D_0\}\longrightarrow X_0 .
+\]
+The ratios $x_i=y_i/y_{i+1}$ identify $X_0$ with the tuples of nonzero elements different from $1$ with product $1$. The inverse is obtained by setting $y_1=1$ and solving successively. Character orthogonality gives
+\begin{equation}\label{eq:count}
+ H_q=-\sum_{x_1\cdots x_6=1}\phi_q\left(\prod_i(1-x_i)\right)
+     =\#X_0(\Fq)-\#Y_0(\Fq).
+\end{equation}
+
+\emph{Good reduction of the compactifications.}
+We include a chart argument to justify the base over which the comparison holds. The construction on each geometric fiber is the full intersection arrangement construction, cf.\ \cite[Theorems 1.2 and 1.3]{Li}.
+Blow up the distinct nonempty intersections of codimension at least two in increasing dimension, always taking strict transforms. On a projective affine chart each intersection is given by equalities among variables and the constants $0,1$.
+Inductively, locally on the current space, the old exceptional components are separate coordinate hyperplanes. The remaining centers and hyperplanes involve only the other variables and are still given by such equalities. Their collection is closed under nonempty intersections.
+
+Indeed, near a minimal center all remaining members meeting it contain it. Group its variables into equality classes. For a class tied to $0$ or $1$ use that constant as anchor, and for each other class choose one of its variables as anchor. Replace the remaining variables by their differences $v_i$ from the anchors, with an anchor's own difference regarded as zero. This is a coordinate change over the base. The center has equations $v_i=0$ for all differences. A member containing it imposes only equalities among the differences or with zero. In a blowup chart write $v_i=t u_i$ with one $u_j=1$. The old exceptional coordinates are untouched, $t=0$ is the new exceptional divisor, and the strict transforms have the same equalities on the $u_i$. Inconsistent equations give the empty set. In particular two members whose intersection was the center have disjoint transforms. Otherwise intersections are the transforms of the corresponding intersections. This proves the induction, also away from the center where the blowup is unchanged. The charts commute with base change. At the end the remaining distinct hyperplanes are disjoint and transverse to the exceptional coordinates. The resulting compactification is smooth and proper over $S_0$ with relative simple normal crossings boundary.
+
+The divisor of $D_0$ is supported on that boundary. Whenever two components of odd order meet, blow up their full intersection. The new component has even order, the two strict transforms separate and no new odd component is created. These are coordinate blowups, so the boundary retains relative simple normal crossings. After finitely many steps the odd components are pairwise disjoint.
+Locally write $D_0=u\prod t_i^{e_i}$ with $u$ a unit. Removing the square of $\prod t_i^{\lfloor e_i/2\rfloor}$ gives the finite models $v'^2=u$ or $v'^2=u t_1$. Both are smooth over $S_0$ and normal. They glue by normalization. After an \'etale extension extracting the square root of $u$, the second chart replaces the coordinate $t_1$ by a square. Thus the reduced inverse boundary is a relative simple normal crossings divisor. Each reduced inverse image of a labeled component and every intersection of such inverse images is smooth and proper over $S_0$. The inverse image of a label can be kept whole even if disconnected.
+
+\emph{Powers of Frobenius.}
+Use inclusion-exclusion on each compactification with its labeled boundary. For every smooth proper term use the alternating sum of its geometric generic-fiber cohomology with $\QQ_2$ coefficients. Smooth proper base change and the trace formula \cite{Milne,Stacks} give one virtual representation unramified at every odd prime with trace $H_{p^r}$ at geometric $\Fr_p^r$.
+Take the modular representations $V_6,V_4$ in the convention with geometric Frobenius polynomials $X^2-a_pX+p^5$ and $X^2-b_p X+p^3$ respectively, using the duals if starting with arithmetic Frobenius \cite{Deligne,Weil}. Also $\QQ_2(-1)$ has geometric Frobenius eigenvalue $p$.
+The prime-field identity gives equality of traces with
+\[
+ V_6\oplus V_4(-1)\oplus\chi_{-4}(-2),\qquad \chi_{-4}(p)=\eps .
+\]
+Chebotarev density and continuity extend this equality of class functions to the entire Galois group, hence to every $\Fr_p^r$. Both sides are rational integers, so the equality holds in $\QQ$ and gives \eqref{eq:frob}. Proposition~\ref{prop:trace} and Newton's identities in characteristic zero now give \eqref{eq:char}.
+\end{proof}
+
+\section{Identifying the two-dimensional factor}\label{sec:identify}
+\begin{proposition}\label{prop:factor}
+For every odd prime, $\det(X-M)=X^2-a_pX+p^5$.
+\end{proposition}
+\begin{proof}[Proof at ordinary primes]
+By \cite[Theorem 1.1]{OSZ}, $F_1\equiv a_p\bmod p^3$.
+If $p\nmid a_p$, \eqref{eq:bounds} shows that $M$ has one unit eigenvalue and one of valuation at least five. The two roots of the weight-four factor in \eqref{eq:char} have valuations between one and four, since they are $p$ times integral roots with product $p^3$ before scaling. The factor with trace $a_p$ has exactly one unit root and one root of valuation five. It follows that both of these occur in $M$. This proves the ordinary part independently of the reflected trace below.
+\end{proof}
+
+\begin{lemma}\label{lem:twist}
+For every odd prime $\tr(\Phi\I|_{\mathcal P})\in\QQ$.
+\end{lemma}
+\begin{proof}
+The reflected operator in \eqref{eq:twist} amounts to a sum over the extensions of the quadratic character to $\mathbb F_{p^2}^\times$, as in the norm-one calculation of \cite[\S\S3--4]{Shvets}. Put $x_t=(t+1/2)/(p+1)$ for $0\le t\le p$, and $y=1/(2(p+1))$. By \eqref{eq:fix} and \eqref{eq:twist},
+\begin{equation}\label{eq:C}
+ (p+1)\tr(\Phi\I|_{\mathcal P})
+ =\sum_{t=0}^{p-1} U_t(-x_t)^6+p^6 U_0(y)^6 .
+\end{equation}
+Let $\omega_2$ denote the Teichm\"uller character over $\mathbb F_{p^2}$ and
+$\lambda_t=\omega_2^{-(p^2-1)x_t}$. The exponents are integers and give exactly the $p+1$ extensions of $\phi_p$. We show that the summands of \eqref{eq:C}, including the last one indexed by $t=p$, are
+\[
+ \left(\frac{g_{p^2}(\lambda_t)}{g_p(\phi_p)}\right)^6 .
+\]
+Indeed $\{p x_t\}=\{1/2-x_t\}$. By \eqref{eq:GK} the ratio inside the power is
+\[
+ (-p)^{\ind{x_t>1/2}}\frac{\Gamma(x_t)\Gamma(\{1/2-x_t\})}{\Gamma(1/2)} .
+\]
+For $t<p$ we have $t-px_t=x_t-1/2$. Reflection in \eqref{eq:U} replaces $1/\Gamma(1/2+x_t)$ by $\pm\Gamma(1/2-x_t)$. When $t>n$, $1/2-x_t\equiv-t\bmod p$ is a unit, and the gamma step accounts for the factor $p(1/2-x_t)$. The sixth powers agree.
+For $t=p$, $x_p=1-y$ and $py=1/2-y$ is a nonunit. Hence
+\[
+ pU_0(y)=\frac{p\Gamma(1)\Gamma(1-y)}{\Gamma(1/2)\Gamma(3/2-y)}
+ =\pm p\,\frac{\Gamma(1-y)\Gamma(1/2+y)}{\Gamma(1/2)},
+\]
+using the nonunit step and reflection. This checks the missing endpoint.
+
+Finally an automorphism of the cyclotomic field acts by a permutation of the extensions $\lambda_t$ on the character values. If it sends $\zeta_p$ to $\zeta_p^c$, the resulting change of additive character multiplies numerator and denominator by the same $\phi_p(c)^{-1}$. The sum of the powers is rational, proving the lemma.
+\end{proof}
+
+\begin{proof}[Completion of Proposition~\ref{prop:factor}]
+The projection $(1+\I)/2$ has image $\mathcal P^+$, stable under $\Phi$. On $\mathcal P^+/\E$ the eigenvalue is $\eps p^2$. Therefore
+\[
+ \tr M=\tfrac12\big(H_p+\tr(\Phi\I|_{\mathcal P})\big)-\eps p^2\in\QQ.
+\]
+The eigenvalues are algebraic integers by \eqref{eq:char}, so $\tr M\in\ZZ$. Equation \eqref{eq:bounds} and \cite[Theorem 1.1]{OSZ} give $\tr M\equiv a_p\bmod p^3$. Each of the four remaining roots after removing $\eps p^2$ has complex absolute value $p^{5/2}$ by Deligne's bound \cite{Weil}. Thus
+$|\tr M-a_p|\le4p^{5/2}<p^3$ for $p\ge17$.
+This forces equality. For $p=3,5,7,11,13$ the eta products give $a_p=20,-74,-24,124,478$ respectively, all ordinary.
+Finally the four roots form two pairs of product $p^5$, one pair with sum $a_p$. If $M$ takes a root from that pair, the sum determines its partner. Otherwise it takes both roots of the other pair. Either way the determinant is $p^5$.
+\end{proof}
+
+\section{The boundary term and its first digits}\label{sec:finish}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use \eqref{eq:matrix} and Proposition~\ref{prop:factor}, so $A+E=a_p$ and $AE-CD=p^5$.
+The constant and $P$ terms cancel when we apply $\U$ a second time. More precisely, $\U\T=\T\V$ gives
+\[
+ \U^2 1-a_p\U1+p^5=-\T g_p,\qquad
+ g_p=E G-D K-\V G.
+\]
+Since $\V G\in p^{12}\Zp\langle z\rangle$, \eqref{eq:bounds} gives $g_p\in p^{e_p}\Zp\langle z\rangle$.
+Apply \eqref{eq:boundary} to obtain \eqref{eq:ASD}, with the indicated positive sign.
+Similarly
+\[
+ F(pN)-a_p F(N)=D S_P(N)-E F(N)-N^6A_N G(N).
+\]
+At $5$ use $S_P(N)\in5\ZZ_5$ from the termwise divisibility above. All three terms are divisible by $p^5$ at every odd prime.
+\end{proof}
+
+\begin{proposition}\label{prop:affine}
+The reduction of $p^{-e_p}g_p$ modulo $p$ is affine in $z$. It is constant for $p\ge11$. For $p\ge7$ the reduction modulo $p^2$ is affine as well.
+\end{proposition}
+\begin{proof}
+In the computation of $G$ and $K$ by $\D$ in \eqref{eq:centers}, the only contributions modulo $p^7$ come from $a=3$ and $m=0$. For $p\ge5$ this holds modulo $p^8$. Indeed for $a\ge4$ the bound $2a-v_p((a-1)!)$ is at least seven, and at least eight for $p\ge5$ by $v_p((a-1)!)\le(a-2)/(p-1)$ and rounding up. For the terms with $m\ge2$ use the same estimate for $a\ge4$ and $6+m\ge8$ in lower degrees. The surviving polynomials have degree at most six in $z$, hence their quotients have degree at most one.
+For $p\ge11$, \eqref{eq:modp} gives $[X^6]\mathcal H_h\equiv0\bmod p$ for both inputs. The coefficient of $z^6$ in $\T z$ is $-4$, so both linear coefficients of $G,K$ vanish modulo $p^7$.
+Finally $\V G$ is constant modulo $p^{13}$ since $U_0(z)\equiv1\bmod p$ and $G(pz)\equiv G(0)\bmod p^7$. The result follows from \eqref{eq:bounds} and the formula for $g_p$.
+\end{proof}
+
+Denote the left side of \eqref{eq:ASD} by $R_p(N)$. The following finite computations give exact valuations on five whole families of truncations. They also clarify the numerical pattern discussed in \cite[Remark 10.4]{BG}.
+
+\begin{corollary}\label{cor:roots}
+Use the values of $\ell$ in the table, where $u(1)$ and $u(2)$ are shown modulo $p$. For $p=3,7,59,97$ there exists a unique $\rho_p\in\Zp$ with $g_p(\rho_p)=0$. For all positive $N$,
+\[
+ v_p(R_p(N))=\ell+6v_p(N\alpha_N)+v_p(N-\rho_p),
+ \qquad v_p(0)=+\infty .
+\]
+For $p=5$ the formula holds with the last summand omitted.
+\[
+\begin{array}{rrrrrcl}
+\toprule
+ p&a_p&\ell&u(1)&u(2)&u(z)\bmod p&\rho_p\bmod p\\
+\midrule
+ 3&20&11&1&0&2+2z&2\\
+ 5&-74&10&4&4&4&\text{none}\\
+ 7&-24&11&3&4&2+z&5\\
+ 59&16876&12&55&47&4-8z&30\\
+ 97&48866&12&30&38&22+8z&70\\
+\bottomrule
+\end{array}
+\qquad u=p^{-\ell}g_p .
+\]
+\end{corollary}
+\begin{proof}
+Here is an integer algorithm to reproduce the two value columns modulo $p$. Compute $a_p$ by expanding the two eta products defining $g_6$ through degree $p$. Put $B_1=1$ and iterate
+\[
+ B_{j+1}=4096 B_j+\binom{2j}{j}^{\!6}.
+\]
+This gives $B_j=4096^{j-1}F(j)$. For $i=1,2$ evaluate the rational number
+\[
+ \frac{B_{p^2 i}-a_p4096^{(p^2-p)i}B_{pi}
+           +p^5 4096^{(p^2-1)i} B_i}
+ {4096^{p^2 i-1}p^\ell (i\alpha_i)^6}
+\]
+by canceling powers of $p$ before reduction. In particular the denominator at $p=3,i=2$ requires six extra powers of $3$.
+For the last two rows the values show $p^{-11}g_p(1)\equiv0\bmod p$, hence Proposition~\ref{prop:affine} makes $p^{-11}g_p$ zero modulo $p$ as a series. Its reduction modulo $p^2$ then shows that $p^{-12}g_p$ is affine modulo $p$. In all rows interpolation at $1,2$ now gives the displayed polynomials.
+A nonconstant affine reduction has one simple root, lifting uniquely by Hensel's lemma. Dividing $u(z)-u(\rho_p)$ by $z-\rho_p$ gives a restricted integral series reducing to the nonzero slope, so it takes unit values on $\Zp$. The constant reduction at $5$ is a unit. Apply \eqref{eq:ASD}.
+\end{proof}
+In particular $v_{59}(R_{59}(1))=v_{97}(R_{97}(1))=12$. A uniform equality with $11$ at all ordinary primes greater than five would fail already for multiplier one. The divisibility in Theorem~\ref{thm:main} accommodates both values.
+
+\subsection*{Status and reproducibility}
+This anonymous draft was developed and checked with substantial assistance from AI systems. It is offered for independent mathematical review. The accompanying source archive includes two implementations of the residual calculation and separate finite-field and digit checks. These computations concern finite ranges. The proof for arbitrary primes and truncations rests on the arguments above.
+
+\begin{thebibliography}{99}
+\bibitem{BD} F. Beukers and E. Delaygue, Some supercongruences of arbitrary length, \emph{Indag. Math.} \textbf{33} (2022), 946--955.
+\bibitem{BG} R. Blanco G\'omez, A three-term relation for truncated hypergeometric sums at $z=1$ and the supercongruences of Roberts and Rodriguez Villegas modulo $p^{3s}$, preprint (2026), \href{https://doi.org/10.5281/zenodo.25032501}{doi:10.5281/zenodo.25032501}.
+\bibitem{Deligne} P. Deligne, Formes modulaires et repr\'esentations $\ell$-adiques, \emph{S\'eminaire Bourbaki}, Exp. 355, Lecture Notes in Math. \textbf{179} (1971), 139--172.
+\bibitem{Weil} P. Deligne, La conjecture de Weil. I, \emph{Publ. Math. IH\'ES} \textbf{43} (1974), 273--307.
+\bibitem{FOP} S. Frechette, K. Ono and M. Papanikolas, Gaussian hypergeometric functions and traces of Hecke operators, \emph{Int. Math. Res. Not.} (2004), 3233--3262. \href{https://uva.theopenscholar.com/files/ken-ono/files/084_8.pdf}{Authors' version}.
+\bibitem{GK} B. H. Gross and N. Koblitz, Gauss sums and the $p$-adic $\Gamma$-function, \emph{Ann. of Math.} \textbf{109} (1979), 569--581.
+\bibitem{Li} L. Li, Wonderful compactification of an arrangement of subvarieties, \emph{Michigan Math. J.} \textbf{58} (2009), 535--563, \href{https://arxiv.org/abs/math/0611412}{arXiv:math/0611412}.
+\bibitem{Milne} J. S. Milne, \emph{Lectures on \'{E}tale Cohomology}, \href{https://www.jmilne.org/math/CourseNotes/lec.html}{course notes}, \S20.
+\bibitem{OSZ} R. Osburn, A. Straub and W. Zudilin, A modular supercongruence for \({}_6F_5\). An Ap\'ery-like story, \emph{Ann. Inst. Fourier} \textbf{68} (2018), 1987--2004.
+\bibitem{RRV} D. P. Roberts and F. Rodriguez Villegas, Hypergeometric supercongruences, \emph{2017 MATRIX Annals}, Springer (2019), 435--439, \href{https://arxiv.org/abs/1803.10834}{arXiv:1803.10834}.
+\bibitem{Shvets} A. Shvets, Mortenson's supercongruence modulo $p^5$ for the weight-six newform of level eight, preprint (2026), \href{https://doi.org/10.5281/zenodo.25080237}{doi:10.5281/zenodo.25080237}.
+\bibitem{Stacks} The Stacks Project Authors, \emph{The Stacks Project}, \href{https://stacks.math.columbia.edu/tag/03UY}{Tag 03UY} and \href{https://stacks.math.columbia.edu/tag/03SV}{Tag 03SV}.
+\end{thebibliography}
+\end{document}

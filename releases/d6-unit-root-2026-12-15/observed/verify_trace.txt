@@ -1,0 +1,34 @@
+TRACE p=3 r=1 H=-1 Cmodq=2 ordinary=True
+TRACE p=3 r=2 H=-347 Cmodq=4 ordinary=True
+TRACE p=3 r=3 H=-289 Cmodq=8 ordinary=True
+TRACE p=3 r=4 H=-105275 Cmodq=25 ordinary=True
+TRACE p=3 r=5 H=-2366401 Cmodq=176 ordinary=True
+TRACE p=5 r=1 H=-59 Cmodq=1 ordinary=True
+TRACE p=5 r=2 H=-6299 Cmodq=1 ordinary=True
+TRACE p=5 r=3 H=396901 Cmodq=26 ordinary=True
+TRACE p=5 r=4 H=-250299 Cmodq=326 ordinary=True
+TRACE p=7 r=1 H=95 Cmodq=4 ordinary=True
+TRACE p=7 r=2 H=-36027 Cmodq=37 ordinary=True
+TRACE p=7 r=3 H=-2650465 Cmodq=239 ordinary=True
+TRACE p=11 r=1 H=-481 Cmodq=3 ordinary=True
+TRACE p=11 r=2 H=-379931 Cmodq=9 ordinary=True
+TRACE p=13 r=1 H=933 Cmodq=10 ordinary=True
+TRACE p=13 r=2 H=-1146331 Cmodq=165 ordinary=True
+TRACE p=17 r=1 H=-59 Cmodq=9 ordinary=True
+TRACE p=17 r=2 H=-3438203 Cmodq=30 ordinary=True
+TRACE p=19 r=1 H=3519 Cmodq=4 ordinary=True
+TRACE p=19 r=2 H=190757 Cmodq=149 ordinary=True
+TRACE p=23 r=1 H=-1633 Cmodq=0 ordinary=False
+TRACE p=23 r=2 H=-23772731 Cmodq=0 ordinary=False
+TRACE p=29 r=1 H=3301 Cmodq=24 ordinary=True
+TRACE p=31 r=1 H=-11649 Cmodq=7 ordinary=True
+TRACE p=37 r=1 H=5701 Cmodq=3 ordinary=True
+TRACE p=41 r=1 H=-15323 Cmodq=11 ordinary=True
+TRACE p=43 r=1 H=-8801 Cmodq=14 ordinary=True
+RESIDUAL p=5 s=1 m=1 v=10 unit=1 target=11
+RESIDUAL p=5 s=2 m=1 v=16 unit=1 target=17
+RESIDUAL p=7 s=1 m=1 v=11 unit=3 target=11
+RESIDUAL p=7 s=1 m=4 v=17 unit=6 target=11
+RESIDUAL p=7 s=1 m=5 v=19 unit=2 target=11
+RESIDUAL p=7 s=2 m=1 v=17 unit=2 target=17
+OK fields=27 ordinary_fields=25 jacobi_terms=3248 residuals=6
