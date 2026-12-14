@@ -1,0 +1,13 @@
+tag,p,type,trace,endpoints,v_h1,lead_plain,lead_odd
+D3,3,split,-1,22,3,2,1
+D3,5,inert,5,22,5,2,2
+D3,7,inert,-7,24,5,6,5
+D3,11,split,-25,28,3,8,3
+D3,13,inert,13,23,5,1,2
+D3,17,split,19,23,3,6,13
+D3,19,split,15,24,3,2,18
+D3,23,inert,-23,24,6,0,15
+D3,29,inert,29,25,5,9,5
+D3,31,inert,-31,24,5,20,21
+D3,41,split,-5,25,3,10,9
+D3_OK,11,264,528

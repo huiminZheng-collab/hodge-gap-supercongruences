@@ -1,5 +1,15 @@
 # Research releases
 
+## 15 December 2026 — Alternating fifth powers and boundary terms
+
+[Review package](releases/alternating-and-boundary-2026-12-15/README.md) · [Fifth powers and the pairing](releases/alternating-and-boundary-2026-12-15/general-pairing.md) · [Cubic setup](releases/alternating-and-boundary-2026-12-15/d3-pairing.md) · [Sixth-power extensions](releases/alternating-and-boundary-2026-12-15/d6-extensions.md) · [RFC 3161](releases/alternating-and-boundary-2026-12-15/timestamp/VERIFICATION.md) · [ZIP](archives/alternating-and-boundary-2026-12-15.zip) · [Checksum](archives/alternating-and-boundary-2026-12-15.zip.sha256)
+
+The new notes give a candidate proof of both branches of [Swisher (A.3)](https://arxiv.org/pdf/1504.01028#page=15) for alternating fifth powers with weight $4k+1$. They treat arbitrary multipliers, both truncations, and extra divisibility at 359 and 659. Separate notes develop the cubic pairing and derive half-length and reciprocal formulas for the companion sixth-power manuscript. These AI-assisted results await independent review.
+
+**Bibliographical addition for both December 15 releases.** The [DataCite abstract of a withdrawn manuscript by Shvets](https://api.datacite.org/dois/10.5281/zenodo.25078524) reports overlapping ordinary-prime results for cubic and sixth powers, with half truncations and multipliers. The [Zenodo record](https://zenodo.org/records/25078525) indicates withdrawal by the owner on 11 December. The full argument was unavailable. The metadata do not resolve the status of the exact residual formulas or the weighted fifth-power problem. The notice supplements the bibliography without changing the frozen files. No claim of priority is intended.
+
+The signed release manifest has SHA-256 b7ec7d070f756597e1b9f6405f83aced97bc2e4616f6b62563564128cfede606. Sigstore dated this digest to 2026-12-14 16:48:06 UTC. Archive SHA-256 is 5a185b6400a3fdb9af410e01089c8d3bbc112438307cf046f765e2e2f04e548f. Verify from the version directory.
+
 ## 15 December 2026 — Sixth powers and the weight-six unit root
 
 [Paper](releases/d6-unit-root-2026-12-15/paper/d6_unit_root.pdf) · [Source](releases/d6-unit-root-2026-12-15/paper/d6_unit_root.tex) · [Package](releases/d6-unit-root-2026-12-15/README.md) · [Review notes](releases/d6-unit-root-2026-12-15/REVIEW.md) · [RFC 3161](releases/d6-unit-root-2026-12-15/timestamp/VERIFICATION.md) · [ZIP](archives/d6-unit-root-2026-12-15.zip) · [Checksum](archives/d6-unit-root-2026-12-15.zip.sha256)
