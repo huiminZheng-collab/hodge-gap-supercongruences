@@ -1,5 +1,13 @@
 # Research releases
 
+## 15 December 2026 — Nonordinary primes and an exact boundary law
+
+[Supplement](releases/d5-residues-2026-12-15/paper/d5_residues.pdf) · [TeX](releases/d5-residues-2026-12-15/paper/d5_residues.tex) · [Checks](releases/d5-residues-2026-12-15/README.md) · [RFC 3161](releases/d5-residues-2026-12-15/timestamp/VERIFICATION.md) · [ZIP](archives/d5-residues-2026-12-15.zip) · [Checksum](archives/d5-residues-2026-12-15.zip.sha256)
+
+This supplement to the [unweighted fifth-power manuscript](releases/d5-unweighted-2026-12-15/paper/d5_unweighted.pdf) restricts the possible nonordinary primes by congruences modulo 4 and 32, gives an exhaustive sieve below 200000 and proves exact two-step error valuations in seven examples. One 13-adic root controls both truncations at 13. The nonzero extremal branch is conditional. Both drafts await independent review.
+
+The signed release manifest has SHA-256 2a8840cb891f0ebac350df7537e3ad131a837ebb4045803144831d634a490157. Sigstore dated this digest to 2026-12-14 17:25:01 UTC. Archive SHA-256 is 980d7dd9d669b5f49d3509ffd2f089d0c72d338555cbcb020804bd4be8310940. Earlier frozen versions are unchanged.
+
 ## 15 December 2026 — Alternating fifth powers and a twisted symmetric square
 
 [Paper](releases/d5-unweighted-2026-12-15/paper/d5_unweighted.pdf) · [TeX](releases/d5-unweighted-2026-12-15/paper/d5_unweighted.tex) · [Review package](releases/d5-unweighted-2026-12-15/README.md) · [Six-prime supplement](releases/d5-unweighted-2026-12-15/comparison.md) · [RFC 3161](releases/d5-unweighted-2026-12-15/timestamp/VERIFICATION.md) · [ZIP](archives/d5-unweighted-2026-12-15.zip) · [Checksum](archives/d5-unweighted-2026-12-15.zip.sha256)

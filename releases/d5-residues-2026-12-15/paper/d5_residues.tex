@@ -1,0 +1,317 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[letterpaper,margin=1.06in,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{19,62,103}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\hypersetup{pdftitle={Nonordinary primes and an exact boundary law},
+pdfauthor={Anonymous},pdfsubject={A supplement on unweighted alternating fifth powers},
+pdfkeywords={supercongruences, hypergeometric series, Jacobi sums, Frobenius trace}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Zp}{\mathbb Z_p}
+\newcommand{\Qp}{\mathbb Q_p}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\Fq}{\mathbb F_q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\T}{\mathcal T}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\I}{\mathcal I}
+\newcommand{\K}{\mathcal K}
+\newcommand{\E}{\mathcal E}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\ord}{v_p}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ha}{\tfrac12}
+\newcommand{\qa}{\tfrac14}
+\newcommand{\ind}[1]{\mathbf1_{\{#1\}}}
+\newcommand{\sfrac}[1]{\left\{#1\right\}}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\J}{\mathcal J}
+\newcommand{\B}{\mathcal B}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\dR}{\mathcal R}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ssm}{\mathrm{ss}}
+\newcommand{\lam}{\lambda}
+\title[Nonordinary primes and a boundary law]{Nonordinary primes and an exact boundary law for alternating fifth powers}
+\author{Anonymous}
+\date{15 December 2026. Supplement for independent review}
+\begin{document}
+\begin{abstract}
+For the unweighted alternating fifth powers studied in the companion manuscript we give congruences modulo four and thirty-two for the four eta quotients of its weight-three newform. A nonordinary prime either lies in $31\bmod32$ and has zero coefficient, or lies in $1\bmod16$, is represented by $x^2+64z^2$ and has coefficient $2p$. The second possibility has not been observed. We give seven primes with exact two-step errors and exhibit a single $13$-adic zero that controls the full and half four-term errors for every multiplier.
+\end{abstract}
+\maketitle
+
+\section{Notation and results}
+This supplement uses the theorems and the transfer construction in \cite{Main}. In particular, its application to the alternating sums depends on the modular identification in that draft. Its eta congruences can also be read independently.
+
+Let $p$ be an odd prime, $\alpha_j=\binom{2j}j/4^j$, $a_j=(-1)^j\alpha_j^5$,
+\[
+ S(m)=\sum_{j<m}a_j,\qquad F(m)=\sum_{j\le(m-1)/2}a_j,
+\]
+where both sums start at zero, $m\ge1$ and $F$ uses odd $m$. Write $W=S,F$, and set
+\[
+ \begin{array}{c|ccc}
+ W&k_W(m)&x_W(m)&b_W(m)\\\hline
+ S&m&m&a_m m^5\\
+ F&(m-1)/2&-m/2&a_{(m-1)/2}(m/2)^5
+ \end{array}
+ \qquad \ell_W(m)=v_p(m\alpha_{k_W(m)}) .
+\]
+A prime is nonordinary if $S(p)\equiv0\bmod p$. With $q=e^{2\pi i\tau}$ write
+\begin{align*}
+ A&=\eta(8\tau),\quad B=\eta(16\tau),\quad C=\eta(32\tau),\qquad b=-2\sqrt{-2},\\
+ D_1&=B^{12}/(AC^5),\quad D_3=A^5 C,\quad D_5=B^{12}/(A^5C),\quad D_7=AC^5,\\
+ f&=D_1+bD_3+4D_5-4bD_7=\sum_{n\ge1}c_n q^n .
+\end{align*}
+Here $D_j$ always denotes an eta quotient. Set $\eps=(-1/p)$, $\delta=(2/p)$, $\nu=\eps\delta$, $\theta=\nu p^2$, $E_p=\delta(c_p^2-\eps p^2)$, using Legendre symbols. Define
+\[
+ XW(m)=W(pm),\qquad Q(T)=T^3-E_p T^2+\theta E_p T-\nu p^6 .
+\]
+
+\begin{theorem}\label{t:class}
+Every nonordinary prime satisfies one of the following alternatives.
+\begin{enumerate}
+ \item $p\equiv31\bmod32$, $c_p=0$, $E_p=p^2$.
+ \item $p\equiv1\bmod16$, $p=x^2+64z^2$ with integers $x,z$, $c_p=2p$, $E_p=3p^2$.
+\end{enumerate}
+The residue and representation conditions alone are only necessary. The nonordinary primes below $200000$ are
+$31,2111,14591,44159,160319$. These five and the two further primes $202751,2648351$ all satisfy the first alternative. For these seven primes, both choices of $W$ and every allowed multiplier, we have
+\begin{align}
+ v_p\big(W(mp^r)-p^4 W(mp^{r-2})\big)&=5r-1+5\ell_W(m) \quad(r\ge2),\label{e:zero}\\
+ v_p(W(p^r))&=2r+2(r\bmod2) \quad(r\ge0).\nonumber
+\end{align}
+\end{theorem}
+
+\begin{theorem}\label{t:13}
+At $p=13$ there is a common $\xi\in\ZZ_{13}$, $\xi\equiv414062055\bmod 13^8$, such that
+\begin{equation}\label{e:thirteen}
+ v_{13}((Q(X)W)(m))=12+5\ell_W(m)+v_{13}(x_W(m)-\xi).
+\end{equation}
+The last valuation is finite and attains every nonnegative integer infinitely often for each truncation.
+\end{theorem}
+
+\section{Four eta congruences}
+Write $\sigma_1(n)=\sum_{d\mid n}d$ and $(s_1,s_3,s_5,s_7)=(1,4,-2,8)$.
+
+\begin{proposition}\label{prop:eta}
+For $r=1,3,5,7$ and $n\equiv r\bmod8$, $n>0$,
+\begin{equation}\label{e:four}
+ [q^n]D_r\equiv\frac{\sigma_1(n)}{s_r}\pmod4.
+\end{equation}
+For $p\equiv1\bmod8$, write $p=x^2+16y^2$ with $x,y>0$ and $x$ odd. Then
+\begin{equation}\label{e:32}
+ c_p\equiv (7-6(-1)^{(p-1)/8})(1+p^2)+20\ind{y\ {\rm odd}}\pmod{32}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We use an elementary projection and a single Sturm bound. Write $\chi=\chi_{-4}$, $\kappa=\chi_8$, and let $P_r$ keep the indices $r\bmod8$. The operator is the weighted average of translations by $a/8$ for $0\le a<8$ with weights $e^{-2\pi i ar/8}$. For a matrix $\left(\begin{smallmatrix}u&v\\c&d\end{smallmatrix}\right)\in\Gamma_0(256)$, conjugation by this translation gives
+\[
+ \begin{pmatrix} u+ac/8 & v+a(d-u)/8-a^2c/64\\ c&d-ac/8\end{pmatrix}.
+\]
+The entries are integral since $u\equiv d\bmod8$, and the lower right entry is unchanged modulo four. Thus $P_r$ preserves level $256$ with trivial character or character $\chi$. Each translation carries rational cusps to rational cusps and preserves holomorphy there by the slash operation.
+
+Let $M=2E_2(2\tau)-E_2(\tau)$ with $E_2=1-24\sum\sigma_1(n)q^n$. This is a weight-two modular form of level two \cite[Thm.~5.8]{Stein}, and $M\equiv1\bmod8$. Thus $G_r=P_rM/24$ has coefficients $\sigma_1(n)$ on its support. Each coefficient is divisible by $s_r$. Indeed for $de=n$ we have $e\equiv rd\bmod8$, so $d+e\equiv(1+r)d\bmod8$, and only $r=1$ allows a square. Put $\vartheta(\tau)=\sum_{j\in\ZZ}q^{j^2}$. Then
+\[
+ H_r=D_r-\vartheta(8\tau)^2G_r/s_r
+\]
+is an integral expansion of weight three, level $256$, character $\chi$, and $\vartheta(8\tau)^2\equiv1\bmod4$. We use the modularity of $D_r$ from \cite[Lemma 3.1]{Main}. The theta assertion follows from
+$\vartheta(\tau)=\eta(2\tau)^5/(\eta(\tau)^2\eta(4\tau)^2)$ and the eta criterion \cite[Thms.~1.64--1.65]{Ono}.
+
+For any such weight-three form, divisibility by $2^a$ through index $96$ including the constant term implies it everywhere. Otherwise let $e<a$ be the minimum coefficient valuation and square the form after dividing by $2^e$. Its reduction is nonzero and vanishes through index $192$, contradicting Sturm's theorem \cite[Thm.~1]{Sturm} for weight six and trivial character, since the index is $384$.
+
+For transparency, the entries below are the integer differences in \eqref{e:four} divided by four for $n=r+8j$, $0\le j<12$. They are obtained by truncating each eta product at degree $96$ and expanding inverse factors geometrically after removing the initial power.
+\[
+\begin{array}{c|rrrrrrrrrrrr}
+1&0&-3&-7&-10&-2&-3&-34&-30&-1&-16&-48&-28\\
+3&0&-2&0&0&-7&-3&-7&0&3&-10&-3&-27\\
+5&1&3&6&5&6&10&3&6&10&2&11&16\\
+7&0&-1&-1&-1&-3&0&-1&-3&-1&-5&-5&-5
+\end{array}
+\]
+This proves \eqref{e:four} by the bound applied to $H_r$.
+
+For the refinement let $\psi$ be the character modulo $16$ defined by $\psi(-1)=1$, $\psi(5)=i$. It has square $\kappa$. Take
+\[
+ A_0=P_1 E_{3,1,\chi},\qquad B_0=P_1 E_{3,\psi,\chi\psi^{-1}},
+\]
+in the normalization with coefficient $\sum_{d\mid n}\chi_1(n/d)\chi_2(d)d^2$ for $E_{3,\chi_1,\chi_2}$ at positive indices. The conductors in the second pair are $16,16$ since both characters take value $-1$ at $9$. Both forms therefore have weight three and character $\chi$ at level $256$ by \cite[Thm.~5.8]{Stein} and projection. At $n\equiv1\bmod8$ their integer coefficients are
+\[
+ A_n=\sum_{d\mid n}\chi(d)d^2,\qquad
+ B_n=(-1)^{(n-1)/8}\sum_{d\mid n}\chi(d)\kappa(d)d^2 .
+\]
+Put $T=(\vartheta(\tau)-\vartheta(4\tau))(\vartheta(16\tau)-\vartheta(64\tau))$. Each product $\vartheta(a\tau)\vartheta(b_0\tau)$ occurring here has weight one and character $\chi$ at level $256$. In the eta formula above each scale contributes zero to both eta sums, $4a,4b_0\mid256$, and $a,b_0$ are squares. The cusp orders are nonnegative by the same formula, since for scale $a$ the numerator up to positive factors is
+$5\gcd(c,2a)^2-4\gcd(c,a)^2-\gcd(c,4a)^2\ge0$.
+The identical check applies to the square at scale eight, since the product of scales is square.
+
+Now $4\mid T$ coefficientwise, $MT\equiv T\bmod32$ and $T$ has support in $1\bmod8$. We claim
+\begin{equation}\label{e:refine}
+ D_1\equiv7A_0-6B_0+5MT\pmod{32}.
+\end{equation}
+The initial values of $([q^n]D_1-7A_n+6B_n-5[q^n]T)/32$ for $n=1,9,\ldots,89$ are
+\[
+ 0,-33,-10,-256,20,-683,-76,-1310,-209,-2165,90,-3219 .
+\]
+All other indices through $96$ vanish modulo $32$, so the same Sturm argument proves \eqref{e:refine}. At a prime $p\equiv1\bmod8$ the two-squares theorem gives exactly one positive representation with odd first coordinate and second coordinate divisible by four. Thus $[q^p]T=4\ind{y\ {\rm odd}}$. We have $A_p=1+p^2$ and $B_p=(-1)^{(p-1)/8}A_p$, proving \eqref{e:32}.
+\end{proof}
+
+\section{Nonordinary primes and exact errors}
+\begin{proof}[Proof of Theorem~\ref{t:class}]
+By \cite[Thms.~1.1, 1.3]{Main}, nonordinarity is equivalent to $p\mid E_p$. Thus the integer coefficient of the relevant $D_r$ is divisible by $p$, since $c_p$ is that integer times $1,b,4$ or $-4b$, and the squares of the four multipliers are powers of two up to sign. Deligne's bound \cite{Weil} gives $|c_p|\le2p$.
+
+For $p\equiv3,5,7\bmod8$ the multiplier has absolute value greater than two. Thus nonordinarity forces $c_p=0$. The quotients $(p+1)/s_r$ are odd for the first two classes. For the last, divisibility by four requires $32\mid p+1$. This proves the zero-branch restriction.
+
+If $p\equiv1\bmod8$, \eqref{e:four} gives $c_p\equiv2\bmod4$. Thus only $\pm2p$ are possible under nonordinarity. For $p\equiv9\bmod16$ one has $p^2\equiv17\bmod32$. Formula \eqref{e:32} gives $10$ or $30$ modulo $32$, whereas $\pm2p$ give $18$ or $14$. For $p\equiv1\bmod16$ it gives $2$ or $22$, whereas $\pm2p$ give $2$ or $30$. Hence the only remaining possibility is $c_p=2p$, with $y$ even, proving the second alternative.
+
+For the finite assertions put $P(t)=\prod_{n\ge1}(1-t^n)$ and remove the initial power $q^r$ from each $D_r$. With $t=q^8$ the four resulting series are
+\[
+ \frac{P(t^2)^{12}}{P(t)P(t^4)^5},\quad P(t)^5 P(t^4),\quad
+ \frac{P(t^2)^{12}}{P(t)^5P(t^4)},\quad P(t)P(t^4)^5.
+\]
+Compute them modulo $t^{25001}$. For each of the $17983$ odd primes below $200000$, take the coefficient at $\lfloor p/8\rfloor$ of the series indexed by $p\bmod8$ and test divisibility by $p$. The only hits are the first five primes in the theorem, with coefficient zero. An independent expansion of $P(t^4)^5$ as $P(t^4)^2 P(t^4)^3$ via Euler's pentagonal and Jacobi's triangular formulas gives exactly the same five zeros among the $1115$ primes in $31\bmod32$ in this range.
+
+For the two larger primes the first test is directly $W(p)\equiv0\bmod p$, using the calculation below. Both primes are $31\bmod32$. The classification then gives $c_p=0$. We claim no exhaustive enumeration beyond $200000$.
+
+Recall the following consequences of \cite[\S\S4--7]{Main}. The even digit transfer $L$ is given by polynomial reduction $\U g=Lg+\T h_g$ on even inputs of degree at most four, where
+\[
+ (\U g)(j)=\sum_{i=0}^{p-1}\frac{a_{pj+i}}{a_j}g(pj+i),\qquad
+ (\T h)(z)=z^5 h(z)+(z+1/2)^5h(z+1).
+\]
+Here even means invariant under $z\mapsto-1/2-z$. We use $\V h(z)=p^5 U_0(z)^5 h(pz)$ with $U_0(j)=\alpha_{pj}/\alpha_j$. For integral polynomial inputs $[z^i]h_g\in p^{5+i}\Zp$. When $c_p=0$, $L1$ is divisible by $p^4$, $L^2=p^4$ and
+\[
+ W(p^2 m)-p^4 W(m)=-b_W(m)Z_*(x_W(m)),\qquad
+ Z_*=h_{L1}+\V h_1,\qquad [z^i]Z_*\in p^{9+i}\Zp .
+\]
+The following residues are taken modulo the prime in the first column.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$p$&$W(p)/p^4$&$Z_*(0)/p^9$\\
+\midrule
+31&28&4\\
+2111&1171&1498\\
+14591&8825&6866\\
+44159&18920&25264\\
+160319&57831&74886\\
+202751&195266&11193\\
+2648351&2496256&1865395\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For reproducibility first evaluate $Y_j=(\U 1)(j)$ modulo $p^6$ for $0\le j\le5$. Here $Y_0=S(p)$, so the divisibility test at the two larger primes precedes any use of the zero-coefficient relation. Interpolate $Y_j/p^4$ modulo $p$ at $j=0,\ldots,4$ to obtain a polynomial $B_*$ of degree at most four. This represents $L1/p^4$ modulo $p$ because $\T h_1$ vanishes modulo $p^5$. Its value at zero gives the middle column for both truncations. For any integral lift use
+\[
+ Z_*(0)/p^9\equiv \frac{1}{240p^5}
+ \sum_{j=0}^5(-1)^{5-j}\binom5j(\U B_*)(j)\pmod p.
+\]
+This follows by taking the fifth difference, as in \cite[\S7]{Main}. In particular the sixth and higher coefficients are divisible by $p^6$ and $240=2\cdot5!$. For the two larger examples the program stores only the five moments of each digit block, updating numerators over a common denominator. To pass from $a_{pj}/a_j$ to $a_{p(j+1)}/a_{j+1}$ the odd numerator factor $p(2j+1)$ and even denominator factor $2p(j+1)$ cancel against the step in $a_j$, including its sign.
+
+The last column makes $Z_*(z)/p^9$ a unit for all $z\in\Zp$. Since $v_p(b_W(mp^i))=5\ell_W(m)+5i$, \eqref{e:zero} follows. Starting from $W(1)=1$ and $v_p(W(p))=4$, induction by steps of two gives the final valuation in Theorem~\ref{t:class}.
+\end{proof}
+
+\section{The common zero at thirteen}
+\begin{proof}[Proof of Theorem~\ref{t:13}]
+Here $c_{13}=20$, $E_{13}=-231$ and
+\[
+ Q(T)=T^3+231T^2+39039T+13^6.
+\]
+Equation (6.1) of \cite{Main} and the coefficient estimate following its (6.2) yield a single restricted series $Z$ such that
+\[
+ (Q(X)W)(m)=-b_W(m)Z(x_W(m)),\qquad [z^j] Z\in13^{11+j}\ZZ_{13}.
+\]
+For $m=1,2,4$ compute $Z(m)=-(Q(X)S)(m)/b_S(m)$ directly. The residues of $Z(m)/13^{11}$ modulo $13^4$ in this order are
+\[
+                 21073,\qquad 6500,\qquad 21801 .
+\]
+For instance these require summing only to $4\cdot13^3$ terms, using central binomial coefficients and powers of the unit $-1/1024$. The coefficient estimate and the first sample show that $G=Z/13^{12}$ is integral. For $j\ge1$ its coefficient at $j$ is divisible by $13^{j-1}$. The first two samples now give
+\[
+ G(z)\equiv12-3z\pmod {13}.
+\]
+Consequently $G$ has a unique root $\xi$ in $\ZZ_{13}$ by Hensel lifting. For distinct $x,y\in\ZZ_{13}$ the divided difference $(G(x)-G(y))/(x-y)$ is a unit congruent to $-3$. This proves the exact valuation formula. Neither endpoint can equal $\xi$, since the real alternating partial sums are positive and $Q$ has strictly positive coefficients. For each $h\ge0$ the condition $v_{13}(x_W(m)-\xi)=h$ includes entire residue classes modulo $13^{h+1}$, with infinitely many odd representatives when required.
+
+For higher digits, interpolate $G$ at $1,\ldots,9$ modulo $13^8$. The discarded terms have degree at least nine and are divisible by $13^8$ by the same estimate. All interpolation differences of nodes are units. The successive least nonnegative lifts for moduli $13^i$, $1\le i\le8$, are
+\[
+ 4,\ 56,\ 56,\ 13238,\ 70360,\ 3783290,\ 37570953,\ 414062055.
+\]
+The supplied program uses modulus $13^{25}$ before endpoint division, allowing the loss of five digits at some of the interpolation nodes. In particular the full sum at $m=56$ has four-term valuation $15$ and the half sum at $m=57$ has valuation $14$.
+\end{proof}
+
+For $13\mid m$ the last term in \eqref{e:thirteen} is zero. Thus the extra cancellation beyond the uniform gain of one is confined to the primitive multiplier. The first extra digit occurs for $m\equiv4\bmod13$ in the full sum and $m\equiv5\bmod13$ in the half sum.
+
+\section{If the extremal branch occurs}
+
+We have no example of the second alternative of Theorem~\ref{t:class}. Its repeated root does not imply that the transfer matrix is scalar. We describe the valuation pattern without assuming semisimplicity at $p$.
+
+\begin{proposition}\label{t:extreme}
+Suppose $c_p=2p$ and $p\equiv1\bmod16$. For $r\ge0$ one has $v_p(W(p^r))=2r$ when $p\nmid r+1$. If $p\mid r+1$ the valuation is at least $2r+2$. When $(3/p)=-1$ this last bound is exact. When $(3/p)=1$, every excess $h\ge2$ over $2r$ occurs for infinitely many $r$ for each truncation.
+\end{proposition}
+
+\begin{proof}
+Recall the basis $e=1$, $u=(z+1/4)^2$, $v=u^2+u/4+1/512$ of \cite[\S5]{Main}, and let $I_0$ be the three-by-three anti-identity. Put $P=\operatorname{diag}(1,p,p^2)$ and $N=p^{-2}P^{-1}L P$. By \cite[\S7]{Main}, $N$ is integral. Since $\nu=1$, $N$ preserves $I_0$, has determinant one and $(N-I)^3=0$. The row bounds on $L$ and the nonordinary calculation give
+\[
+ N\bmod p=\begin{pmatrix}a&b'&c\\ d&s&0\\ f'&0&0\end{pmatrix},\qquad cf'=1 .
+\]
+The determinant gives $s=-1$, the trace gives $a=4$, and isotropy and orthogonality give $d^2=-2af'$, $b'f'=d$. Thus $(N^2)_{00}\equiv9\bmod p$.
+
+There are units $\lambda,\mu$ with $\lambda\equiv1\bmod p$ such that
+\begin{equation}\label{e:orbit}
+ N^r e=\big((1+\lambda r)^2,\ \mu r(1+\lambda r),\ -\mu^2r^2/2\big)^\top .
+\end{equation}
+Indeed the three components $A(r),B(r),C(r)$ have degree at most two by the binomial theorem. The identity $2AC+B^2=0$ with initial value $(1,0,0)$ forces $C(r)=c' r^2$ with $c'$ a unit by the first column above. Write $B(r)=\mu r+\mu' r^2$. Then $2c'=-\mu^2$ and $\lambda=\mu'/\mu$ gives the claim. The values of $A(1),A(2)$ modulo $p$ force $\lambda\equiv1$ by solving for the two nonconstant coefficients.
+
+For an integral coordinate vector $g$ let $W_g$ insert its polynomial in the summand and let $h_g$ be the endpoint series of \cite[(4.8)]{Main}. Define a linear functional by
+\[
+ \mathcal L_W(g)=W_{Pg}(1)-
+ \sum_{j\ge0}p^{-2j-2}b_W(p^j)
+     h_{P N^{-j-1}g}(x_W(p^j)).
+\]
+The $j$th term has valuation at least $3j+3$ since $N^{-1}$ is integral, $v_p(b_W(p^j))=5j$ and $h$ takes values in $p^5\Zp$. Iterating the endpoint formula for $W(mp)$ to depth $r$ gives the first $r$ terms of this series with $g=N^r e$. Therefore
+\[
+ p^{-2r}W(p^r)\equiv R_W(r):=\mathcal L_W(N^r e)\pmod {p^{3r+3}} .
+\]
+The coefficients of $\mathcal L_W$ satisfy
+$(a_0,a_1,a_2)\equiv(1,p/16,11p^2/512)\bmod p^3$.
+Thus $R_W$ is a quadratic reducing to $(1+r)^2$. By \eqref{e:orbit} its discriminant is
+\[
+ \mu^2(a_1^2+2a_0a_2)\equiv3\mu^2p^2/64\pmod{p^3}.
+\]
+Complete the square over $\Zp$. The center reduces to $-1$ modulo $p$. In the nonsquare case the valuation on this class is exactly two. In the square case there are two roots in that class whose difference has valuation one. Distances of valuation $h-1$ from one root and one from the other give excess $h\ge3$. For $h=2$ avoid both root classes modulo $p^2$ within their common class modulo $p$. Each condition admits arbitrarily large integers $r$ with $3r+3>h$, proving the result.
+\end{proof}
+
+\subsection*{Status}
+This anonymous AI-assisted supplement and its companion are research drafts. The finite certificates and adversarial checks are supplied for independent review. Neither a priority claim nor existence of a prime in the extremal branch is intended.
+
+\begin{thebibliography}{9}
+\bibitem{Main} Anonymous, \emph{Alternating fifth powers of normalized central binomial coefficients and a twisted symmetric square}, draft of 15 December 2026, release \texttt{d5-unweighted-2026-12-15}. \par\noindent PDF SHA-256\par\noindent
+\texttt{8b3342c2337171ea894849314dc4e8e5}\allowbreak\texttt{85287e44c9ea2db8b202884d4690e9a2}.
+\bibitem{Weil} P. Deligne, La conjecture de Weil. I, \emph{Publ. Math. IH\'ES} \textbf{43} (1974), 273--307.
+\bibitem{Ono} K. Ono, \emph{The Web of Modularity}, CBMS Regional Conference Series in Mathematics 102, AMS (2004).
+\bibitem{Stein} W. Stein, \emph{Modular Forms, a Computational Approach}, AMS (2007), \href{https://wstein.org/books/modform/stein-modform.pdf\#page=102}{\S5.3}.
+\bibitem{Sturm} J. Sturm, On the congruence of modular forms, Lecture Notes in Math. 1240, Springer (1987), 275--280, \href{https://doi.org/10.1007/BFb0072985}{doi:10.1007/BFb0072985}.
+\end{thebibliography}
+\end{document}
