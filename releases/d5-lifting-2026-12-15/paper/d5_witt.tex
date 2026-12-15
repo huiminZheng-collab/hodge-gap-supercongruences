@@ -1,0 +1,616 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[letterpaper,margin=1.06in,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{19,62,103}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\hypersetup{pdftitle={Prescribed Witt length for surfaces in a fourth power of a Fermat curve},pdfauthor={Anonymous}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\II}{\mathcal I}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Def}{\operatorname{Def}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\rk}{\operatorname{rk}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\title[Prescribed Witt length for surfaces]{Prescribed Witt length for surfaces\\ in a fourth power of a Fermat curve}
+\author{Anonymous}
+\date{15 December 2026}
+\begin{document}
+\begin{abstract}
+For every prime $p$ and integer $N\ge1$ we construct smooth complete
+intersection surfaces in the fourth power of a plane Fermat curve whose
+universal deformation rings are formal power series rings over the
+length-$N$ Witt vectors. Every projection to two of the four factors
+is finite flat and generically \'etale, with the same degree.
+Five graphs force the four curves in an abstract deformation to have
+their standard lifts. A sixth graph contributes the exact obstruction.
+We compute it using the Cartier operator and transition functions,
+including the quadratic term in characteristic two.
+\end{abstract}
+\maketitle
+
+\section{The surfaces and their deformation rings}
+
+Let $k$ be an algebraically closed field of characteristic $p>0$.
+Write $W=W(k)$ and $W_s=W/p^sW$. A test ring is a local Artinian
+$W$-algebra with residue field identified with $k$ over $W$.
+Deformations are flat deformations with an identification of the
+special fiber. We take isomorphisms respecting this identification.
+In particular the projections used to construct a surface are not
+part of its deformation data.
+
+Set
+\[
+ d=\begin{cases}p+1&p\ge3,\\5&p=2,\end{cases}
+ \qquad
+ C:\ x^d+y^d+z^d=0\ \subset\PP^2_k,\qquad
+ g=(d-1)(d-2)/2 .
+\]
+The same equation defines a smooth curve $\CC$ over $W$. Choose a
+primitive $d$-th root of unity $\zeta\in k$ and let
+\[
+ \sigma[x:y:z]=[\zeta x:y:z],\qquad
+ \tau[x:y:z]=[x:\zeta y:z],\qquad
+ F[x:y:z]=[x^p:y^p:z^p].
+\]
+The first two maps lift to $\CC$ by the Teichm\"uller lift of $\zeta$.
+The last is the relative Frobenius with $C^{(p)}$ identified with $C$
+by its $\F_p$-model.
+
+Put $P=C^4$ and fix a point $o$ of $C$, together with a lift to
+$\CC(W)$, available by smoothness and completeness. Write
+$e_i=\pr_i^*[o]$ and $H=e_1+e_2+e_3+e_4$ on $P$. For a map $u:C\to C$
+and $i<j$ let
+\[
+ G_{ij}(u)=\pr_{ij}^*[\Gamma_u]-(\deg u)e_i-e_j,
+ \qquad \Gamma_u=\{(x,u(x))\}.
+\]
+Here we use additive notation for line bundles. The subtraction gives
+degree zero on both coordinate curves of the indicated pair. Fix
+$t\ge0$, set $N=t+1$, and form
+\begin{align*}
+ D={}&G_{12}(1)+G_{23}(1)+G_{34}(1)
+       +G_{13}(\sigma)+G_{24}(\tau)+p^tG_{14}(F),\\
+ L_1={}&mH,\qquad L_2=2mH+D ,
+\end{align*}
+where $1$ in a graph denotes the identity. A complete intersection
+below is the common zero scheme of one section of each $L_i$.
+
+\begin{theorem}\label{main}
+For all sufficiently large $m$, a general such complete
+intersection $X$ is a smooth connected projective surface with very
+ample canonical bundle. All six projections $X\to C^2$ to pairs of
+coordinates are finite flat surjections of degree $4m^2$ and are
+generically \'etale. The functor of abstract deformations of $X$
+on test rings is prorepresented by a ring noncanonically isomorphic to
+\[
+ W_N[[u_1,\ldots,u_r]],\qquad
+ r=h^0(P,L_1)+h^0(P,L_2)-h^0(P,L_2-L_1)+8g-2 .
+\]
+Consequently $X$ lifts to a test ring $A$ if and only if $p^N=0$ in
+$A$. In particular it lifts to $W_N$ and does not lift to $W_{N+1}$.
+\end{theorem}
+
+This precludes a lift over a mixed-characteristic discrete valuation
+ring with residue field $k$, even with ramification. Indeed such a lift
+would give lifts over all its Artinian quotients, and one may pass to
+the completion and use the Cohen structure theorem to make them
+$W$-algebras. The same proof applies after an algebraically closed
+extension of $k$.
+
+The existence of surfaces with prescribed lifting obstructions has
+substantial precedents. Vakil's universality theorem
+\cite[Theorem 1.1, M2a, and \S1.2]{Vakil} realizes arbitrary singularity
+types up to smooth equivalence on deformation spaces of smooth surfaces
+with very ample canonical bundle. It includes the example of lifting
+through the seventh power of $p$ and failing at the eighth. The use
+of line bundles on products of curves to obstruct lifting goes back
+in particular to van Dobben de Bruyn \cite[\S\S3--6]{vdB}. His
+Construction 6.1 uses a divisor on a product of supersingular curves,
+including Fermat examples. His Theorem 6.3 rules out even domination
+by a smooth proper variety liftable to characteristic zero. We make
+no assertion about domination here. Our aim is to compute the entire
+marked deformation ring of the indicated family in a fixed fourfold
+for each $p$, while retaining all six finite projections.
+
+\section{Geometry of the general intersection}\label{geometry}
+
+Fix $t$. All positivity and cohomological vanishing requirements below
+hold for all large $m$ by Serre vanishing and duality, as $H$ is ample.
+Choose both line bundles very ample. We can prescribe first jets at
+one point and values at any three distinct points for each bundle.
+For the latter, take a fixed very ample power of $H$ and use products
+of two hyperplanes to separate each point from the other two,
+multiplied by sections of the remaining globally generated twist.
+These choices are uniform in the points.
+
+Fix a pair projection $P\to C^2$. In the vector space of pairs of
+sections, having three prescribed distinct common zeros in one fiber
+imposes six conditions. The space of these ordered point configurations
+has dimension $2+3\cdot2=8$. The incidence thus has dimension at most
+the parameter dimension plus two. A positive-dimensional fiber of
+the common zero scheme would contribute a fiber of dimension at least
+three to this incidence over the parameter. The fiber dimension bound
+excludes such parameters on a dense open. Thus the projection from
+the general intersection is finite by properness. At a fixed point
+of $P$ the two vanishing conditions and dependence of the two
+differentials in the fiber directions have total codimension three
+by first-jet evaluation. The corresponding bad locus on a general
+intersection has dimension at most one. We impose these conditions
+for all six projections simultaneously.
+
+Bertini gives a smooth intersection of dimension two. On each fiber
+of an ambient pair projection the numerical degree of $L_1L_2$ is
+$4m^2$. Indeed $H$ restricts to the sum of the two point classes,
+of square two, and its product with the restriction of every $G_{ij}$
+has degree zero. For a graph involving both remaining coordinates
+this is the bidegree calculation, and a graph involving only one
+restricts to a degree-zero class from that coordinate. Thus the
+intersection is nonempty. The finite maps are surjective and flat
+by dimension and miracle flatness, with the asserted degree. The
+jet calculation gives generic \'etaleness even when $p=2$.
+Adjunction gives $K_X=(K_P+L_1+L_2)|_X$, which is very ample.
+
+Write $\II$ for the ideal of $X$ in $P$. We record the restriction
+facts needed below. For $\mathcal E=\OO_P$ or $\pr_i^*T_C$, the
+negative terms of the Koszul resolution
+\[
+ 0\to\mathcal E(-L_1-L_2)\to
+ \mathcal E(-L_1)\oplus\mathcal E(-L_2)\to\II\otimes\mathcal E\to0
+\]
+have vanishing cohomology in degrees below four. Hence
+\begin{equation}\label{res}
+ H^j(P,\mathcal E)\longrightarrow H^j(X,\mathcal E|_X)
+ \quad\text{is bijective for }j=0,1\text{ and injective for }j=2 .
+\end{equation}
+In particular $X$ is connected. Write $f_i=\pr_i|_X$.
+Since $H^0(C,T_C)=0$, K\"unneth gives
+\begin{equation}\label{tangent}
+ H^0(X,f_i^*T_C)=0,\qquad
+ H^1(C,T_C)\xrightarrow{\ \sim\ }H^1(X,f_i^*T_C).
+\end{equation}
+The tangent injection for the immersion of $X$ then gives $H^0(X,T_X)=0$.
+
+Let $s_i$ denote the equation in $L_i$. If $\{i,j\}=\{1,2\}$,
+twisting the Koszul resolution of $\II$ gives
+\[
+ 0\to\OO_P(-L_j)\to\OO_P\oplus\OO_P(L_i-L_j)
+       \to\II L_i\to0 .
+\]
+Here $H^1(P,L_i-L_j)=0$ for both signs by our choice of $m$.
+In particular multiplication by $s_i$ induces
+\begin{equation}\label{move}
+ H^1(P,\OO_P)\xrightarrow{\ \sim\ }H^1(P,\II L_i).
+\end{equation}
+Also $H^1(P,L_i)=0$, $h^0(P,\II L_1)=1$ and
+$h^0(P,\II L_2)=1+h^0(P,L_2-L_1)$.
+
+\section{An abstract deformation recovers the six graph classes}
+
+A small extension $A'\twoheadrightarrow A$ of test rings has kernel
+$I$ killed by $\mm_{A'}$. On a flat lift the ideal of the corresponding
+thickening is $\OO$ of the special fiber tensored with $I$. We use
+this identification throughout. We recall the local arguments to
+include extensions of mixed characteristic.
+
+\begin{lemma}\label{maps}
+Every deformation $X_A$ admits maps lifting each $f_i$ to deformations
+$C_{i,A}$ of $C$. Their product is a closed immersion
+\[
+ X_A\hookrightarrow P_A=\prod_{i=1}^4 C_{i,A}
+\]
+over $A$.
+\end{lemma}
+\begin{proof}
+Work inductively over a small extension, with a lift of $X_A$ given.
+A smooth curve has unobstructed deformations since $H^2(C,T_C)=0$.
+Explicitly one can lift smooth affine charts and their transition
+maps, then correct the triple-overlap differences by a $1$-cochain
+in $T_C\otimes I$. These differences are a $2$-cocycle because the
+infinitesimal changes of transition maps add. Local smooth lifts
+exist by lifting standard smooth presentations, and the transition
+maps lift by formal smoothness on the affine intersections. A map of
+flat lifts reducing to an isomorphism is an isomorphism, by the
+square-zero sequences on structure sheaves.
+
+Fix one such curve lift. Take an affine cover of the target and
+an affine cover of the source refining its inverse image. The
+corresponding opens in the thickenings are affine. The map lifts
+locally by formal smoothness. The differences form a $1$-cocycle
+in $f_i^*T_C\otimes I$, by the usual description of differences
+as derivations \cite[Tags 04BU and 02H6]{Stacks}. Changing the
+target gluing by a $1$-cocycle in $T_C\otimes I$ changes its class
+by pullback, up to the choice of sign. By \eqref{tangent} we can kill
+this class and then change the local maps by a $0$-cochain to glue
+them. The four choices can be made independently.
+
+The resulting map to the product is proper and quasi-finite by
+nilpotent invariance of properness and the special fiber, hence
+finite. The map from the structure sheaf to the finite direct image
+is surjective by Nakayama's lemma, giving the closed immersion.
+\end{proof}
+
+We use two elementary facts about lifting line bundles. For a small
+extension and a flat deformation $V_{A'}$ of a scheme $V$, the sequence
+of units with kernel $1+I\OO_{V_{A'}}=\OO_V\otimes I$ puts the
+obstruction to lifting a line bundle in $H^2(V,\OO_V)\otimes I$.
+Changes of a lift with its reduction fixed are effected by
+$H^1(V,\OO_V)\otimes I$. In particular on a curve line bundles always
+lift. On a product of the deformed curves, every line bundle with
+trivial special fiber is an external product of line bundles on the
+factors. Indeed, argue by induction, lifting the factors at each step.
+The remaining difference comes from $H^1$ of the structure sheaf,
+which is the sum of the factor spaces by K\"unneth.
+
+\begin{lemma}\label{graphs}
+On the product of curves in Lemma~\ref{maps}, the line bundle
+$L_1+L_2$ lifts. On each indicated pair of curves the line bundle
+of its graph lifts, with the multiplicity $p^t$ on the Frobenius graph.
+\end{lemma}
+\begin{proof}
+The deformation and the ambient product are smooth over $A$, and
+the immersion is regular. This follows also by lifting two local
+equations, using flatness and the fiberwise regular sequence criterion.
+By adjunction the line bundle
+\[
+ \omega_{X_A/A}\otimes(\omega_{P_A/A}|_{X_A})^{-1}
+\]
+lifts $(L_1+L_2)|_X$. We extend this bundle to $P_A$ with prescribed
+special fiber $L_1+L_2$. In a small step the obstruction to extension
+from the previous ambient product restricts to zero on $X$, hence
+is zero by the injection in \eqref{res} for $j=2$. The difference
+of the restriction from the prescribed bundle on the deformed
+surface is then removed by the surjectivity in \eqref{res} for $j=1$.
+This proves the extension claim inductively.
+
+Remove the external factors, which can be lifted separately, and
+fix lifted points on two coordinates to restrict to the other pair.
+Every graph from another pair restricts on the special fiber to an
+external line bundle. Removing lifts of these bundles recovers the
+assertions pair by pair.
+\end{proof}
+
+\section{Rigidity of the four curves}
+
+\begin{lemma}\label{iso}
+Let $u$ be an automorphism of $C$. If $\OO(\Gamma_u)$ lifts to a
+product of two deformations of $C$, then $u$ lifts to an isomorphism
+between these deformations.
+\end{lemma}
+\begin{proof}
+Let $\Gamma=\Gamma_u$ and $V=C\times C$. The normal line bundle
+of $\Gamma$ is $T_C$. The connecting map
+\[
+ H^1(\Gamma,N_{\Gamma/V})\longrightarrow H^2(V,\OO_V)
+\]
+of the divisor sequence is injective. By Serre duality and adjunction
+its dual is restriction of canonical forms to the graph, namely
+\[
+ H^0(C,K_C)\otimes H^0(C,K_C)\longrightarrow H^0(C,2K_C),
+ \qquad a\otimes b\longmapsto a\,u^*b .
+\]
+This is onto. Indeed $K_C=\OO_C(d-3)$, sections of the indicated
+degrees lift to homogeneous polynomials by the cohomology of
+$\PP^2$, and products span the polynomials of degree $2d-6$.
+Thus the divisor section induces a surjection
+\begin{equation}\label{semi}
+ H^1(V,\OO_V)\longrightarrow H^1(V,\OO_V(\Gamma)).
+\end{equation}
+
+Suppose the graph has been lifted over $A$ and pass to a small
+extension. The available lift of its special line bundle may
+restrict over $A$ to a different bundle from that of the current
+graph. Their difference is external by the product observation
+above, so it can be corrected upstairs. The obstruction to lifting
+the current section lies in $H^1(V,\OO_V(\Gamma))\otimes I$.
+Changing the line bundle lift by a class in $H^1(V,\OO_V)\otimes I$
+changes this obstruction by \eqref{semi}, up to sign. Indeed the
+change in the gluing discrepancy of local section lifts is the
+infinitesimal change of transition functions times the original
+section. The surjection gives a lift of the section after this
+change. Its zero scheme is flat by the fiberwise Cartier criterion.
+Both projections are isomorphisms, since they are finite and
+reduce to isomorphisms between flat lifts. This proves the lemma
+by induction.
+\end{proof}
+
+\begin{proposition}\label{rigid}
+The four curves in Lemma~\ref{maps}, with their given special
+fibers, are all isomorphic to $\CC_A=\CC\times_W A$.
+\end{proposition}
+\begin{proof}
+The three identity graphs identify the four deformations by
+Lemmas~\ref{graphs} and \ref{iso}. The two further graphs lift
+$\sigma$ and $\tau$ on the resulting curve. Automorphisms lifting a
+given special-fiber map are unique, since their differences in a
+small step lie in $H^0(C,T_C)\otimes I=0$. Hence all relations
+hold and the curve carries the marked action of
+$G=\langle\sigma,\tau\rangle\simeq(\mathbb Z/d\mathbb Z)^2$.
+
+We claim that $H^1(C,T_C)^G=0$. By Serre duality and $p\nmid|G|$
+it suffices that $H^0(C,2K_C)^G=0$. In adjunction, the action
+on canonical forms includes the determinant of the diagonal
+coordinate change. For example, the residue expression uses
+\[
+ \frac{x\,dy\wedge dz-y\,dx\wedge dz+z\,dx\wedge dy}
+      {x^d+y^d+z^d},
+\]
+which acquires a factor $\zeta$ under either generator. Thus a
+monomial $x^a y^b z^c$ representing a bicanonical form has weights
+$a+2,b+2$ modulo $d$. An invariant would require both
+$a,b\ge d-2$, impossible in total degree $2d-6$. The polynomial
+space surjects onto the sections and taking invariants is exact,
+so this also proves the claim after passage to the curve.
+
+Compare the deformation to $\CC_A$ over successive small extensions.
+Given an equivariant isomorphism at the previous level, the difference
+class of the two lifts belongs to $H^1(C,T_C)\otimes I$, as seen by
+lifting local isomorphisms and taking their overlap differences.
+It is invariant since the action lifts on both sides. Hence it
+vanishes, so the isomorphism extends. Uniqueness by $H^0(C,T_C)=0$
+makes it equivariant again. This proves the assertion.
+\end{proof}
+
+\section{The obstruction from the Frobenius graph}\label{frobenius}
+
+Write $V=C\times C$, $\mathcal V=\CC\times_W\CC$ and
+$M=\OO_V(\Gamma_F)$. We first establish the precise obstruction to
+lifting $M^{\otimes p^t}$ on this fixed product.
+
+\begin{lemma}\label{cartier}
+The Frobenius on $H^1(C,\OO_C)$ is zero for odd $p$ and has square
+zero for $p=2$. The line bundle $M$ does not lift to $\mathcal V_{W_2}$.
+\end{lemma}
+\begin{proof}
+Put $f=x^d+y^d+z^d$. The hypersurface sequence identifies
+$H^1(C,\OO_C)$ with $H^2(\PP^2,\OO(-d))$. Absolute Frobenius
+on the latter description sends a Laurent representative $v$ to
+$f^{p-1}v^p$, by taking $p$-th powers in the hypersurface sequence
+and multiplying by $f^{p-1}$ on the ideal term. A basis is
+$x^{-a}y^{-b}z^{-c}$ with $a,b,c\ge1$ and $a+b+c=d$. A term
+associated with $i+j+h=p-1$ can survive only if
+$di<pa$, $dj<pb$ and $dh<pc$. For $d=p+1$ these inequalities
+give $i+j+h\le d-3=p-2$. For $p=2,d=5$ only permutations of
+$(3,1,1)$ can give nonzero images. Their images have exponent
+triples permuting $(1,2,2)$, which give zero at the next step.
+
+In particular the relative Cartier operator
+\[
+  \operatorname{Car}:H^0(C,\Omega^1_C)
+     \longrightarrow H^0(C^{(p)},\Omega^1_{C^{(p)}})
+\]
+is not surjective. Indeed it is dual to relative Frobenius on
+$H^1(\OO)$ under Serre duality. This can be read from the local
+residue formula. In a parameter $x$ with corresponding parameter
+$x'$ on the twist, the coefficient of $(x')^j\,dx'$ in
+$\operatorname{Car}(\omega)$ is the coefficient of
+$x^{pj+p-1}\,dx$ in $\omega$. Thus the residue against a function
+on the twist equals the residue of $\omega$ against its Frobenius
+pullback. We use the identities
+\[
+ \operatorname{Car}(db)=0,\qquad
+ \operatorname{Car}\big((F^*a)x^{p-1}dx\big)=a\,dx'
+ \quad(F^*x'=x^p)
+\]
+for local functions, the standard Cartier formula.
+
+Suppose that $M$ lifts over $W_2$. Viewing the lifted bundle as a
+family on the second curve parametrized by the first, subtract the
+lifted point on the second curve to get relative degree zero. This
+gives a morphism
+\[
+ \widetilde u:\CC_{W_2}\longrightarrow\mathcal J
+\]
+to the relative Jacobian of the second curve. Its reduction is
+$u=i\circ F$, where $i:C^{(p)}\hookrightarrow J$ is the Abel--Jacobi
+map based at $o$. Here we use the relative Picard functor of a
+smooth projective curve with a section and the identification
+$C^{(p)}=C$. See \cite[Theorem 8.1 and Proposition 2.2]{Milne}
+for the relative functor and the isomorphism
+\[
+ i^*:H^0(J,\Omega^1_J)\xrightarrow{\ \sim\ }
+                   H^0(C^{(p)},\Omega^1_{C^{(p)}}).
+\]
+The relative Jacobian is smooth, also seen infinitesimally from
+$H^2(\OO)=0$ on curves. Each invariant differential $\eta$ on $J$
+lifts to an invariant differential $\widetilde\eta$ by lifting its
+value at the identity.
+
+Since $du=0$, the pullback $\widetilde u^*\widetilde\eta$ defines a
+global one-form $\beta$ on $C$ by division by $p$ modulo $p$.
+This uses the identification of $p\Omega^1_{\CC_{W_2}/W_2}$ with
+$\Omega^1_C$ by flatness. Near a point of the Abel--Jacobi curve
+write $\eta=\sum a_j\,dz_j$. We can take the $z_j$ to be local
+parameters on $J$ with every $x_j'=i^*z_j$ a parameter on the curve.
+Indeed $i$ is an immersion and one may choose a cotangent basis
+avoiding the kernel of restriction. Choose $x_j$ with
+$F^*x_j'=x_j^p$, possible
+on corresponding opens over the perfect field $k$. With local lifts
+we have
+\[
+ \widetilde u^*\widetilde z_j=\widetilde x_j^p+p b_j,\qquad
+ \beta=\sum F^*i^*a_j\,(x_j^{p-1}dx_j+d\bar b_j).
+\]
+Any discrepancy in the expression for $\widetilde\eta$ divisible
+by $p$ contributes zero since $du=0$. The Cartier formula gives
+$\operatorname{Car}(\beta)=i^*\eta$. Every global one-form on
+the abelian variety $J$ is invariant, so this contradicts the
+failure of surjectivity.
+\end{proof}
+
+\begin{proposition}\label{obstruction}
+For a test ring $A$, the line bundle $M^{\otimes p^t}$ lifts
+to $\mathcal V_A$ if and only if $p^{t+1}=0$ in $A$.
+\end{proposition}
+\begin{proof}
+Choose an affine cover trivializing $M$ and lift its transition
+functions to units on the corresponding overlaps over $W_{t+2}$,
+with inverse units for reversed indices. The triple products
+are $1+p a_{ijk}$. The reductions $\bar a_{ijk}$ represent
+a class $v\in H^2(V,\OO_V)$, the obstruction to lifting $M$ over
+$W_2$. By Lemma~\ref{cartier} this class is nonzero.
+
+The $p^t$-th powers of the lifted units are transition functions
+over $W_{t+1}$. Their obstruction one step higher is obtained from
+the congruence
+\[
+ (1+pa)^{p^t}\equiv
+ \begin{cases}
+ 1+p^{t+1}a & p\ne2\ \text{or }t=0,\\
+ 1+2^{t+1}(a+a^2)&p=2,\ t\ge1
+ \end{cases}
+ \pmod {p^{t+2}} .
+\]
+This follows by successive powering, retaining the quadratic
+term in the first squaring at two. Thus the obstruction of
+this particular lift is $v$ in the first case and
+$v+\Phi v$ in the second, where $\Phi$ is absolute Frobenius on
+$H^2(V,\OO_V)$. By K\"unneth and Lemma~\ref{cartier} we have
+$\Phi^2=0$ at two. Hence $1+\Phi$ is invertible as an additive
+map, and both obstruction classes are nonzero.
+
+The lift over $W_N$ gives the assertion when $p^N=0$ in $A$.
+Otherwise form the small extension
+\[
+ A'=A/(p^N\mm_A)\longrightarrow A_0=A/(p^N).
+\]
+Its kernel is generated by $p^N$ and is a copy of $k$ by Nakayama's
+lemma. The map from $W_{N+1}\to W_N$ to this extension is an
+isomorphism on kernels. Pulling the preceding transition functions
+to $A_0$ therefore gives a lift with nonzero obstruction over $A'$.
+Every other lift on $\mathcal V_{A_0}$ differs from it by an external
+line bundle, which lifts to $\mathcal V_{A'}$. Thus no lift over
+$A'$ exists, and a fortiori none over $A$.
+\end{proof}
+
+\section{Lifting the equations and computing the ring}
+
+Let $\mathcal P=\CC^4$ over $W$ and write $\mathcal P_A$ for its
+base change. By Lemmas~\ref{maps} and \ref{graphs} and
+Proposition~\ref{rigid}, an abstract deformation of $X$ over $A$
+forces $M^{\otimes p^t}$ to lift on the standard product for
+coordinates $1,4$. Proposition~\ref{obstruction} implies $p^N=0$
+in $A$. Conversely $L_1,L_2$ have lifts to $\mathcal P_{W_N}$,
+using the five lifted isomorphisms, the lifted points and
+Proposition~\ref{obstruction}. Their sections lift by
+$H^1(P,L_i)=0$ and induction over small extensions. The lifted
+equations define a flat complete intersection by the fiberwise
+regular sequence criterion. This supplies a deformation over $W_N$.
+Fix these two line bundle lifts as reference bundles.
+
+To compute the deformation ring we must also lift \emph{every}
+deformation through small extensions annihilated by $p^N$.
+We spell out the distinction between lifting a given subscheme
+and forming a new lift from its equations.
+
+\begin{lemma}\label{recover}
+Suppose $p^N=0$ in $A$ and $X_A\subset\mathcal P_A$ is any flat
+closed deformation of the original immersion. Then $X_A$ is cut
+out by two sections lifting $s_1,s_2$ of line bundles lifting
+$L_1,L_2$, respectively.
+\end{lemma}
+\begin{proof}
+Induct over a small extension $A'\twoheadrightarrow A$ within
+the category of $W_N$-algebras. Assume the equations have been
+found over $A$ and a flat closed lift $X_{A'}$ is given. Its ideal
+$\II'$ is $A'$-flat, with restriction the ideal $\II_A$ of $X_A$,
+by flatness of both the ambient product and the quotient.
+Each current line bundle $\LL_{i,A}$ differs from the corresponding
+reference bundle over $A$ by an external line bundle. Hence it admits
+some lift $\LL_i'$ on $\mathcal P_{A'}$.
+
+Lift the current equation as a section of the ideal twisted by this
+line bundle. The sequence
+\[
+ 0\to I\otimes_k\II L_i\to\II'\LL_i'
+             \to\II_A\LL_{i,A}\to0
+\]
+puts the obstruction in $I\otimes_k H^1(P,\II L_i)$. Changing the
+lift $\LL_i'$ by an infinitesimal line bundle changes the class
+by multiplication by $s_i$ on $I\otimes_k H^1(P,\OO_P)$.
+This is the same transition-function calculation as in
+Lemma~\ref{iso}, now with local section lifts in the ideal.
+By \eqref{move} we may cancel the obstruction independently
+for each equation. The two sections obtained generate $\II'$
+by Nakayama's lemma since they do so on the special fiber.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Let $A'\twoheadrightarrow A$ be a small extension of test rings
+with $p^N=0$ in $A'$, and take any abstract deformation over $A$.
+By Lemma~\ref{maps} and Proposition~\ref{rigid} it embeds in
+$\mathcal P_A$ lifting the given immersion. Lemma~\ref{recover}
+supplies equations. Extend their line bundles to $\mathcal P_{A'}$
+using the reference bundles and curve factors as before. Lift the
+sections using $H^1(P,L_i)=0$. The two lifted sections again cut
+out a flat deformation by the regular sequence criterion.
+This proves formal smoothness over $W_N$.
+
+The tangent space of abstract deformations is $H^1(X,T_X)$.
+All its elements lift the map to the fixed product, so their
+images in $H^1(X,T_P|_X)$ vanish. Indeed, this map sends the
+transition derivations of a first-order deformation to the gluing
+obstruction for a lift of the immersion into the constant ambient
+variety. By \eqref{tangent} we also have $H^0(X,T_P|_X)=0$.
+The tangent and normal sequence now gives
+\[
+ H^1(X,T_X)\simeq H^0(X,N_{X/P})=
+        H^0(X,L_1|_X)\oplus H^0(X,L_2|_X).
+\]
+From \eqref{move} and $H^1(P,L_i)=0$ we get
+\[
+ h^0(X,L_i|_X)=h^0(P,L_i)-h^0(P,\II L_i)+4g .
+\]
+Using the two values of $h^0(P,\II L_i)$ in Section~\ref{geometry}
+gives precisely $r$.
+
+Since $X$ is proper and $H^0(X,T_X)=0$, its deformation functor
+is prorepresentable by a complete Noetherian local $W$-algebra
+$R$ by \cite[Tag 0ET5]{Stacks}. Every Artinian quotient
+$R/\mm_R^j$ is killed by $p^N$, so $p^N=0$ in $R$ by separatedness.
+Formal smoothness over $W_N$ with relative tangent dimension $r$
+gives the stated power series ring. Explicitly, a relative
+cotangent basis gives a surjection $S=W_N[[u_1,\ldots,u_r]]\to R$.
+The first-order map from $R$ to $S/(p,\mm_S^2)$ inverse on relative
+cotangents lifts successively to $S$ by formal smoothness. The
+composite endomorphism of $S$ is surjective by completeness and
+Nakayama's lemma, and hence bijective since $S$ is Noetherian.
+Thus the original surjection is an isomorphism.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Milne} J. S. Milne,
+\href{https://www.jmilne.org/math/xnotes/JVs.pdf}{\emph{Jacobian
+varieties}}, revised notes, Proposition 2.2 and Theorem 8.1.
+\bibitem{Stacks} The Stacks Project Authors, \emph{The Stacks Project},
+Tags \href{https://stacks.math.columbia.edu/tag/04BU}{04BU},
+\href{https://stacks.math.columbia.edu/tag/02H6}{02H6} and
+\href{https://stacks.math.columbia.edu/tag/0ET5}{0ET5}.
+\bibitem{Vakil} R. Vakil,
+\href{https://math.stanford.edu/~vakil/files/Mjul0705.pdf}{\emph{Murphy's
+law in algebraic geometry: Badly-behaved deformation spaces}},
+Invent. Math. \textbf{164} (2006), 569--590.
+\bibitem{vdB} R. van Dobben de Bruyn,
+\href{https://arxiv.org/abs/1902.07885}{\emph{A variety that cannot
+be dominated by one that lifts}}, arXiv:1902.07885.
+\end{thebibliography}
+\end{document}

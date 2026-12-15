@@ -1,0 +1,643 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[letterpaper,margin=1.06in,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{19,62,103}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\hypersetup{pdftitle={Jordan blocks of smooth finite self-correspondences},pdfauthor={Anonymous}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\ttop}{{}^{\mathrm t}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\title[Jordan blocks of finite self-correspondences]{Jordan blocks of smooth finite self-correspondences}
+\author{Anonymous}
+\date{15 December 2026}
+\begin{document}
+\begin{abstract}
+We realize the rank of restriction to a smooth divisor as the
+number of size-two Jordan blocks of a single smooth irreducible
+self-correspondence on a variety of the same dimension as the
+ambient variety. Both projections are finite flat and generically
+\'etale of the same degree. The eigenvalue can be zero, or a
+positive integer with the correspondence invertible in rational
+Chow correspondences. Over the algebraic closure of a finite field
+this gives a restricted test for comparison of compactly supported
+Betti numbers through a fixed degree. We also construct examples
+on surfaces with arbitrarily long Jordan blocks in degree one.
+\end{abstract}
+\maketitle
+
+\section{The rank test}
+
+Let $k$ be an algebraically closed field. We use rational Chow
+groups, writing $\CH^i$ for $\CH^i_{\Q}$. For cohomology one may
+take rational $\ell$-adic \'etale cohomology with $\ell$ invertible
+in $k$, or rational crystalline cohomology in positive characteristic
+on smooth projective varieties. We suppress Tate twists in
+calculations of ranks. The constructions of varieties and cycles
+are independent of the theory.
+
+We consider smooth integral closed subvarieties $R\subset Z\times Z$
+where $Z$ is smooth connected projective of dimension $d\ge2$.
+The two projections $u,v:R\to Z$ are required to be finite flat
+surjective and generically \'etale of the same degree. We impose
+the following two conditions in our tests.
+\begin{equation}\label{test}
+ K_Z,\ K_R\text{ are very ample},\qquad
+ u^*A\not\equiv v^*B'\quad\text{for all ample real divisor
+ classes }A,B'\text{ on }Z .
+\end{equation}
+Here $\equiv$ is numerical equivalence on $R$. The action of $R$
+is $R_*=v_*u^*$. Invertibility refers to its class in the algebra
+$\CH^d(Z\times Z)$ with composition and unit $\Delta_Z$.
+The inverse may have rational coefficients of either sign.
+
+\begin{theorem}\label{main}
+Let $Y$ be smooth connected projective of dimension $d=n+1$,
+$n\ge1$, and $B\subset Y$ a nonempty smooth connected divisor.
+Write $\rho:H^n(Y)\to H^n(B)$ for restriction.
+There are a single $Z$ of dimension $d$, two correspondences
+$R_0,R_1$ as above satisfying \eqref{test}, and integers
+$e>\lambda>0$ such that all four projections have degree $e$
+and $[R_1]$ is invertible. For $\epsilon=0,1$ one has
+\begin{equation}\label{rank}
+ \rk\big((R_\epsilon)_*-\epsilon\lambda\id\mid H^n(Z)\big)
+                  =\rk\rho+\mathbf 1_{2\mid n}.
+\end{equation}
+At $\epsilon\lambda$ the only possible blocks have size one or
+two, and the number of size-two blocks is $\rk\rho$.
+The only other block is one scalar $e\binom{d}{n/2}$ if $n$ is even.
+\end{theorem}
+
+For open varieties the crystalline comparison uses rigid cohomology
+with compact support. When $H^{n-1}(Y)\to H^{n-1}(B)$ is injective,
+localization gives
+\begin{equation}\label{local}
+ \rk\rho=b_{n-1}(B)-b_{n-1}(Y)+b_n(Y)-b_{n,c}(Y\setminus B).
+\end{equation}
+Indeed the cokernel of the previous restriction injects into
+$H^n_c(Y\setminus B)$ with quotient $\ker\rho$.
+This applies in particular if $H_c^{n-1}(Y\setminus B)=0$.
+
+\begin{corollary}\label{compare}
+Take $k=\overline{\F}_p$, compare any two rational \'etale
+theories away from $p$ or rigid cohomology, and fix $n\ge1$.
+For $Z$ of dimension $n+1$ and $R$ as above including \eqref{test},
+the following conditions are equivalent.
+\begin{enumerate}
+\item On all separated finite type $k$-schemes the numbers
+$b_{i,c}$ agree for $0\le i\le n$.
+\item The rank of $R_*$ in degree $n$ agrees for every such $R$.
+\item For every such $R$ invertible in rational Chow correspondences
+and every positive integer $a$, the number of size-two Jordan
+blocks of $R_*$ at $a$ in degree $n$ agrees.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+By \cite[Theorems 1 and 7]{Betti}, (1) compares ranks in degree $n$
+of rational correspondences between smooth projective varieties.
+This gives (2) and the ranks of $(R_*-a\id)^i$ for $i=1,2,3$.
+If the three nullities are $h_i$, the desired block count is
+$2h_2-h_1-h_3$, giving (3). Conversely apply
+Theorem~\ref{main} to the test pairs of \cite[Theorem 1]{Betti},
+using $R_0$ for (2) or $R_1$ for (3).
+These pairs satisfy the hypothesis of \eqref{local}.
+All the smooth projective Betti numbers there are common by
+purity and Katz--Messing \cite{KM}, using a common finite field
+of definition. On smooth projectives rigid cohomology agrees
+with rational crystalline cohomology.
+Thus either test compares $b_{n,c}(Y\setminus B)$ on the required
+pairs and \cite[Theorem 1]{Betti} gives (1).
+\end{proof}
+
+This corollary uses the full comparison result of the companion
+draft. Theorem~\ref{main} and the examples below are independent
+of it. Van Dobben de Bruyn \cite[Theorems 4.6 and 6.6]{vdB}
+treats the comparison problem in all degrees. Our aim here
+is to restrict the geometry of a single correspondence in a
+specified degree. No general independence assertion is assumed
+or established.
+
+\begin{theorem}\label{long}
+For every $m\ge3$ there is a smooth connected projective surface $Z$
+over $k$ with a correspondence $R$ as above satisfying \eqref{test},
+invertible in rational Chow correspondences, whose action on
+$H^1(Z)$ has exactly two Jordan blocks, both of size $m$ at the
+same positive integer.
+\end{theorem}
+
+\section{Smooth representatives with two finite projections}
+
+For smooth connected projective $X,X'$ we use correspondences
+of degree $r$ from $X$ to $X'$ in
+$\CH^{\dim X+r}(X\times X')$. We write products for composition
+from right to left, and write $f^*,f_*$ for the transposed graph
+and graph of $f$. We use the graph identities and projection
+formula as in \cite[Tag 0FFZ]{Stacks}. Identities with graph
+operations may be checked on Chow groups after product with every
+smooth projective test variety. Indeed, taking the source as test
+variety and applying the operation to its diagonal recovers the
+correspondence. This observation also applies to multiplication by
+a fixed cycle, represented by its pushforward along the diagonal.
+
+Let $Z$ be smooth connected projective of dimension $d\ge2$,
+and $J$ a very ample line bundle on $Z$. Put $j=c_1(J)$,
+$\delta=\int_Z j^d$, and $j_i=\pr_i^*j$ on $Z\times Z$.
+Define
+\begin{equation}\label{project}
+ P_i=\frac{j_1^{d-i}j_2^i}{\delta}\quad(0\le i\le d),\qquad
+ Q=\sum_i P_i,\qquad
+ D_J=\sum_{i=0}^d\binom di P_i=\frac{(j_1+j_2)^d}{\delta}.
+\end{equation}
+Integrating the middle factor in a composition gives
+$P_iP_l=\mathbf 1_{i=l}P_i$. The transpose interchanges
+$P_i$ and $P_{d-i}$. The image of $P_i$ on cohomology is the
+line generated by $j^i$ in degree $2i$, with zero image in all
+other degrees. These projectors are unchanged when $J$ is
+replaced by a positive power.
+
+\begin{proposition}\label{smooth}
+For any finite collection $C_\alpha\in\CH^d(Z\times Z)$ satisfying
+$QC_\alpha=C_\alpha Q=0$, there exist common integers
+$e>\lambda>0$ and smooth integral closed subvarieties
+$R_\alpha\subset Z\times Z$ such that
+\begin{equation}\label{real}
+                [R_\alpha]=\lambda C_\alpha+eD_J.
+\end{equation}
+Both projections of each $R_\alpha$ are finite flat surjective
+and generically \'etale of degree $e$. The canonical bundle of
+$R_\alpha$ is very ample and the numerical inequality in
+\eqref{test} holds. The integer $e$ can be taken arbitrarily
+large with $\lambda$ fixed.
+\end{proposition}
+
+The Chern class construction below is a version of Kleiman's
+smoothing argument \cite[Theorems 5.2 and 5.8]{Kleiman}.
+For finiteness by moving cycles see Friedlander--Lawson
+\cite[Theorem 3.1]{FL} and Morel--Suh \cite[Proposition 5.1]{MS}.
+Here we need a single smooth connected representative with a
+specified additional term in its Chow class. We give the details
+for all fibers of both projections and for a common choice of
+the two coefficients in \eqref{real}.
+
+\begin{proof}
+Write $W=Z\times Z$, $\mathcal H=J\boxtimes J$, and
+$H=c_1(\mathcal H)$. Twists on $W$ use $\mathcal H$.
+By the rational Chern character isomorphism
+\cite[Example 15.2.16(b)]{Fulton}, there are vector bundles
+$M_\alpha,F_\alpha$ and a common positive integer $c$ with
+\[
+ \ch(M_\alpha)-\ch(F_\alpha)=(-1)^{d-1}cC_\alpha
+                      \qquad\text{in }\CH^*(W).
+\]
+This uses clearing denominators in $K_0(W)_{\Q}$, with all
+components outside codimension $d$ prescribed to be zero.
+In particular the ranks agree. Choose $b$ large and a common
+$s\ge d+1$ so there are surjections
+$\cO_W(-b)^{\oplus s}\twoheadrightarrow F_\alpha$.
+Add their kernels to $M_\alpha$ to form bundles $V_\alpha$
+of rank $s$. For a positive integer $l$ let
+$V_{\alpha,l}=V_\alpha(b+l)$. Through codimension $d$,
+\[
+ \ch(V_{\alpha,l})=s\exp(lH)+(-1)^{d-1}c C_\alpha .
+\]
+Taking the degree-$d$ term of the total Chern class gives
+\begin{equation}\label{chern}
+ c_d(V_{\alpha,l})=\binom{s}{d}l^dH^d+(d-1)!\,c C_\alpha .
+\end{equation}
+Indeed the coefficient of $t^i$ in $\log c_t$ is
+$(-1)^{i-1}(i-1)!\ch_i$ for $i>0$ by the splitting principle.
+Thus only the codimension-$d$ correction enters besides
+$(1+ltH)^s$.
+
+Fix $\alpha$ and take $l$ sufficiently large with $V_\alpha$ fixed.
+Write $V=V_{\alpha,l}$, $a=s-d+1$, and
+$\mathcal A=H^0(W,V)^a$ for the affine space of tuples
+$(\sigma_1,\ldots,\sigma_a)$. The sections of $V$ can prescribe
+arbitrary first jets at any one point, and values at any $d+1$
+distinct points simultaneously. For this, start with a fixed
+globally generated twist of $V_\alpha$. Sections generating
+a fiber give a local frame after choosing a basis there.
+Multiply them by sections of the remaining power of $\mathcal H$.
+Hyperplanes in its original embedding separate first jets,
+and products of $d$ hyperplanes separate one of $d+1$ points
+from the others. Extra factors can be taken nonvanishing at
+the specified point. The bounds are uniform in the points.
+
+Let $R$ be the scheme of rank less than $a$ of the resulting map
+$\cO_W^a\to V$, defined by its maximal minors. The locus of matrices
+of rank at most $a-2$ has codimension $2(s-a+2)=2(d+1)>2d$.
+By evaluation and the dimension bound on the incidence over $W$,
+a general tuple has no such point. Consider on
+$W\times\PP^{a-1}$ the zero scheme $\widetilde R$ of the section
+$\sum z_i\sigma_i$ of $V\boxtimes\cO(1)$, where $z_i$ are the
+projective coordinates. Projection identifies $\widetilde R$ with
+$R$ as schemes. Locally a nonzero minor of size $a-1$ solves for
+the unique projective relation, and its remaining equations are
+the maximal minors up to units and elementary row operations.
+
+At a fixed point of $W\times\PP^{a-1}$ the first jets of this
+section are unrestricted. After a change of coordinates sending
+the projective point to $[1:0:\cdots:0]$, the value and the
+$W$-derivatives come from $\sigma_1$, and the remaining derivatives
+come from the other values. A zero with nonsurjective derivative
+has codimension $s+(d+1)$ in $\mathcal A$, since the product
+has dimension $d+s$. Thus for a general tuple the zero scheme
+is smooth of dimension $d$ wherever nonempty.
+
+We verify connectedness and nonemptiness together. The term in
+degree $-i$, $1\le i\le s$, of the Koszul resolution is
+\[
+              \bigwedge^i V^\vee\boxtimes\cO(-i).
+\]
+Its first factor has no cohomology below degree $2d$ by Serre
+duality and vanishing for the finitely many exterior powers of
+the fixed bundle twisted by $i(b+l)$. Its second factor has
+cohomology only possibly in degree $s-d$. Hence the term has
+no cohomology below $d+s$, strictly greater than $i$.
+In the hypercohomology spectral sequence the constants survive
+and give $H^0(\widetilde R,\cO_{\widetilde R})=k$. The same
+Koszul argument applies if the zero scheme were empty, ruling
+out that possibility. Smoothness and connectedness give
+integrality. The pushforward of $c_s(V\boxtimes\cO(1))$
+along the projection to $W$ is $c_d(V)$, by taking the
+coefficient of the $(s-d)$-th power of the projective hyperplane
+class. This proves the required class formula \eqref{chern}
+for $R$. By adjunction its canonical bundle is the restriction of
+\[
+                 (K_W\otimes\det V)\boxtimes\cO(d-1).
+\]
+It is very ample for $l$ large, since $d\ge2$.
+
+For either projection $W\to Z$, consider the incidence of tuples
+with $d+1$ ordered distinct points in one fiber at which the
+rank drops. These point configurations vary in dimension
+$d+d(d+1)$. For each configuration the codimension in
+$\mathcal A$ is $d(d+1)$, by simultaneous evaluation and the
+codimension $s-a+1=d$ for each matrix. The incidence has dimension
+at most $\dim\mathcal A+d$. If $R$ has a positive-dimensional
+fiber, distinct points on that fiber contribute dimension at
+least $d+1$ over the given tuple. Thus the locus of such tuples
+has dimension at most $\dim\mathcal A-1$ by the fiber dimension
+theorem. For a general tuple both projections are proper and
+quasi-finite, hence finite. They are surjective by dimension
+and flat by miracle flatness \cite[Tag 00R4]{Stacks}.
+
+For generic \'etaleness fix a point of $W$ and a value matrix
+of rank $a-1$. Near that matrix the rank condition has $d$
+independent local equations by eliminating a minor as above.
+The derivative of these equations in the tangent space of a
+fiber of either projection is an arbitrary $d$ by $d$ matrix
+by first jet surjectivity. Its singularity costs one condition
+in addition to the $d$ conditions on the value matrix.
+Thus for each projection the incidence of bad points has
+dimension at most $\dim\mathcal A+d-1$, and its fiber over
+a general tuple has dimension at most $d-1$. At all other
+points the differential of the projection from $R$ is an
+isomorphism. This gives the claimed generic \'etaleness in
+arbitrary characteristic.
+
+All the preceding conditions can be imposed together because
+the parameter spaces are irreducible and $k$ is infinite.
+Choose $l$ large enough for the whole finite collection. Then
+\eqref{chern} gives \eqref{real} with
+$\lambda=(d-1)!\,c$ and $e=\delta\binom{s}{d}l^d>\lambda$.
+To check the degrees and the numerical assertion, observe that
+$C_\alpha$ and its transpose annihilate each $j^i$ in the Chow
+group, because $Q$ fixes these classes and is self-transpose.
+Consequently
+\begin{equation}\label{polar}
+ (R_\alpha)_*j^i=(\ttop R_\alpha)_*j^i
+                            =e\binom di j^i .
+\end{equation}
+The case $i=0$ gives both degrees. If $u^*A\equiv v^*B'$,
+intersect with $u^*j^{d-1}$ and then with $v^*j^{d-1}$.
+By \eqref{polar}, after division by $e$, this gives
+\[
+ A\cdot j^{d-1}=d(B'\cdot j^{d-1}),\qquad
+ B'\cdot j^{d-1}=d(A\cdot j^{d-1}).
+\]
+Both intersections are positive, which is impossible for $d\ge2$.
+\end{proof}
+
+\section{Restriction as a square-zero correspondence}
+
+\begin{proposition}\label{sq}
+Given $(Y,B)$ as in Theorem~\ref{main}, there exist a smooth
+connected projective $d$-fold $Z$ with $K_Z$ very ample, a
+very ample bundle $J$ on $Z$, and $T\in\CH^d(Z\times Z)$ such that
+\begin{equation}\label{nil}
+ T^2=QT=TQ=0,\qquad \rk(T_*\mid H^n(Z))=\rk\rho .
+\end{equation}
+Here $Q$ is given by \eqref{project} for $J$, and the first
+three equalities are in Chow correspondences.
+\end{proposition}
+
+\begin{proof}
+Blow up a point of $Y$ outside $B$ to obtain $Y'$ with exceptional
+divisor $E$. Retain the notation $B$ for its strict transform.
+Set $D=B\times\PP^1$ and write $h:D\to Y'$ for the projection
+followed by the inclusion. The blowup formula adds only classes
+supported on $E$, so $\im(h^*\mid H^n(Y'))=\im\rho\otimes1$.
+
+\smallskip
+\noindent\emph{A common finite cover.}
+Take sufficiently high powers $A,L$ of fixed very ample bundles
+on $Y',B$ respectively. General tuples of $d+1$ sections give
+maps
+\[
+ f:Y'\longrightarrow\PP^d,\qquad g:D\longrightarrow\PP^d,
+ \qquad f^*\cO(1)=A,\quad g^*\cO(1)=L\boxtimes\cO(2).
+\]
+Indeed at a fixed point a common zero imposes $d+1$ conditions.
+These maps are finite because the pulled back hyperplane bundles
+are ample. They are surjective by dimension and flat by miracle
+flatness. Form the Cartesian square
+\[
+ \begin{array}{ccc}
+ Z=Y'\times_{\PP^d}D&\xrightarrow{\ b\ }&D\\
+ {\scriptstyle a}\downarrow&&\downarrow{\scriptstyle g}\\
+ Y'&\xrightarrow{\ f\ }&\PP^d
+ \end{array}
+ \qquad\text{and set}\qquad \pi=fa=gb .
+\]
+All four maps in the square are finite flat surjective.
+
+For a fixed pair of points of $Y'$ and $D$, equality of the
+images imposes $d$ conditions. Given the common image,
+$df-dg$ on the direct sum of tangent spaces is an arbitrary
+$d$ by $2d$ matrix. The two very ample systems separate first
+jets. In affine coordinates one holds the nonzero denominator
+sections fixed to first order and varies the other jets
+independently. Failure of surjectivity therefore imposes $d+1$
+additional conditions. Since $2d+1>\dim(Y'\times D)$, the fiber
+product is smooth of dimension $d$ for general tuples.
+
+To check connectedness, the diagonal of $\PP^d\times\PP^d$ is
+the regular zero locus of the map from the first tautological
+line to the second universal quotient. Pull its Koszul
+resolution back by the flat map $f\times g$. In degree $-i$,
+$1\le i\le d$, the term is
+\[
+               A^{-i}\boxtimes g^*\big(\Omega_{\PP^d}^i(i)\big).
+\]
+For $i<d$ its $i$-th cohomology vanishes by Serre duality
+and vanishing on $Y'$ for $A$ sufficiently positive.
+For $i=d$ one also uses
+$H^0(D,g^*\cO(-1))=0$. The hypercohomology spectral sequence
+thus bounds $\dim H^0(Z,\cO_Z)$ by one. The fiber product
+is nonempty, so it is connected. Its normal bundle in the
+product is $\pi^*T_{\PP^d}$. By adjunction and
+$a^*A=b^*g^*\cO(1)$,
+\[
+ K_Z=\left((K_{Y'}\otimes A)\boxtimes
+       \big((K_B\otimes L^{\otimes d})\boxtimes\cO(2d-2)\big)
+                                                   \right)|_Z .
+\]
+This is very ample for the chosen powers, since $d\ge2$.
+
+\smallskip
+\noindent\emph{Identities in Chow correspondences.}
+Choose $J$ a very ample positive power of $\pi^*\cO(1)$.
+Then $Q=\pi^*\pi_*/\deg\pi$. Indeed $\pi^*\pi_*$ is the flat
+pullback of the diagonal by $\pi\times\pi$, and the diagonal
+of projective space is the sum of the complementary monomials
+in its two hyperplane classes. This gives \eqref{project},
+first for $\pi^*\cO(1)$ and then for any positive power.
+Put
+\[
+ P_g=\frac{g^*g_*}{\deg g},\qquad
+ N=b^*(1-P_g)h^*a_*,\qquad T=N(1-Q).
+\]
+The units in these expressions are the relevant diagonals.
+Finite flat push-pull gives $g_*g^*=(\deg g)\id$, hence
+$P_g^2=P_g$ and $g_*(1-P_g)=0$. We also have
+\[
+                 a_*b^*=f^*g_*,\qquad
+                 \pi_*b^*=(\deg b)g_* .
+\]
+The former identity is proper pushforward and flat base change
+for the displayed square, and the latter uses $\pi=gb$.
+Each holds after product with every smooth projective variety,
+so these are Chow identities. Substitution gives $N^2=QN=0$,
+and then $T^2=QT=TQ=0$.
+
+\smallskip
+\noindent\emph{The rank.}
+In degree $n$ the map $a_*$ is surjective and $b^*$ is injective
+by the finite degree identities. If $n$ is odd, $P_g$ and $Q$
+vanish in that degree, giving the assertion. For $n=2r>0$
+write $\ell=c_1(L)$ and let $t$ be the hyperplane class on
+$\PP^1$, suppressing pullbacks. The image of $P_g$ in degree
+$n$ is spanned by
+\[
+                    (\ell+2t)^r=\ell^r+2r\ell^{r-1}t.
+\]
+The second component is nonzero by ampleness and the use of
+characteristic-zero coefficients. Thus $1-P_g$ is injective on
+$H^n(B)\otimes1$, and $\rk N_*=\rk\rho$ in this degree.
+
+The remaining projection $1-Q$ requires a check on the input.
+The class $a^*[E]^r$ lies in $\ker N_*$, while
+\[
+ \int_Z a^*[E]^r\,(\pi^*c_1(\cO(1)))^{d-r}
+       =(\deg a)\int_{Y'}[E]^r c_1(A)^{d-r}\ne0 .
+\]
+In fact $E=\PP^{d-1}$ has normal bundle $\cO(-1)$ and
+$A|_E$ has positive degree. Since $Q$ acts by $P_r$ on
+$H^{2r}$, it follows that $Q_*(\ker N_*)=\im Q_*$ there.
+From any input one can therefore subtract a vector of
+$\ker N_*$ to put the input in $\ker Q_*$ without changing
+its image. Hence $\rk T_*=\rk N_*$, proving \eqref{nil}.
+\end{proof}
+
+\section{The two eigenvalues}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+With the objects of Proposition~\ref{sq}, put $P=\Delta_Z-Q$.
+Apply Proposition~\ref{smooth} to the four classes
+$\epsilon P+\tau T$ for $\epsilon,\tau\in\{0,1\}$. We obtain
+smooth integral representatives with the same projection degrees,
+\begin{equation}\label{both}
+       [R_{\epsilon,\tau}]
+          =\lambda(\epsilon P+\tau T)+eD_J,
+           \qquad e>\lambda>0.
+\end{equation}
+Take $R_\epsilon=R_{\epsilon,1}$. Since $PT=TP=T$,
+$T^2=0$, and $T,P$ annihilate all the $P_i$ on both sides,
+$[R_{1,\tau}]$ has a two-sided inverse
+\[
+         \lambda^{-1}(P-\tau T)
+             + e^{-1}\sum_{i=0}^d\binom di^{-1}P_i .
+\]
+On the kernel of $Q_*$ in degree $n$, the action of $R_\epsilon$
+is $\epsilon\lambda\id+\lambda T_*$. This accounts for all
+size-two blocks at $\epsilon\lambda$ because $T_*$ vanishes on
+$\im Q_*$. A square-zero operator has exactly as many size-two
+blocks as its rank, which is $\rk\rho$ by Proposition~\ref{sq}.
+When $n$ is even the image of $Q_*$ adds one line with scalar
+$e\binom{d}{n/2}>\lambda$. When $n$ is odd the image is zero.
+This proves \eqref{rank} and the asserted block description.
+\end{proof}
+
+For a fixed $\epsilon$, the two correspondences in \eqref{both}
+have identical characteristic polynomials in every degree.
+Indeed $T_*$ is square-zero in every degree on $\ker Q_*$.
+Their actions need not be isomorphic. For $\epsilon=0$ even the
+Chow classes of the composition powers satisfy
+\[
+          [R_{0,1}]^{\circ l}=[R_{0,0}]^{\circ l}
+                         = e^l D_J^{\circ l}\qquad(l\ge2).
+\]
+This equality concerns cycles modulo rational equivalence.
+It does not identify the iterated fiber products as schemes.
+
+For an unconditional example in each dimension take a smooth
+plane quartic $C$, put $Y=C^d$, and let $B$ be a general smooth
+hyperplane section for a very ample embedding. Such choices
+exist by Bertini. By weak Lefschetz, $B$ is connected and
+$\rho$ is injective, with
+\[
+             \rk\rho=[z^{d-1}](1+6z+z^2)^d>0 .
+\]
+Here $[z^i]$ denotes coefficient extraction. In particular for
+$d=2$ this gives twelve size-two blocks in degree one.
+The controls $R_{\epsilon,0}$ act semisimply, whereas
+$R_{\epsilon,1}$ do not, even for the invertible case
+$\epsilon=1$. The numerical inequality in \eqref{test}
+also gives examples in which equality of the two degrees does
+not yield numerically equal pullbacks of any ample class.
+The cohomological inputs used here and below are the usual
+K\"unneth and weak Lefschetz statements, as in
+\cite[Definition 1.1 and Examples 1.2--1.3]{vdB}.
+
+\section{Arbitrarily long blocks on surfaces}
+
+\begin{proof}[Proof of Theorem~\ref{long}]
+Let $E$ be an elliptic curve with origin $o$. On $E^m$ put
+$\theta=\sum_{i=1}^m x_i$ with $x_i=\pr_i^*[o]$. Choose an
+integer $b\ge3$. The class $b\theta$ is very ample, from the
+external product of $\cO_E(bo)$ on the factors. Let $Z$ be a
+general complete intersection of $m-2$ divisors in this system,
+with inclusion $\iota:Z\hookrightarrow E^m$. Successive Bertini
+and weak Lefschetz give a smooth connected surface with
+\[
+                 H^1(Z)=\bigoplus_{i=1}^m \alpha_i^* H^1(E),
+                 \qquad \alpha_i=\pr_i\iota .
+\]
+Put $j=\iota^*(b\theta)$, the class of a very ample bundle $J$.
+Adjunction gives $K_Z=J^{\otimes(m-2)}$, also very ample.
+
+The degree-one projector of $E$ is
+\[
+       \Pi=\Delta_E-[o]\times E-E\times[o].
+\]
+It is self-transpose and kills $[E]$ and $[o]$ in the Chow
+groups. Write $L_j$ for multiplication by $j$ on $Z$ and put
+\[
+ A_i=\alpha_i^*\Pi,\qquad
+ B_i=c^{-1}\Pi\alpha_{i,*} L_j,\qquad
+ c=b^{m-1}(m-1)! .
+\]
+Both $A_i$ and $B_i$ have degree zero, since $\alpha_{i,*}$
+lowers codimension by one. The key identities are
+\begin{equation}\label{matrix}
+ B_iA_l=\mathbf 1_{i=l}\Pi,\qquad QA_i=B_iQ=0 .
+\end{equation}
+For the first, $\alpha_{i,*}L_j\alpha_l^*$ is represented on
+$E\times E$ by $(\alpha_l,\alpha_i)_*j$, by the projection
+formula. On $E^m$ one has
+\[
+        \iota_*j=(b\theta)^{m-1}
+           =c\sum_{t=1}^m\prod_{h\ne t}x_h
+\]
+because $x_h^2=0$. The summands are the coordinate curves
+with all other coordinates equal to $o$. For $i=l$ their
+pushforward is $c\Delta_E$ with the coefficient $c$ included.
+For $i\ne l$ it is $c([o]\times E+E\times[o])$.
+Sandwiching with $\Pi$ gives the first identity.
+
+For the others, every $\alpha_{i,*}j^r$ for $r\ge0$ is zero
+or a multiple of $[E]$ or $[o]$. Indeed push forward
+$\iota_*j^r=(b\theta)^{m-2+r}$ along the coordinate projection.
+Consequently $B_i$ kills all $j^r$, as does
+$\ttop A_i=\Pi\alpha_{i,*}$. This gives $B_iP_r=0$ and
+$\ttop A_i P_r=0$ as correspondences, since $P_r$ is the
+exterior product in \eqref{project} with second factor $j^r$
+up to scale. Summing and transposing as needed gives
+\eqref{matrix}.
+
+Set
+\[
+             S=\sum_{i=1}^{m-1}A_i B_{i+1},\qquad P=\Delta_Z-Q.
+\]
+By \eqref{matrix}, $S^m=0$, $QS=SQ=0$, and
+$S^{m-1}=A_1B_m$. On $H^1(Z)$, $S_*$ sends each copy of
+$H^1(E)$ to the preceding copy by the identity and kills the
+first. In particular the last displayed power is nonzero.
+Apply Proposition~\ref{smooth} to $P+S$. The resulting $R$ has
+class $\lambda(P+S)+eD_J$, invertible with inverse
+\[
+   \lambda^{-1}\left(P+\sum_{i=1}^{m-1}(-1)^i S^i\right)
+      + e^{-1}\sum_{i=0}^2 \binom{2}{i}^{-1}P_i .
+\]
+Since $Q_*$ vanishes on $H^1$, the action there is
+$\lambda(\id+S_*)$, as required.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Betti}
+Anonymous, \emph{A single compactly supported Betti number and
+Frobenius kernels}, project manuscript,
+\texttt{d5-coranks-2026-12-15/paper/d5\_betti.tex}.
+\bibitem{FL}
+E. M. Friedlander and H. B. Lawson, Jr.,
+\href{https://doi.org/10.1007/s002220050219}{\emph{Moving algebraic
+cycles of bounded degree}}, Invent. Math. 132 (1998), 91--119.
+\bibitem{Fulton}
+W. Fulton, \emph{Intersection theory}, second edition,
+Springer, 1998.
+\bibitem{KM}
+N. Katz and W. Messing, \emph{Some consequences of the Riemann
+hypothesis for varieties over finite fields}, Invent. Math. 23
+(1974), 73--77.
+\bibitem{Kleiman}
+S. L. Kleiman,
+\href{https://www.numdam.org/item/PMIHES_1969__36__281_0.pdf\#page=18}
+{\emph{Geometry on Grassmannians and applications to splitting
+bundles and smoothing cycles}}, Publ. Math. IH\'ES 36 (1969),
+281--297.
+\bibitem{MS}
+S. Morel and J. Suh,
+\href{https://web.math.princeton.edu/~smorel/sign_Crelle.pdf}
+{\emph{The standard sign conjecture for Shimura varieties}}, \S5.
+\bibitem{Stacks}
+The Stacks Project Authors, \emph{The Stacks Project},
+\href{https://stacks.math.columbia.edu/tag/0FFZ}{Tag 0FFZ}
+and \href{https://stacks.math.columbia.edu/tag/00R4}{Tag 00R4}.
+\bibitem{vdB}
+R. van Dobben de Bruyn,
+\emph{The equivalence of several conjectures on independence of $\ell$},
+\href{https://arxiv.org/pdf/1808.00119}{arXiv:1808.00119}.
+\end{thebibliography}
+\end{document}

@@ -1,5 +1,13 @@
 # Research releases
 
+## 15 December 2026 — Lifting surfaces and the level-256 trace
+
+[Extremal trace and lifting](releases/d5-lifting-2026-12-15/paper/d5_lifting.pdf) · [Sharp exponents for K₀](releases/d5-lifting-2026-12-15/paper/d5_exponent.pdf) · [Prescribed Witt length](releases/d5-lifting-2026-12-15/paper/d5_witt.pdf) · [Jordan blocks](releases/d5-lifting-2026-12-15/paper/d5_nilpotent.pdf) · [Sources and checks](releases/d5-lifting-2026-12-15/README.md) · [RFC 3161](releases/d5-lifting-2026-12-15/timestamp/VERIFICATION.md) · [ZIP](archives/d5-lifting-2026-12-15.zip) · [Checksum](archives/d5-lifting-2026-12-15.zip.sha256)
+
+At an extremal prime the indicated smooth correspondence would have ranks one and three in two cohomology theories. Its surface would have no abstract lift to Witt length two. The existence of such a prime remains open. Unconditional examples in every odd characteristic have equal numerical invariants and conjugate rational Chow correspondences but different liftability. The companion papers treat the optimal uniform exponent for K₀ in Hu's dimension range, explicit deformation rings and finite self-correspondences with controlled Jordan blocks.
+
+The signed release manifest has SHA-256 e674c196ba33296354e97791a79b34c22d57ba9ab454f7350e88c312fc590487. Sigstore dated this digest to 2026-12-15 13:24:25 UTC. Archive SHA-256 is 0e70f796bf92a00f557816748ed03c98f516148395cfca0cd5e89c1fec02e07b. Earlier frozen versions are unchanged.
+
 ## 15 December 2026 — Divisible coranks, a single Betti number and the image at five
 
 [Betti numbers](releases/d5-coranks-2026-12-15/paper/d5_betti.pdf) · [Selmer modules and pairings](releases/d5-coranks-2026-12-15/paper/d5_pairing.pdf) · [Odd primary groups and congruences](releases/d5-coranks-2026-12-15/paper/d5_odd.pdf) · [Sources and checks](releases/d5-coranks-2026-12-15/README.md) · [RFC 3161](releases/d5-coranks-2026-12-15/timestamp/VERIFICATION.md) · [ZIP](archives/d5-coranks-2026-12-15.zip) · [Checksum](archives/d5-coranks-2026-12-15.zip.sha256)

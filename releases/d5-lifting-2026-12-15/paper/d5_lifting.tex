@@ -1,0 +1,1018 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[letterpaper,margin=1.06in,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{19,62,103}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\hypersetup{pdftitle={An extremal trace and an obstruction to lifting surfaces},pdfauthor={Anonymous}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Fil}{\operatorname{Fil}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\cris}{\mathrm{cris}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ttop}{{}^{\mathrm t}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\title[An extremal trace and lifting surfaces]{An extremal trace and an obstruction\\ to lifting surfaces}
+\author{Anonymous}
+\date{15 December 2026}
+\begin{document}
+\begin{abstract}
+We construct pairs of smooth surfaces with very ample canonical
+bundles and with finite flat, generically \'etale maps of the same
+degree prime to the characteristic to a fixed elliptic surface.
+The difference of their canonical self-intersections is
+$8p(2p-c_p)$, where $c_p$ is a Hecke eigenvalue of weight three.
+At equality the surfaces would have the same Hodge and Betti
+numbers. One lifts over the Witt ring, whereas the other would
+admit no abstract lift even over Witt vectors of length two.
+Using a deformation theorem of Hu we also treat scaled classes,
+for which we determine the last possible Witt length at equality.
+The obstruction survives independent deformations of both targets.
+Unconditionally, we give pairs on a fourth power of a genus-two
+curve with identical numerical data and conjugate rational
+Chow correspondences but different liftability. The existence
+of an extremal prime remains open.
+\end{abstract}
+\maketitle
+
+\section{A pair of surfaces}
+
+Let $p\equiv1\bmod16$ be a prime, $k=\overline{\F}_p$,
+$W=W(k)$ and $W_j=W/p^j$. A lift of a smooth proper variety means
+a smooth proper scheme over the indicated base with identified
+special fiber. The modular form in this note is defined by
+\[
+ \sum_{a\ge1}c_a q^a
+  =\frac{B^{12}}{AC^5}+b A^5 C+4\frac{B^{12}}{A^5 C}-4b AC^5 ,
+ \quad (A,B,C)=(\eta(8z),\eta(16z),\eta(32z)),\quad
+ b=-2\sqrt{-2},
+\]
+where $q=e^{2\pi iz}$. Put $\delta_p=2p-c_p$.
+Let $S$ be the base change to $k$ of the smooth relatively minimal
+elliptic surface over $\F_p$ given by
+\[
+ \pi:S\to E,\qquad E:\ v^2=u(1-4u^2),\qquad
+ W_0^2=2(1-2u)(uZ_0^2-1)(uZ_0+v).
+\]
+The surface and the modular identification are from \cite{Surf}.
+Throughout, a correspondence acts from the first factor to the
+second. Its self-intersection is the degree of a product on
+$S\times S$. Its square as an operator uses composition.
+
+\begin{theorem}\label{main}
+For each positive integer $m$ put $t=v_p(m)$ and
+$n=\lfloor t/2\rfloor+1$. There are smooth connected
+projective surfaces $R_m,R_0$ in $S\times S$ with the following
+properties. The choices for $R_0$ may depend on $m$.
+\begin{enumerate}
+\item Each canonical bundle is very ample. All four projections
+to $S$ are finite flat surjective and generically \'etale, of
+a common degree prime to $p$. This degree can be arbitrarily large.
+\item Writing $c_2$ for the degree of the second Chern class,
+\begin{align*}
+ K_{R_m}^2-K_{R_0}^2&=8m^2p\delta_p,\\
+ c_2(R_m)-c_2(R_0)&=-8m^2p\delta_p,\qquad
+ \chi(\cO_{R_m})=\chi(\cO_{R_0}).
+\end{align*}
+The two surfaces have the same Hodge numbers and the same Betti
+numbers if and only if $c_p=2p$.
+\item The correspondence $R_0$ has rank one on $H^2(S)$.
+For $R_m$ the two ranks are
+\[
+\begin{array}{c|cc}
+ &\text{rational $2$-adic \'etale}&\text{rational crystalline}\\\hline
+ \delta_p\ne0&5&5\\
+ \delta_p=0&1&3 .
+\end{array}
+\]
+At equality the two additional crystalline dimensions of the image
+come from two size-two Jordan blocks at zero.
+\item $R_0$ lifts over $W$ and $R_m$ lifts over $W_n$.
+If $c_p=2p$, the abstract surface $R_m$ does not lift over $W_{n+1}$.
+\end{enumerate}
+\end{theorem}
+
+For $m=1$, equal canonical self-intersections would therefore
+force a difference in liftability already at $W_2$. For
+$m=p^{2n-2}$ the construction gives the indicated threshold for
+each $n\ge1$ if the trace is extremal. The positive lifting
+assertion for $n>1$ uses Hu's preprint \cite{Hu}. For $n=1$ that
+assertion is automatic. The nonlifting argument is independent
+of Hu's theorem. We make no claim about an upper bound for
+liftability away from equality or about lifting over ramified
+rings. In particular the construction gives a criterion for
+excluding equality if one can independently lift the specified
+$R_1$ to $W_2$. We do not establish such a lift.
+
+\section{The class used in the construction}
+
+Write $F$ for the base change of the $p$-power Frobenius on
+$S/\F_p$ and $\iota$ for inversion on its elliptic fibers.
+We use $F^*$ linearly on the base-extended cohomology. On
+$X=S\times S$ take the integral cycle from \cite[\S6]{Surf}
+\[
+ Z=\ttop\Gamma_F-\ttop\Gamma_{\iota F}
+             -p\Delta_S+p\,\ttop\Gamma_\iota .
+\]
+We recall the precise inputs of \cite[\S\S2--6]{Surf}.
+The surface has a smooth projective lift over $\Z_p$ before
+base extension. It has $b_1=2$, $b_2=26$. In the two theories
+of the table, $H^2(S)=A_S\oplus T$ is an orthogonal decomposition,
+with the $22$ trivial divisor classes spanning $A_S$ and
+$\dim T=4$. Inversion is $-1$ on $T$ and $+1$ on $A_S$
+and all other degrees. On $T$ the characteristic polynomial of
+$F^*$ is $(t^2-c_pt+p^2)^2$. At equality it acts by $p$ in
+the dyadic realization, and $(F^*-p)^2=0$ with $\rk(F^*-p)=2$
+in the crystalline realization. In particular $Z_*$ vanishes
+outside $T$ and acts on $T$ by $2(F^*-p)$.
+
+Let $z$ denote the class of $Z$ in either theory. It belongs to
+$T\otimes T$ by K\"unneth and duality, with twists suppressed.
+It is killed by cup product with a positive-degree class on
+either factor that is a divisor in $A_S$ or a top-degree class.
+The adjoint of $F^*$ on $T$ is $p^2(F^*)^{-1}$ by the degree
+formula. The K\"unneth pairing in middle degree gives
+\begin{equation}\label{square}
+ \int_X z^2
+    =\tr_T(Z_*^\dagger Z_*)
+    =4\tr_T\big(2p^2-p(F^*+p^2(F^*)^{-1})\big)
+    =16p\delta_p .
+\end{equation}
+Here the trace of $F^*$ and of its adjoint is $2c_p$ each.
+
+Choose a very ample bundle $J$ on $S$ extending to the given lift,
+with $j=c_1(J)\in A_S$ and $p\nmid\int_S j^2$.
+Indeed the trivial divisors span the rational divisor space by
+\cite[\S\S4--5]{Surf}. A sufficiently high $p$-divisible power
+of a relatively ample line bundle tensored with the zero section
+has self-intersection $-2$ modulo $p$, since the zero section
+has self-intersection $-2$ and lifts. Write
+$\mathcal H=J\boxtimes J$, $H=c_1(\mathcal H)$.
+
+\section{Controlling the coefficient of the cycle}
+
+Use \emph{structure sheaves} of the four graphs with the indicated
+signs and multiplicities to define a virtual class $D_Z$ on $X$.
+Thus its Chern character in codimension two is $Z$.
+In rational cohomology the \emph{entire} Chern character is $z$.
+Indeed for each transposed graph the normal bundle is the pullback
+of $T_S$ from the first factor. Grothendieck--Riemann--Roch for
+the embedding therefore gives
+\[
+             \ch(D_Z)=z\,\pr_1^*\operatorname{td}(T_S)^{-1}=z .
+\]
+The last equality uses the K\"unneth support above, since $K_S$
+is a divisor in $A_S$. Smoothness and projectivity allow finite
+locally free resolutions. We now explain how to
+represent $-mD_Z$ by $[M]-[P]$ for bundles of the same rank
+\emph{lifting to the prescribed level}.
+
+\begin{lemma}\label{hu}
+For a smooth projective scheme over $W$ of relative dimension
+four, every $p^{2(n-1)}$ multiple in $K_0$ of its special fiber
+lifts to $K_0$ modulo $p^n$.
+\end{lemma}
+\begin{proof}
+For $n>1$ use \cite[Theorem 1.2, Definition 8.2 and Proposition 11.1(i)]{Hu}
+with the full compatible tower of smooth reductions, starting at
+level one. Here $4\le p-6$. We record the exponent calculation.
+With subscripts denoting the Witt lengths of the structure sheaf
+and relative differential sheaves, the obstruction takes values
+in degree $2r$ hypercohomology for $r=1,2,3$ of the respective
+complexes starting in degree zero
+\[
+ [p\cO_n],\qquad
+ [p^2\cO_{2n}\to p\Omega^1_n],\qquad
+ [p^3\cO_{3n}\to p^2\Omega^1_{2n}\to p\Omega^2_n].
+\]
+The first two complexes are killed termwise by $p^{2(n-1)}$.
+In the third, the subcomplex with just the last term surjects
+on degree-six hypercohomology, since the quotient has no such
+cohomology by the dimension bound four. The terms are
+quasi-coherent on the respective thickenings, so the bound
+also holds on the Nisnevich site. This last term is
+killed by $p^{n-1}$. Additivity and the lifting criterion give
+the assertion. The case $n=1$ is tautological.
+\end{proof}
+
+Apply Lemma~\ref{hu} to the fixed lift of $X$. Since
+$p^{2(n-1)}\mid m$, the required virtual class lifts. On the
+projective thickening write this lift as a difference of vector
+bundles, using the resolution property for perfect complexes.
+Restrict to $X$ to obtain $M,P$. Their ranks agree since the
+virtual rank is zero. For large $b$ choose a surjection
+$(\mathcal H^{-b})^{\oplus s}\to P$, where the notation denotes
+$s$ copies of $\mathcal H^{-b}$. Make this surjection already on
+the thickening, by relative global generation. We can enlarge $s$ by zero
+columns to have $s\ge4$ and $s\equiv2\bmod p$. Write $K$ for
+the kernel. For sufficiently large $u$ prime to $p$ use the
+two rank-$s$ bundles
+\[
+ V_m=(M\oplus K)\otimes\mathcal H^{b+u},\qquad
+ V_0=(\mathcal H^u)^{\oplus s}.
+\]
+In cohomology, since $Hz=0$,
+\[
+                \ch(V_m)=s\exp(uH)-mz,\qquad
+                \ch(V_0)=s\exp(uH).
+\]
+This use of graph sheaves avoids any unspecified denominator
+in the coefficient of $z$.
+
+For $a=m,0$ take $s-1$ general sections of $V_a$ and their locus
+$R_a$ of linear dependence. We recall the construction in
+\cite[proof of Proposition 4]{Nil} to specify which properties
+of the bundles we require. Set
+\[
+ M'=X\times\PP^{s-2},\qquad \xi=c_1(\cO_{\PP^{s-2}}(1)),\quad
+ \calV_a=V_a\boxtimes\cO(1),\qquad D=uH+\xi .
+\]
+On $M'$ the zero locus of the universal linear combination of
+the sections identifies with $R_a$. Indeed rank loss by two
+has codimension six in the matrix space, exceeding $\dim X=4$.
+At rank loss one the unique projective relation is regular on
+the minor charts. For large $u$ the sections of $V_a$ separate
+first jets and allow independent values at any three distinct
+points, by global generation at a fixed twist and multiplication
+by hyperplanes. The universal combination thus has arbitrary
+first jets at a fixed point of $M'$, using the other section
+values for derivatives in the projective directions. A zero
+with nonsurjective derivative imposes $s+3$ conditions, more
+than $\dim M'=s+2$. Thus the zero scheme is smooth of dimension
+two where nonempty.
+
+For either projection to $S$, ordered triples of distinct points
+in one fiber of $X$ vary in dimension eight. Rank loss at all
+three imposes six conditions. Any positive-dimensional fiber of
+$R_a$ would contribute at least three dimensions to the incidence
+over its parameter, so the bad parameters have positive codimension.
+Hence both projections are finite. At a rank loss of one, the
+normal space to the rank locus has dimension two. First jets give
+arbitrary maps to this space from the two-dimensional vertical
+tangent space of either projection. A singular such map adds at
+least one condition to the two value conditions, so occurs at most
+on a curve for general sections. This gives generic \'etaleness.
+The Koszul calculation below gives nonemptiness and connectedness.
+The maps are then surjective and flat by dimension and miracle
+flatness. Adjunction gives
+\[
+ K_{R_a}=\big((K_X\otimes\det V_a)\boxtimes\cO(1)\big)|_{R_a},
+\]
+which is very ample for large $u$.
+The sections for $R_0$ lift to the product over $W$ and those
+for $R_m$ to the product over $W_n$ by Serre
+vanishing and cohomology and base change. The lifted regular
+zero scheme is flat by the local flatness criterion and is smooth
+by properness and smoothness of the special fiber.
+
+Pushing the top Chern class down to $X$ gives $c_2(V_a)$.
+Consequently, in the two rational cohomologies,
+\begin{equation}\label{class}
+ [R_m]=\binom{s}{2}u^2 H^2+mz,\qquad [R_0]=\binom{s}{2}u^2 H^2 .
+\end{equation}
+All projection degrees are $e=\binom{s}{2}u^2\int_S j^2$,
+a unit at $p$. On $H^2(S)$ the first term gives
+$x\mapsto 2\binom{s}{2}u^2(\int_S xj)j$.
+The $z$ term acts on the orthogonal summand $T$, so the table
+in Theorem~\ref{main} follows. When $\delta_p\ne0$, $F^*-p$
+is invertible on $T$ by its characteristic polynomial.
+
+\section{Numerical comparison}
+
+Let $R$ be either zero scheme on $M'$. For any fixed vector bundle
+$B'$ on $X$, restriction from $M'$ to $R$ on the cohomology of
+the pulled-back $B'$ is an isomorphism in degrees zero and one
+and injective in degree two. Indeed at Koszul index $i>0$ the
+negative term is
+\[
+     (B'\otimes\bigwedge^i V_a^\vee)\boxtimes\cO(-i).
+\]
+The first factor has no cohomology below degree four by Serre
+duality and vanishing for large $u$. The projective factor can
+only contribute in degree $s-2$, or give zero. Thus the term
+has cohomology only in degrees at least $s+2$, and contributes
+in total degrees at least $s+2-i\ge2$. The restriction assertions
+follow by the Koszul resolution, also using the empty Koszul
+zero locus convention. We use these bounds for finitely many
+fixed bundles, increasing $u$ before making the choices.
+Taking $B'=\cO_X$ proves $H^0(\cO_R)=k$ and
+$h^1(\cO_R)=h^1(\cO_X)=2$.
+
+The same restriction assertions hold for $\Omega^1_{M'}$.
+For the summand from projective space, the Euler sequence gives
+the same vanishing below top degree for $\Omega^1_{\PP^{s-2}}(-i)$
+when $i>0$. Also $\calV_a^\vee|_R$ has vanishing cohomology
+in degrees zero and one, by tensoring the Koszul resolution
+with $\calV_a^\vee$. Each term, now including $i=0$, has the
+same bound with $\cO(-i-1)$ on projective space.
+The conormal sequence gives $h^0(\Omega^1_R)=h^0(\Omega^1_X)=2$,
+using the Hodge numbers of $S$ in \cite[\S7]{Sha}. The calculation
+there through Hodge degeneration uses only the good model and
+the nonzero differential of $j$ of the fibration, so applies
+also away from equality.
+
+We compute the Chern numbers using rational cycle classes.
+In the Chern polynomial below use a formal variable $v$. Since
+$Hz=0$, the identity for the Chern character gives, through the
+dimension of $M'$,
+\[
+ c_v(\calV_m)=(1+Dv)^s
+       \exp\left(\frac{mzv^2}{(1+Dv)^2}\right).
+\]
+Indeed a formal root $x$ of $V_m$ contributes
+$1+(\xi+x)v$ on $M'$. Before this translation the correction
+to the logarithm of the Chern polynomial is $mzv^2$ by
+Newton's identities. Terms of positive degree in $H$ annihilate
+this correction. In particular
+\[
+ [R_m]_{M'}=D^s+mzD^{s-2}+\tfrac12m^2z^2D^{s-4},
+ \qquad c_2(\calV_m)=\binom{s}{2}D^2+mz.
+\]
+For $R_0$ keep just the terms without $z$. Put
+\[
+ P=K_{M'}+sD,\qquad
+ Q=c_2(T_{M'})-s\,c_1(T_{M'})D+\binom{s+1}{2}D^2 .
+\]
+The coefficients of $\xi^2$ in $P^2$ and $Q$ both equal one.
+For $Q$ this is
+$\binom{s-1}{2}-s(s-1)+\binom{s+1}{2}=1$.
+In both expressions all terms of positive degree on $X$ kill
+$z$, since they use only divisor and top classes on the two
+factors. The tangent sequence of the zero scheme gives
+\begin{align*}
+ K_{R_m}^2-K_{R_0}^2
+   &=\int_{M'}P^2([R_m]_{M'}-D^s)=\tfrac12m^2\int_X z^2,\\
+ c_2(R_m)-c_2(R_0)
+   &=\int_{M'}\big((Q-mz)[R_m]_{M'}-QD^s\big)
+     =-\tfrac12m^2\int_X z^2 .
+\end{align*}
+Here $\xi^{s-1}=0$ and $\int_{\PP^{s-2}}\xi^{s-2}=1$.
+Equation~\eqref{square} proves the two formulas, and the
+structure sheaf Euler characteristics agree by Noether's formula.
+
+To see that $b_1(R)=4$, the image of $H^1(X)$ on $R$ is
+four-dimensional. Each projection pulls back injectively,
+and pushforward along the first after pullback along the second
+is zero by the transpose of \eqref{class} in degree one. Thus
+the two images are disjoint. The opposite inequality follows
+from the bound by $2h^1(\cO_R)$ via the reduced Picard variety.
+The remaining Betti numbers are now determined by $c_2$ and
+duality. The Hodge numbers are determined by the two degree-one
+Hodge numbers, Serre duality, $\chi(\cO_R)$ and
+$\chi(\Omega_R^1)=2\chi(\cO_R)-c_2(R)$ by Riemann--Roch.
+This completes parts (1)--(3).
+
+\section{Lifting the two projections}
+
+\begin{lemma}\label{deform}
+Let $f:V\to Y$ be a map of smooth proper $k$-varieties with
+tangent sheaf $T_Y$ on the target. Suppose
+\[
+      H^i(Y,T_Y)\longrightarrow H^i(V,f^*T_Y)
+\]
+is surjective for $i=1$ and injective for $i=2$.
+Any lift of $V$ to $W_r$ admits a lift of $f$ to some lift
+of $Y$ over the same ring. The statement holds step by step
+starting with a previous lift of the diagram.
+\end{lemma}
+\begin{proof}
+Over one small extension $W_{j+1}\to W_j$ lift a smooth affine
+cover of the target and the transition isomorphisms. Use a
+subordinate affine refinement on the given source lift and lift
+the map locally by smoothness. Triple differences of the target
+transitions give the obstruction $o$ in degree two for $T_Y$.
+The differences of the local maps after these transitions are
+a degree-one cochain in $f^*T_Y$. Its coboundary equals $f^*o$,
+up to the common sign convention. Indeed differences over the
+square-zero kernel are derivations, and composing around a triple
+overlap adds the three differences. Thus injectivity lets us
+correct the target transitions to form a cocycle. The remaining
+differences of maps form a cocycle. Surjectivity allows us to
+modify the target transitions by a cocycle so that the differences
+are coboundaries. Changing the local maps now glues them. Properness
+persists under the nilpotent thickening.
+\end{proof}
+
+We apply the lemma independently to the two projections of $R_m$.
+One has $H^0(S,T_S)=0$. Indeed the projection of a vector field
+to $\pi^*T_E$ is constant, and is zero at an intersection of
+components of a bad fiber where $d\pi=0$. A vertical field
+restricts to the normal line on the zero section, of degree
+$-2$, and hence vanishes there. It is then zero on the generic
+elliptic fiber. K\"unneth and the restriction calculation in
+the previous section for $B'=\pr_i^*T_S$ give the hypotheses
+of Lemma~\ref{deform}.
+
+We will also need extra Witt levels for the targets alone.
+\begin{lemma}\label{extend}
+Every lift of $S$ over $W_r$ extends to every higher finite
+Witt length.
+\end{lemma}
+\begin{proof}
+First lift $\pi$ together with a possibly varying genus-one
+target, by Lemma~\ref{deform}. Indeed the pullback on $H^1$
+of the structure sheaf is an isomorphism, $T_E$ is trivial
+and $H^2(E,T_E)=0$. Moreover
+\[
+                  H^2(S,T_S)\longrightarrow H^2(S,\pi^*T_E)
+\]
+is injective. By Serre duality it suffices to show that
+\[
+ H^0(S,\pi^*\Omega_E^1\otimes\omega_S)
+        \longrightarrow H^0(S,\Omega_S^1\otimes\omega_S)
+\]
+is surjective. By the canonical bundle formula with a section
+and no multiple fibers, $\omega_S$ is pulled back from $E$.
+On the generic fiber the absolute cotangent sequence does not
+split. Otherwise a derivation of the function field of $E$
+could be lifted to the generic elliptic curve, making the
+first-order variation of its $j$-invariant zero as in
+\cite[\S7]{Sha}. This contradicts the pole of order eight
+of that invariant, prime to $p$. A nonzero relative component
+of a section on the right would split that sequence on the
+generic fiber, since the relative differentials there are trivial.
+Thus the section comes generically from the base. Pulling it to
+the zero section recovers a regular base section, proving the
+surjectivity.
+
+In one more Witt step the obstruction to lifting the surface
+maps under $d\pi$ to the pullback of the obstruction for the
+base, which is zero. For this naturality use the same triple
+overlap calculation as above with local lifts on both sides.
+The coboundary of the differences of local maps is now the
+difference of the two images of the obstruction cocycles.
+Thus the surface lifts. Lemma~\ref{deform} extends the map
+after adjusting the lift of the base. This argument iterates
+without requiring a lifted zero section.
+\end{proof}
+
+\section{Two Witt lengths in a filtered product}
+
+We spell out why length $r$ on a surface can give a vanishing
+at length $2r$. This also allows the two targets to vary.
+
+\begin{lemma}\label{filter}
+Let $r\le L\le2r$. Let a smooth surface $V_r$ over $W_r$
+map over $W_L$ to two smooth surfaces $Y_{1,L},Y_{2,L}$ over
+$W_L$. Denote the special fiber by $V$. The pullbacks to
+$H^2_{\cris}(V/W_L)$ of any two classes, one from each
+$\Fil^2 H^2_{\dR}(Y_{i,L}/W_L)$, have zero product in
+$H^4_{\cris}(V/W_L)$. Also, for any two lifts $Y_2,Y'_2$
+of a surface $Y$ to $W_2$, in the common group
+$H^2_{\cris}(Y/W_2)$ one has
+\[
+             \Fil^2(Y'_2)\subseteq\Fil^1(Y_2).
+\]
+\end{lemma}
+\begin{proof}
+Use the crystalline site over $W_L$ with its canonical divided
+powers on $(p)$. The ideals $(p^r)$ are sub-PD ideals.
+Write $\mathcal J$ for the kernel on the crystalline site
+of restriction to the scheme being evaluated, and use its
+divided powers. The filtered crystalline Poincar\'e lemma
+\cite[Corollaries 3.10--3.11, level zero]{LSQ} applies to
+the structure crystal with this filtration
+\cite[Definition 1.3.2 and \S\S4.1--4.2, especially 4.2.3]{TQ}. On each thickening the saturation of the trivial
+filtration is exactly the divided power filtration by the
+multiplication rule for divided powers, compatibly with
+saturated pullback. In particular, locally lift a smooth
+$W_r$-scheme to a smooth scheme over $W_L$, possible on
+standard smooth affine charts. The PD envelope is the lift
+itself with ideal $(p^r)$. The complex computing the direct
+image to the Zariski site of $\mathcal J^{[q]}$ has term
+\[
+               (p^r)^{[q-i]}\Omega^i_{/W_L}
+                   \quad\text{in degree }i,
+\]
+with the full module for $q-i\le0$. For $r=L$ this gives the
+usual Hodge truncation, so our classes come from level two
+in this filtration on the targets. Pullback and cup product
+on the crystalline site put their product on $V_r$ in the
+image from $\mathcal J^{[4]}$. This direct image complex is
+locally zero. Indeed $i\le2$ and $(p^r)^{[2]}=0$ since
+$L\le2r$ and $p>2$ (use $rh-v_p(h!)\ge2r$ for $h\ge2$).
+Restrict to the special fiber over the \emph{same} base $W_L$.
+For the last assertion, on $Y/W_2$ the complex for
+$\mathcal J^{[2]}$ is
+$[0\to p\Omega^1\to\Omega^2]$ in either lift. Its intrinsic
+cohomological image contains the second Hodge step of each
+lift and lies in the first step of each.
+\end{proof}
+
+For use with traces, note that $H^4_{\cris}(R_m/W)$ is free
+of rank one. It has rational rank one and its reduction injects
+into top de Rham cohomology by derived base change. The latter
+has dimension at most $h^2(\omega_{R_m})=1$, proving the claim
+and identifying reduction with $H^2(\omega_{R_m})$. The same
+holds on $S$. Pullback along either projection is an isomorphism
+of these lattices, since on the indicated coherent groups the
+trace after pullback is multiplication by $e$, a unit. Here the
+dualizing trace agrees with the ordinary trace on the dense
+\'etale locus, giving the identity on canonical sheaves.
+The class $j^2$ has unit degree on $S$, so its pullback has
+unit degree on $R_m$ and the rational trace is integral there.
+Consequently vanishing over $W_L$ of the reduction of a product
+implies divisibility of its trace by $p^L$, using the injection
+of crystalline cohomology modulo $p^L$ into cohomology over $W_L$.
+
+\section{A rank-two obstruction}
+
+Assume from now until the next section that $c_p=2p$. We recall
+the integral calculation of \cite[\S7]{Sha}. Crystalline
+cohomology of $S$ over $W$ is free in every degree and the Hodge
+spectral sequence degenerates on the special fiber.
+In $H^2_{\cris}(S/W)$ the trivial lattice of determinant $-16$
+splits off orthogonally. Use $A_S,T$ also for these two
+integral summands, and write $\langle\ ,\ \rangle$ for cup
+product followed by trace. This pairing is perfect by duality.
+On $T$ put $N=F^*-p$. There is a basis $a_1,a_2,b_1,b_2$ with
+\[
+               Na_i=b_i,\qquad Nb_i=0 .
+\]
+Indeed $N^2=0$ and its reduction has rank two by the conjugate
+edge map. Our $F^*$ is the $W$-linear extension of Frobenius
+over $\F_p$. Since $(F^*)^\dagger=p^2(F^*)^{-1}=p-N$ on $T$,
+we have $N^\dagger=-N$. The $b_i$ span an isotropic plane
+and the matrix $B_0=(\langle b_i,a_j\rangle)_{i,j}$ is
+invertible over $W$ by perfectness.
+
+For any smooth proper lift of $S$ to $W_L$, the Hodge groups
+are free and commute with reduction and the spectral sequence
+degenerates. In fact the length of each Hodge group is at most
+$L$ times its special fiber dimension by the exact sequences
+for successive reductions. The sum of these bounds in each
+total degree equals the length of the de Rham group by crystalline
+comparison and freeness. Hence there is equality throughout,
+forcing degeneration and surjectivity to each smaller length.
+The kernel of reduction to length one is therefore the
+$p$-multiple of the group, by the multiplication-by-$p$
+sequence and surjectivity to length $L-1$ for $L>1$. Lifting
+bases now gives freeness by the length count.
+
+For the fixed good lift, all trivial divisor classes lift, so
+$\Fil^2$ lies in $T$ and $\Fil^1=A_S\oplus\Fil^2$, by the
+ranks $2,24$ and reduction. On this lift $F^*(\Fil^2)$
+vanishes modulo $p^2$ by the easy divisibility estimate of
+Mazur \cite[pp.~665--666]{Maz0}, \cite{Maz}, also recalled in \cite[\S5.8]{AZ}. We use
+only that estimate on a lift defined over $\Z_p$, then extend
+scalars. Solving $F^*x=0\bmod p^2$ on $T$ now gives
+\[
+               \Fil^2\bmod p^2
+                 =\langle b_i-p a_i\mid i=1,2\rangle_{W_2}.
+\]
+Indeed for $x=\sum_i(\alpha_i a_i+\beta_i b_i)$ the equations
+are $p\alpha_i=0$ and $\alpha_i+p\beta_i=0$ in $W_2$. The
+kernel has the same length as $\Fil^2$.
+
+For \emph{any} other lift to length $L\ge2$, project its
+$\Fil^2$ to $T$ modulo $p^2$. Lemma~\ref{filter} puts this
+projection in the displayed plane. It maps onto that plane
+by reduction modulo $p$ and Nakayama. Thus for two independent
+lifts we can choose bases and integral crystalline representatives
+$x_i,y_j$ for their classes such that
+\[
+  x_{i,T}=b_i-p a_i+O(p^2),\qquad
+  y_{j,T}=b_j-p a_j+O(p^2).
+\]
+Here subscripts denote orthogonal projections. It follows that
+\begin{equation}\label{block}
+       (\langle N x_{i,T}, y_{j,T}\rangle)_{i,j}
+                       \equiv p^2 B_0\pmod {p^3}.
+\end{equation}
+In fact the terms $N O(p^2)$ pair to zero with the $b_j$.
+
+Suppose $R_m$ has an abstract lift to $W_r$ for $r=n+1$.
+By Lemmas~\ref{deform} and \ref{extend} the two projections
+lift with independent targets, and these targets extend to
+$W_L$ for $L=t+3$. We have $r\le L\le2r$, including odd $t$.
+Choose the classes just described on the extended targets.
+By Lemma~\ref{filter} the matrix of traces of the products
+of their pullbacks is zero modulo $p^L$. Yet by
+\eqref{class} the matrix over $W$ is, with
+$\mu=\binom{s}{2}u^2$,
+\[
+     2\mu\,(\langle x_i,j\rangle \langle j,y_h\rangle)_{i,h}
+          +2m\,(\langle N x_{i,T},y_{h,T}\rangle)_{i,h}.
+\]
+The second summand is $p^{t+2}$ times an invertible matrix
+by \eqref{block}. The first summand has rank at most one.
+Cancellation would make it divisible entrywise by $p^{t+2}$
+and, after division, invertible modulo $p$. Its determinant
+is zero, a contradiction. This proves Theorem~\ref{main}.
+
+\begin{corollary}\label{order}
+On the fixed good product lift, if $c_p=2p$, the class of
+$D_Z$ in $K_0(X)/\im K_0(X_r)$ has exact order $p^{2(r-1)}$
+for every $r\ge1$. Here $X_r$ denotes the reduction to $W_r$.
+\end{corollary}
+\begin{proof}
+The upper bound is Lemma~\ref{hu}. If $mD_Z$ lifted to $W_r$
+with $t<2(r-1)$, the bundle and section construction using
+that lift would give a lift of the resulting $R_m$ to $W_r$.
+The nonlifting proof applies to every such choice with
+sufficiently large twist and already rules out length
+$\lfloor t/2\rfloor+2\le r$.
+\end{proof}
+\section{Nonordinary curves from the level-256 surface}\label{sec:calibration}
+
+We now drop the equality hypothesis. The model of \cite[\S2]{Surf}
+supplies actual genus-two curves on which to test the method.
+
+\begin{proposition}\label{prop:calibration}
+For $p\equiv1\bmod16$ the elliptic surface $S\to E$ has exactly
+$p-1$ geometric smooth supersingular fibers. Their base points
+form $(p-1)/2$ closed points of degree two over $\mathbb F_p$.
+Each such fiber over $\mathbb F_{p^2}$ has $(p-1)^2$ rational
+points and admits a smooth geometrically connected nonordinary
+double cover of genus two over the same field.
+\end{proposition}
+\begin{proof}
+The base is $E:v^2=u(1-4u^2)$. The double cover of the base
+and the pulled-back family, away from the bad fibers, are
+\[
+ w^4=\lambda(1-\lambda),\qquad (u,v)=(w^2,(1-2\lambda)w),
+ \qquad y^2=w(1-\lambda)x(x-1)(x-\lambda).
+\]
+The covering involution on the base is
+$(\lambda,w)\mapsto(1-\lambda,-w)$. The two bad points on $E$
+are the origin at infinity and $(0,0)$.
+
+Put $m=(p-1)/2$. By
+\href{https://pure.rug.nl/ws/portalfiles/portal/14410242/2002JNumberThAuer.pdf\#page=6}{Auer--Top,
+\emph{Legendre elliptic curves over finite fields}},
+Propositions 2.2, 3.1, 3.2(a) and the paragraph following
+Proposition 3.1, the supersingular Legendre parameters are the
+$m$ distinct roots of $\sum_{j=0}^m\binom mj^2\lambda^j$.
+None lies in $\mathbb F_p$, and each is an eighth power in
+$\mathbb F_{p^2}^{\times}$. This also holds for $1-\lambda$,
+which is another such parameter. Thus each $\lambda$ gives four
+values of $w$ in $\mathbb F_{p^2}$, all squares since the fourth
+roots of unity are squares there. The twist $w(1-\lambda)$ is
+therefore a square. Proposition 2.2 gives the point count.
+The involution acts freely on these $4m$ pairs, giving $2m$
+geometric base points. If one were rational over $\mathbb F_p$,
+Frobenius would interchange its two lifts. Then
+$\lambda^p=1-\lambda$ and $w^p=-w$. But $w^4$ would be the
+norm of $\lambda$, a fourth power in $\mathbb F_p$, and
+$\mu_4\subset\mathbb F_p$ would force $w\in\mathbb F_p$.
+
+On any such fiber choose $a\in\mathbb F_{p^2}\setminus
+\{0,1,\lambda\}$. The double cover obtained by adjoining
+$\sqrt{x-a}$ and taking the smooth projective model is branched
+exactly at the two geometric points above $a$, since the pole at
+infinity has order two. It is geometrically connected by ramification
+and has genus two by Riemann--Hurwitz. Pullback on $H^1(\mathcal O)$
+is injective by trace and commutes with absolute Frobenius. Since
+Frobenius vanishes on the one-dimensional space for the supersingular
+fiber, the covering curve is nonordinary.
+\end{proof}
+
+The accompanying script \texttt{calibration.py} counts these fibers and checks
+one point count per prime directly on the original equation
+$W^2=2(1-2u)(uZ^2-1)(uZ+v)$. With $s^2=d$ the samples are
+\[
+\begin{array}{c|r|r|c|r}
+ p&d&\text{fibers}&(u,v)&\text{points}\\ \hline
+ 17 &3&16&(1,4s)&256\\
+ 97 &5&96&(1+48s,34+80s)&9216\\
+113 &3&112&(1,15s)&12544
+\end{array}
+\]
+
+
+\section{An unconditional comparison with the same numerical data}
+
+We exhibit a limit of any argument relying only on numerical
+data or on the abstract endomorphisms of the cohomology groups.
+Prescribed finite lifting lengths for abstract surfaces already
+occur in Vakil's universality theorem \cite[Theorem 1.1, M2a,
+and \S1.2]{Vakil}. We control the two correspondence classes
+and compare the numerical invariants at the same time.
+
+\begin{theorem}\label{twins}
+For every prime $p\equiv1\bmod16$ there is a genus-two curve
+$C$ over $\F_p$ which over $k$ double covers a fiber of
+Proposition~\ref{prop:calibration}. For every $t\ge0$ there
+are two smooth connected complete intersection surfaces
+$U_F,U_B\subset C_k^4$ satisfying the following properties.
+\begin{enumerate}
+\item Their canonical bundles are very ample. All six projections
+of either surface to two factors are finite flat, generically
+\'etale of one common degree prime to $p$.
+\item The two surfaces have the same Chern numbers, Hodge numbers
+and Betti numbers. As correspondences from the first two factors
+to the last two, they give conjugate endomorphisms in each
+degree, both in rational $\ell$-adic cohomology for every
+$\ell\ne p$ and on the underlying integral crystalline $W$-modules.
+The two correspondence classes are even conjugate under
+composition in rational Chow correspondences on $C_k^2$.
+In degrees one and three the maps have square zero and rank four.
+\item $U_B$ lifts to $W$, and $U_F$ lifts to $W_{t+1}$ but
+admits no abstract lift to $W_{t+2}$.
+\end{enumerate}
+\end{theorem}
+
+The integral conjugacies are degreewise linear. We impose
+no compatibility with the Hodge filtration or the cohomology
+ring. Both correspondences have equal ranks
+across the two theories, so this comparison does not produce
+an extremal prime.
+
+\begin{proof}
+By \cite[Theorem 4.1(5)]{Water} take an elliptic curve of
+trace zero over $\F_p$. It is supersingular. It has $p+1$
+points, twice an odd integer, hence exactly one rational point
+of order two. Write a model
+\[
+       Y^2=X(X-\alpha)(X-\beta),\qquad
+          \alpha^p=\beta\ne\alpha,\quad\beta^p=\alpha.
+\]
+The parameter $\lambda=\beta/\alpha$ is supersingular and
+cannot equal $-1$ by the preceding proof. In particular
+$\alpha+\beta\ne0$. Scaling both roots by
+$(\alpha+\beta)/(\alpha\beta)\in\F_p^\times$ preserves the
+parameter and changes the elliptic curve at most by a quadratic
+twist, preserving trace zero. Rename the roots, so that
+\[
+ a=\frac{\alpha\beta}{\alpha+\beta}=1,\qquad
+ C:\quad y^2=(x^2+a)(x^2+a-\alpha)(x^2+a-\beta).
+\]
+The sextic is squarefree since $a\notin\{0,\alpha,\beta\}$.
+The smooth projective model over $\F_p$ gives one of the double
+covers above after base change and scaling $X$ by $1/\alpha$.
+There is an automorphism over $k$
+\[
+         \eta(x,y)=(-a/x,cy/x^3),\qquad c=1,
+\]
+since $(\alpha-a)(\beta-a)=a^2$. Its square is the hyperelliptic
+involution. Both the curve and this automorphism lift over $W$
+by lifting the common sum and product of $\alpha,\beta$
+to the same unit and taking $a=c=1$.
+In the two standard hyperelliptic charts the map interchanges
+zero and infinity and is regular, with unit scalars throughout.
+
+Choose integers $A_0,B_0$ with $A_0^2+B_0^2=p$. In this proof
+$F$ denotes the linearized Frobenius morphism of $C$.
+On $C_k^4$ write $e_i$ for point divisors from the factors and
+$H'=\sum e_i$. For $f:C_k\to C_k$ use the divisor
+\[
+ G(f)=[x_1=f(x_4)]-e_1-(\deg f)e_4,\qquad
+ G_F=G(F),\qquad G_B=A_0G(1)+B_0G(\eta).
+\]
+These divisors come from factors one and four, have degree
+zero on each coordinate curve and have only the $(1,1)$
+K\"unneth component, where the two indices denote cohomological
+degrees. On $H^1$ of a curve $\eta^2$ acts by $-1$ since the
+hyperelliptic quotient has genus zero. The adjoint of $\eta^*$
+is its inverse, hence $-\eta^*$. Thus the two operators
+$T_F=F^*$ and $T_B=A_0+B_0\eta^*$ satisfy
+$T_i^\dagger T_i=p$. On the pair of factors we have
+\[
+                        \int G_F^2=\int G_B^2=-4p .
+\]
+Indeed the pairing of these middle components is minus the
+trace of the adjoint product by the sign in the odd K\"unneth
+pairing. Equivalently use the normal bundle of a graph,
+giving $G(f)^2=-4\deg f$, and the vanishing mixed trace for
+$1,\eta$.
+
+For $i=F,B$ intersect general members of
+\[
+                   |bH'|,\qquad |bH'+p^t G_i|
+\]
+with $b$ sufficiently large and prime to $p$. First jets
+and simultaneous evaluation at triples give smoothness and
+the six finiteness and separability assertions just as in
+the construction of $R_m$ (here two scalar equations impose
+the two conditions). The common degree is $2b^2$, since on
+any two free factors the mixed term in the class
+\[
+               [U_i]=b^2(H')^2+bp^t(e_2+e_3)G_i
+\]
+has degree zero. Adjunction gives very ampleness. The two-term
+Koszul resolution of the ideal gives connectedness and the
+same restriction range as before for any finite list of fixed
+bundles, by negative-twist vanishing below degree four.
+It also gives $H^0$ and $H^1$ vanishing for the restricted
+conormal bundle by the same argument. Hence both degree-one
+Hodge numbers agree with those of the product. The Chern
+numbers computed by adjunction agree, since tangent classes
+of the product are polynomials in the $e_i$, a single $G_i$
+pairs to zero against such monomials, and the squares have
+the same degree on the pair. This gives all Hodge numbers
+as before. This also gives identical Hilbert polynomials
+for the canonical polarizations by Riemann--Roch.
+Weak Lefschetz for the two smooth ample sections
+gives the equality of first Betti numbers, and the rest follow.
+
+In degrees zero, two and four the actions are identical. In
+degree one the only nonzero block goes from the first curve
+to the second curve of the target pair and is $bp^tT_i$.
+In degree three the block from $H^1\otimes H^2$ to
+$H^2\otimes H^1$ is the same under the trace identifications.
+This proves rational conjugacy. On $M=H^1_{\cris}(C_k/W)$
+both $T_i$ have elementary divisors $1,1,p,p$.
+For $T_F$ the rank modulo $p$ is two by Cartier and the
+conjugate edge map, and the determinant has valuation two.
+For $T_B$ the eigenvalues of $\eta^*$ are the two square
+roots of $-1$, with multiplicity two each by the symplectic
+pairing. Their difference is a unit, and the corresponding
+two values of $A_0+B_0\eta^*$ have product $p$. This proves
+the elementary divisor claim. Since the block goes between
+distinct summands and is the only nonzero block, independent
+basis changes on those summands give integral conjugacy.
+
+For the Chow assertion write $P_1$ for the middle projector of
+a curve, the diagonal minus the two point projectors. On the
+pair of curves put $g=G_F$, $h=G_B$ and use $\dagger$ for
+transpose. Work over $k$ with rational coefficients. Any two
+points agree in the Chow group of the curve, since each degree
+zero line bundle is torsion over a finite field of definition.
+Thus the normalized graphs are precisely the transposed graphs
+sandwiched by $P_1$. Also $e_1G_i=e_4G_i=0$, since all points
+on a product of two such curves are rationally equivalent with
+rational coefficients by varying one factor at a time.
+On the middle summand,
+\[
+             g^\dagger g=gg^\dagger=h^\dagger h=hh^\dagger=pP_1
+\]
+under composition. For Frobenius use the degree-$p$ radicial
+map, whose fiber product with itself has diagonal cycle of
+multiplicity $p$. For $\eta$ the square acts as $-P_1$, since
+the diagonal plus the hyperelliptic involution factors through
+the double quotient map to $\PP^1$, whose pullback of the
+diagonal has only point components. Hence
+$U=1-P_1+hg^\dagger/p$ has inverse $U^\dagger$ and $Ug=h$.
+Conjugate by $\Delta_C\boxtimes U$ on $C_k^2$. The point terms
+are fixed, and the two remaining terms carry $g$ from the first
+curve of the input pair to the second curve of the output pair,
+with point projectors on the other coordinates. Indeed, after exchanging the outputs, the extra term up to
+$bp^t$ is $g\boxtimes(1-P_1)$. Conjugation replaces this by
+$Ug\boxtimes((1-P_1)U^\dagger)=h\boxtimes(1-P_1)$.
+
+The divisor for $G_B$ lifts on the indicated model by lifting
+the chosen points as well. The bundle for $p^tG_F$ lifts to
+$W_{t+1}$ there, since at each step the obstruction to lifting
+a line bundle is additive with values in $H^2(\cO)$, killed
+by $p$. For large $b$ both sections lift to the stated lengths
+by Serre vanishing, giving the asserted lifts.
+
+Suppose $U_F$ lifts over $W_{t+2}$. Its four maps to the
+curves lift with possibly different targets by
+Lemma~\ref{deform}, using the restriction range above,
+K\"unneth and $H^0(T_C)=0$. Take classes $x,y$ of regular
+one-forms on the first and fourth lifted curves, viewed in
+crystalline cohomology. Cup their pullbacks with the point
+class $e_2$, which lifts on the second target and has Hodge
+step one. The product lies in Hodge step three on a surface,
+so is zero. As in the trace argument after Lemma~\ref{filter},
+the projection degree is a unit, and its trace gives
+\[
+           0\equiv bp^t\langle F^*x,y\rangle\pmod {p^{t+2}}.
+\]
+Use integral representatives for $x,y$ in $M$.
+Write $V=M/p$, $P=H^0(C_k,\Omega^1)$ and $I=\im(\overline{F^*})$.
+The kernel of $\overline{F^*}$ is $P$ by its rank and the
+vanishing differential of Frobenius. The map
+\[
+         P\longrightarrow V/I,\qquad
+         w\longmapsto \overline{F^*\widetilde w/p}\bmod I
+\]
+is an isomorphism independent of the representatives by the
+elementary divisors above. Nonordinarity says $P+I\ne V$,
+since the composite to $V/P=H^1(\cO_C)$ is the Hasse--Witt
+map on the quotient. Thus for some $w$ the displayed image
+is nonzero even modulo $P+I$. Every lift of $w$ gives a
+divided image outside $P$. Since $P$ is its own annihilator,
+some differential pairs with that divided image by a unit.
+Regular differentials on either lifted curve surject on $P$.
+We may therefore choose $x,y$ giving valuation exactly one,
+a contradiction.
+\end{proof}
+
+For instance at $p=17$ take $A_0=1$, $B_0=4$ and
+$\alpha+\beta=\alpha\beta=3$. The cubic is $(X-1)^3+1$,
+of trace zero since cubing permutes $\F_{17}$. The genus-two
+model is $y^2=x^6+1$. The script \texttt{twin.py} verifies
+the curve data at $17,97,113$. Its elliptic model before passing
+to $k$ can be a quadratic twist over $\F_{p^2}$ of the actual
+fiber in Proposition~\ref{prop:calibration}. Their respective
+point counts $(p+1)^2$ and $(p-1)^2$ are consistent with the
+geometric identification.
+
+\section{The comparison in every odd characteristic}
+
+\begin{corollary}\label{odd}
+For every odd prime $p$ the three conclusions of
+Theorem~\ref{twins} hold with a curve $C/\F_p$ of genus
+$g=(ap-1)/2$, replacing the ranks four by $2g$. Here $a=1$
+for $p\equiv1\bmod4$ and $a=3$ otherwise. We drop the
+connection with the level-256 surface.
+\end{corollary}
+
+\begin{proof}
+Take the smooth projective model of $y^2=f(x)=x^{ap}-x$.
+The polynomial has simple roots and odd degree $2g+1$, and
+$g$ is even and at least two. The curve is nonordinary.
+In fact, for $m=(p-1)/2$ the matrix for Cartier on the basis
+$x^{k-1}dx/y$, $1\le k\le g$, uses the coefficients of
+$x^{ip-k}$ in $f^m$ for $1\le i,k\le g$. This follows by
+writing $1/y=f^m/y^p$ and keeping the exponents congruent
+to $-1$ modulo $p$ in the polynomial differential. The only
+possible exponents in $f^m$ are $m+(ap-1)j$ for $0\le j\le m$.
+If $a=1$, then $g=m$ and these exponents modulo $p$ are
+$0,\ldots,m$, disjoint from the required residues. If $a=3$,
+row two vanishes, since $[2p-g,2p-1]$ lies strictly between
+$m$ and $m+3p-1$.
+
+Fix $\epsilon^2=-1$ over $k$ and lift this root over $W$.
+The two automorphisms
+\[
+ I(x,y)=(-x,\epsilon y),\qquad
+ J(x,y)=(1/x,\epsilon y/x^{g+1})
+\]
+lift on the same equation. Indeed $f(1/x)=-f(x)/x^{2g+2}$
+and the reciprocal chart has coordinates $1/x,y/x^{g+1}$.
+Both square to the hyperelliptic involution and their
+composites in opposite orders differ by that involution
+since $g+1$ is odd. Hence on the middle Chow summand they
+square to $-1$ and anticommute. Use four squares
+$p=u^2+v^2+w^2+z^2$ and take
+\[
+       G_B=uG(1)+vG(I)+wG(J)+zG(IJ).
+\]
+The three nonidentity operators on the middle summand are
+skew-adjoint, square to $-1$ and anticommute pairwise.
+Thus again $T_B^\dagger T_B=T_B T_B^\dagger=p$ there, as
+for $T_F$. The two normalized graph classes have self-intersection
+$-2gp$ on the pair. On the rank-$2g$ integral crystalline
+modules each operator has cokernel killed by $p$ and determinant
+of valuation $g$, hence $g$ elementary divisors of each type
+$1,p$. These identities and nonordinarity are exactly the
+inputs to the complete intersection, conjugacy and lifting
+arguments of Theorem~\ref{twins}. They give all three conclusions.
+\end{proof}
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AZ} P. Achinger and M. Zdanowicz,
+\href{https://arxiv.org/abs/1807.11295}{\emph{Serre--Tate theory
+for Calabi--Yau varieties}}, \S5.8.
+\bibitem{Nil} Anonymous, \emph{Jordan blocks of smooth finite
+self-correspondences}, companion manuscript
+\texttt{d5\_nilpotent.tex}.
+\bibitem{Sha} Anonymous, \emph{Two primary parts of the
+Tate--Shafarevich group at level 256}, project manuscript
+\texttt{d5-ramification-2026-12-15/paper/d5\_sha.tex}.
+\bibitem{Surf} Anonymous, \emph{An elliptic surface for the
+positive extremal trace at level 256}, project manuscript
+\texttt{d5-surface-2026-12-15/paper/d5\_surface.tex}.
+\bibitem{Hu} X. Hu,
+\href{https://arxiv.org/pdf/2507.12458v2}{\emph{On the algebraic
+$K$-theory of smooth schemes over truncated Witt vectors}},
+arXiv:2507.12458v2, 23 February 2026.
+\bibitem{TQ} B. Le Stum and A. Quir\'os,
+\href{https://doi.org/10.5802/aif.1560}{\emph{Transversal crystals
+of finite level}}, Ann. Inst. Fourier 47 (1997), 69--100.
+\bibitem{LSQ} B. Le Stum and A. Quir\'os,
+\href{https://arxiv.org/pdf/math/0409564}{\emph{The filtered
+Poincar\'e lemma in higher level (with applications to algebraic
+groups)}}, arXiv:math/0409564.
+\bibitem{Maz0} B. Mazur,
+\href{https://doi.org/10.1090/S0002-9904-1972-12976-8}{\emph{Frobenius
+and the Hodge filtration}}, Bull. Amer. Math. Soc. 78 (1972).
+\bibitem{Maz} B. Mazur,
+\href{https://annals.math.princeton.edu/1973/98-1/p02}{\emph{Frobenius
+and the Hodge filtration (estimates)}}, Ann. of Math. 98
+(1973), 58--95.
+\bibitem{Water} W. C. Waterhouse,
+\href{https://doi.org/10.24033/asens.1183}{\emph{Abelian varieties
+over finite fields}}, Ann. Sci. \'Ec. Norm. Sup\'er. 2 (1969),
+521--560.
+\bibitem{Vakil} R. Vakil,
+\href{https://math.stanford.edu/~vakil/files/Mjul0705.pdf}{\emph{Murphy's
+law in algebraic geometry: Badly-behaved deformation spaces}},
+Invent. Math. \textbf{164} (2006), 569--590.
+\end{thebibliography}
+\end{document}

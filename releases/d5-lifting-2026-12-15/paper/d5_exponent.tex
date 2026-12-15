@@ -1,0 +1,627 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[letterpaper,margin=1.06in,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{19,62,103}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\hypersetup{pdftitle={Sharp lifting exponents for K0 over truncated Witt rings},pdfauthor={Anonymous}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cris}{\mathrm{cris}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\Fil}{\operatorname{Fil}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\Cl}{\operatorname{cl}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\title[Sharp lifting exponents for $K_0$]{Sharp lifting exponents for $K_0$\\
+over truncated Witt rings}
+\author{Anonymous}
+\date{15 December 2026}
+\begin{document}
+\begin{abstract}
+For smooth schemes of dimension $D\le p-6$ over a compatible
+system of Witt rings, the optimal uniform exponent of the cokernel
+of restriction on $K_0$ from length $n$ to length one is
+$p^{\lfloor D/2\rfloor(n-1)}$. The upper bound uses Hu's
+infinitesimal deformation theorem. For the lower bound a single
+class on a product of Fermat curves has this exact order at every
+length. A filtered crystalline cup product detects the obstruction.
+The same argument gives smooth projective varieties with very ample
+canonical bundle that lift to length $n$ and admit no abstract lift
+to length $n+1$. They occur as smooth finite correspondences between
+products of curves. The examples are independent of Hu's theorem.
+\end{abstract}
+\maketitle
+
+\section{Statements}
+
+Let $k$ be a perfect field of odd characteristic $p$, put
+$W=W(k)$ and $W_n=W/p^n$, and take $n\ge1$. A system $X_\bullet$
+consists of compatible smooth separated schemes of finite type
+$X_j/W_j$ with $X_{j+1}\times_{W_{j+1}} W_j=X_j$.
+Write
+\[
+     B_n(X_\bullet)=
+     \operatorname{coker}\big(K_0(X_n)\longrightarrow K_0(X_1)\big),
+\]
+where $K_0$ is the Grothendieck group of perfect complexes.
+On our projective examples it is also the group of vector bundles.
+An element has order one if its image is zero.
+
+\begin{theorem}\label{thm:exp}
+Put $D=\dim X_1$ and $d=\lfloor D/2\rfloor$.
+\begin{enumerate}
+\item If $D\le p-6$, then $p^{d(n-1)} B_n(X_\bullet)=0$.
+\item For every $D$ with $1\le d<p$ there is a smooth projective
+model over $W$, obtained by base change from $\Z_p$, and a single
+class in $K_0(X_1)$ whose image in $B_n(X_\bullet)$ has order
+exactly $p^{d(n-1)}$ for every $n$. This persists over every
+perfect extension of $k$.
+\end{enumerate}
+Thus the uniform bound in (1) is sharp, including the trivial
+exponent one for $D=0,1$.
+\end{theorem}
+
+In (2) we take $X_1=C^{2d}$, with an additional factor $\PP^1$
+if $D$ is odd, where
+\[
+             C:\quad X^{p+1}+Y^{p+1}+Z^{p+1}=0
+                        \quad\text{over }\F_p .
+\]
+The model lifts this same equation, and the class is a product of
+differences of two line bundles. We use a geometric construction
+both to detect its exact order and to prove the following result.
+
+\begin{theorem}\label{thm:geom}
+Suppose $2\le d<p$, $k=\overline{\F}_p$ and $S=C^d$.
+For each $n\ge1$ there is a smooth connected closed
+$d$-fold $R\subset S\times S$ such that
+\begin{enumerate}
+\item both projections are finite flat, surjective and generically
+\'etale of the same degree prime to $p$,
+\item $K_R$ is very ample,
+\item the correspondence lifts as a smooth projective closed
+subscheme of the indicated product model over $W_n$, but $R$
+admits no smooth proper lift over $W_{n+1}$, even after both
+projections are forgotten.
+\end{enumerate}
+\end{theorem}
+
+All choices for the example and its lift at length $n$ descend
+to some finite extension of $\F_p$. We do not bound that degree.
+The absence of a lift concerns unramified Witt rings.
+We use Hu's preprint \cite{Hu} only for
+Theorem~\ref{thm:exp}(1). No general upper bound outside its
+stated dimension range is asserted.
+Vakil's universality theorem \cite[Theorem 1.1, M2a, and
+\S1.2]{Vakil} already yields prescribed lifting lengths for
+abstract varieties. Here the construction also controls two
+finite projections and the class giving the obstruction.
+
+\section{The upper bound from infinitesimal K-theory}
+\begin{proof}[Proof of Theorem~\ref{thm:exp}(1)]
+Assume $n>1$. We apply \cite[Theorem 1.2, Definition 8.2,
+Proposition 11.1(i)]{Hu} to the passage from length one to $n$.
+The hypothesis on the system is that of \cite[\S1.7(vi)]{Hu}.
+The theorem identifies the liftable subgroup as the kernel of
+an additive obstruction map with target
+\[
+              \bigoplus_{r=1}^{D-1}\mathbb H^{2r}(X_1,C_r).
+\]
+In degrees $0\le j<r$ the terms of $C_r$ are
+\[
+ C_r^j=p^{r-j}\Omega^j_{X_{(r-j)n}/W_{(r-j)n}},
+\]
+and all other terms are zero. These are the images of
+multiplication by the indicated powers, with the differentials
+induced by the de Rham differentials and reduction. In particular
+the length of the thickening varies with the degree.
+
+Each term has sheaf cohomology only up to degree $D$.
+Indeed the thickenings have the same underlying space and
+the terms are quasi-coherent on the corresponding thickenings.
+One may also use the Nisnevich topology of \cite{Hu}, by
+nilpotent invariance of the site and quasi-coherent comparison.
+Set $j_0=\max(0,2r-D)$. The quotient by the subcomplex
+in degrees $j\ge j_0$ has zero hypercohomology in degree $2r$,
+by the spectral sequence of its terms. Thus the hypercohomology
+of that subcomplex surjects in degree $2r$. For every remaining
+term
+\[
+              r-j\le\min(r,D-r)\le d .
+\]
+It is killed by $p^{(r-j)(n-1)}$. The entire subcomplex is
+therefore killed termwise by $p^{d(n-1)}$, so the same is
+true of the obstruction group. This proves the claim without
+any identification of the individual obstruction components.
+\end{proof}
+
+\section{Filtered products on a truncated lift}
+
+We use crystalline cohomology over $W_L$ with the canonical
+divided powers on $(p)$. For a smooth lift $Y_L$ the Hodge
+filtration on $H^*_{\dR}(Y_L/W_L)$ is induced by the subcomplexes
+$\Omega^{\ge a}_{Y_L/W_L}$. We use crystalline comparison
+to view its elements as classes on the special fiber.
+The following vanishing also applies when the source has no
+known global lift to the longer ring.
+
+\begin{lemma}[Filtered products]\label{lem:pd}
+Let $1\le e<p$ and $r\le L\le re$. Let $U_r$ be smooth of pure
+relative dimension $b$ over $W_r$, and suppose given morphisms
+$f_i:U_r\to Y_{i,r}$ to reductions of smooth schemes $Y_{i,L}/W_L$.
+For classes
+\[
+       z_i\in\Fil^{a_i}H^{j_i}_{\dR}(Y_{i,L}/W_L),
+       \qquad a_i\ge0,\quad \sum_i a_i\ge b+e ,
+\]
+we have
+\[
+         \prod_i (f_i\bmod p)^*z_i=0
+             \quad\text{in }H^{\sum_i j_i}_{\cris}(U_1/W_L).
+\]
+\end{lemma}
+\begin{proof}
+For a scheme $V_r/W_r$ occurring here, let $\cJ$ be the kernel
+of the map from the structure sheaf of the crystalline site
+$(V_r/W_L)_{\cris}$ to the structure sheaf of $V_r$.
+The base divided powers extend to $V_r$, since $(p^r)$
+is stable under the canonical divided powers.
+Write $\cJ^{[a]}$ for its divided powers, with nonpositive
+steps equal to the structure sheaf.
+
+If $V_r$ lifts smoothly to $V_L$, its divided power envelope
+in that lift is $V_L$ with ideal $I=p^r\cO_{V_L}$, with the
+divided powers inherited from the base. The filtered crystalline
+Poincar\'e lemma computes the derived direct image of
+$\cJ^{[a]}$ on the Zariski site by the complex with terms
+\begin{equation}\label{eq:pd}
+                I^{[a-j]}\Omega^j_{V_L/W_L}.
+\end{equation}
+See \cite[\S\S1--3, Corollaries 3.10--3.11]{LQ} at level zero,
+with the structure crystal carrying its trivial transversal
+filtration, the divided powers of the crystalline ideal.
+See also \cite[Definition 1.3.2 and \S\S4.1--4.2]{TQ}.
+These identifications respect the maps to the unfiltered complex.
+In particular every class of Hodge step $a$ lifts to a class
+with coefficients in $\cJ^{[a]}$, since the subcomplex
+$\Omega^{\ge a}_{V_L/W_L}$ maps to \eqref{eq:pd}.
+The comparison with the special fiber is induced by
+$V_1\hookrightarrow V_r$ and the identity on $V_L$ in the
+two envelope descriptions.
+
+Use this observation on each target. The maps of the truncated
+schemes induce pullbacks preserving the divided power ideals.
+Multiplication on these ideals sends the cup product to the
+step $\sum_i a_i$ on $U_r$. It suffices to show that on $U_r$
+the derived direct image in step $b+e$ is zero. This can be
+checked Zariski locally. Smooth affine charts admit smooth
+lifts to $W_L$, for example by lifting \'etale coordinates
+over affine space. In \eqref{eq:pd} we have $j\le b$. All
+terms therefore vanish since
+\[
+                      (p^r\cO)^{[e]}=0\quad\text{over } W_L .
+\]
+Indeed a divided power of order $h$ contributes at least
+$rh-v_p(h!)$ powers of $p$. For $h\ge e$ this is at least
+$re$, since $v_p(h!)\le h-e$ for $1\le e<p$ and $h\ge e$.
+For $h<p$ this is immediate, and for $h\ge p$ use
+$v_p(h!)\le(h-1)/(p-1)\le h-(p-1)$. Products of smaller
+orders with total at least $e$ have the same lower bound.
+Restricting the zero product to $U_1$ proves the lemma.
+\end{proof}
+
+We will use $b=e=d$, $L=dr$, and two classes of Hodge step
+$d$. In particular the argument uses length $dr$ to detect
+a failure at length $r$.
+
+\section{A product of Frobenius graphs}
+
+Let $C$ be the Fermat curve of Theorem~\ref{thm:exp} and
+$g=p(p-1)/2$ its genus. It is smooth, with very ample canonical
+bundle $\cO_C(p-2)$. Choose $o\in C(\F_p)$. Such a point exists
+since over $\F_p$ its equation on points becomes the equation
+of a smooth conic. Let $F:C\to C$ be the base change of the
+$p$-power Frobenius morphism over $\F_p$. Its pullback is
+linear after extension of the coefficient ring.
+Put
+\[
+    G=\Gamma_F-C\times o-p(o\times C),\qquad
+    \mathcal L=\cO_{C\times C}(G).
+\]
+Here $\Gamma_F$ consists of $(x,F(x))$. On
+$X=S\times S$, $S=C^d$, group the factors as $d$ ordered pairs,
+each comprising one factor of each copy of $S$. Set
+\[
+   Z=G^{\boxtimes d}\in\CH^d(X),\qquad
+   \xi=\big([\mathcal L]-[\mathcal L^{-1}]\big)^{\boxtimes d}
+                       \in K_0(X).
+\]
+Products of cycles in the proof will use rational Chow groups
+where denominators occur. Since $C\times C$ has dimension two,
+the Chern character of the displayed difference is just $2G$.
+Thus $\ch(\xi)=2^d Z$, concentrated in codimension $d$.
+
+\begin{lemma}\label{lem:power}
+For every $n$, $p^{d(n-1)}\xi$ lifts to $K_0(X_n)$ on the
+product model.
+\end{lemma}
+\begin{proof}
+A line bundle raised to the $p$-th power lifts by one step
+along any chosen smooth Witt lift. Its obstruction in the
+units sequence lies in the second cohomology of a square-zero
+ideal killed by $p$. Iteration lifts $\mathcal L^m$ for
+$m=p^{n-1}$. In $K_0(C\times C)$ we have $x^3=0$ for
+$x=[\mathcal L]-1$. Indeed on the smooth surface use coherent
+$G_0$ and the dimension filtration. Multiplication by $x$ lowers
+the filtration by one, by trivializing the bundle on dense opens
+of the supports and applying localization. Therefore
+\[
+    [\mathcal L^m]-[\mathcal L^{-m}]
+       =2mx-mx^2=m\big([\mathcal L]-[\mathcal L^{-1}]\big)
+\]
+integrally. Take the product of $d$ such lifted differences.
+\end{proof}
+
+We next calculate the crystalline pairing of $Z$, using
+integral crystalline comparison, the trace and its projection
+formula \cite{B,BO}. The only cohomology lattices needed for
+the calculation on $X$ are those of curves and their products.
+They are free over $W$, and their reductions give the cohomology
+over each $W_L$.
+
+\begin{lemma}\label{lem:matrix}
+Let $L\ge2$ and choose two lifts of $S$ to $W_L$, each a product
+of arbitrary smooth proper lifts of its $d$ curve factors.
+Take the pairing of the top differential forms of the two lifts
+given by
+\[
+     (x,y)\longmapsto
+            \int_X \Cl(Z)\cup\operatorname{pr}_1^*x
+                            \cup\operatorname{pr}_2^*y .
+\]
+Here we use crystalline comparison on the two factors.
+The matrix in bases over $W_L$ is $p^d$ times an invertible
+matrix of size $g^d$. In addition, put
+$H=c_1(K_S\boxtimes K_S)$. The analogous pairing for $H^d$
+is zero.
+\end{lemma}
+\begin{proof}
+We first show that $(F^*)^2=-p$ on $H^1_{\cris}(C/W)$.
+At a general geometric point $P$ the tangent line has
+intersection divisor $pP+F^2(P)$. Indeed expansion of the
+Fermat equation along the tangent gives a zero of order at
+least $p$, and raising the equation of $P$ to the $p$-th
+power puts $F^2(P)$ on the tangent. These two points are
+distinct for general $P$. Comparing hyperplane divisors at
+two such points shows that the endomorphism induced by $F^2$
+on the Jacobian by pushforward of points is $[-p]$.
+The equality extends by density and point differences generate
+the Jacobian. The Abel map, based at $o$, identifies the first
+cohomologies of the curve and its Jacobian, giving the claim.
+It suffices here to use the identification in rational
+cohomology, since the integral cohomology of a curve is free.
+
+Write $M=H^1_{\cris}(C/W)$ and $A=F^*$. The elementary
+divisors of $A$ have valuations zero or one since $A^2=-p$.
+Their sum is $g$, so $\bar A$ modulo $p$ has rank $g$. It
+annihilates the Hodge space $V=H^0(C,\Omega^1_C)$ by the
+differential of Frobenius. Thus
+$\operatorname{im}\bar A=\ker\bar A=V$. The pairing on $M/p$
+identifies $(M/p)/V$ with the dual of $V$.
+
+For $w\in V$ choose any lift $\widetilde w\in M$. The rule
+\[
+             V\longrightarrow(M/pM)/V,\qquad
+             w\longmapsto \overline{A\widetilde w/p} \bmod V
+\]
+means reduction in $M/p$ followed by quotient by $V$.
+It is independent of the lift by the image calculation and
+is an isomorphism. In fact if $A\widetilde w/p$ reduces into
+$V$, applying $A$ gives $-w=0$ modulo $p$. Consequently
+pairing any lifts of a basis of $V$ against $A$ applied to any
+other such lifts gives $p$ times an invertible matrix. This
+applies in particular to the Hodge bases from any two lifts
+of the curve, by cohomology and base change for regular
+differentials.
+
+In the K\"unneth decomposition $\Cl(G)$ lies in $H^1\otimes H^1$,
+as the degrees on both fibers are zero. Its pairing on degree
+one is integration of $x\cup F^*y$. Taking $d$ external products
+gives the asserted matrix up to a common sign by K\"unneth.
+The classes making up $H$ each have degree two on a single
+curve factor. Thus no monomial of $H^d$ contributes against
+degree one in every factor. This proves the last assertion.
+\end{proof}
+
+\section{Realizing a lifted virtual bundle}
+
+We give the smoothing argument needed for both bounds. It
+uses the idea of representing a cycle by a degeneracy locus
+after adding powers of a hyperplane class, as in
+\cite[Theorem 5.8]{Kleiman}. We include the simultaneous
+conditions on the two projections and on tangent cohomology.
+
+\begin{lemma}\label{lem:smooth}
+Assume $k$ algebraically closed, $1\le d<p$, and suppose
+$m\xi$ lifts to $K_0(X_r)$ on the product model. Then there is
+a smooth connected closed $d$-fold $R\subset X$, lifting to
+a smooth projective closed subscheme $R_r\subset X_r$, such that
+\begin{equation}\label{eq:class}
+ [R]=\mu H^d+(-1)^{d-1}(d-1)!\,2^d m Z
+                       \quad\text{in }\CH^d(X)_\Q
+\end{equation}
+for a positive integer $\mu$ prime to $p$.
+Both projections $a_i:R\to S$ are finite flat surjections of
+the same degree prime to $p$ and are generically \'etale.
+If $d\ge2$, the bundle $K_R$ is very ample, and for $i=1,2$
+\[
+     H^j(S,T_S)\longrightarrow H^j(R,a_i^*T_S)
+\]
+is an isomorphism for $j=1$ and injective for $j=2$.
+\end{lemma}
+\begin{proof}
+On the projective scheme $X_r$ represent a lift by
+$[B]-[B']$ with $B,B'$ vector bundles of equal rank.
+Write $\cH$ for the lifted exterior product of the canonical
+bundles. Choose $b$ large and a surjection
+$(\cH^{-b})^{\oplus s}\to B'$. By adding zero columns we can
+take $s>d$ and $s\equiv d\bmod p$. Let $V$ be the direct sum
+of $B$ and the kernel. For a large positive $u$ prime to $p$
+take $U=V\otimes\cH^{b+u}$ of rank $s$. Using the same letters
+after reduction we have through codimension $d$
+\[
+                 \ch(U)=s\exp(uH)+2^d m Z.
+\]
+The logarithm of the total Chern class satisfies
+$[t^i]\log c_t(U)=(-1)^{i-1}(i-1)!\ch_i(U)$ for $i>0$.
+It follows that $c_d(U)$ is the right hand side of
+\eqref{eq:class} with $\mu=\binom sd u^d$. This is a unit at
+$p$ by $d<p$ and $s\equiv d\bmod p$. Also $(d-1)!2^d$ is a
+unit there. The computation is in the rational Chow group,
+so no integral Chern character is being assumed.
+
+Choose $a=s-d+1$ general sections of $U$ on $X$. They lift to
+$X_r$ by Serre vanishing for large $u$, using the exact
+sequences for the reductions of $U$. Let $R$ be the locus of
+rank less than $a$, defined by the maximal minors. Its incidence
+scheme on $X\times\PP^{a-1}$ is cut out by the universal linear
+combination, a section of $U\boxtimes\cO(1)$.
+For large $u$ the sections of $U$ generate every first jet
+at one point. They also allow independent values at $d+1$
+distinct points, by multiplying generators of a fixed twist of
+$V$ by hyperplanes separating the given points. These bounds
+are uniform.
+
+Rank loss by at least two has codimension $2(d+1)>2d$ in
+the value matrices, so it never occurs for a general tuple.
+Projection therefore identifies the incidence scheme with $R$,
+by solving for the unique relation on each open chart with
+a nonzero minor of size $a-1$. The same elimination holds
+over $W_r$ because those minors remain units there.
+At each point of the product the first jet of the universal
+combination varies freely. In coordinates with the first
+projective coordinate equal to one and the others zero at the
+point, the first section controls the value and all $X$-derivatives,
+and the others control the projective derivatives.
+A zero with deficient derivative thus costs $s+d+1$ conditions,
+exceeding the dimension $s+d$ of the product. Hence the incidence
+scheme is smooth of dimension $d$ wherever nonempty. The lifted
+equations are smooth over $W_r$ by the same Jacobian criterion.
+
+The negative terms of its Koszul resolution on the special
+fiber are
+\[
+           \bigwedge\nolimits^j U^\vee\boxtimes\cO(-j)
+                    \quad (1\le j\le s)
+\]
+in degrees $-j$. They have no cohomology below $2d+(s-d)=s+d$
+by duality and Serre vanishing on $X$ and the cohomology of
+projective space. The same holds after tensoring by the pullback
+of either $\operatorname{pr}_i^*T_S$, increasing $u$ if needed.
+The resolution is also exact in the event of an empty zero
+scheme. The hypercohomology spectral sequence therefore gives
+$H^0(R,\cO_R)=k$, which proves nonemptiness and connectedness.
+It also gives an isomorphism on restriction in degrees $j<d$
+and an injection at $j=d$ for each of the two tangent bundles
+from $X$. For $d\ge2$ K\"unneth gives the asserted maps from
+$S$, since $H^0(S,T_S)=0$ by $g\ge2$. Adjunction on the product
+gives $K_R$ as the restriction of
+$(K_X\otimes\det U)\boxtimes\cO(d-1)$, very ample if $d\ge2$.
+Pushing down the top Chern class of the universal bundle gives
+$c_d(U)$ by the coefficient of the $(s-d)$-th power of the
+projective hyperplane class. This proves \eqref{eq:class}.
+
+For each projection, the ordered configurations of $d+1$
+distinct points in a common fiber vary in dimension $d+d(d+1)$.
+Rank loss at all of them imposes $d(d+1)$ independent conditions.
+Thus the incidence has dimension at most the parameter dimension
+plus $d$. A positive-dimensional fiber of $R$ would supply at
+least $d+1$ dimensions over the corresponding tuple. By the
+fiber dimension theorem a general tuple avoids all such fibers.
+The projections are proper and quasi-finite, hence finite.
+Dimension gives surjectivity and miracle flatness gives flatness.
+The two degrees are $\mu\int_S c_1(K_S)^d=\mu d!(2g-2)^d$,
+since $G$ has degree zero on both fibers. They are prime to
+$p$ because $2g-2\equiv-2\bmod p$. Thus both projections are
+generically \'etale. All choices are simultaneous since the
+section space is irreducible and $k$ is infinite.
+\end{proof}
+
+\section{Detection and abstract nonliftability}
+
+\begin{lemma}\label{lem:detect}
+Suppose $R$ satisfies \eqref{eq:class} with $m\ne0$ and
+the two projections lift simultaneously to maps from a smooth
+lift $R_r$ to two products of lifted curves over $W_r$. If
+$r\ge2$, then
+\[
+                            v_p(m)\ \ge\ d(r-1).
+\]
+\end{lemma}
+\begin{proof}
+Put $L=dr$. Extend all target curves to length $L$. Each
+extension exists since a smooth curve has no second tangent
+cohomology. Pull back the two spaces of top differential forms
+from these products. By Lemma~\ref{lem:pd} with $b=e=d$,
+their pairwise cup products vanish in
+$H^{2d}_{\cris}(R/W_L)$.
+
+To read their traces, lift the cohomology classes on the two
+products to integral crystalline classes over $W$ by freeness
+and base change. The integral products on $R$ reduce to zero
+over $W_L$ and hence are multiples of $p^L$ by the crystalline
+base change sequence. Their integral traces are zero modulo
+$p^L$. This uses the crystalline trace on smooth proper varieties,
+normalized by the degree of a point \cite{B,BO}. No torsion
+assumption on the lower cohomology of $R$ is required.
+
+Compute these same traces by the projection formula in rational
+crystalline cohomology, inserting \eqref{eq:class}. This gives
+an equality of integral values, since the two coefficients
+in that formula are integers and all classes on the product
+involved in this computation are integral. By
+Lemma~\ref{lem:matrix} the result modulo $p^L$ is
+\[
+            (-1)^{d-1}(d-1)!\,2^d m\, p^d B ,
+                     \qquad B\in\mathrm{GL}_{g^d}(W_L).
+\]
+The zero matrix condition gives $v_p(m)+d\ge dr$ as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exp}(2)]
+In even dimension, if $m\xi$ lifts we may base change to the
+algebraic closure and apply Lemmas~\ref{lem:smooth}
+and~\ref{lem:detect} with $r=n$. Thus for $n\ge2$ every
+nonzero lifting multiple is divisible by $p^{d(n-1)}$.
+Lemma~\ref{lem:power} gives equality. At length one there is
+nothing to prove. In odd dimension take the pullback of this
+class along the projection dropping $\PP^1$. The projection
+has a section over the whole system, so its pullback preserves
+the exact order in the cokernel. This proves the assertion
+over every perfect field of the stated characteristic.
+\end{proof}
+
+For clarity we give the deformation argument used to pass
+from the last lemma to arbitrary lifts of $R$.
+
+\begin{lemma}\label{lem:deform}
+Let $a:U\to Y$ be a morphism of smooth proper schemes over $k$.
+Assume that
+\[
+      H^j(Y,T_Y)\longrightarrow H^j(U,a^*T_Y)
+\]
+is surjective for $j=1$ and injective for $j=2$.
+Every smooth proper lift of $U$ to $W_r$ admits, with a
+suitable smooth proper lift of $Y$, a morphism lifting $a$.
+Two maps from the same $U$ may be treated independently,
+allowing separate target lifts.
+\end{lemma}
+\begin{proof}
+Work one square-zero Witt step at a time. The obstruction to
+lifting the current target is in $H^2(T_Y)$, tensored with the
+one-dimensional kernel of the base extension. Its pullback
+vanishes since the current source and the map are given and
+the source lifts. After choosing a target lift the obstruction
+to lifting the map is in $H^1(a^*T_Y)$ with the same coefficient.
+Changing the target lift by a class in $H^1(T_Y)$ changes that
+obstruction by the image of the class, up to sign.
+
+Here is the local calculation of these facts. Choose affine
+charts on the target and lifts of them, with lifted transition
+isomorphisms. On triple overlaps the failure of the cocycle
+identity is a derivation with values in the square-zero kernel.
+These derivations give the degree-two obstruction class.
+Refine the inverse image cover by affine charts of the source.
+Local maps lift into the lifted target charts by smoothness.
+Their differences on overlaps, using the chosen transitions,
+are derivations along $a$. Their coboundary is the pullback
+of the target cocycle. Injectivity therefore allows adjustment
+of the target transitions so that they glue. The remaining
+differences of maps now form a one-cocycle. A one-cocycle
+changing the target transitions changes the differences by
+its pullback. Surjectivity allows us to kill their class,
+and changing the local maps by a zero-cochain makes them glue.
+These calculations can be made on affine intersections by
+separatedness. The lifts remain proper under nilpotent thickening.
+Iteration proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:product}
+Every smooth proper lift of $C^d$ over $W_r$ is isomorphic,
+compatibly with the special fiber, to a product of lifts of
+the curves. It admits such an extension to every greater
+finite length.
+\end{lemma}
+\begin{proof}
+Induct on $r$. Given a product decomposition at one length,
+lift the factors by vanishing of $H^2(C,T_C)$ and take the
+product. The difference from any other lift with the same
+identification at the previous level is measured by
+$H^1(C^d,T_{C^d})$ with the square-zero coefficient, as seen
+by comparing transition maps in the preceding proof.
+By K\"unneth and $H^0(C,T_C)=0$ this group is the direct sum
+of the $d$ groups $H^1(C,T_C)$, via the deformations of the
+factors. Changing these realizes the required lift. Extending
+the factors gives the last assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:geom}]
+Take $m=p^{d(n-1)}$. Lemmas~\ref{lem:power}
+and~\ref{lem:smooth} supply the correspondence and its lift
+at length $n$, including the required conditions on tangent
+cohomology. If $R$ admitted a smooth proper lift at length
+$n+1$, apply Lemma~\ref{lem:deform} to the two projections.
+The lifts of the targets may differ, but both are products
+by Lemma~\ref{lem:product}. Lemma~\ref{lem:detect} now gives
+$v_p(m)\ge dn$, contradicting $v_p(m)=d(n-1)$. This proves
+the absence of an abstract lift.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{B} P. Berthelot,
+\href{https://doi.org/10.1007/BFb0068636}{\emph{Cohomologie
+cristalline des sch\'emas de caract\'eristique $p>0$}},
+Lecture Notes in Mathematics 407, Springer, 1974.
+\bibitem{BO} P. Berthelot and A. Ogus,
+\emph{Notes on crystalline cohomology},
+Princeton University Press, 1978.
+\bibitem{Hu} X. Hu,
+\href{https://arxiv.org/pdf/2507.12458v2}{\emph{On the algebraic
+$K$-theory of smooth schemes over truncated Witt vectors}},
+arXiv:2507.12458v2, 23 February 2026.
+\bibitem{Kleiman} S. L. Kleiman,
+\href{https://www.numdam.org/item/PMIHES_1969__36__281_0.pdf\#page=18}{\emph{Geometry
+on Grassmannians and applications to splitting bundles and
+smoothing cycles}}, Publ. Math. IH\'ES 36 (1969), 281--297.
+\bibitem{LQ} B. Le Stum and A. Quir\'os,
+\href{https://arxiv.org/pdf/math/0409564}{\emph{The filtered
+Poincar\'e lemma in higher level (with applications to
+algebraic groups)}}, arXiv:math/0409564, Corollaries 3.10--3.11.
+\bibitem{TQ} B. Le Stum and A. Quir\'os,
+\href{https://doi.org/10.5802/aif.1560}{\emph{Transversal crystals
+of finite level}}, Ann. Inst. Fourier 47 (1997), 69--100.
+\bibitem{Vakil} R. Vakil,
+\href{https://math.stanford.edu/~vakil/files/Mjul0705.pdf}{\emph{Murphy's
+law in algebraic geometry: Badly-behaved deformation spaces}},
+Invent. Math. \textbf{164} (2006), 569--590.
+\end{thebibliography}
+\end{document}

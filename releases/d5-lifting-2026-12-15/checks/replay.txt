@@ -1,0 +1,12 @@
+p 17 s^2 3 roots 8 fibers 16 Fp 0 sample ((1, 0), (0, 4)) points 256
+p 97 s^2 5 roots 48 fibers 96 Fp 0 sample ((1, 48), (34, 80)) points 9216
+p 113 s^2 3 roots 56 fibers 112 Fp 0 sample ((1, 0), (0, 15)) points 12544
+p 17 s 3 (A,B) (1, 4) #C_p 18 #E_p2 324 #C_p2 358 #Fix_eta 2 CM (0, 0, 0, 0)
+p 97 s 10 (A,B) (4, 9) #C_p 98 #E_p2 9604 #C_p2 9798 #Fix_eta 2 CM (0, 0, 0, 0)
+p 113 s 3 (A,B) (7, 8) #C_p 114 #E_p2 12996 #C_p2 13222 #Fix_eta 2 CM (0, 0, 0, 0)
+NEWTON ranks 4..42   delta_K^2/(m^2 z^2) 1/2   delta_c2/(m^2 z^2) -1/2
+PAIRINGS 1200   t 0..23   leading determinants 4   cancellation 0
+TRUNCATION D 0..150   DIVIDED_POWERS samples 2000
+FERMAT primes (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41)
+NONZERO_COLUMNS [3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+F^2 columns 0   bicanonical invariants 0   powers t 1..8
