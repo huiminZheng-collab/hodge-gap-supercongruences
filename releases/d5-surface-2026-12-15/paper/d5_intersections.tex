@@ -1,0 +1,683 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[letterpaper,margin=1.015in,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{19,62,103}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\hypersetup{pdftitle={Exact intersections in the dyadic extremal-trace tower},
+pdfauthor={Anonymous},pdfsubject={Transfer, bounded auxiliary fields and a degree-sixteen obstruction}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\title[Exact intersections in the dyadic tower]{Exact intersections in the dyadic extremal-trace tower}
+\author{Anonymous}
+\date{15 December 2026. Arithmetic supplement for independent review}
+\begin{document}
+\begin{abstract}
+For the dyadic tower detecting the equality $c_p=2p$ at level $256$, we compute its intersection with all bounded-degree abelian tests and all bounded-dimensional representations in odd residue characteristic. The degrees of the intersections are $2^{16}$ for bounds four through seven and $2^{22}$ for bounds eight through fifteen. We prove sharp stopping-depth distributions. At bound sixteen we construct a subfield of degree $2^{24}$ and show that a transfer argument for a natural larger quotient has kernel of rank $256$.
+\end{abstract}
+\maketitle
+\section{What finite auxiliary tests can certify}
+We continue \cite{Tower,Bound}. The coefficient $c_p$ comes from the normalized newform
+\[
+ f=B^{12}/(AC^5)+b A^5 C+4B^{12}/(A^5 C)-4bAC^5,\qquad b=-2\sqrt{-2},
+\]
+where $(A,B,C)=(\eta(8z),\eta(16z),\eta(32z))$. For odd primes $p\equiv1\bmod4$ write $v(p)=v_2(2p-c_p)$ with $v_2(0)=\infty$. Splitting completely in $L_n$ at an odd prime is equivalent to $p\equiv1\bmod4$ and $v(p)\ge n$. Put $L_\infty=\bigcup_n L_n$. As in \cite{Bound} let $\Omega_m$ be the compositum of
+\begin{itemize}
+\item the normal closures over $\Q$ of all finite abelian extensions of number fields of degree at most $m$ over $\Q$, and
+\item the fields fixed by kernels of all continuous representations of $G_\Q$ in $\mathrm{GL}_j(R)$ with $j\le m$ and $R$ a finite commutative local ring of odd residue characteristic.
+\end{itemize}
+Arbitrary ramification is allowed. The two classes are combined before taking the intersection $I(m)=\Omega_m\cap L_\infty$. The following table gives its degree, the largest $n$ with $L_n\subseteq I(m)$ and the smallest $b_m$ with $I(m)\subseteq L_{b_m}$.
+\[
+\begin{array}{c|ccc}
+m & [I(m):\Q] & n & b_m\\\hline
+4\text{--}7 & 2^{16}&13&16\\
+8\text{--}15&2^{22}&17&20\\
+16\text{--}31&\ge2^{24}&18\text{--}21&22\text{--}24
+\end{array}
+\]
+The last row is a range of bounds. Its upper endpoints use \cite[Thm.~1.1]{Bound}. The first two rows are exact. In each, the least possible depth after any finite family of allowed splitting tests can be forced up to $n$, but no farther. Indeed $I(m)$ lies in a finite compositum of the allowed fields by compactness. Conversely for finite Galois $V\subseteq\Omega_m$, each automorphism of $L_{b_m}$ fixing $I(m)$ extends to $VL_{b_m}$ trivially on $V$ by the Galois compositum formula. Apply Chebotarev to the conjugacy classes at depth $n$ below.
+
+\subsection*{Dyadic inputs}
+We recall the model of \cite[\S2]{Tower}. Write $G=\operatorname{Gal}(L_\infty/\Q)=\langle s,x\rangle$, where $s$ is complex conjugation and $x$ is Frobenius at five. Set $H=\langle x,y\rangle$ over $\Q(i)$, $y=sxs$, $h=xy$, $h_*=yx$, $z_0=h^3h_*^{-1}$. The tower is unramified away from two and infinity. In Hamilton quaternions, with scalar first,
+\begin{align*}
+ x&=(t,A_1),\quad t=2/5,\quad A_1=(d+1,d-1,w),\quad 25(2d^2+2+w^2)=21,\\
+ h&=(\sigma,R_0+C_0),\quad h_*=(\sigma,R_0-C_0),\quad \sigma=1-4d^2,\\
+ R_0&=2td(1,1,0),\qquad C_0=2d(-w,w,2),
+\end{align*}
+where $d,w$ are odd in $\Z_2$, and $s$ interchanges the first two pure coordinates and negates the third. Let $U_n$ in the norm-one group be given by $v_2(\operatorname{Nrd}(g-1))\ge n$. We call this valuation depth. Then $L_n$ is fixed by $H\cap U_n$, $U_8\subset H$ and $[G:U_{2r}]=2^{3r-5}$ for $r\ge4$. Modulo $U_8$, $H$ has unique words $x^i h^j$ with $0\le i,j<8$, $x^{-1}hx=h^3$, and the depth below eight is the minimum of those of the factors. For $x,x^2,x^4,h,h^2,h^4$ the depths are $1,2,6,3,5,7$ respectively. The pure part of $z_0$ divided by $16$ has bits $101$ or $011$.
+
+In these coordinates reduction modulo $U_{2r}$ is reduction modulo $2^r$ for $r\ge4$. In $U_{2r}/U_{2r+2}$ the pure vector divided by $2^r$ gives all three bits freely. Nonzero bit triples give depth $2r$ for odd bit sum and $2r+1$ for even bit sum. Squaring carries the same bits to the next $r$, so any three independent directions generate $U_{2r}$ topologically. The same parity rule for the individual elements used below at smaller $r$ follows from the four-square norm and their scalar coordinate congruent to $1\bmod 2^{r+1}$. Commutators use $[a,b]=ab(ba)^{-1}$. Subgroups generated, derived groups and intersections are taken in the profinite setting.
+
+We use two general inputs of \cite[\S\S2--3]{Bound}. The first class of fields in $\Omega_m$ is already covered by the second by induction of characters. On any absolute pro-$2$ subgroup the finite representation images reduce injectively and permute a basis of lines over an algebraic closure. If $e$ is the largest power of two at most $m$, then with $z=xs$ the image of $G_{\Omega_m}$ in $G$ contains
+\[
+ W_1=[x^e,z^e],\qquad W_2=[z^{e/2},[s,z^e]],\qquad U_{4\log_2(e)+8}\quad(e\ge4).
+\]
+For $e=8$ the vector of $W_1$ divided by $256$ has bits $110$ and its first two coordinates agree modulo four. The second has bits $111$ after division by $512$. We will use these inclusions for an upper bound. To obtain lower bounds we work in a larger Galois group before passing to the tower.
+
+\section{The complete intersection for degrees four through seven}
+
+\begin{theorem}
+For $4\le m\le7$ put $N_4=H\cap U_4$. Then
+\[
+ \Omega_m\cap L_\infty=L_\infty^{N_4'},\qquad
+ [L_\infty^{N_4'}:\mathbb Q]=65536.
+\]
+This field contains $L_{13}$ and lies in $L_{16}$.
+Among rational primes splitting completely in this field, the
+proportions of depths $13,14,15,\ge16$ are respectively
+$1/2,1/4,1/8,1/8$. In particular, a finite collection of abelian
+extensions over quartic fields suffices to attain the lower bound
+thirteen, and no finite collection of the allowed tests can guarantee
+a greater depth.
+\end{theorem}
+
+\begin{proof}
+The quotient $R=G/N_4$ has order $16$. By the normal form in the
+dyadic tower, $H/N_4=C_4\times C_2$ generated by $x,h$.
+Conjugation by $s$ fixes $h$ and sends $x$ to $x^{-1}h$.
+Consequently $R$ has the presentation
+\[
+  \langle x,s,c\mid x^4=s^2=c^2=1,\ [x,s]=c,\
+            [c,x]=[c,s]=1\rangle
+\]
+with $c=x^2h$. Indeed the relations give at most sixteen words.
+Its central subgroup $Z=\langle x^2,c\rangle$ has order four.
+
+Choose a pro-$2$ Sylow subgroup of $G_{\mathbb Q}$ containing a
+complex conjugation lifting $s$, and an element in it lifting $x$.
+Write $P_0$ for the closed subgroup generated by the two lifts. Its
+image in $G$ is all of $G$. By the monomial argument of the
+bounded-degree note each allowed finite representation of $P_0$,
+after the injective reduction of its image and extension of the
+residue field, permutes independent lines on orbits of size at most
+four. Each permutation image on one orbit lies in a conjugate of a
+Sylow $2$-subgroup of $S_4$, a dihedral group of order eight.
+It satisfies the displayed relations, so the permutation map
+factors through $P_0\to R$. The kernel of this map to $R$ acts
+diagonally, and its derived group acts trivially on every such
+representation. Its image in $G$ is $N_4'$. This proves
+$\Omega_m\cap L_\infty\subseteq L_\infty^{N_4'}$.
+
+For the converse let $\mathbb Q(2)$ be the maximal pro-$2$ extension
+of $\mathbb Q$ unramified outside $2,\infty$ and set
+\[
+ \Gamma=\operatorname{Gal}(\mathbb Q(2)/\mathbb Q),\qquad
+ N=\operatorname{Gal}(\mathbb Q(2)/L_4).
+\]
+Then $\Gamma/N=R$. We need the elementary fact that $N^{\rm ab}$
+is torsion free. The Frattini argument using the two independent
+quadratic characters unramified outside $2,\infty$ shows that
+$\Gamma$ is generated by complex conjugation and a lift of
+Frobenius at five. Indeed their values under the characters of $\Q(i)$ and $\Q(\sqrt2)$ give independent sign pairs. Its subgroup over $\mathbb Q(i)$ is generated by
+two elements, since complex conjugation is an involution. The index
+of $N$ in that subgroup is eight. The Schreier bound gives at most
+nine generators for $N$.
+
+On the other hand $L_4$ is totally imaginary of degree sixteen with
+a unique prime over two of local degree sixteen. Indeed a proper
+inertia group in $R$ would give a quadratic field unramified at
+every finite prime. The local unit group at two has pro-$2$ rank
+sixteen by the local logarithm. The closure of the global units has
+rank at most seven by Dirichlet's unit theorem. Thus the ray class
+sequence at powers of this prime and class field theory \cite{CFT} give a
+quotient of $N^{\rm ab}$ of $\mathbb Z_2$-rank at least nine.
+Here every finite abelian $2$-extension in question lies in
+$\mathbb Q(2)$ because the compositum of its finitely many conjugates
+over the Galois $2$-extension $L_4$ is still a $2$-extension and
+is unramified away from two and infinity. We conclude that
+$N^{\rm ab}\simeq\mathbb Z_2^9$.
+
+For each subgroup $B\le R$ of order four let $U_B$ denote its inverse
+image in $\Gamma$. The field fixed by $U_B'$ lies in $\Omega_m$ since
+it is abelian over the quartic field $L_4^B$. We claim
+\[
+                     \bigcap_{|B|=4}U_B'=N'.
+\]
+The intersection lies in $N$. In fact, besides $Z$, take for each
+nontrivial sign character $\chi$ of $Z$ the subgroup
+$\langle\ker\chi,s\rangle$. Its intersection with $Z$ is $\ker\chi$,
+and the intersection of those kernels is trivial. For an element of
+the displayed intersection let $v$ be its class in $N^{\rm ab}$.
+Conjugation induces an action of $R$ on this module. Transfer from
+$U_B$ to $N$ gives
+\[
+                        \sum_{b\in B}b v=0 .
+\]
+This follows directly by taking the cosets $U_B/N$ in the transfer
+formula for an element of $N$.
+
+Tensor with $\mathbb Q_2$ and decompose under the central subgroup
+$Z$ into sign eigenspaces. The equation for $B=Z$ kills the trivial
+component. For $\chi\ne1$ choose $z\in Z$ with $\chi(z)=-1$.
+The equations for the two order-four groups
+$\langle\ker\chi,s\rangle$ and $\langle\ker\chi,sz\rangle$ give
+$2(1+s)v_\chi=2(1-s)v_\chi=0$. Thus $v=0$ rationally and hence
+integrally by torsion freeness. The opposite inclusion follows from $N\subset U_B$ for each $B$.
+This proves $\mathbb Q(2)^{N'}\subseteq\Omega_m$ and in particular
+$L_\infty^{N_4'}\subseteq\Omega_m$, since $N$ maps onto $N_4$.
+The preceding argument uses only finitely many quartic base fields.
+For the desired finite subextension one may take finite abelian
+extensions of these bases by compactness.
+
+It remains to compute $N_4'$. By the same normal form and the
+three directions at depth eight in the dyadic tower,
+\[
+             N_4=\langle x^4,h^2,z_0\rangle,\qquad z_0=h^3 h_*^{-1}.
+\]
+Indeed the images of $x^4,h^2$ generate the kernel modulo $U_8$,
+and $x^8,h^8,z_0$ generate $U_8$. The powers of two in the three
+pure parts are $2^3,2^2,2^4$ with first nonzero bit triples
+$001,110,101$ or $011$ respectively. The group commutator identity
+$[g,g']-1=(0,2V\times V')(g'g)^{-1}$ gives exact powers
+$2^6,2^7,2^8$ for the pairs $(1,2),(2,3),(1,3)$ with triples
+$110,111,010$ or $100$, respectively. Squaring the first twice
+and the second once gives three independent directions at $2^8$.
+Hence $U_{16}\subseteq N_4'$ by successive squaring.
+
+Modulo $U_{16}$ the first two commutators are central in $N_4$:
+their differences from one are divisible by $64$, and $N_4$
+is congruent to one modulo four. The third commutator vanishes.
+The first two have orders four and two with independent last bits
+$110,111$ after squaring the first. The derived image thus has
+order eight. The two odd powers of the first generator times
+either power of the second, counted modulo their respective orders,
+give the four depth-thirteen elements. The remaining four consist
+of two depth-fourteen elements, one of depth fifteen and the
+identity. Finally $[G:U_{16}]=2^{19}$ and Chebotarev gives the
+degree and proportions claimed.
+\end{proof}
+
+\section{The complete intersection for degrees eight through fifteen}
+
+\begin{theorem}
+For $8\le m\le15$ put $N_8=\langle h^4,x^8,z_0^2\rangle$, where
+$z_0=h^3h_*^{-1}$. Then
+\[
+ \Omega_m\cap L_\infty=L_\infty^{N_8'},\qquad
+ [L_\infty^{N_8'}:\mathbb Q]=2^{22}.
+\]
+This field contains $L_{17}$ and lies in $L_{20}$. The proportions of
+depths $17,18,19,\ge20$ among its completely split primes are
+$1/2,1/4,1/8,1/8$. Thus the twentieth layer is optimal.
+A finite collection of abelian extensions over fields of degree at most
+eight suffices to attain the guaranteed depth seventeen.
+\end{theorem}
+
+\begin{proof}
+Write $N_4=H\cap U_4$, and retain the notation
+$h=(\sigma,R_0+C_0)$, $h_*=(\sigma,R_0-C_0)$ with
+$R_0=2td(1,1,0)$, $C_0=2d(-w,w,2)$ from the dyadic calculation.
+The vectors of $h^4,x^8,z_0^2$ have exact powers $2^3,2^4,2^5$,
+respectively, with bit triples $110,001,101$ or $011$.
+Raising the first to the fourth power and the second to the second
+power proves $U_{10}\subseteq N_8$ by the three-bit lifting argument.
+Modulo $U_{10}$, equivalently modulo $32$, we have
+\[
+ N_8/U_{10}=\{(1,8j,-8j,16k):j\bmod4,\ k\bmod2\}.
+\]
+Indeed $x^8$ gives the last bit and the vector of $h^4$ is
+$4\sigma(2\sigma^2-1)(R_0+C_0)$, with its first two coordinates odd
+multiples of eight whose sum is divisible by $32$. Products add
+vectors modulo $32$ here. The set is stable under $s$. If $x=(t,A_1)$,
+its conjugation acts on pure vectors by
+\[
+ V\longmapsto (2t^2-1)V+2(A_1\cdot V)A_1+2t(A_1\times V).
+\]
+For the displayed vectors this is $-V\bmod32$. It follows that
+$N_8$ is normal in $G$ and $R=G/N_8$ has order $1024/8=128$.
+
+The subgroup $Z=N_4/N_8$ of $R$ is central, elementary abelian of
+order eight, with generators
+\[
+                 A=x^4,\qquad B=x^2y^2,\qquad C=h^2 .
+\]
+Here are details verifying this description. They lie in $N_4$ with
+depths six, seven and five, respectively. The depth-seven assertion
+follows by writing $x^2=(2t^2-1,2tA_1)$ and similarly for $y^2$.
+The vector of $B$ modulo $32$ is $(8b,8b,0)$ for an odd $b$, so $B$
+is outside $N_8$ but $B^2$ belongs to it. Both $A^2,C^2$ are also
+in $N_8$. The three elements commute modulo $32$ by the pure-vector
+commutator formula, and distinct depths show their independence
+modulo $N_8$. They generate $Z$ by its order. Conjugation by $x$
+negates the vector of $B$ modulo $32$, while $s$ fixes it modulo
+$32$. The element $A$ commutes with $x$, and $y^4x^{-4}\in N_8$
+since its vector is an odd multiple of $16(1,-1,w)$ modulo $32$.
+Finally $x^{-1}Cx=sCs=h_*^2$. The vector difference between
+$h_*^2$ and $h^2$ is $-4\sigma C_0$, which has the shape prescribed
+for $N_8$. Multiplication by $h^{-2}\equiv1\bmod4$ does not
+change that difference modulo $32$. This proves centrality.
+
+We prove that the field fixed by $N_8'$ lies in $\Omega_m$.
+Take $\Gamma=\operatorname{Gal}(\mathbb Q(2)/\mathbb Q)$ and let
+$N$ be the kernel of $\Gamma\to R$. The same Schreier and ray class
+argument as for degree four gives
+$N^{\rm ab}\simeq\mathbb Z_2^{65}$. The fixed field is totally
+imaginary of degree $128$ with a single prime of local degree $128$
+at two. For $B_1\le R$ of index at most eight, let $U_{B_1}$ be its
+preimage in $\Gamma$. We claim
+\[
+                     \bigcap_{[R:B_1]\le8} U_{B_1}'=N'.
+\]
+First, the subgroups lifted from $R/Z=G/N_4$ show that an element of
+the left hand side maps into $Z$, by the previous degree-four
+argument. For any nontrivial sign character $\chi$ of $Z$, write
+$K=\ker\chi$ and choose $q\in Z$ with $\chi(q)=-1$. We will exhibit
+subgroups of order sixteen meeting $Z$ in $K$. This also shows
+that the element maps trivially into $R$.
+
+In $R$ the relations
+\[
+ y^2=x^2 AB,\qquad h_*=hBC,\qquad [x^2,h]=1
+\]
+follow from centrality and $hh_*=B$. Indeed $y^2=x^{-2}B=x^2AB$, hence $x^2$ commutes with $y$ and $y^2$ with $x$. This gives $hh_*=xy^2x=B$. Consider the following cases.
+\begin{enumerate}
+\item If $\chi(A)=\chi(C)$, take $r=x^2h$. Its square is $AC$
+and $srs=rAC$.
+\item If $\chi(A)\ne\chi(C)$ and $\chi(B)=1$, take $r=x^2$ when
+$\chi(A)=1$, and $r=h$ otherwise. Its square and $srsr^{-1}$ lie
+in $K$ by the same relations.
+\end{enumerate}
+In either case use the four groups
+$\langle K,sq^i,rq^j\rangle$ with $i,j\in\{0,1\}$.
+The images of $s,r$ are independent commuting involutions in $R/Z$.
+Their lifts commute modulo $K$ and have squares in $K$, proving
+the order and intersection assertions.
+
+In the remaining case $\chi(B)=-1$ and $\chi(A)\ne\chi(C)$, choose
+two elements $g_1,g_2$ as follows.
+\[
+\begin{array}{c|cc|cc}
+ &g_1&g_2&g_1^2&g_2^2\\\hline
+ \chi(A)=1 & x & xh & x^2 & x^2B\\
+ \chi(C)=1 & xs & (xs)x^2 & h & hB
+\end{array}
+\]
+Here $(xh)^2=x^2h_*h$ and $(xs)x^2(xs)^{-1}=y^2$.
+Each $g_i$ has order four modulo $Z$ and fourth power in $K$.
+The four groups $\langle K,g_i q^j\rangle$ with $i=1,2$ and
+$j=0,1$ again have order sixteen and meet $Z$ in $K$.
+
+Now write $v$ for the class of our element in
+$N^{\rm ab}\otimes_{\mathbb Z_2}\mathbb Q_2$. Transfer from each
+$U_{B_1}$ gives $\sum_{b\in B_1}bv=0$. The component on which $Z$
+acts trivially vanishes by the degree-four argument in $R/Z$. Indeed take full preimages of the order-four subgroups there. Each sum on the trivial component is eight times its quotient sum. For a nontrivial $\chi$, in the first two cases transfer
+gives all four equations
+$(1\pm s)(1\pm r)v_\chi=0$ after division by $|K|$.
+Their sum gives $v_\chi=0$. In the last case the equations for
+$g_i$ and $g_iq$ add to give $(1+g_i^2)v_\chi=0$.
+But $g_2^2=g_1^2B$ and $\chi(B)=-1$, so again $v_\chi=0$.
+Torsion freeness proves the claim. The resulting field inclusion
+follows exactly as in degree four.
+
+Finally the three pairwise commutators of $h^4,x^8,z_0^2$ for
+pairs $(1,2),(1,3),(2,3)$ have exact vector powers $2^8,2^9,2^{10}$
+with respective bits $110,111,010$ or $100$. Thus $N_8'$ contains
+$U_{20}$ and has order eight modulo that subgroup as in the
+degree-four case. Explicitly its image modulo $1024$ is
+\[
+                 \{(1,256j,256j,512k): j\bmod4,\ k\bmod2\}.
+\]
+For the first commutator this uses that the first two coordinates
+of the normalized vector agree modulo four, by the calculation of
+$W_1$ in the bounded-degree note. The second commutator contributes
+$111$ at $2^9$, and the first two are central modulo $1024$ in $N_8$.
+The words $W_1,W_2$ of that note at $a=3$ give the same group
+modulo $U_{20}$, since $W_1$ is the inverse of the first commutator
+and $W_2$ has bits $111$ at $2^9$. Together with $U_{20}$ they
+therefore give the reverse field inclusion by the bounded-degree
+theorem and its group laws. The degree and proportions follow from
+$[G:U_{20}]=2^{25}$ and the same depth count. At depth nineteen
+the image has only one nonidentity element with bits $110$,
+so it does not contain $U_{19}/U_{20}$.
+\end{proof}
+
+\section{A missing constituent at degree sixteen}
+
+The averaging method used up to degree fifteen has a genuine
+obstruction at the next step. In the notation above let
+\[
+ N_{16}=\langle h^8,x^{16},z_0^4\rangle,\qquad
+                 R_{16}=G/N_{16}.
+\]
+As for $N_8$, the three leading directions show that $N_{16}$
+contains $U_{12}$ and that modulo $64$ its elements are exactly
+$(1,16j,-16j,32k)$ for $j\bmod4,\ k\bmod2$. This set is normal
+by the same conjugation formula as for $N_8$, so $|R_{16}|=1024$.
+
+\begin{proposition}\label{fail}
+Let $N=\ker(\Gamma\to R_{16})$, and for $J\le R_{16}$ let $U_J$ denote its preimage in $\Gamma$. Then
+\[
+ \left(\bigcap_{[R_{16}:J]\le16} U_J'\right)/N'
+ \quad\text{has $\Z_2$-rank at least $192$}.
+\]
+Here $N_4/N_{16}$ is abelian since $N_4'\subset U_{12}$. It has index sixteen, so the intersection shown lies in $N$. Thus the transfer identity in the previous two sections fails for this quotient.
+\end{proposition}
+
+\begin{proof}
+Use three functions on $N_8$, writing $V$ for the vector of an element:
+\[
+ \ell(V)=V_1+V_2+2V_3,\qquad
+ \phi=\ell(V)/32,\qquad \psi=V_3/16,\qquad \zeta=V_1/8\pmod2 .
+\]
+The shape of $N_8$ modulo $32$ proves integrality. The vectors are
+multiples of eight and the scalar parts are $1\bmod32$, so the vector
+law modulo $64$ is additive. All three functions are homomorphisms to $\F_2$ and kill $N_{16}$. They are invariant under $s$ since $16\mid V_3$ and $V_1\equiv V_2\bmod16$. For conjugation by $x$, note that $16\mid A_1\cdot V$, $4\mid\ell(A_1)$ and $16\mid\ell(A_1\times V)$, the last since $V/8$ has parity $000$ or $110$ and $A_1$ has parity $001$. The conjugation formula in the preceding section proves invariance of $\phi$, and it negates the vector modulo $32$, which suffices for $\psi,\zeta$.
+
+Write $U=x^8$, $V_0=h^4$, $W=z_0^2$ in $R_{16}$. The functions $(\psi+\zeta,\zeta,\phi)$ evaluate on these three elements as the three unit vectors in that order. Indeed $\ell(A_1)=2(d+w)$, $\ell(R_0+C_0)=4d(t+2)$ is divisible by sixteen, and the vector of $z_0^2$ divided by $32$ has bits $101$ or $011$. Since $[N_8:N_{16}]=8$, this identifies $N_8/N_{16}$ with a central elementary abelian subgroup. Put
+\[
+ P=x^2,\qquad Q=h,\qquad A=P^2,\qquad B=Q^2,\qquad Z=z_0 .
+\]
+In $R_{16}$ we claim
+\begin{align*}
+ [x,A]&=[s,Z]=1,\qquad [s,A]=UW,\qquad
+ [x,B]=[s,B]=V_0W,\\
+ [x,Z]&=[P,Q]=W .
+\end{align*}
+For $[s,A]$ its vector is $-16u(1,-1,w)\bmod64$ with $u$ odd,
+by writing the vector of $x^4$ as $8u A_1$. For $[s,B]$ the vector
+is $-4\sigma C_0\bmod64$, using $h_*^2 h^{-2}$ and
+$R_0\times C_0\equiv0\bmod16$. Both have $\ell$ equal to $32\bmod64$.
+Also $x^{-1}Bx=sBs$, so $[x,B]$ has the same image.
+For $[P,Q]$ use the pure difference
+$4t\,A_1\times(R_0+C_0)$ of the two products. We have
+\[
+  \ell(A_1\times R_0)=8td,\qquad
+  \ell(A_1\times C_0)=2d(-4-2w^2+4dw)\equiv4\bmod8 .
+\]
+The difference has $\ell$ equal to $32\bmod64$ and after division
+by $16$ has parity $110$. Multiplying on the right by $(QP)^{-1}$
+does not change this value of $\ell$ modulo $64$. Indeed the scalar
+is odd and the vector of this multiplier divided by two has parity
+$110$, so the cross term vanishes modulo $64$. Thus its other two coordinates $\psi,\zeta$ vanish. For the two remaining commutators write the vector of $Z$ as $16(k,l,r)$, with $k+l,r$ odd. Conjugating and subtracting gives vectors
+$(-32k,-32l,0)$ and $16(l-k,k-l,-2r)$ modulo $64$ for $x$ and $s$, respectively. Right multiplication by $Z^{-1}$ preserves these differences modulo $64$. Applying our three functions proves the claim.
+
+Take a character $\chi$ of $N_8/N_{16}$ with values $(-1)^a,(-1)^b,-1$ on $U,V_0,W$, where $a,b\in\{0,1\}$ and $ab=0$. Work in $C=R_{16}/\ker\chi$ of order $256$, reusing the letters for images. Here $W$ is a central involution and $D$, the image of $N_4$, has order sixteen. The group $D$ is abelian since $N_4'\subseteq U_{12}$, and is generated by $A,B,Z$ with squares $W^a,W^b,W$. Their images modulo $W$ form a basis by the order of the quotient. In particular $D[2]/\langle W\rangle$ has basis $AZ^a,BZ^b$. As $D/\langle W\rangle$ is central in $C/\langle W\rangle$, the Frattini subgroup $\Phi$ of $C$ centralizes $D$. Indeed each commutator with a fixed element of $D$ gives a sign character. The quotient $C/\Phi$ has basis $x,s$, and $\Phi/D$ has basis $P,Q$ by the order-sixteen presentation in Section~2 and $D\subseteq\Phi$. The commutator pairing
+\[
+ C/\Phi\times D[2]/\langle W\rangle\longrightarrow\langle W\rangle
+\]
+has matrix $\left(\begin{smallmatrix}a&1\\a+1&b+1\end{smallmatrix}\right)$ over $\F_2$, with determinant $1+ab=1$.
+
+If a subgroup $J_0$ of $C$ avoids $W$, each element of $J_0\cap D$ has order at most two, since every element of order four squares to $W$. Its injection into $D[2]/\langle W\rangle$ has image orthogonal to $J_0\Phi/\Phi$, as the commutators inside $J_0$ cannot give $W$. The two dimensions thus sum to at most two. Further,
+$\dim((J_0\cap\Phi)D/D)\le1$ because $[P,Q]=W$ and $D$ centralizes $\Phi$. Along $C\supset\Phi\supset D$ this gives $|J_0|\le8$. It follows that every subgroup $J$ of $R_{16}$ of index at most sixteen has image in $C$ containing $W$.
+
+It remains to show that the missing representations occur in the actual arithmetic module. Write $M=\ker(\Gamma\to C)$ and $M_+=\ker(\Gamma\to C/\langle W\rangle)$. The generator and rank argument in Section~2 gives free abelian pro-$2$ groups $N^{\rm ab},M^{\rm ab},M_+^{\rm ab}$ of ranks $513,129,65$ respectively. Indeed in each case the corresponding fixed field contains $\Q(i)$ and has a unique prime over two of full local degree. At degree $d_0$ both bounds are $1+d_0/2$.
+
+For any intermediate subgroup $D_0\supseteq N$ in $\Gamma$, inclusion $i$ and transfer $t_0$ on abelianizations satisfy $t_0 i=\sum_{g\in D_0/N}g$ and $i t_0=[D_0:N]$. Hence in $N^{\rm ab}\otimes\Q_2$ the invariants for $M/N$ and $M_+/N$ have dimensions $129$ and $65$. Their difference gives a $64$-dimensional $\chi$-space on which $R_{16}$ acts through $C$ and $W$ acts by minus one. Every $J$ as above has zero averaging operator there. The three distinct choices of $\chi$ therefore give a direct sum of dimension $192$ killed by every such sum.
+
+The intersection of this sum of spaces with $N^{\rm ab}$ is a rank-$192$ lattice. On it $t_0 i=0$ integrally for each $D_0=U_J$, by torsion freeness. Hence $|J|i=0$, so $1024$ times the lattice maps trivially to every $U_J^{\rm ab}$. This proves the claim. It concerns subgroups containing $N$ and does not give a new upper bound on $I(16)$.
+\end{proof}
+
+\section{An intermediate field for the degree-sixteen case}
+
+Although the full averaging argument fails for $R_{16}$, it works
+for a suitable smaller quotient. Retain $N_8$ from the previous
+sections and set $T=\langle h^4x^8,x^{16},z_0^2\rangle$.
+
+\begin{proposition}
+For $16\le m\le31$,
+\[
+ L_{18}\subseteq L_\infty^{T'}\subseteq
+       \Omega_m\cap L_\infty\subseteq L_{24},
+ \qquad [L_\infty^{T'}:\mathbb Q]=2^{24}.
+\]
+The field $L_\infty^{T'}$ is contained in $L_{22}$ and is not
+contained in $L_{21}$.
+\end{proposition}
+
+\begin{proof}
+For an element of $N_8$ with vector $V$, use the homomorphism
+$\psi=V_3/16\bmod2$. The normal form modulo $32$ proves
+integrality and additivity. It is invariant under $s$. In the
+formula for conjugation by $x$, the cross term is divisible by $32$
+and $A_1\cdot V$ is divisible by $16$, so it is also invariant
+under $x$. We have $\psi(h^4)=\psi(x^8)=1$ and $\psi(z_0^2)=0$.
+The generators defining $T$ have vector powers $2^3,2^5,2^5$
+and bits $110,001,101$ or $011$. They generate a group containing
+$U_{10}$ by successive squaring. Their images modulo $32$
+generate the four classes $(1,8j,-8j,0)$. Thus $T=\ker\psi$.
+
+Write $C=G/T$ of order $256$ and $W=x^8=h^4$ in $C$. This is a
+central involution. Put $P=x^2$, $Q=h$, $Z=z_0$ in $C$.
+The Frattini subgroup $\Phi=\Phi(C)$ has order $64$. It contains
+$\langle W\rangle$, and its image in $C/\langle W\rangle=G/N_8$
+is generated by the images of $P,Q,Z$. Indeed $N_4/N_8$ is
+generated by $P^2,Q^2,Z$ and the degree-four quotient calculation
+gives the remaining generators. Thus $\Phi=\langle P,Q,Z\rangle$.
+It is abelian. The commutators with $Z$ lie in $U_{10}$ by the
+vector commutator rule. For $[P,Q]$ the vector is divisible by
+$16$ with bits $110$ after division, by the same rule. In particular
+the commutator belongs to $T$.
+We have
+\[
+   P^4=Q^4=W,\quad Z^2=1,\qquad
+   sPs=WZP^{-1},\qquad sQs=Q^3Z,\qquad sZs=Z .
+\]
+For these identities use $h_*=h^3Z^{-1}$, $y^2=h_*x^{-2}h$,
+and the commutativity of $\Phi$.
+
+We use the transfer argument in the octic case, replacing its
+quotient by $C$. For clarity, let $N$ now be the kernel of
+$\Gamma\to C$. The same generator and rank argument gives
+$N^{\rm ab}\simeq\mathbb Z_2^{129}$. We claim
+\[
+ \bigcap_{[C:B]\le16} U_B'=N',
+\]
+where $U_B$ is the preimage of $B$ in $\Gamma$. The left hand
+side maps into $\langle W\rangle$ by the argument for $C/\langle
+W\rangle$. Let $\lambda$ be a character of $\Phi$ with
+$\lambda(W)=-1$. Such characters exist since $\Phi$ is abelian.
+Each has order eight, and the identities above give
+\[
+ \lambda^s=\lambda^{-1}\quad\text{if }\lambda(Z)=-1,\qquad
+ \lambda^s=\lambda^3\quad\text{if }\lambda(Z)=1 .
+\]
+Indeed both $\lambda(P)$ and $\lambda(Q)$ are primitive eighth
+roots of unity. The two subgroups
+\[
+     B_+=\langle\ker\lambda,s\rangle,\qquad
+     B_-=\langle\ker\lambda,sW\rangle
+\]
+have order sixteen. They meet $\Phi$ in $\ker\lambda$ because
+$s$ preserves this kernel. In particular they exclude $W$, so our
+intersection lies in $N$.
+
+Apply transfer to the class of an element of the intersection in
+$N^{\rm ab}$ extended to a splitting field of the finite abelian
+group $\Phi$ in characteristic zero. Its $W$-invariant component
+vanishes by the averaging result for $C/\langle W\rangle$.
+For the component where $W$ acts as $-1$, add the averaging
+equations for $B_+$ and $B_-$. The terms involving $s$ cancel and
+twice the sum over $\ker\lambda$ remains. This kills the
+$\lambda$-component for every such $\lambda$. Torsion freeness
+establishes the claim and gives the field inclusion as before.
+
+For the three pairwise commutators of the indicated generators of
+$T$, the exact vector powers are $2^9,2^9,2^{11}$ with bit triples
+$110,111,010$ or $100$. This proves $U_{22}\subseteq T'\subseteq
+U_{18}$. Modulo $U_{22}$ the first two commutators are central in
+$T$ by the commutator formula, and generate a group of order
+sixteen since they have order four and independent initial bits.
+Its intersection with $U_{20}/U_{22}$ has only the bit triples
+$000,110,111,001$. In particular the bits $101$ at depth twenty-one
+are missing. The degree follows from $[G:U_{22}]=2^{28}$. The
+remaining inclusion in $L_{24}$ follows from the bounded-degree
+theorem.
+\end{proof}
+
+\section{The exact rank of the transfer obstruction}
+
+Let $R=R_{16}$, $N=\ker(\Gamma\to R)$, and $U_B$ be the inverse
+image of $B\le R$ in $\Gamma$. Put
+\[
+ I=\bigcap_{[R:B]\le16}U_B',\qquad M=N^{\rm ab}\otimes_{\mathbb Z_2}\mathbb Q_2.
+\]
+Only subgroups of $\Gamma$ containing $N$ occur here.
+
+\begin{proposition}
+We have $N'\subseteq I\subseteq N$ and $I/N'\simeq\mathbb Z_2^{256}$.
+\end{proposition}
+
+\begin{proof}
+For a subgroup $B$ write $e_B=|B|^{-1}\sum_{g\in B}g$.
+By transfer, the rational span of $(I\cap N)/N'$ in $M$ is
+$\bigcap_B\ker e_B$. Indeed inclusion followed by transfer is
+$|B|e_B$ on $N^{\rm ab}$, and the composite in the other order
+is multiplication by $|B|$. Since $N^{\rm ab}$ is torsion free,
+multiplying any integral vector in this common kernel by $1024$
+places it in $(I\cap N)/N'$. There is no need to assume that the
+abelianizations of the $U_B$ are torsion free.
+
+Use coordinates on the central elementary abelian group
+$E=N_8/N_{16}$ with ordered basis $x^8,h^4,z_0^2$.
+Write $abc$ for the sign character with values
+$(-1)^a,(-1)^b,(-1)^c$ on this basis.
+We work over a splitting field of characteristic zero when needed.
+On the trivial $E$-component the common kernel vanishes by the
+octic argument. For a nontrivial sign $\lambda=abc$ we may work in
+$C=R/\ker\lambda$, of order $256$, with central involution $J$
+generating the image of $E$. Indeed averages map to the normalized
+averages of the image subgroups, and every subgroup of $C$ of index
+at most sixteen lifts to one of the same index.
+
+Each nontrivial sign component has dimension $129-65=64$.
+More generally if $H$ is a central elementary abelian subgroup
+of $C$ containing $J$ and lying in the image of the subgroup over
+$\mathbb Q(i)$, each sign $\theta$ of $H$ negative on $J$ has
+dimension
+\[
+  \big(1+[C:\ker\theta]/2\big)-\big(1+[C:H]/2\big).
+\]
+Here we first take invariants in $M$ under the kernel of $R\to C$.
+The formula follows by taking invariants under $\ker\theta$ and
+$H$ in turn, by the same transfer and ray class rank argument.
+The fields are totally imaginary since they contain $\mathbb Q(i)$.
+
+Put $P=x^2$, $Q=h$, $A=P^2$, $B_0=Q^2$, $Z=z_0$ in $C$.
+Recall that $D=\langle A,B_0,Z\rangle$ is abelian of order sixteen,
+that $\Phi=\Phi(C)=\langle P,Q,Z\rangle$ centralizes $D$, and that
+$C/\Phi$ and $\Phi/D$ have respective bases $x,s$ and $P,Q$.
+The coordinate calculations give
+\[
+\begin{gathered}
+ A^2=J^a,\quad B_0^2=J^b,\quad Z^2=J^c,\qquad
+ [P,Q]=[x,Z]=J^c,\quad [x,A]=[s,Z]=1,\\
+ [s,A]=J^{a+c},\qquad [x,B_0]=[s,B_0]=J^{b+c}.
+\end{gathered}
+\]
+In particular every element of $x\Phi$ has eighth power $J^a$,
+and every element of $xs\Phi$ has eighth power $J^b$. Their squares
+lie in $PD,QD$ respectively by the presentation of $C/D$.
+
+The three signs $001,011,101$ contribute $192$ by the perfect
+commutator pairing proved above. For $110$ the common kernel is
+zero by the averaging argument for $\psi$. We compute the remaining
+three signs explicitly.
+
+\subsection*{The signs 100 and 010}
+Here $\Phi$ is abelian, $Z$ is central, and
+\[
+ x^{-1}Qx=sQs=Q^3 Z,\qquad sPs=J^b ZP^{-1}.
+\]
+These follow from $h_*=Z^{-1}Q^3$ and $y^2=h_*P^{-1}Q$.
+The two central signs in the following table each contribute
+$33-17=16$ dimensions to the common kernel.
+\[
+\begin{array}{c|c|c}
+ \lambda&H\text{ (ordered generators)}&\theta\\\hline
+ 100&(J,B_0,Z)&(-,-,-)\\
+ 010&(J,A,Z)&(-,-,+)
+\end{array}
+\]
+Indeed, let $\alpha$ be a character of $\Phi$ extending the given
+sign. In row one the orders of $\alpha(P),\alpha(Q)$ are $8,4$,
+and in row two they are $4,8$. If a subgroup $S$ of order at least
+sixteen fixed a nonzero vector in this sign space, some such
+$\alpha$ in the vector would be trivial on $S\cap\Phi$.
+In particular $J\notin S$ and $|S\cap\Phi|\le|\ker\alpha|=8$.
+By the eighth powers, $S$ avoids $x\Phi$ in row one and $xs\Phi$
+in row two. Thus $S$ has image of order two modulo $\Phi$, and
+$S\cap\Phi=\ker\alpha$. In row one a representative in $s\Phi$ or
+$xs\Phi$ conjugates the values on $P,Q$ to their third and first
+powers, respectively. In row two a representative in $s\Phi$ or
+$x\Phi$ gives the first and third powers. Neither is a single odd
+power on both values, so the kernel cannot be normalized by $S$.
+This excludes fixed vectors and proves the claim.
+
+All other $\Phi$-characters $\alpha$ with $\alpha(J)=-1$ in these
+two cases are detected by averages. If $\lambda=100$ and
+$\alpha(Z)=1$, or $\lambda=010$ and $\alpha(Z)=-1$, take $t=s$.
+Then $\alpha^t=\alpha^{-1}$. In the remaining cases use
+\[
+\begin{array}{c|c|c|c}
+ \lambda&\text{conditions}&t&\text{choice of }l\\\hline
+ 100&\alpha(Z)=-1,\ \alpha(Q)^2=1 &(xs)P^l&(-1)^l=\alpha(Q)\\
+ 010&\alpha(Z)=1,\ \alpha(P)^2=1 &xQ^l&(-1)^l=\alpha(P).
+\end{array}
+\]
+Then $\alpha^t=\alpha^3$ and $t^2\in\ker\alpha$ by the displayed
+conjugation rules. In every case the groups
+$\langle\ker\alpha,t\rangle$ and $\langle\ker\alpha,tJ\rangle$
+have order sixteen and avoid $J$. On the $J$-negative space the
+sum of their normalized averages is $e_{\ker\alpha}$. Thus a
+vector in the common kernel has zero $\alpha$-component.
+
+\subsection*{The sign 111}
+Now $A,B_0$ are central, $[P,Q]=J$, and
+\[
+ sPs=Z^{-1}P^{-1},\qquad sQs=Z^{-1}Q^3,\qquad sZs=Z .
+\]
+For the first identity use $y^2=Z^{-1}Q^3P^{-1}Q$ and $Q^4=J$.
+Take $H=\langle J,AB_0\rangle$ with both signs negative. This
+space of dimension $65-33=32$ lies in the common kernel.
+To see this, let $S$ have order at least sixteen and avoid $J$.
+It avoids $x\Phi$ and $xs\Phi$. Also $|S\cap D|\le4$, since all
+order-four elements of $D$ square to $J$, and the image of
+$S\cap\Phi$ in $\Phi/D$ misses $PD,QD$ by fourth powers.
+Equality in these bounds is forced. Thus $S$ contains elements
+$PQd$ and $sP^iQ^j d'$ for $d,d'\in D$ and $i,j\in\{0,1\}$.
+If $i+j$ is odd the latter has fourth power $J$, since
+$(sP)^2=Z^{-1}$ and $(sQ)^2=JZ^{-1}$, and $s$ centralizes $D$.
+Otherwise their commutator equals $[s,PQ]=JA^{-1}B_0=AB_0$.
+This excludes a fixed vector in the indicated sign space.
+
+For any character $\chi$ of $D$ with $\chi(J)=-1$ and
+$\chi(AB_0)=1$ put $K=\ker\chi$ and $r=PQA$.
+Then $|K|=4$, $r^2=[s,r]=AB_0\in K$, and $s,r$ centralize $D$.
+The four groups $\langle K,sJ^i,rJ^j\rangle$ for $i,j\in\{0,1\}$
+have order sixteen and meet $D$ in $K$ by independence modulo $D$.
+The sum of their normalized averages on the $J$-negative space
+is $e_K$, which detects the $\chi$-component.
+
+Thus the common kernel has dimension $192+16+16+32=256$.
+As in Section~4, $N_4/N_{16}$ itself has index sixteen and is abelian, proving $I\subseteq N$. The rank statement
+follows since $N^{\rm ab}$ is free of finite rank over $\mathbb Z_2$.
+\end{proof}
+
+\subsection*{A separate finite verification}
+One can also verify the last rank in the regular representation. The abelian subgroup $D_* = N_4/N_{16}$ has order $64$ and is generated by $x^4,h^2,z_0$ of orders at most four. Thus $D_*\simeq C_4^3$. In the left regular module, each of its characters has dimension sixteen. The space spanned by all right coset sums of subgroups of index sixteen is stable under the left action, by conjugacy. Smaller indices add nothing, as each such subgroup contains one of index sixteen. Its orthogonal complement is the common kernel of the averages.
+
+The script \texttt{characters.py} constructs the right Cayley graph for each of the $64$ parameter pairs modulo $64$ and obtains one marked graph. It lists all $243$ subgroups of index sixteen by four successive index-two kernels. For each character $\nu$ of $D_*$, write $g=d r_i$ using representatives of the sixteen right cosets of $D_*$. Send the basis element $g$ to $\nu(d)e_i$. Each right coset sum of $J$ maps to zero if $\nu$ is nontrivial on $J\cap D_*$. For $32$ characters this happens for all $J$. For every other character the projected vectors have rank sixteen even modulo five, with $\sqrt{-1}$ sent to $2$. This proves full rank in characteristic zero for these characters. The common kernel is therefore exactly the sum of the first $32$ character spaces. This calculation holds on every representation by taking summands of copies of the regular representation. All missing characters have order four. In $M$ each has multiplicity eight, since the invariants under $\ker\nu$ and $\ker\nu^2$ have dimensions $33,17$ by transfer and the ray class rank argument. Here these subgroups need not be normal in $R$, but their fixed fields are totally imaginary of the stated degrees, with one prime over two of full degree by total ramification upstairs. Their normal closures are contained in the same finite Galois $2$-extension, as required for the ray class argument. The conjugate characters $\nu,\nu^{-1}$ have equal multiplicities over a splitting field since $-1$ is not a square in $\Q_2$. This recovers $32\cdot8=256$.
+
+
+
+\subsection*{Scope and checks}
+The arguments are algebraic and use no analytic hypothesis about zeta functions. The files \texttt{check\_intersections.py} and \texttt{check\_sixteen.py} supply finite checks of the coordinates, commutators and selected quotients. The former tests all $1024$ parameter pairs at coordinate modulus $1024$. The latter checks the quotients for $\phi,\psi$ at all $64$ pairs modulo $64$ and the commutators for the last field at $4096$ pairs modulo $4096$. In each case the norm constraint is imposed modulo twice the coordinate modulus. The lifting and transfer arguments are in the text. This AI-assisted draft does not decide the existence of an extremal prime.
+
+\begin{thebibliography}{9}
+\bibitem{Tower} Anonymous, \emph{Extremal traces for a weight-three newform of level 256}, release \texttt{d5-extremal-2026-12-15}, 15 December 2026.
+\bibitem{Bound} Anonymous, \emph{Limits of bounded-degree splitting tests for extremal traces}, release \texttt{d5-bounded-2026-12-15}, 15 December 2026.
+\bibitem{CFT} J. S. Milne, \href{https://www.jmilne.org/math/CourseNotes/CFT.pdf}{\emph{Class Field Theory}}, local units, ray class sequence and reciprocity.
+\end{thebibliography}
+\end{document}

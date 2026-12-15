@@ -1,0 +1,11 @@
+CENTRAL_TRANSFER_OK parameters=1024
+n=4 kernel_mod_U16=8 degree=65536
+n=8 kernel_mod_U20=8 degree=4194304
+QUOTIENTS_OK parameters=64 G_mod_U12=8192 R16=1024 C_phi=256 C_psi=256
+PHI_OK subgroup_counts_by_index_2_4_8_16=[(3, 11, 67, 91)]
+PSI_OK characters=32 transfer_subgroups_per_character=2
+DERIVED_OK parameters=4096 order_mod_U22=16 bits=000,001,110,111
+INTERMEDIATE_OK degree=16777216 counts_18_19_20_21_ge22=8,4,2,1,1
+REGULAR_OK distinct_tables=1 index16=243 zero=32 full=32
+MISSING 001 003 011 013 021 023 031 033 101 103 111 113 121 122 123 201 203 210 211 213 221 223 230 231 233 301 303 321 322 323 331 333
+TRANSFER_RANK 256

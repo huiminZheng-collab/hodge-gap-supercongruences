@@ -1,5 +1,13 @@
 # Research releases
 
+## 15 December 2026 — An elliptic surface for the extremal trace and exact dyadic intersections
+
+[Surface paper](releases/d5-surface-2026-12-15/paper/d5_surface.pdf) · [Arithmetic supplement](releases/d5-surface-2026-12-15/paper/d5_intersections.pdf) · [Sources and checks](releases/d5-surface-2026-12-15/README.md) · [RFC 3161](releases/d5-surface-2026-12-15/timestamp/VERIFICATION.md) · [ZIP](archives/d5-surface-2026-12-15.zip) · [Checksum](archives/d5-surface-2026-12-15.zip.sha256)
+
+The surface paper gives an explicit elliptic surface whose geometric Picard number stays 22 for primes congruent to 1 modulo 16. A positive extremal trace would be equivalent to failure of the divisor Tate conjecture for that reduction. Two modular searches exclude equality below 2³². The supplement determines the full intersections for auxiliary bounds four through fifteen and the exact rank of a transfer kernel for one quotient at sixteen. The existence of an extremal prime remains open.
+
+The signed release manifest has SHA-256 14474357c8d35c4da012a61b307ac61ee4b6b60caa1496c6cc00ee510b900149. Sigstore dated this digest to 2026-12-15 10:40:24 UTC. Archive SHA-256 is 4b0c3d194881060e8472f1334f2d669ba716b2fc0d9384b3d6315a1d9b43729a. Earlier frozen versions are unchanged.
+
 ## 15 December 2026 — Limits of bounded-degree splitting tests for extremal traces
 
 [Addendum](releases/d5-bounded-2026-12-15/paper/d5_bounded.pdf) · [TeX](releases/d5-bounded-2026-12-15/paper/d5_bounded.tex) · [Checks](releases/d5-bounded-2026-12-15/README.md) · [RFC 3161](releases/d5-bounded-2026-12-15/timestamp/VERIFICATION.md) · [ZIP](archives/d5-bounded-2026-12-15.zip) · [Checksum](archives/d5-bounded-2026-12-15.zip.sha256)
