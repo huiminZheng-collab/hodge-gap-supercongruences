@@ -1,0 +1,473 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[letterpaper,margin=1.015in,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{19,62,103}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\hypersetup{pdftitle={Degree-sixteen tests in the dyadic extremal-trace tower},
+pdfauthor={Anonymous},pdfsubject={Transfer, bounded auxiliary fields and signed counts}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\title[Degree-sixteen tests]{Degree-sixteen tests in the dyadic extremal-trace tower}
+\author{Anonymous}
+\date{15 December 2026. Arithmetic supplement for independent review}
+\begin{document}
+\begin{abstract}
+We determine the intersection of the dyadic extremal-trace tower
+with the compositum of the auxiliary fields of bounds sixteen through
+thirty-one. Its degree is $2^{28}$. Averages for a previously used
+quotient leave a kernel of rank $256$. To pass beyond this obstruction
+we use signed edge counts on two-sheeted covers of eight-point
+permutation actions. Two binary linear systems detect the three
+commutator coordinates that control the desired field.
+\end{abstract}
+\maketitle
+
+\section{The bound on auxiliary tests}
+The coefficient $c_p$ comes from the normalized newform
+\[
+ f=B^{12}/(AC^5)+b A^5 C+4B^{12}/(A^5 C)-4bAC^5,\qquad b=-2\sqrt{-2},
+\]
+where $(A,B,C)=(\eta(8z),\eta(16z),\eta(32z))$. For odd primes $p\equiv1\bmod4$ write $v(p)=v_2(2p-c_p)$ with $v_2(0)=\infty$. Splitting completely in $L_n$ at an odd prime is equivalent to $p\equiv1\bmod4$ and $v(p)\ge n$. Here $L_n$ is the field cut out over $\Q(i)$ by reduction of the normalized dyadic representation of $f$ at depth $n$, as recalled below. Put $L_\infty=\bigcup_n L_n$. Write $G_M$ for the absolute Galois group of a field $M$. As in \cite{Bound} let $\Omega_m$ be the compositum of
+\begin{itemize}
+\item the normal closures over $\Q$ of all finite abelian extensions of number fields of degree at most $m$ over $\Q$, and
+\item the fields fixed by kernels of all continuous representations of $G_\Q$ in $\mathrm{GL}_j(R)$ with $j\le m$ and $R$ a finite commutative local ring of odd residue characteristic.
+\end{itemize}
+Arbitrary ramification is allowed. The two classes are combined before taking the intersection $I(m)=\Omega_m\cap L_\infty$. Only the base degrees
+and representation dimensions are bounded. The degrees of the
+abelian extensions themselves may be arbitrarily large.
+We complete the following table, where $n$ is largest with
+$L_n\subseteq I(m)$ and $b_m$ is smallest with $I(m)\subseteq L_{b_m}$.
+\[
+\begin{array}{c|ccc}
+m & [I(m):\Q] & n & b_m\\\hline
+4\text{--}7 & 2^{16}&13&16\\
+8\text{--}15&2^{22}&17&20\\
+16\text{--}31&2^{28}&21&24
+\end{array}
+\]
+The first two rows are from \cite[\S\S2--3]{Inter}. For the last
+row, \cite[\S\S4--6]{Inter} gave bounds and computed the rank of a
+transfer kernel when all testing subgroups are pulled back from a
+specific quotient of order $1024$. The calculation here allows
+different actions. It proves the last row independently of the
+transfer kernel computation.
+
+\subsection*{Dyadic inputs}
+We recall the model of \cite[\S2]{Tower} and
+\cite[\S1]{Inter}. Write $G=\operatorname{Gal}(L_\infty/\Q)=\langle s,x\rangle$, where $s$ is complex conjugation and $x$ is Frobenius at five. Set $H=\langle x,y\rangle$ over $\Q(i)$, $y=sxs$, $h=xy$, $h_*=yx$, $z_0=h^3h_*^{-1}$. The tower is unramified away from two and infinity. In Hamilton quaternions, with scalar first,
+\begin{align*}
+ x&=(t,A_1),\quad t=2/5,\quad A_1=(d+1,d-1,w),\quad 25(2d^2+2+w^2)=21,\\
+ h&=(\sigma,R_0+C_0),\quad h_*=(\sigma,R_0-C_0),\quad \sigma=1-4d^2,\\
+ R_0&=2td(1,1,0),\qquad C_0=2d(-w,w,2),
+\end{align*}
+where $d,w$ are odd in $\Z_2$, and $s$ interchanges the first two pure coordinates and negates the third. Let $U_n$ in the norm-one group be given by $v_2(\operatorname{Nrd}(g-1))\ge n$. We call this valuation depth. Then $L_n$ is fixed by $H\cap U_n$, $U_8\subset H$ and $[G:U_{2r}]=2^{3r-5}$ for $r\ge4$. Modulo $U_8$, $H$ has unique words $x^i h^j$ with $0\le i,j<8$, $x^{-1}hx=h^3$, and the depth below eight is the minimum of those of the factors. For $x,x^2,x^4,h,h^2,h^4$ the depths are $1,2,6,3,5,7$ respectively. The pure part of $z_0$ divided by $16$ has bits $101$ or $011$.
+
+In these coordinates reduction modulo $U_{2r}$ is reduction modulo $2^r$ for $r\ge4$. In $U_{2r}/U_{2r+2}$ the pure vector divided by $2^r$ gives all three bits freely. Nonzero bit triples give depth $2r$ for odd bit sum and $2r+1$ for even bit sum. Squaring carries the same bits to the next $r$, so any three independent directions generate $U_{2r}$ topologically. The same parity rule for the individual elements used below at smaller $r$ follows from the four-square norm and their scalar coordinate congruent to $1\bmod 2^{r+1}$. Commutators use $[a,b]=ab(ba)^{-1}$. Subgroups generated, derived groups and intersections are taken in the profinite setting.
+
+For clarity, if $g=(a,V)$ and $g'=(a',V')$, their product
+has pure part $aV'+a'V+V\times V'$ and scalar $aa'-V\cdot V'$.
+Thus $[g,g']-1=(0,2V\times V')(g'g)^{-1}$. The bounded-degree
+group laws of \cite[Theorem 1.1 and its proof]{Bound} imply
+for $16\le m\le31$ that the image of $G_{\Omega_m}$ in $G$
+contains $U_{24}$ and
+\[
+ W_1=[x^{16},(xs)^{16}],\qquad
+ W_2=[(xs)^8,[s,(xs)^{16}]] .
+\]
+Here $(xs)^2=h$. The low coordinates used below can also be
+verified by direct quaternion multiplication as in
+\texttt{layers.py}.
+
+\section{The complete intersection}
+
+In the following calculation use
+$G=\operatorname{Gal}(L_\infty/\mathbb Q)$, $h=xy$, $h_*=yx$,
+$y=sxs$, $z_0=h^3h_*^{-1}$ and
+\[
+ u=x^8,\qquad v=h^4,\qquad z=z_0^2,\qquad
+ N_8=\langle u,v,z\rangle,\qquad
+ N_{16}=\langle u^2,v^2,z^2\rangle.
+\]
+All generated subgroups and derived groups are closed.
+We will use subgroups of the full pro-$2$ group, including ones
+that need not arise from $G/N_{16}$.
+
+\begin{theorem}\label{signedpairs}
+For $16\le m\le31$ one has
+\[
+ \Omega_m\cap L_\infty=L_\infty^{N_{16}'},\qquad
+             [L_\infty^{N_{16}'}:\mathbb Q]=2^{28}.
+\]
+This field contains $L_{21}$, lies in $L_{24}$ and does not lie
+in $L_{23}$. Among its completely split primes the proportions of
+depths $21,22,23,\ge24$ are $1/2,1/4,1/8,1/8$, respectively.
+A finite collection of abelian extensions over fields of degree
+at most sixteen, all unramified outside two and infinity, attains
+this intersection with $L_\infty$.
+\end{theorem}
+
+\begin{proof}
+We first recall which group has to be detected. The pure vectors of
+$v^2,u^2,z^2$ have exact powers $2^4,2^5,2^6$ with initial bits
+$110,001,101$ or $011$, respectively. The pairwise commutators for
+pairs $(1,2),(1,3),(2,3)$ have vector powers $2^{10},2^{11},2^{12}$
+with bits $110,111,010$ or $100$ by the cross product formula.
+Successive squaring gives $U_{24}\subset N_{16}'$.
+Modulo $4096$ the first two commutators are central in $N_{16}$
+and the third is trivial. The first has its first two vector
+coordinates equal modulo $4096$, by the modulo-four calculation
+for $W_1$ at $a=4$ in the bounded-degree theorem. Consequently
+\[
+ N_{16}'/U_{24}=\{(1,1024j,1024j,2048k):j\bmod4,\ k\bmod2\}.
+ \tag{1}
+\]
+The words $W_1,W_2$ from \cite{Bound} at $a=4$ generate this image.
+Indeed $W_1=[u^2,v^2]$ and $W_2$ has bits $111$ at $2^{11}$.
+The bounded-degree group laws therefore give
+$\Omega_m\cap L_\infty\subseteq L_\infty^{N_{16}'}$ for the whole
+range of $m$.
+
+For the converse let $\Gamma=\operatorname{Gal}(\mathbb Q(2)/\mathbb Q)$
+for the maximal pro-$2$ extension unramified outside two and infinity,
+and let $\pi:\Gamma\to G$. Write $X,S$ for Frobenius at five and
+complex conjugation mapping to $x,s$, respectively. Set
+\[
+                 J=\bigcap_{[\Gamma:T]\le16}T'.
+\]
+It suffices to prove $\pi(J)\subseteq N_{16}'$. The fixed field of
+$J$ is the compositum of abelian extensions of the fixed fields of
+the $T$, hence belongs to $\Omega_{16}$ in the sense of inclusion.
+This reduces the problem to finitely many base fields, since
+$\Gamma$ is finitely generated. Finite subextensions suffice to
+capture any given finite field in the compositum.
+
+\subsection*{The pro-2 group and a finite quotient}
+We give details justifying the use of freely chosen permutation
+actions. For the general structure result compare
+\cite[Theorem 2]{GJ}. In the category of pro-$2$ groups,
+\[
+                  \Gamma=\langle X,S\mid S^2=1\rangle .
+\]
+In fact $X,S$ generate by the two quadratic characters, as in the
+quartic calculation. Let $F$ be the group on the right with natural
+surjection onto $\Gamma$ and kernel $D$. Its subgroup $F_0$ over
+$\mathbb Q(i)$ is free pro-$2$ on $X,SXS$ by Schreier rewriting,
+or by realizing $F$ as the semidirect product of the free group on
+these two generators with the involution interchanging them.
+For every open $V\le F_0$ containing $D$, the map
+$V^{\rm ab}\to (V/D)^{\rm ab}$ is an isomorphism. The source is
+free over $\mathbb Z_2$ of rank $1+[F_0:V]$. The target has at least
+that rank by the ray class argument for the totally imaginary
+fixed field of $V/D$, of degree $2[F_0:V]$. Indeed the normal closure has a unique prime above two.
+Otherwise the decomposition group would lie in an index-two
+subgroup of the Galois $2$-group, giving a quadratic field
+unramified outside two and infinity in which two splits. All
+three possible quadratic fields ramify there. The local unit rank
+minus the global unit rank in the ray class sequence \cite{CFT} is
+$2[F_0:V]-([F_0:V]-1)$. The abelian $2$-extensions used here remain
+in $\mathbb Q(2)$ since adjoining their conjugates over that normal
+closure still gives a $2$-extension. If $D\ne1$, take an open normal
+$B$ in $F_0$ with $D\not\subseteq B$ and set $V=DB$.
+Then $D$ surjects onto the nontrivial finite $2$-group $V/B$,
+hence has nonzero image in $V^{\rm ab}$, a contradiction.
+
+Use the following concrete family of right actions of $\Gamma$.
+Start with the trivial group on one point and successively take
+two copies on disjoint blocks with the involution swapping the
+blocks, up to eight points. In this $2$-group take all transitive
+pairs $(X,S)$ with $S^2=1$, identifying pairs by relabelling.
+The script \texttt{signed\_pairs.py} obtains $36$ pairs.
+It numbers each action by breadth-first traversal using $X$ then $S$
+from each possible root, and compares the least resulting codes.
+Let $Q$ be the image in their product and $P$ its kernel in $\Gamma$.
+The group $Q$ has order $256$. Every point stabilizer has index
+eight, so $J\subseteq P$.
+
+In fact $J\subseteq P'$. If $w\in J$, its image $c\in P^{\rm ab}$
+satisfies
+\[
+                 \left(\sum_{b\in B}b\right)c=0
+                 \qquad(B\le Q,\ [Q:B]=16)
+\]
+by transfer from the inverse image of $B$. Number $Q$ from zero by
+breadth-first traversal from the identity using $X$ then $S$.
+The following ten tuples generate subgroups of order sixteen.
+\[
+\begin{array}{lll}
+(132,134,136)&(11,30,37)&(13,15)\\
+(11,17,79,150)&(22,40,50)&(22,38,41)\\
+(11,17,40,59)&(30,50,117)&(59,66,68,92)\\
+(30,37,50)&&
+\end{array}
+\]
+The $35$ distinct conjugates taken together give a central element
+$A$ by adding their subgroup sums. Multiplication by $A$ on the
+$46$ conjugacy class sums has rank $46$ modulo $65537$.
+Explicitly for classes $C,D$ and $g\in C$ the script uses the
+entry $\sum_{d\in D}a_{g^{-1}d}$ where $a_i$ counts the subgroups
+containing $i$. These are the entries for multiplication by $A$,
+since $a_i$ is constant on conjugacy classes and $a_i=a_{i^{-1}}$. Hence $A$ is a unit in the center over
+$\mathbb Q_2$. This kills $c$ rationally.
+
+To see the integral conclusion, use the graph with vertices $Q$,
+one directed $X$-edge from each vertex, and one unoriented $S$-edge
+per pair interchanged by $S$. The $S$-action has no fixed point.
+A tree includes all the $S$-edges and $127$ of the $X$-edges.
+The remaining $129$ directed edges give free generators $w_i$
+of $P$ by following tree paths out and back. Indeed the only
+relation in the discrete group is $S^2=1$, represented by going
+out and back along the same edge. The discrete kernel has full
+induced pro-$2$ topology by intersecting finitely many conjugates
+of a normal subgroup of $2$-power index in the kernel. Completion
+therefore gives the stated free pro-$2$ basis. Thus $P^{\rm ab}$
+is torsion free and $c=0$.
+
+\subsection*{Signed edge counts}
+For each eight-point action take two sheets over every vertex.
+Label each directed $X$-edge and each $S$-edge by an element of
+$\mathbb F_2$. A label one switches sheets. Use the same label on
+both directions of an $S$-edge, allowing a switch at a fixed point
+of $S$. These actions have $2$-group image, as their kernels over
+the base actions act by sheet switches, so the presentation of
+$\Gamma$ gives continuous actions on sixteen points.
+In making the list take a spanning tree containing all nonloop
+$S$-edges. The labels on its edges are zero and all others vary
+freely. Throughout, a tree is obtained by adjoining the root and
+its $S$-mate if distinct, then scanning vertices in order of
+discovery and attaching every new $X$-neighbor together with its
+$S$-mate if distinct.
+
+Choose a starting vertex in the base and start on sheet zero.
+On $P$ the change of sheet is a homomorphism
+$\tau:P\to\mathbb F_2$. For a chosen base $X$-edge let $t$ count its
+traversals with sign $+1$ on sheet zero and $-1$ on sheet one at
+the origin of the directed edge, reversing the contribution for a
+backwards traversal. Thus for $f,g\in P$,
+\[
+              t(fg)=t(f)+(-1)^{\tau(f)}t(g).
+ \tag{2}
+\]
+All counts are taken in $\mathbb Z_2$. To justify continuity,
+keep the signed counts from every possible initial point modulo
+$2^r$ along with the permutation. Concatenation acts by the
+semidirect product of a finite abelian $2$-group by the permutation
+image. Inverse steps cancel, and the counts on $S^2$ vanish.
+This gives the required continuous maps at every $r$.
+On the stabilizer of the starting point in the sixteen-point
+action the count is a homomorphism, even for elements outside $P$.
+That stabilizer has index at most sixteen, so $t(w)=0$ for $w\in J$.
+
+For every nonzero $\tau$ collect these rows $(t(w_i))_i$ on the
+Schreier basis, varying the edge and the labelled action with its
+starting vertex. There are $20736$ marked choices with nonzero
+$\tau$, giving $277$ distinct characters and $49582$ nonzero rows
+up to sign and repetitions within a character. Only the rows
+actually found are needed. We may use integral rational linear
+combinations within each character. Indeed the resulting values
+on the free basis determine a continuous cocycle by (2), and all
+the combinations still vanish on $J$. Here an integral combination
+of rational multiples means the resulting entries are integral,
+even if the multipliers have denominators. The script performs
+rational row elimination for each $\tau$ separately, dividing
+each nonzero remainder by the gcd of its entries and choosing an
+odd pivot of smallest absolute value.
+
+The characters span a space of dimension $15$. Row reduce a basis
+of that space over $\mathbb F_2$ to have identity pivot columns.
+Call the resulting characters $\xi_1,\ldots,\xi_{15}$ and the
+corresponding pivot words $a_1,\ldots,a_{15}$. For each of the
+other $114$ words replace $w_k$ by
+\[
+              b_k=w_k\prod_{j:\xi_j(w_k)=1}a_j^{-1},
+ \tag{3}
+\]
+in increasing order of $j$. These words and the $a_i$ are still
+a free basis. All $\tau$ vanish on every $b_k$. Write
+$\tau_i=\tau(a_i)$, using the representatives zero and one.
+For a row of type $\tau$, evaluation of (3) subtracts from $t(w_k)$
+the sum of $t(a_j)$ multiplied by
+$(-1)^{\sum_{\ell>j}\xi_\ell(w_k)\tau_\ell}$ over the indicated $j$.
+This follows from (2), using
+$t(a_j^{-1})=-(-1)^{\tau_j}t(a_j)$ and $\tau(b_k)=0$.
+
+\subsection*{Two binary systems}
+The subgroup $P'$ is topologically generated by $P$-conjugates
+of the pairwise commutators of the free generators. We can work
+with a single finite product of such conjugates for our element
+$w\in J$. Choose the product in $P'$ to agree with $w$ on every
+primitive cocycle obtained after the rational elimination and gcd
+divisions, modulo eight, and also in $G/U_{24}$.
+This is possible by continuity and finiteness. The total exponent
+of $[a_i,a_j]$ for $i>j$ in that product is denoted by $A_{ij}$,
+and that of $[a_i,b_k]$ by $C_{ik}$. Use the convention
+$[f,g]=fgf^{-1}g^{-1}$. From (2),
+\[
+             -t([f,g])/2=\tau(f)t(g)-\tau(g)t(f).
+ \tag{4}
+\]
+Conjugation by $r\in P$ multiplies this value by $(-1)^{\tau(r)}$.
+Products of commutators have additive counts. In particular,
+$[b_k,b_l]$ contributes nothing.
+
+First reduce the resulting equation modulo two. Write $a(t)$ for
+the vector of $t(a_i)\bmod2$, $b(t)$ for that of $t(b_k)\bmod2$,
+and regard $\tau$ as the vector of its $15$ bits. For vectors
+$r,s$ of length $15$ write
+$(r\wedge s)_{ij}=r_i s_j+r_j s_i$ for $i>j$.
+The $15189$ rows obtained from (4) are
+\[
+                \big(\tau\wedge a(t),\ \tau\otimes b(t)\big)
+ \tag{5}
+\]
+on the variables $(A_{ij},C_{ik})$ modulo two. They have rank
+$1361$ in $105+1710$ columns. Binary elimination shows that all
+$105$ coordinate rows on $A_{ij}$ lie in their span. In particular
+every $A_{ij}$ is even.
+
+We next retain equations modulo four in (4). For a fixed $\tau$,
+perform binary elimination on $b(t)$, adding the actual cocycles
+when cancelling equal leading bits. Each zero remainder gives
+a cocycle with all $t(b_k)$ even. One only needs $t(a_i)$ modulo
+two and $t(b_k)$ modulo four for this operation. In the latter
+coordinates the second bits add with the carry from the first
+bits. Let $d(t)$ denote the vector $t(b_k)/2\bmod2$ for these
+$3605$ cocycles.
+
+For each pair $i>j$ introduce fifteen variables $B_{ij,l}$, the
+sums of $\xi_l(r)$ modulo two over the conjugators of its
+commutators in our product. Both positive and negative factors
+count modulo two. The signed exponent in the equation of type
+$\tau$ satisfies
+\[
+       \sum_r \epsilon_r(-1)^{\tau(r)}
+          \equiv A_{ij}+2\sum_l\tau_l B_{ij,l}\pmod4 ,
+\]
+where $\epsilon_r=\pm1$ records each occurrence. This uses
+$(-1)^e\equiv1+2e\bmod4$ for $e\in\{0,1\}$. For the mixed pairs,
+$t(b_k)$ is already even, so the conjugator signs can be dropped
+modulo four. Dividing (4) summed over the product by two now
+gives the rows
+\[
+ \big((\tau\wedge a(t))\otimes (1,\tau_1,\ldots,\tau_{15}),
+                    \ \tau\otimes d(t)\big)
+ \tag{6}
+\]
+on the new variables
+$\big((A_{ij}/2,B_{ij,1},\ldots,B_{ij,15})_{i>j},(C_{ik})_{i,k}\big)$
+modulo two. Retain also the mixed columns of (5), padding the
+other columns by zeros, since $A_{ij}$ is even.
+The combined rank is $2281$ in $1680+1710$ columns.
+
+\subsection*{The three projections}
+We explain why three row tests on this system suffice.
+The group $N_8$ lies in the kernel of reduction modulo eight,
+and $N_8'$ lies in the kernel of reduction modulo $256$ by the
+commutator formula on $u,v,z$. Twice the cross product then
+has coordinates divisible by $2^{8+3+1}$, so
+$[N_8',N_8]\subseteq U_{24}$. Modulo $U_{24}$ the commutator
+pairing is bilinear on the abelianization and has central values.
+In particular $[u,v]^4=[u^2,v^2]$ there, and likewise for the
+other two pairs. These fourth powers belong to $N_{16}'$.
+The abelianization of $N_8$ modulo fourth powers is generated by
+$u,v,z$. Its coordinates can be read modulo $128$ as follows.
+
+For each admissible pair of odd $d,w$ modulo $128$, the script
+forms $u,v,z$ in Hamilton coordinates. It checks that reduction
+modulo $128$ gives a commuting group with unique normal form
+\[
+                  u^i v^j z^k,\quad 0\le i<8,\quad
+                          0\le j<16,\quad 0\le k<4 .
+\]
+The three orders and distinctness of the $512$ products suffice.
+Reduction of these exponents modulo four is a surjection onto
+$(\mathbb Z/4)^3$. It therefore identifies the abelianization
+modulo fourth powers, since there are only three generators.
+Also $U_{14}$ lies in $N_{16}$ by the vector bits of $v^2,u^2,z^2$
+and successive squaring. Testing membership of the words in
+$N_8$ and $N_{16}$ modulo $128$ is consequently exact.
+
+The script checks $\pi(a_i)\in N_8$ and $\pi(b_k)\in N_{16}$.
+Write $p_i\in\mathbb F_2^3$ for the exponent vector of
+$\pi(a_i)$ reduced modulo two, and $q_k\in\mathbb F_2^3$ for
+half the exponent vector of $\pi(b_k)$ reduced modulo two.
+The latter exponents are even. All commutators of two $b$ words
+already map into $N_{16}'$. By centrality and bilinearity, it
+therefore suffices that
+\[
+     \sum_{i>j} (A_{ij}/2)\,p_i\wedge p_j
+         + \sum_{i,k} C_{ik}\,p_i\wedge q_k=0
+                     \quad\text{in }\bigwedge^2\mathbb F_2^3 .
+ \tag{7}
+\]
+Here the wedge is the exterior product in three dimensions.
+Indeed (7) says that all three exponents of the basic commutators
+are divisible by four. It uses only parities of the $p_i$
+because all $A_{ij}$ are even.
+
+For each of the $128$ odd pairs modulo $128$ satisfying
+$25(2d^2+2+w^2)\equiv21\bmod256$, binary elimination in
+\texttt{signed\_pairs.py} reduces each of the three rows in (7)
+to zero against the combined system. These pairs cover all
+possible parameters, since changing representatives by $128$
+preserves the congruence. This proves (7), and hence
+$\pi(J)\subseteq N_{16}'$, including the original $w$ because
+our finite product agrees with it modulo $U_{24}$.
+
+Finally $[G:U_{24}]=2^{31}$ and (1) give the degree and the depth
+counts by Chebotarev. More explicitly the four elements with $j$
+odd have depth $21$. For even $j$ and $k=1$ the two elements
+have depth $22$. The remaining nonidentity class has depth $23$.
+The image of $U_{23}$ modulo $U_{24}$ has all four even-parity
+bit triples and (1) misses $101$. This proves both the claimed
+inclusions and optimality of the containing layer.
+\end{proof}
+
+\section{Consequence for complete splitting}
+Choose finitely many of the allowed extensions realizing $I(m)$
+as in Theorem~\ref{signedpairs}, and take the compositum of their
+normal closures. Complete splitting there forces depth at least
+$21$. Conversely, for \emph{any} finite Galois extension
+$V\subseteq\Omega_m$, every element of $\Gal(L_{24}/I(m))$ lifts
+to $\Gal(VL_{24}/V)$ since $V\cap L_{24}\subseteq I(m)$.
+The depth-$21$ elements in (1) therefore give infinitely many
+primes splitting completely in $V$ of depth exactly $21$ by
+Chebotarev. No finite family of the allowed complete splitting
+tests can guarantee depth $22$. In particular this type of test
+alone cannot force $c_p=2p$.
+
+\paragraph{Computational dependencies.}
+The proof uses exact finite calculations, including ranks and
+row membership. The accompanying \texttt{signed\_pairs.py} generates
+the finite actions, forms both systems, and verifies the projections
+without loading any tables. The proof only needs the displayed
+subgroups and the rows actually obtained. Thus a complete
+classification of the possible labelled covers is unnecessary.
+The ancillary checks in \texttt{layers.py} do not replace this
+calculation. Both scripts use only the Python standard library.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Inter} Anonymous, \emph{Exact intersections in the dyadic
+extremal-trace tower}, release \texttt{d5-surface-2026-12-15}.
+\bibitem{GJ} G. Gras and J.-F. Jaulent,
+\href{https://www.math.u-bordeaux.fr/~jjaulent/Articles/J51.pdf}
+{\emph{Note on 2-rational fields}}, Theorem 2.
+\bibitem{Tower} Anonymous, \emph{Extremal traces for a weight-three newform of level 256}, release \texttt{d5-extremal-2026-12-15}, 15 December 2026.
+\bibitem{Bound} Anonymous, \emph{Limits of bounded-degree splitting tests for extremal traces}, release \texttt{d5-bounded-2026-12-15}, 15 December 2026.
+\bibitem{CFT} J. S. Milne, \href{https://www.jmilne.org/math/CourseNotes/CFT.pdf}{\emph{Class Field Theory}}, local units, ray class sequence and reciprocity.
+\end{thebibliography}
+\end{document}

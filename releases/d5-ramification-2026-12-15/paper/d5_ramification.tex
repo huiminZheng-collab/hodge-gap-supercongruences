@@ -1,0 +1,699 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[letterpaper,margin=1.06in,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{19,62,103}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\Fil}{\mathrm{Fil}}
+\newcommand{\Ad}{\mathrm{Ad}}
+\newcommand{\slg}{\mathfrak{sl}_2}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cris}{\mathrm{cris}}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\N}{\mathcal N}
+\newcommand{\FL}{\mathcal F}
+\setlength{\emergencystretch}{2em}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\U}{\mathcal U}
+\newcommand{\lie}{\mathfrak t}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\rec}{\operatorname{rec}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\GalL}{G_L}
+\hypersetup{pdftitle={Joint images and upper ramification in a crystalline family},pdfauthor={Anonymous}}
+\title[Ramification in a crystalline family]{Joint images and upper ramification\\ in a crystalline trace family}
+\author{Anonymous}
+\date{15 December 2026}
+\begin{document}
+\begin{abstract}
+We compute the image of the kernel of the trace-zero member in a
+one-parameter family of two-dimensional crystalline representations.
+In weights $0,h$ with $2\le h\le p-2$ the answer is a group of power
+series with an involution. We also determine the upper ramification
+groups of each specialization. Its two off-diagonal directions have
+breaks in $h/(p+1)+\Z_{\ge0}$, with a delay in the congruence level
+given by the valuation of the trace. The proof propagates the first
+break by norms and an approximation theorem of Ax--Sen--Tate type.
+We give consequences for a hypothetical extremal coefficient in
+weight three, including a limitation of local tests.
+\end{abstract}
+\maketitle
+
+\section{The two image problems}
+Fix $p\ge5$, $2\le h\le p-2$, $D=G_{\Q_p}$, inertia $I$, wild
+inertia $P$, and the cyclotomic character $\chi$ of weight $+1$.
+Write $D^v$ for upper numbering, retaining a group at its break.
+For $t\in p\Z_p$ put $V_t=V_{h+1,t}$ in the notation of
+\cite[\S1.1]{BLZ}. In particular $\det V_t=\chi^h$ and
+$D_{\cris}(V_t^\vee)$ has basis $e_1,e_2$ with
+\begin{equation}\label{matrix}
+ \Fil^1=\cdots=\Fil^h=\Q_p e_1,\qquad
+ \varphi e_1=p^h e_2,\qquad \varphi e_2=-e_1+t e_2,
+\end{equation}
+where $\Fil^0$ is the whole space and $\Fil^{h+1}=0$.
+
+Let $L/\Q_p$ be unramified quadratic, $\oo=\oo_L$ and $\sigma$
+its involution. Use the decomposition
+\[
+ \operatorname{End}_{\Z_p}(\oo)=\oo\oplus W,\qquad W=\oo\sigma.
+\]
+It holds integrally, as can be seen by reduction to the residue field.
+Take $J$ a trace-zero unit of $\oo$. Conjugation by $J$ acts by
+$+1,-1$ on the two summands. Set $\Lambda=\Z_p[[X]]$ and
+\[
+ \U=\{A\in\SL_2(\Lambda): A(0)=1,\quad A(-X)=J A(X)J^{-1}\}.
+\]
+A constant matrix below is also viewed as a constant series.
+
+\begin{theorem}[Joint image]\label{joint}
+There is a continuous $\rho_X:D\to\GL_2(\Lambda)$ specializing to
+lattices $\rho_t$ in $V_t$ such that
+\[
+ \rho_X(P\cap\ker\rho_0)=\U,\qquad
+ \rho_X(H)=\U\,\rho_0(H) \quad(H=P,I,D).
+\]
+For nonzero $t_1,\ldots,t_k\in p\Z_p$ with distinct squares,
+put $Q(Y)=\prod_i(Y-t_i^2)$. For $u\in p\Z_p$ the image under
+$\rho_u$ of $P\cap\ker\rho_0\cap\bigcap_i\ker\rho_{t_i}$ is
+\[
+ \{a+w\in\SL_2(\Z_p): a\in 1+u^2 Q(u^2)\oo,\quad
+ w\in u Q(u^2)W\}.
+\]
+The empty product is allowed.
+\end{theorem}
+
+Let $\T$ be the norm-one torus in $\oo^\times$ and $\N$ its
+normalizer in $\SL_2(\Z_p)$. Denote principal level $p^i$ subgroups
+of $\GL_2,\SL_2,\T$ by $K_i^{\GL},K_i,\T_i$, respectively, with
+level $\infty$ the identity. For $v>0$ put
+\begin{equation}\label{indices}
+ e=p+1,\quad b=h/e,\quad d=\ceil v,\quad
+ j=\ceil{v-b},\quad s=v_p(t),\quad m=s+j .
+\end{equation}
+In particular $j\in\{d-1,d\}$, $m\ge d$, and $s=\infty$ for $t=0$.
+
+\begin{theorem}[Upper images]\label{local}
+In the bases of Theorem~\ref{joint},
+\[
+ \rho_t(D^v)=(1+p^d\oo)K_m^{\GL}\qquad(v>0).
+\]
+If $h$ is even and $r_t=\rho_t\chi^{-h/2}$, then
+$r_t(D^v)=\T_d K_m$. In particular for $h=2$,
+\[
+ r_t(D)=\N K_s,\qquad r_t(I)=\T K_s,\qquad r_t(P)=\T_1 K_s.
+\]
+\end{theorem}
+
+The last display has close antecedents in the pointwise image
+problem of Abrashkin \cite[\S2.5]{Abr}. In particular the inertial
+image in weight three should be compared with his Theorem A under
+its character hypotheses. We give a separate argument, keeping the
+whole parameter ring and computing the positive upper groups.
+The proof also treats $2h=p+1$, where the two residual ratio
+characters coincide. We make no priority claim.
+
+\section{An integral family with a constant symmetry}
+We recall the integral construction to specify the lattice even in
+first-order directions. Over a finite local quotient $R$ of
+$\Lambda$ by an open ideal take $R^2$ with the filtration of
+\eqref{matrix} and divided Frobenius maps
+\[
+ \varphi_h(e_1)=e_2,\qquad \varphi_0(e_2)=-e_1+Xe_2 .
+\]
+Use $\varphi_i|_{\Fil^{i+1}}=p\varphi_{i+1}$. The two displayed
+images form a basis. On forgetting $R$ this is a torsion
+Fontaine--Laffaille object over $\Z_p$ in $[0,h]$.
+
+Apply the exact fully faithful covariant functor on this interval
+(the Pontryagin dual of the contravariant functor).
+We use length preservation, compatibility with inverse limits
+of reductions of free lattices and crystalline comparison
+\cite{FL,Boo}. The result $B_R$ is free of rank two over $R$.
+Indeed $B_R/A B_R=B_{R/A}$ for every ideal $A$ by exactness applied
+to the presentation using generators of $A$ as multiplication maps.
+The image and quotient have their evident filtrations, as the
+filtration is coordinatewise. Reduction to the residue field now
+gives two generators and equality of $\Z_p$-lengths proves freeness.
+Choose compatible bases along a cofinal sequence, pass to the limit
+and take the $\Lambda$-linear dual. This is $\rho_X$. The construction
+commutes with specialization to $X=t$, giving \eqref{matrix} on the
+dual crystalline module. For $\Lambda/(X^k)$ it gives on the
+underlying $\Z_p$-module the dual of a crystalline $\Z_p$-lattice
+of rank $2k$. Indeed the pairing given by the coefficient of $X^{k-1}$
+in a product identifies the truncated ring with its $\Z_p$-dual.
+Thus these truncations have weights $0,h$ with multiplicities.
+The determinant identity follows by specializing, since a nonzero
+series cannot vanish at every $t=p^n$.
+
+By \cite[Theorem 1.1 and Proposition 4.4]{BLZ} the common residual
+representation is absolutely irreducible, with inertia characters
+$\omega_2^h,\omega_2^{ph}$ for a fundamental character of niveau two.
+They are distinct and exchanged by Frobenius. Stable lattices at
+each point are consequently unique up to homothety. Negating
+Frobenius and changing the sign of $e_2$ shows that
+$V_{-t}\simeq\eta V_t$ for $\eta$ the unramified quadratic character.
+Hence $\rho_{-X}$ and $\eta\rho_X$ have the same traces.
+There exists $B(X)\in\GL_2(\Lambda)$ such that
+\[
+ \rho_{-X}(g)=\eta(g)B(X)\rho_X(g)B(X)^{-1}.
+\]
+Indeed four group matrices form a basis modulo $(p,X)$ by absolute
+irreducibility and hence a basis over $\Lambda$. The perfect trace
+pairing on matrices, evaluated on products, shows that matching
+the two bases matches every group matrix and preserves multiplication.
+Such an algebra isomorphism is inner by choosing bases for the
+images of the matrix units over the local ring.
+
+Thus $B(-X)B(X)=a(X)1$ for an even unit $a$. Scale $B$ by the
+even square root of $a(0)/a(X)$ congruent to $1$ at zero.
+With $J=B(0)$ we have $J^2=a(0)1$. Conjugate the family by
+$A(X)=(1+JB(X)/a(0))/2$. Since $A(-X)B(X)=JA(X)$, now
+\begin{equation}\label{sym}
+ \rho_{-X}(g)=\eta(g)J\rho_X(g)J^{-1}.
+\end{equation}
+Modulo $p$, $J$ commutes with nonsplit inertia and anticommutes
+with a Frobenius lift. It is nonscalar in the quadratic residue
+algebra, so $\Z_p[J]=\oo$ after identification and the lattice
+is free of rank one over $\oo$. This realizes the notation above,
+as all trace-zero units give the same conjugation.
+
+On $G_L$, $\rho_0$ acts by a character $\xi$ with values in
+$\oo^\times$. The two conjugate crystalline characters have labelled
+weights $(h,0)$ and $(0,h)$ since a Frobenius lift exchanges the
+lines and the embeddings. By the classification of crystalline
+characters \cite[Appendix B]{Conrad}, on units under reciprocity
+$\xi$ is an $h$-th power of an embedding, up to inversion. Write
+$\lambda=\xi/\xi^\sigma$, the action on $W$ by left multiplication.
+The value $\lambda(\rec_L(p))$ is one. Indeed transfer from
+$\Q_p$ sends a lift of $\rec_{\Q_p}(p)$ to its square in $G_L^{\ab}$
+and the square of a semilinear element is scalar.
+Consequently local reciprocity and Hilbert 90 give
+\begin{align}\label{char}
+ \rho_0(I)&=(\oo^\times)^h,&\lambda(I)&=\T^h,\nonumber\\
+ \rho_0(D^v)&=1+p^d\oo,&\lambda(D^v)&=\T_d \quad(v>0).
+\end{align}
+Here $p\nmid h$, and on principal units one can equally use
+logarithms. For even $h$, removing the determinant by the indicated
+twist gives $r_0(I)=\T^{h/2}$ and $r_0(D^v)=\T_d$.
+
+\section{The tangent class and its first break}
+Put
+\[
+ C(g)=\rho'_0(g)\rho_0(g)^{-1}\in W .
+\]
+Here the prime denotes the coefficient of $X$. This is a cocycle
+for conjugation by $\rho_0$, with values in $W$ by \eqref{sym}.
+Its reduction modulo $p$ is nonzero in cohomology. Otherwise
+$\rho_X\bmod(p,X^2)$ would be conjugate to the constant deformation
+by a matrix congruent to $1$ modulo $X$. Dualizing over
+$R=\F_p[X]/X^2$ and using full faithfulness, also for maps commuting
+with $R$, gives an isomorphism to the constant filtered object.
+But $\varphi_0$ is $R$-linear of trace $X$ instead of zero.
+Restriction to $G_L$ preserves nonvanishing since the index is two.
+
+We will also use the bound
+\begin{equation}\label{bound}
+ \rho_X(D^v)\equiv 1 \pmod {p^N\Lambda}
+ \quad\text{if }N\ge1,\qquad v>N-1+h/(p-1).
+\end{equation}
+Indeed apply the ramification theorem of \cite{Bound} to each
+truncation modulo $X^k$, reduced modulo $p^N$, then take the limit.
+The bound is unchanged by duality.
+
+\begin{lemma}\label{first}
+The reduction of $C$ maps $D^b$ onto $W/pW$ and vanishes on
+$D^v$ for $v>b$.
+\end{lemma}
+\begin{proof}
+Over $\oo$ the two off-diagonal entries on $G_L$ give classes
+with characters $\lambda,\lambda^{-1}$. Their reductions are both
+nonzero, since the two coordinates are exchanged under the action
+of a Frobenius lift on cohomology. Each class comes from an integral
+crystalline extension of the trivial character by the corresponding
+ratio character. Indeed take the extension from $\rho_X\bmod X^2$,
+pull back along one summand of the quotient, push out to the other
+summand of the submodule and twist by the inverse of the first
+character. The projectors are integral since $L$ is unramified and
+$J$ has distinct eigenvalues modulo $p$. The resulting rational
+representation is crystalline by stability under subquotients
+and twists.
+
+Here are details of the ramification calculation using explicit
+Serre weights. Use the reciprocity convention of \cite{CEGM}
+(uniformizers give geometric Frobenius). The two possible cyclic
+indexing directions agree in residue degree two. In
+\cite[\S\S3.3--3.5]{CEGM} take residue degree two,
+$r_0=r_1=h$, and the singleton $\{i\}$ at the positive labelled
+weight of the ratio character. The maximality condition is automatic.
+Its reduction on inertia is
+$\omega_i^h\omega_{i-1}^{-h}=\omega_{i-1}^{h(p-1)}$
+(indices modulo two). This is neither trivial nor cyclotomic,
+as $0<h(p-1)<p^2-1$ and $h(p-1)\ne p+1$. The two digits in
+\[
+       h(p-1)=(h-1)p+(p-h)
+\]
+are in $[1,p-2]$. Thus the index correction $\mu$ is trivial and
+$n'_i=n_{i-1}=h(p-1)$ in that paper. By its Theorem 3.5.3 the
+class spans precisely the line of $c_i$, dual to the corresponding
+Artin--Hasse unit in grade $h(p-1)$ over the tame splitting extension
+of ramification index $p^2-1$. The units form a filtered basis
+by the proof of \cite[Theorem 5.1]{DDR}. In particular the dual
+class vanishes above that grade and is nonzero on it. Local
+reciprocity and tame change of numbering give break $h/(p+1)$.
+
+For distinct residual characters the two coordinates are independent
+on that last group by equivariance. If $2h=p+1$, the characters
+agree and the two singletons give the two different dual basis
+vectors of the \emph{same} grade. Independence still holds.
+The restriction to positive ramification is additive modulo $p$,
+so independence after extending scalars gives the asserted surjection
+over $\F_p$.
+\end{proof}
+
+For the main application $h=2$ there is a shorter check of the
+lemma. Over $M=L((-p)^{1/e})$ the residual action on $W$ is trivial,
+and the restriction remains nonzero by the prime-to-$p$ index.
+The uniformizer direction in the abelianization contributes no
+unramified character to this nontrivial tame type. More precisely,
+a class killing units would factor through the valuation, on which
+the tame group acts trivially. The last nonzero unit grade must
+be congruent to $\pm 2$ modulo $e$ by tame equivariance. Indeed
+a tame generator acts on grade $i$ by the $i$-th power of its
+multiplier on the uniformizer, and on $W/pW$ by the pair of powers
+$\pm h$ (use the fundamental character on $(-p)^{1/(p^2-1)}$).
+The bound \eqref{bound} gives grade at most $2e/(p-1)<e-2$.
+Thus the last grade is two and its image is full since $W/pW$
+is irreducible under the tame action for $h=2$.
+
+\section{From first order to joint images}
+\begin{proof}[Proof of Theorem~\ref{joint}]
+For $g\in P$ and $z\in I$, the commutator $[z,g]$ belongs to
+$P\cap\ker\rho_0$ by \eqref{char}, and
+\begin{equation}\label{comm}
+ C([z,g])=(\lambda(z)-1)C(g)+(1-\lambda(g))C(z).
+\end{equation}
+Take $\lambda(z)-1$ a unit. The lemma and \eqref{comm} show that
+$C(P\cap\ker\rho_0)$ surjects modulo $p$. This compact additive
+subgroup of $W$ is therefore $W$.
+
+By the determinant and \eqref{sym} the indicated kernel image lies
+in $\U$. In degree $i\ge1$ the leading coefficient of an element
+congruent to $1$ modulo $X^i$ lies in $W$ for odd $i$, in
+$\lie=\Z_p J$ for even $i$. All first coefficients occur.
+Commutators of elements starting in degrees $i,k$ have coefficient
+the Lie bracket in degree $i+k$. The brackets $[W,W]$ span
+$\lie$ and $[\lie,W]$ spans $W$, as seen on $\sigma,J\sigma,J$
+using $2,J^2\in\Z_p^\times$. Thus all successive coefficients are
+attained. Approximation and compactness give all of $\U$.
+For any $g\in D$, $\rho_X(g)\rho_0(g)^{-1}\in\U$, proving the
+three product formulas.
+
+Finally $Z=(A-1)(A+1)^{-1}$ identifies $\U$ with the set of series
+\[
+           Z=X f(X^2)+X^2 g(X^2),\qquad
+           f\in W[[Y]],\quad g\in\lie[[Y]]
+\]
+where the arguments denote evaluation of series in a dummy variable.
+Indeed determinant one is equivalent to trace zero under this
+transform. Vanishing at all the $t_i$ is divisibility of both series
+by $Q$, by successive division by the monic linear factors in the
+dummy variable. At $u$ this gives arbitrary values in $uQ(u^2)W$
+and $u^2Q(u^2)\lie$. The inverse transform $(1+Z)(1-Z)^{-1}$
+gives exactly the stated set. In either direction the square of
+the off-diagonal ideal is contained in the diagonal ideal, so
+inverting the unit denominators preserves the conditions.
+\end{proof}
+
+\section{Propagation of the break}
+Keep $M=L((-p)^{1/e})$. It is cyclic totally tamely ramified of
+degree $e$, and $\lambda(G_M)=\T_1$. Indeed the tame part is
+killed, the norm of the chosen uniformizer is $p$ and the norm
+on principal units is onto. Let $F_n/M$ be cut out by
+$\lambda\bmod p^n$ on $G_M$. Thus $F_1=M$ and $F_n/L$ is abelian,
+being a compositum of abelian extensions. Over $M$ it is totally
+ramified cyclic of degree $p^{n-1}$ with upper breaks
+$e,2e,\ldots,(n-1)e$ by \eqref{char} and tame base change.
+Its lower breaks are
+\[
+ B_k=e(1+p+\cdots+p^{k-1})\quad(1\le k<n),\qquad B_0=0.
+\]
+The last subgroup of order $p$ is $\Gal(F_n/F_{n-1})$ for $n>1$,
+with single break $B_{n-1}$ over $F_{n-1}$.
+
+Write $U_E^i$ for units of depth $i$ in a local field $E$,
+and $\phi_{E/F}$ for the lower-to-upper Herbrand function.
+For finite abelian $E/F$ we use
+\begin{equation}\label{norm}
+ \Nm_{E/F}U_E^i=
+     U_F^{\ceil{\phi_{E/F}(i)}}\cap\Nm_{E/F}E^\times \qquad(i\ge1).
+\end{equation}
+Indeed $G_E^i=G_E\cap G_F^{\phi_{E/F}(i)}$. As $G_E$ contains
+the closed commutator subgroup of $G_F$, the intersection commutes
+with projection to $G_F^{\ab}$. Now use norm compatibility and
+the ramification theorem of local reciprocity \cite{Serre}.
+Above the last lower break the intersection condition is automatic.
+
+On $G_{F_n}$ the class $C\bmod p^n$ is additive. By reciprocity
+it gives
+\[
+ f_n:F_n^\times\longrightarrow W/p^n W,\qquad
+ f_n(\gamma x)=\lambda(\gamma)f_n(x) \quad(\gamma\in\Gal(F_n/L)).
+\]
+This equivariance follows immediately by conjugating in the
+cocycle identity, with $\lambda(\gamma)$ read modulo $p^n$.
+
+\begin{lemma}\label{break}
+Set $a_n=B_{n-1}+h p^{n-1}$. Then
+\[
+ f_n(U_{F_n}^{a_n})=p^{n-1}W/p^n W,\qquad
+ f_n(U_{F_n}^{a_n+1})=0.
+\]
+\end{lemma}
+\begin{proof}
+For $n=1$ this is Lemma~\ref{first} after tame base change.
+Suppose $n\ge2$. In the rest of the proof write $U^i=U_{F_n}^i$,
+$A=a_{n-1}$, $i_0=pA=a_n-e$ and $E_n=e p^{n-1}$, the absolute
+ramification index of $F_n$. The reduction of $f_n$ modulo $p^{n-1}$
+is $f_{n-1}$ after norm. Since $A<B_{n-1}$, its last nonzero
+grade is still $A$ with the same image. To see this directly in
+\eqref{norm}, the norm subgroup for the last degree-$p$ step
+surjects on grade $A$, since the character defining the step is
+still onto on depth $A+1$. Units of depth $A+1$ norm into that
+depth or higher. Since $(p-1)A<E_n$, $p$-th powers in $U^A$
+lie in $U^{i_0}$. Consequently
+\begin{equation}\label{surj}
+ f_n(U^{i_0})=p^{n-1}W/p^nW
+\end{equation}
+by multiplying the preceding image by $p$ and using $i_0>A$.
+
+\smallskip\noindent
+\emph{Factorization at large depth.}
+On $U^{i_0}$ the map $f_n$ factors through norm to $M$.
+In fact if $y$ there has norm one, write $y=\gamma(x)/x$ by
+Hilbert 90 for a generator $\gamma$ over $M$. All powers of
+$\gamma$ have the same lower bound on the relative precision,
+so for every $\delta\in G_M$,
+\[
+ v_p(\delta x-x)\ge v_p(x)+i_0/E_n.
+\]
+By \cite[Theorem 1.7, $m=0$]{LeB} there is $z\in M$ with
+$v_p(x-z)\ge v_p(x)+i_0/E_n-1/(p-1)$. This puts $x/z$ in
+$U^{A+1}$, since
+\[
+             (p-1)A>E_n/(p-1)
+\]
+by $h(p-1)^2>p(p+1)$ for $p\ge5$, $h\ge2$.
+Thus $f_n(y)=(\lambda(\gamma)-1)f_n(x/z)=0$ as
+$\lambda(\gamma)\equiv1\bmod p$. This proves the factorization.
+
+\smallskip\noindent
+\emph{Locating the surviving grade.}
+Here $i_0>B_{n-1}$ since $hp^{n-1}>e$. With $\ell=(n-1)e+h$,
+the function $\phi=\phi_{F_n/M}$ satisfies
+\[
+ \phi(i_0)=\ell-e/p^{n-1},\qquad
+ \phi(a_n+q)=\ell+q/p^{n-1}\quad(q\ge0).
+\]
+Thus by \eqref{norm} the norm images of $U^{i_0}$ and $U^{a_n}$
+coincide for $n\ge3$. For $n=2$ they differ by the grade
+$\ell-1$ of $M$. The order-two element in $\Gal(F_n/L)$ acts on
+that grade by $(-1)^{\ell-1}$, and on the target of \eqref{surj}
+by $(-1)^h$ by the tame character calculation. Hence this intervening
+grade contributes nothing, by equivariance on the quotient by
+$f_n(U^{a_n})$. This proves the first assertion.
+
+Similarly $U^{a_n+1}$ and $U^{a_n+p^{n-1}}$ have the same norm
+image. The next grade $\ell+1$ in $M$ again has the wrong parity,
+so $f_n(U^{a_n+1})=f_n(U^{a_n+2p^{n-1}})$.
+The latter depth corresponds over $\Q_p$ to the upper index
+\[
+        n-1+(h+2)/e>n-1+h/(p-1).
+\]
+Thus \eqref{bound} kills its image, completing the induction.
+\end{proof}
+
+\section{Upper images and coincident fields}
+\begin{proof}[Proof of Theorem~\ref{local}]
+For $v>0$ we first claim
+\begin{equation}\label{depth}
+ C(D^v)\subseteq p^jW,\qquad C(D^v\cap\ker\rho_0)=p^j W.
+\end{equation}
+For $j\ge1$, $v>j-1+b$. Thus $D^v$ fixes $F_j$ and is above
+the break $a_j$ in numbering over $F_j$, proving the inclusion.
+For $j=0$ the inclusion is immediate. At $v'=j+b\ge v$,
+$D^{v'}=G_{F_{j+1}}^{a_{j+1}}$ by the Herbrand functions in
+the preceding section. Its image under $C$ fills the desired grade
+modulo $p^{j+1}$. Commute with $z$ as in \eqref{comm}.
+Since $\lambda(D^{v'})\subset\T_{j+1}$ the second term disappears
+modulo $p^{j+1}$. This realizes the whole grade on
+$D^v\cap\ker\rho_0$. Compact additivity there proves \eqref{depth}.
+
+Suppose $s<\infty$. On $D^v$, \eqref{bound} makes every positive
+coefficient divisible by $p^{d-1}$ (automatic for $d=1$).
+By parity the error in the diagonal part relative to $\rho_0$
+has valuation at least $2s+d-1\ge m$. The error in the other
+part relative to $tC\rho_0$ has valuation at least
+$3s+d-1\ge m+1$. This proves the upper inclusion and the asserted
+image modulo level $m$. The same estimates hold on twisting by
+$\chi^{-h/2}$, with the constant term changed to $r_0$.
+On $P\cap\ker\rho_0$ we have $\chi=1$ since $\chi^h=1$ there
+and $\chi(P)$ is torsion free.
+
+We detail generation at level $m$. The required diagonal space
+modulo $p$ is $\oo/p\oo$ in the original case and $\lie/p\lie$
+in the twisted case. If $d<m$, the full diagonal space at level
+$d$ occurs with no other leading term by \eqref{char}. Raising
+to $p^{m-d}$ produces that pure space at level $m$. On
+$D^v\cap\ker\rho_0$ we obtain the whole off-diagonal projection
+at level $m$ by \eqref{depth}. Any diagonal contribution can now
+be removed. If $d=m$, we have $s=1$ and $j=d-1$, so the diagonal
+error has valuation at least $m+1$. The kernel elements therefore
+give the pure off-diagonal space first and we can isolate the
+diagonal space by \eqref{char}. In either case $p$-th powers
+carry these leading matrices to every subsequent level. Closedness
+proves the full congruence subgroup assertion. The case $s=\infty$
+is \eqref{char} itself.
+
+For $h=2$, $r_0(I)=\T$ and $r_0(D)=\N$, since a Frobenius lift
+exchanges the two lines. Reduction modulo $p^s$ and the positive
+upper formula at small $v$ give the three stated images.
+\end{proof}
+
+For example, for $h=2$ the order of the upper group at $v>0$
+in the extension cut out by $r_t\bmod p^n$ is
+\[
+                 p^{(n-d)_++2(n-s-j)_+},\qquad x_+=\max(x,0).
+\]
+Thus the positive breaks are the integers $1,\ldots,n-1$ and the
+numbers $b+k$ with $0\le k<n-s$. At $s=1,n=2$ the discriminant
+exponent divided by the degree is
+\[
+            2-\frac{1-b}{p}-\frac{b+1/e}{p^3}.
+\]
+Indeed the inertia order is $ep^3$, changing to $p^3$ and then
+$p$ on $(0,b]$ and $(b,1]$ respectively. Integrate
+$1-1/|G^v|$ in the upper numbering from $-1$ onwards.
+
+\begin{corollary}\label{fields}
+For $h=2$ let $E_n(t)$ be the fixed field of
+$\ker(r_t\bmod p^n)$ in a fixed algebraic closure. Then
+\[
+ E_n(t)=E_n(u)
+ \quad\Longleftrightarrow\quad
+ \begin{cases}
+ \min(v_p(t),n)=\min(v_p(u),n),\\
+ t^2\equiv u^2\bmod p^n .
+ \end{cases}
+\]
+In particular $E_n(2p)=E_n(p)$ for $n=1,2$ and they are different
+for every $n\ge3$, despite identical upper image groups at all levels.
+\end{corollary}
+\begin{proof}
+The inertia orders force equality of the truncated valuations,
+by Theorem~\ref{local}. By Theorem~\ref{joint}, after twisting,
+the joint inertia image contains all of $\U$ and all constant
+elements of $\T$. Indeed $\chi$ is trivial on $P\cap\ker\rho_0$.
+Take the element of $\U$ given by
+$H(X)=(1+JX^2)(1-JX^2)^{-1}$. There exists an inertia element
+acting by $H(X)H(t)^{-1}$. Equality of kernels implies
+$H(u)=H(t)$ modulo $p^n$, forcing the square congruence.
+Conversely an element in either kernel must lie in $G_L$ by the
+normalizer quotient modulo $p$. Its normalized matrix is of
+the form $a(X^2)+Xw(X^2)$, $a\in\oo[[Y]]$, $w\in W[[Y]]$.
+The two arguments give congruent values of $a$ and of $w$,
+and the truncated valuations are equal. Thus the identity
+condition modulo $p^n$ is identical at the two points.
+\end{proof}
+
+\begin{corollary}[Intersections of towers]\label{towers}
+Keep $h=2$, and let $E_\infty(t)=\bigcup_n E_n(t)$.
+Suppose $u,t_1,\ldots,t_k$ are nonzero in $p\Z_p$ with pairwise
+distinct squares, $k\ge1$. Put $s_u=v_p(u)$ and
+$\ell=\sum_i v_p(u^2-t_i^2)$. For the finite intersection
+\[
+        B=E_\infty(u)\cap\big(E_\infty(t_1)\cdots E_\infty(t_k)\big)
+\]
+we have
+\[
+ \Gal(B/\Q_p)\simeq\N K_{s_u}/(\T_\ell K_{s_u+\ell}),
+ \qquad [B:\Q_p]=2(p+1)p^{3\ell-1}.
+\]
+Its upper groups at $v>0$ have orders $p^{(\ell-d)_++2(\ell-j)_+}$
+in the notation of \eqref{indices}.
+\end{corollary}
+\begin{proof}
+Write $r_X=\rho_X\chi^{-1}$. By Theorem~\ref{joint} and the
+triviality of $\chi$ on $P\cap\ker\rho_0$, $r_X(D)=\U\N$.
+Any series in this group taking value $1$ at the $t_i$ has constant
+term in $\T_1$ by reduction modulo $p$. The Cayley transform
+identifies $\U\T_1$ with the set of
+\[
+        g(X^2)+X f(X^2),\qquad
+        g\in\lie[[Y]],\quad g(0)\in p\lie,\quad f\in W[[Y]] .
+\]
+Indeed the inverse gives determinant one and the prescribed parity,
+with constant term in $\T_1$. Vanishing at the $t_i$ amounts to
+divisibility of both series by $Q(Y)$, which already ensures the
+condition on $g(0)$. At $u$ the two summands therefore range
+independently over $p^\ell\lie$ and $p^{s_u+\ell}W$.
+The inverse transform gives exactly $\T_\ell K_{s_u+\ell}$.
+One can see this by reducing modulo $p^{s_u+\ell}$, where the
+matrix is in the torus of depth $\ell$ and lifts there by the
+same transform. The kernel of this reduction satisfies both
+divisibilities.
+
+Thus $r_u(\bigcap_i\ker r_{t_i})=\T_\ell K_{s_u+\ell}$, proving
+the Galois description. Modulo $K_{s_u+\ell}$ the numerator has
+order $2e p^{s_u-1}p^{3\ell}$ and the denominator has order
+$p^{s_u}$. The positive upper groups are images of
+$\T_d K_{s_u+j}$ by compatibility with quotients. In their
+intersection with $\T_\ell K_{s_u+\ell}$ the two depths are
+replaced by the respective maxima. This follows by the same
+trace-zero coordinates. Counting the one diagonal and two other
+directions gives the formula.
+\end{proof}
+
+In particular the towers at $2p$ and $p$ intersect in degree
+$2(p+1)p^5$. This exceeds the degree $2(p+1)p^3$ of their last
+common equal-level field.
+
+\section{The level-256 application}
+
+\begin{corollary}
+Let $f$ be the weight-three newform of level $256$, character
+$\epsilon=\chi_{-4}$ and coefficient field $\Q(\sqrt{-2})$ occurring
+in the alternating fifth-power calculation of \cite[\S1]{Surf},
+with $q$-expansion $\sum c_n q^n$. Let $p\equiv1\bmod8$
+be prime with $v_p(c_p)=1$. Choose either place above $p$.
+For the normalization $r=\rho_{f,p}\otimes\chi^{-1}$ in arithmetic
+Frobenius convention, the local images are those of
+Theorem~\ref{local} with $s=1$ and the global image is
+\[
+              \{g\in\GL_2(\Z_p):\det g=\pm1\}.
+\]
+\end{corollary}
+\begin{proof}
+The prime splits in the coefficient field and $\epsilon(p)=1$.
+By \cite[\S4.2]{BLZ} the local member is $V_{3,c_p}$ before
+normalization. In particular the only input concerning the prime is
+the trace valuation and congruence class. The local theorem gives
+$K_1$ in the global image.
+
+Let $A$ denote the global projective residual image. If $p$ divides
+$|A|$, the linear group contains a nontrivial unipotent by Cauchy's
+theorem. Its powers give the full elementary unipotent group on the
+fixed line over $\F_p$. By irreducibility we can obtain another
+fixed line by conjugation. In a basis adapted to the two lines the
+two elementary families generate $\SL_2(\F_p)$.
+
+Otherwise every nonidentity element of $A$ fixes two geometric
+points on the projective line, and nontrivial point stabilizers are
+cyclic, by the faithful tangent action in the tame case.
+For the exceptional orbits with stabilizer orders $n_i$ counting
+fixed pairs gives
+\[
+              \sum_i(1-1/n_i)=2-2/|A|.
+\]
+The group is noncyclic since it contains the projective local
+normalizer. There must therefore be three exceptional orbits. Indeed two would require both stabilizers to be the full group and four
+would give a sum at least two. One stabilizer has order at least
+$(p+1)/2\ge9$ by the inertial eigenlines. Hence the other two have
+order two and the large stabilizer has order $|A|/2$.
+Its two-point orbit is the pair of inertia eigenlines.
+The permutation character of this pair is unramified outside
+$2,p$, trivial on inertia at $p$, and negative on a Frobenius lift
+at $p$. This contradicts $p\equiv1\bmod8$, since all quadratic
+characters unramified outside $2,\infty$ are generated by
+$\chi_{-4},\chi_8$.
+
+Thus the global residual image contains $\SL_2(\F_p)$.
+The local image already contains $K_1$, and the determinant is
+$\epsilon$, which assumes both signs. This proves the claim.
+\end{proof}
+
+
+For $p\equiv1\bmod16$, the earlier reduction \cite[\S1]{Surf}
+identifies the outstanding branch of the unweighted alternating
+fifth-power sum with $p\mid c_p$, equivalently $c_p=2p$.
+In that event the local conclusion holds with $t=2p$. The same
+local images and their upper filtrations occur at every $t$ of
+valuation one, including $t=p$ with distinct crystalline roots.
+Corollary~\ref{fields} separates these two local fields from level
+three onwards. Neither the comparison nor the global image
+condition decides whether an extremal prime exists.
+
+\begin{thebibliography}{99}
+\bibitem{Abr} V.\,A. Abrashkin,
+\href{https://doi.org/10.1070/IM1999v063n01ABEH000226}
+{The image of the Galois group for some crystalline representations},
+Izv. Math. \textbf{63} (1999), 1--36.
+\bibitem{Bound} V. Abrashkin,
+\href{https://arxiv.org/abs/1405.3861}{Ramification estimate for
+Fontaine--Laffaille Galois modules}, arXiv:1405.3861.
+\bibitem{BLZ} L. Berger, H. Li and H.\,J. Zhu,
+\href{https://arxiv.org/abs/math/0310275}{Construction of some families
+of two-dimensional crystalline representations}.
+\bibitem{Boo} J. Booher,
+\href{https://arxiv.org/abs/1612.04237}{Producing geometric deformations
+of orthogonal and symplectic Galois representations}, Fact 4.10.
+\bibitem{CEGM} F. Calegari, M. Emerton, T. Gee and L. Mavrides,
+\href{https://arxiv.org/abs/1608.06059}{Explicit Serre weights for
+two-dimensional Galois representations}.
+\bibitem{Conrad} B. Conrad,
+\href{https://math.stanford.edu/~conrad/papers/locchar.pdf}
+{Lifting global representations with local properties}, Appendix B.
+\bibitem{DDR} L. Demb\'el\'e, F. Diamond and D. P. Roberts,
+\href{https://arxiv.org/abs/1603.07708}{Serre weights and wild ramification
+in two-dimensional Galois representations}.
+\bibitem{FL} J.-M. Fontaine and G. Laffaille,
+\href{https://www.numdam.org/item/ASENS_1982_4_15_4_547_0/}
+{Construction de repr\'esentations $p$-adiques},
+Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{15} (1982), 547--608.
+\bibitem{LeB} J. Le Borgne,
+\href{https://arxiv.org/abs/0901.0682}{Optimisation du th\'eor\`eme
+d'Ax--Sen--Tate et application \`a un calcul de cohomologie galoisienne
+$p$-adique}, Theorem 1.7.
+\bibitem{Serre} J.-P. Serre, \emph{Local Fields}, chapters IV, V and XV.
+\bibitem{Surf} Anonymous, \emph{An elliptic surface for the positive
+extremal trace at level 256}, companion draft in the release
+\texttt{d5-surface-2026-12-15}, Sections 1 and 3.
+\end{thebibliography}
+\end{document}

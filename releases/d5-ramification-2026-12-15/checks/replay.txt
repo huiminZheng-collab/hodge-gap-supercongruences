@@ -1,0 +1,12 @@
+TRANSFER 35 subgroups, rank 46 on 46 conjugacy classes
+PROBES 20736 marked covers, 277 characters, 49582 rows
+FIRST 15189 equations, rank 1361 all 105 a-pair totals even
+SECOND 3605 additional equations, combined rank 2281
+ALL_PARAMETERS 128 coordinate patterns 1
+SIGNED_PAIRS_OK all three projected rows vanish, degree 268435456
+BREAK_STEPS 23664
+FINITE_EVALUATION_PAIRS 136376
+CHARACTERISTIC_KERNELS 152
+DYADIC_RECURRENCES 512
+HIGH_COMMUTATORS 8192 parameter pairs, 8 cosets each
+LAYER_CHECKS_OK

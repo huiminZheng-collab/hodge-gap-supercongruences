@@ -1,0 +1,709 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[letterpaper,margin=1.05in,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{19,62,103}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\hypersetup{pdftitle={Two primary parts of the Tate-Shafarevich group at level 256},
+pdfauthor={Anonymous},pdfsubject={Elliptic surfaces, Brauer groups and descent over finite fields}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Oq}{\mathcal O}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Sha}{\mathrm{Sha}}
+\newcommand{\Nrd}{\operatorname{Nrd}}
+\newcommand{\Trd}{\operatorname{Trd}}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\ord}{v_2}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cor}{\operatorname{cor}}
+\newcommand{\ff}{\mathrm{fppf}}
+\newcommand{\cris}{\mathrm{cris}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\RG}{R\Gamma}
+\newcommand{\lot}{\otimes^{\mathbf L}}
+\newcommand{\cO}{\mathcal O}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\title[Two primary parts at level 256]{Two primary parts of the\\Tate--Shafarevich group at level 256}
+\author{Anonymous}
+\date{15 December 2026. Research draft for independent review}
+\begin{document}
+\begin{abstract}
+For a specific elliptic curve over a genus-one function field of
+characteristic $p$, we determine the $2$-primary and $p$-primary
+Tate--Shafarevich groups over every finite extension of the constants.
+The dual of a quaternionic lattice controls descent at two. In the
+hypothetical case of positive extremal Hecke trace, the two primary
+groups over the prime field would be divisible of coranks four and
+two respectively. We compute the latter group using integral
+crystalline Frobenius and the first Nygaard piece. This gives two
+tests for an extremal prime. Existence remains open.
+\end{abstract}
+\maketitle
+
+\section{The curve and the two primary groups}
+Fix a prime $p\equiv1\bmod16$. Over $\F_p$ let $E$ be the elliptic
+curve with origin at infinity and $\A$ the elliptic curve over
+$\F_p(E)$ given by
+\[
+ E:\ v^2=u(1-4u^2),\qquad
+ \A:\ W^2=2(1-2u)(uZ^2-1)(uZ+v).
+\]
+Let $\pi:S\to E$ be its smooth relatively minimal elliptic surface.
+For $r\ge1$ put $k_r=\F_{p^r}$, $S_r=S\times_{\F_p} k_r$ and
+\[
+ \Sha_r=\Sha(\A/k_r(E)),\quad A_r=\Sha_r\{2\},\quad P_r=\Sha_r\{p\},
+ \qquad B_r=\Br(S_r)\{2\},\quad \overline B=\Br(\overline S)\{2\}.
+\]
+Here $\{\ell\}$ denotes the subgroup of elements of $\ell$-power
+order, $\Br$ is the cohomological Brauer group and $\overline S$
+is the geometric surface.
+
+For $q=e^{2\pi iz}$ write $A=\eta(8z)$, $B=\eta(16z)$, $C=\eta(32z)$
+and $b=-2\sqrt{-2}$. Take the weight-three newform of \cite[\S1]{Surf}
+\[
+ \sum_{j\ge1} c_j q^j=B^{12}/(AC^5)+b A^5 C+4 B^{12}/(A^5 C)-4b AC^5 .
+\]
+Let $\alpha,\beta$ be the roots of $X^2-c_pX+p^2$ and set
+\[
+ d_r=2p^r-\alpha^r-\beta^r,\qquad m_r=\ord(d_r),
+ \qquad \ord(0)=+\infty .
+\]
+For integers $j\ge0$ put
+\[
+ C(j)=(\Z/2^{\lfloor j/2\rfloor}\Z)^2\oplus
+       (\Z/2^{\lceil j/2\rceil}\Z)^2 .
+\]
+Use $g$ for geometric Frobenius on the geometric groups in the
+dyadic calculation.
+
+\begin{theorem}\label{dyad}
+There are compatible isomorphisms $A_r\simeq B_r$ and inclusions
+$B_r\hookrightarrow\overline B$ for all $r$, with
+$\overline B\simeq(\Q_2/\Z_2)^4$.
+If $c_p\ne2p$ then all $m_r$ are finite and
+\[
+              A_r\simeq C(m_r-1),\qquad
+              \overline B^{g^r}\simeq C(m_r).
+\]
+The cokernel of $B_r\to\overline B^{g^r}$ is $(\Z/2\Z)^2$.
+For $a\mid r$, restriction $A_a\to A_r$ is injective with
+cokernel $C(m_r-m_a)$, and corestriction $A_r\to A_a$ is surjective
+with kernel isomorphic to $C(m_r-m_a)$.
+If $c_p=2p$ then $B_r=\overline B$ for every $r$. Restriction is
+the identity in these coordinates and corestriction is multiplication
+by $r/a$.
+\end{theorem}
+
+Write $W_r=W(k_r)$, $\D_r=W_r[1/p]/W_r$ and
+$\Delta=\sigma-1$ for Witt Frobenius $\sigma$, which lifts the
+arithmetic Frobenius on $k_r$. In particular $\D_1=\Q_p/\Z_p$.
+
+\begin{theorem}\label{char}
+If $c_p\ne2p$, then $P_r=0$ for all $r$. If $c_p=2p$, then in
+coordinates compatible with restriction to extensions of constants
+and their Galois actions one has
+\[
+       P_r\simeq K_r^{\oplus2},\qquad
+       K_r=\ker\big(p\Delta^2:\D_r\to\D_r\big).
+\]
+In this second case $P_r[p]\simeq k_r^{\oplus2}$ additively with the
+natural Galois action, $P_1\simeq(\Q_p/\Z_p)^2$, and for $r\ge2$
+one has the abstract group isomorphism
+\[
+ P_r\simeq
+ \left(\Q_p/\Z_p\oplus(\Z/p\Z)^{r-2}
+                \oplus\Z/p^{1+v_p(r)}\Z\right)^{\oplus2}.
+\]
+\end{theorem}
+
+\begin{corollary}\label{descent}
+For any $a\ge1$, put $\Gamma=\Gal(k_{2a}/k_a)$. Then
+\[
+ A_{2a}^{\Gamma}/\res A_a\ \simeq\
+ \begin{cases}
+   (\Z/2\Z)^2 & c_p\ne 2p,\\
+   0 & c_p=2p .
+ \end{cases}
+\]
+Thus $c_p=2p$ is equivalent to surjectivity of restriction on the
+dyadic group to the fixed part over a quadratic extension of constants.
+It is also equivalent to surjectivity of $B_a\to\overline B^{g^a}$,
+and to $\Sha_a[p]\ne0$.
+\end{corollary}
+
+We use the geometric and modular identifications of \cite{Surf,Tower}.
+The two calculations do not require an assumption of finiteness of
+$\Sha$ or of semisimplicity of Frobenius. In particular neither
+an extremal prime nor a counterexample to the Tate conjecture is
+asserted.
+
+\section{The comparison and the finite case}\label{compare}
+The base is a smooth projective geometrically connected curve over a
+finite field. The surface is smooth projective and the fibration is
+proper and flat with geometrically connected fibers and a section.
+In particular $\pi_*\cO_S=\cO_E$ by Stein factorization, using
+geometric integrality of the generic fiber and normality of $E$.
+The section has intersection one with each fiber, so the geometric
+component multiplicities have greatest common divisor one at every
+point. Raynaud's criterion \cite[\S2.5]{Ulmer} gives cohomological
+flatness over every $k_r$. In particular $R^1\pi_*\cO_{S_r}$ is
+locally free of rank one, writing $\pi$ also for the base change.
+
+The generic curve has a rational point and is its own Jacobian.
+Grothendieck's comparison \cite[Proposition~5.3.1]{Ulmer} therefore
+gives a canonical $\Br(S_r)\simeq\Sha_r$. We recall the maps.
+For $j$ the inclusion of the generic point of $E_{k_r}$, Leray
+identifies $\Br(S_r)$ with $H^1(E_{k_r},R^1\pi_*\mathbb G_m)$
+using $\Br(E_{k_r})=0$, the section and the vanishing of the
+higher direct images in degrees above one. The map to
+$j_*j^*R^1\pi_*\mathbb G_m$ has a vertical kernel with vanishing
+$H^1$ since each fiber has a component of multiplicity one.
+Grothendieck's local calculation identifies the image in generic
+Picard cohomology with the locally trivial classes. The degree part
+has zero $H^1$ and is split off by the section. These are the maps
+in \cite[\S5.3.1]{Ulmer}, induced by restriction to the generic
+fiber and compatible with extension of constants and Galois actions.
+For the two primary groups considered here, corestriction compatibility
+also follows from the norm identity once restriction is proved injective.
+
+Suppose $c_p\ne2p$. By \cite[\S\S4--5]{Surf}, $p\nmid c_p$,
+and neither $\alpha/p$ nor $\beta/p$ is a root of unity. Over $k_r$
+the same argument as for $r=1$ gives
+\[
+                     \#\Sha_r=(d_r/2)^2 .
+\]
+Indeed the two additive fibers remain split, the torsion has order
+two, the geometric Mordell--Weil rank is zero and the height factor
+is $p^{2r}$. The $L$-polynomial is
+$(1-\alpha^r T)^2(1-\beta^r T)^2$ by extension of constants.
+Thus its analytic rank stays zero and the rank-zero BSD formula
+used in \cite[\S5]{Surf} applies. Since
+$\alpha^r+\beta^r\equiv c_p^r\bmod p$ by the recurrence, the order
+is prime to $p$. This proves the first branch of Theorem~\ref{char}.
+
+\section{The integral dyadic lattice}
+Write
+\[
+ H=H^2_{\et}(\overline S,\Z_2(1)),\qquad
+ \Lambda=\NS(\overline S)\otimes\Z_2,\qquad T=\Lambda^\perp\subset H.
+\]
+All dual lattices below refer to cup product. We first verify these
+lattice conventions, including torsion.
+
+The surface calculation \cite[\S\S2--5]{Surf} gives $b_2=26$,
+geometric Picard number $22$, split fibers of types $I_8^*,I_4^*$,
+and geometric Mordell--Weil group $\Z/2$ generated by the section
+$P$ with $uZ+v=W=0$. By the integral Shioda--Tate description
+\cite[Theorem~6.3]{SS}, the quotient of $\NS(\overline S)$ by the trivial
+lattice is that Mordell--Weil group. Indeed the constant trace is
+zero since $j$ is nonconstant. The zero section and fiber have unimodular
+intersection matrix, and the components missing the section give
+$D_{12}(-1)\oplus D_8(-1)$ of determinant $16$. The trivial lattice
+thus has determinant $-16$ and is torsion free.
+
+For clarity we verify torsion freeness of $\NS(\overline S)$ here
+(see also \cite[Theorem~6.2]{SS}). Otherwise a nonzero torsion class
+would equal the class of $P$ modulo the trivial lattice. At either
+additive fiber $P$ specializes to a nonidentity component, since the
+formal subgroup and the connected additive group have no two-torsion.
+It meets that multiplicity-one component transversely once. The
+pairings with the components missing the zero section therefore give
+a fundamental weight at a nonidentity end of $D_n$, $n=12$ or $8$,
+up to sign. Such a weight is outside the root lattice. In the model
+$\{x\in\Z^n:\sum x_i\ \text{even}\}$ these three weights are $e_1$
+and $(e_1+\cdots+e_{n-1}\pm e_n)/2$. Adding a trivial class cannot
+make all these pairings zero, as required for a torsion class.
+It follows that $\Lambda$ has determinant $-4$. Its integral generators
+are all defined over $\F_p$.
+
+Geometric Kummer theory gives
+\[
+ 0\longrightarrow \Lambda\longrightarrow H
+ \longrightarrow T_2\Br(\overline S)\longrightarrow0 ,
+\]
+using divisibility of the geometric connected Picard group at two.
+The last term is torsion free. Hence $H$ is free and $\Lambda$ is
+primitive. Also $H^3_{\et}(\overline S,\Z_2(1))$ is torsion free
+and the form on $H$ is unimodular. For instance, use smooth proper
+base change for the good lift in \cite[\S2]{Surf} and integral Betti
+comparison. Poincar\'e duality identifies the second homology with
+the second cohomology on the compact complex surface, so the universal
+coefficient theorem excludes two-torsion in the third cohomology.
+Integral duality gives unimodularity. The form on $T$ is even.
+Indeed the Wu formula for a complex surface gives $x^2\equiv
+x\cdot c_1(K_S)\bmod2$, and the canonical class specializes from the
+relative canonical bundle of the good model. This argument also
+applies after completion at two.
+
+In particular $T$ is primitive of rank four. The orthogonal projection
+of $H$ onto $T_{\Q_2}=T\otimes\Q_2$ has image $T^\vee$, since a
+linear functional on the primitive summand $T$ extends to $H$ and
+is represented by an element of $H$. Hence
+\[
+ H/(\Lambda\oplus T)\simeq T^\vee/T\simeq\Lambda^\vee/\Lambda .
+\]
+Thus the determinant of $T$ has valuation two.
+
+\section{Hamilton coordinates}\label{ham}
+Let $D=(-1,-1)_{\Q_2}$, with standard generators $\mathbf i,\mathbf j$
+and $\mathbf k=\mathbf i\mathbf j$, and let $\bar x$ denote quaternionic
+conjugation. Use the valuation $v_D(x)=\ord(\Nrd x)$ and let
+$\Pi=1+\mathbf i$. We have $v_D(\Pi)=1$ and
+\[
+ \Oq=\{x\in D:v_D(x)\ge0\}=
+ \Z_2\left\langle1,\mathbf i,\mathbf j,
+           (1+\mathbf i+\mathbf j+\mathbf k)/2\right\rangle .
+\]
+Indeed the norm is the sum of the squares of the four coordinates.
+For a primitive integral tuple its valuation is zero, one or two
+according as the number of odd entries is odd, two or four. This
+also proves that $D$ is a division algebra. The displayed lattice is
+closed under sums and products by the norm test and multiplicativity.
+For each integer $h$, the set $v_D(x)\ge h$ is the two-sided fractional
+ideal $\Pi^h\Oq$. We have $\Pi^2\Oq=2\Oq$ and
+$[\Oq:\Pi\Oq]=4$. Indeed multiplication by $\Pi$ is a similarity
+of the norm with factor two in dimension four.
+
+\begin{lemma}\label{ideal}
+In suitable coordinates $T_{\Q_2}=D$, Frobenius acts by left
+multiplication by an element $g\in D^1$ of reduced trace $c_p/p$.
+For some integer $h$ one has
+\[
+ T=\Pi^h\Oq,\qquad T^\vee=\Pi^{h-1}\Oq,\qquad
+ v_D(g^r-1)=m_r .
+\]
+\end{lemma}
+\begin{proof}
+Use the characteristic-zero surface over $K=\Q(\zeta_{16})$ and
+the normalized newform representation at two. The rational complement
+of the trivial lattice specializes to $T_{\Q_2}$ by the good lift
+with the same section and component classes. The correspondence
+\cite[\S3]{Surf} identifies the representation on this complement
+over $G_K$ after scalar extension to $\overline{\Q}_2$ with the two
+normalized newform representations taken together, up to duality.
+The representations are isomorphic on $G_K$ by the quadratic twist
+and self-dual there by determinant one. The calculation in
+\cite[\S2]{Tower} realizes one of them by the inclusion of the
+norm-one image into $D^\times$, followed by splitting $D$.
+The left regular action on $D$ gives exactly two copies after
+splitting, by the two columns of a matrix. The isomorphism descends
+to $\Q_2$ as a linear intertwiner. Indeed the space of intertwiners
+is the common kernel of linear equations and commutes with scalar
+extension. Its determinant polynomial is nonzero over the extension
+and therefore nonzero at some point over the infinite field $\Q_2$.
+This also fixes the action at a place over $p$, which splits in $K$.
+Inverting Frobenius leaves reduced trace unchanged.
+
+The image of $G_K$ spans $D$ over $\Q_2$. In fact it has finite
+index in the image over $\Q(i)$, which contains the norm-one
+congruence subgroup of depth eight by \cite[\S2]{Tower}.
+Thus it contains a neighborhood of one in $D^1$. For each
+$u=\mathbf i,\mathbf j,\mathbf k$ this includes
+$(1+2^j u)/(1-2^j u)$ for sufficiently large $j$.
+These elements and one span $D$.
+
+The bilinear form $b_0(x,y)=\Trd(\bar x y)$ is nondegenerate and
+invariant under left multiplication by $D^1$. Relative to it the
+cup product is represented by an endomorphism commuting with the
+Galois image, hence with left multiplication by $D$. This
+endomorphism is right multiplication by some $z\in D$, whose
+adjoint is right multiplication by $\bar z$. Symmetry forces
+$z=\bar z=c\in\Q_2^\times$. Our form is therefore $c b_0$.
+
+Put $h=-\ord(c)$. Evenness gives $c\Nrd(x)\in\Z_2$ for all
+$x\in T$, so $T\subseteq\Pi^h\Oq$. In the displayed basis of
+$\Oq$, $b_0$ has determinant $4$, since on the standard coordinate
+basis it is twice the identity and the basis change has determinant
+$1/2$. On $\Pi^h\Oq$ the form $c b_0$ is equivalent to
+$c2^h b_0$ on $\Oq$. Its determinant has valuation two,
+the same as for $T$, forcing equality of lattices.
+The dual of $\Oq$ for $b_0$ is $\Pi^{-1}\Oq$. To see the inclusion,
+every element of valuation at least $-1$ has integral reduced trace,
+by the primitive-tuple test. Multiplication by $\Oq$ preserves this
+bound. The index four then gives equality. Scaling both lattices by
+$\Pi^h$ proves the dual formula.
+Finally
+\[
+ \Nrd(g^r-1)=2-\Trd(g^r)=d_r/p^r ,
+\]
+as the eigenvalues after splitting are $\alpha/p,\beta/p$.
+\end{proof}
+
+\section{Arithmetic and geometric Brauer groups}
+Put $M=\Q_2/\Z_2$ and let $G_r=\Gal(\overline{\F}_p/k_r)$.
+Torsion freeness in degree three gives
+$H^2_{\et}(\overline S,M(1))=H\otimes M$.
+The Hochschild--Serre sequence, using $2$-cohomological dimension
+one, gives
+\[
+ 0\to H^1(G_r,H^1_{\et}(\overline S,M(1)))\to
+ H^2_{\et}(S_r,M(1))\to (H\otimes M)^{g^r}\to 0 .
+\]
+The left group vanishes. Geometric Kummer identifies the coefficient
+module with $\Pic^0(\overline S)\{2\}$ by torsion freeness of
+$\NS(\overline S)$. Frobenius minus one is surjective on this group
+by Lang's theorem, applied to the reduced connected Picard variety
+over $k_r$ and then to the two-primary part of its torsion group of
+geometric points. The same holds for inverse Frobenius, so the
+coinvariants vanish.
+
+Apply the Kummer sequence with $M(1)$ arithmetically and geometrically.
+In both cases the image of the Picard term is $\Lambda\otimes M$,
+since all generators of $\NS$ descend and the rational connected
+Picard group is finite over $k_r$. Primitivity ensures that
+$\Lambda\otimes M$ injects into $H\otimes M$. We obtain
+\[
+ B_r=(H\otimes M)^{g^r}/(\Lambda\otimes M)
+   \ \hookrightarrow\ \overline B
+       =(H\otimes M)/(\Lambda\otimes M)
+       =D/T^\vee .
+\]
+For the final identification use $H\otimes M=H_{\Q_2}/H$ and
+project onto $D$. The kernel is the image of $\Lambda_{\Q_2}$.
+Since $g$ fixes $\Lambda$ pointwise and $H\cap D=T$, this description
+gives the two different conditions
+\begin{align}
+ B_r&=\{x\in D:(g^r-1)x\in T\}/T^\vee,\label{arith}\\
+ \overline B^{g^r}&=\{x\in D:(g^r-1)x\in T^\vee\}/T^\vee .
+ \label{geom}
+\end{align}
+In particular $(g^r-1)T^\vee\subseteq T$. In the finite case
+multiplying \eqref{arith} by $g^r-1$ gives the identification
+\[
+ B_r\simeq T/(g^r-1)T^\vee =
+ \bigl(H/(g^r-1)H\bigr)_{\rm tors}.
+\]
+Indeed the saturation of $(g^r-1)H$ is $T$. Taking coinvariants
+of $T$ alone would overcount this group by a factor of four.
+
+\section{Dyadic restriction, corestriction and descent}
+If $c_p=2p$, Lemma~\ref{ideal} gives $g=1$ since $D$ is a division
+algebra. Equations \eqref{arith} and \eqref{geom} then give the
+whole $D/T^\vee\simeq M^4$ over every field of constants.
+Suppose $c_p\ne2p$. By \cite[\S\S1,4]{Surf}, $p\nmid c_p$ and
+neither normalized root is a root of unity. Thus $g^r-1$ is always
+invertible. Moreover $c_p\equiv2\bmod4$ by \cite[\S1]{Tower},
+so $m_1\ge2$. Equations \eqref{arith} and \eqref{geom} now read
+\[
+ B_r=\Pi^{h-m_r}\Oq/\Pi^{h-1}\Oq,\qquad
+ \overline B^{g^r}=\Pi^{h-m_r-1}\Oq/\Pi^{h-1}\Oq .
+\]
+For $j\ge0$ the additive group $\Oq/\Pi^j\Oq$ is $C(j)$. For even
+$j$ this follows from $\Pi^2\Oq=2\Oq$, and for odd $j$ from the
+two elementary divisors equal to two and two equal to one for
+$\Pi\Oq\subset\Oq$. This gives the group assertions.
+
+For $a\mid r$, restriction in these formulas is inclusion.
+Restriction composed after corestriction is the norm
+\[
+                1+g^a+\cdots+g^{r-a}.
+\]
+If $g=1$ this is multiplication by $r/a$. Otherwise the multiplier
+is $(g^r-1)(g^a-1)^{-1}$ of valuation $m_r-m_a$.
+It takes the numerator of $B_r$ onto that of $B_a$, and its kernel
+on the quotient is
+$\Pi^{h-1-(m_r-m_a)}\Oq/\Pi^{h-1}\Oq\simeq C(m_r-m_a)$.
+Hence corestriction is surjective with the indicated kernel.
+The restriction cokernel is the quotient of the two numerator
+lattices. This proves Theorem~\ref{dyad}.
+
+For clarity, write $m=m_1$ and $m^+=\ord(2p+c_p)$ in the finite
+case. Then
+\[
+ m_r=
+ \begin{cases}
+ m &r\ \text{odd},\\
+ m+m^+ +2(\ord(r)-1)&r\ \text{even}.
+ \end{cases}
+\]
+Indeed an odd power preserves the positive depth of $g-1$ by the
+geometric sum in $\Oq$ modulo $\Pi$. Squaring first gives depth
+$m+m^+$, using $\Nrd(g+1)=(2p+c_p)/p$. Both $m$ and $m^+$ are at
+least two. For an element $z$ with $v_D(z-1)>2$ we have
+$v_D(z+1)=v_D(2)=2$, so all further squarings add two.
+If $m\ge3$ the expression simplifies to $m_r=m+2\ord(r)$.
+The exceptional initial depth $m=2$ requires the displayed
+two-branch formula.
+
+In particular $m_{2a}\ge m_a+2$ in the finite case.
+The two numerator formulas show that
+$\overline B^{g^a}\subseteq B_{2a}$, so
+$B_{2a}^{\Gamma}=\overline B^{g^a}$. This also holds when $g=1$.
+This proves the dyadic assertions of Corollary~\ref{descent}.
+The order of the cokernel of $B_a\to\overline B^{g^a}$ in the
+finite case agrees with \cite[Corollary~2.3]{Geisser}, since in that
+case the full $\Br(S_a)$ is finite by Section~\ref{compare} and
+Galois acts trivially on $\NS(\overline S)$, of absolute
+discriminant four.
+
+For example $p=17$ gives $c_p=-10$, $m=2$ and $m^+=3$.
+Here $A_1\simeq(\Z/2\Z)^2$, $A_2\simeq(\Z/4\Z)^4$ and
+$A_2^\Gamma\simeq(\Z/2\Z)^4$.
+For the depth-$21$ example $p=1425867329$ of \cite[\S9]{Surf},
+the formula gives $A_r\simeq(\Z/2^{10+\ord(r)}\Z)^4$.
+These illustrate finite groups at two different depths.
+The descent test uses the entire dyadic primary group. It gives
+no exclusion of an extremal prime on its own.
+
+\section{Integral crystalline cohomology}
+For the rest of the paper suppose $c_p=2p$. We check the integral
+properties of $X=S_r$ needed for Theorem~\ref{char}.
+The good lift and the two singular fibers are described in
+\cite[\S2]{Surf}. In particular the generic $j$-invariant has a pole
+of order eight. With $L=k_r(E)$ this implies $dj\ne0$ over $k_r$.
+By constancy of coherent Euler characteristic in the good lift,
+$\chi(X,\cO_X)=2$. Section~\ref{compare} shows that
+$\mathcal L=R^1\pi_*\cO_X$ is a line bundle. As $E$ has genus one,
+Leray and Riemann--Roch give
+\[
+ 2=\chi(E,\cO_E)-\chi(E,\mathcal L)=-\deg\mathcal L .
+\]
+Consequently $H^0(E,\mathcal L)=0$ and
+$H^1(X,\cO_X)\simeq H^1(E,\cO_E)$ has dimension one.
+It follows that $h^2(X,\cO_X)=2$.
+
+We also have $h^0(X,\Omega^1_{X/k_r})=1$. On the generic fiber
+the cotangent sequence is
+\[
+ 0\to\cO_{\A}\otimes_L\Omega^1_{L/k_r}
+    \to\Omega^1_{X/k_r}|_{\A}\to\Omega^1_{\A/L}\to0 .
+\]
+If a global differential mapped to a nonzero relative differential,
+it would split this sequence, since a nonzero regular differential
+on an elliptic curve trivializes the relative cotangent bundle.
+Such a splitting would extend every derivation $\partial$ of $L/k_r$
+to a derivation of the structure sheaf of $\A$. The map
+$f\mapsto f+\epsilon\partial f$, $\epsilon^2=0$, using that lift on
+local functions, would trivialize the base variation along
+$x\mapsto x+\epsilon\partial x$ on $L$. Indeed its inverse is
+obtained by negating $\epsilon$. The corresponding genus-one curves
+over the dual numbers must have the same $j$, forcing $\partial j=0$
+for every $\partial$, a contradiction. Thus the differential is
+pulled back from the field $L$, and the zero section shows that the
+base differential is regular. Equality follows by pullback.
+
+Serre duality and constancy of $\chi(\Omega^1)$ in the lift now
+give all the same Hodge numbers as in characteristic zero. In
+particular $h^{1,1}=22$. The crystalline groups
+$M^i_r=H^i_{\cris}(X/W_r)$ have ranks $1,2,26,2,1$ by comparison
+with the lift. Crystalline reduction gives
+\[
+ 0\longrightarrow M^i_r/p\longrightarrow H^i_{\dR}(X/k_r)
+    \longrightarrow M^{i+1}_r[p]\longrightarrow0 .
+\]
+The sum of the Hodge numbers in each degree is already the rank of
+$M^i_r$, so comparison with the Hodge spectral sequence gives
+torsion freeness in all degrees and degeneration at $E_1$.
+The conjugate spectral sequence degenerates as well by Cartier
+and the same dimension count.
+
+For crystalline Frobenius $F$, its reduction on $H^2_{\dR}$ factors
+as the surjection to $H^2(X,\cO_X)$ followed by the semilinear
+injection from the conjugate edge map, by Cartier. Hence $F\bmod p$
+has rank two. The $22$ trivial divisor classes are defined over
+$\F_p$ and have intersection determinant $-16$. They split off
+integrally in $M^2_1$, with $F=p$ on them. Let $T_{\cris}$ be their
+rank-four orthogonal complement over $\Z_p$, stable under $F$.
+The crystalline argument of \cite[\S4]{Surf} gives
+\[
+                      N=F-p,\qquad N^2=0\quad\text{on }T_{\cris}.
+\]
+The rational identity is integral by torsion freeness. The square-zero
+identity gives rank at most two. Since $N$ has rank two modulo $p$,
+its image is a primitive submodule of rank two and
+$\operatorname{im}N=\ker N$. Thus $T_{\cris}$ is a sum of two free
+blocks with bases $a,b$ satisfying $Na=b$, $Nb=0$. Take a basis of
+$\operatorname{im}N$ and lift it under $N$ to obtain these pairs.
+Over $k_r$ the blocks base change to $W_r$ with Frobenius
+$F\otimes\sigma$.
+
+\section{Finite-field comparison}
+We give the argument over the finite field itself. Write
+$C_X=\RG_{\ff}(X,\Z_p(1))$, the derived inverse limit with
+coefficients $\mu_{p^n}$. The weight-one syntomic comparison for
+smooth schemes over perfect fields \cite[Theorem~4.5]{Gr}
+gives an exact triangle
+\[
+ C_X\longrightarrow N^1\RG_{\cris}(X/W_r)
+       \xrightarrow{\,F/p-1\,}\RG_{\cris}(X/W_r)
+       \longrightarrow C_X[1].
+\]
+Here $N^1$ is the first Nygaard piece. Its map to the crystalline
+complex has cone $\RG(X,\cO_X)$. The map $M^i_r\to H^i(X,\cO_X)$
+is surjective by the preceding reduction and degeneration, so the
+cohomology of the Nygaard piece injects into $M^i_r$ with image
+\[
+ L^i_r=\ker\big(M^i_r\to H^i(X,\cO_X)\big)
+       =\{x\in M^i_r: Fx\in pM^i_r\}.
+\]
+The last equality uses the conjugate edge injection in degree $i$
+as above. This is the argument of \cite[Proposition~5.2.2]{Gr}
+and works over our perfect base. Both $L^i_r$ and $M^i_r$ are free
+over $W_r$. The divided Frobenius on these groups is therefore
+determined by $F$. We use the triangle itself, retaining cokernels
+that may have positive rank over finite fields.
+
+Take the derived tensor product over $\Z_p$ with $\D_1$.
+Flat Kummer gives a natural exact sequence
+\begin{equation}\label{kum}
+ 0\longrightarrow \Pic(X)\otimes_{\Z}\D_1
+ \longrightarrow H^2(C_X\lot_{\Z_p}\D_1)
+ \longrightarrow\Br(X)\{p\}\longrightarrow0 .
+\end{equation}
+Indeed $C_X$ is the derived $p$-completion of
+$\RG_{\ff}(X,\mathbb G_m)[-1]$ by the flat Kummer sequence.
+Reduction modulo $p^n$ of this completion gives
+$\RG_{\ff}(X,\mu_{p^n})$. For example, the fiber of the map to
+derived completion is the derived limit under multiplication by $p$
+of the uncompleted complex, on which $p$ acts invertibly by shifting
+the tower. Hence completion does not change derived reduction.
+In the diagram of flat Kummer sequences for $n$ and $n+1$,
+the inclusion $\mu_{p^n}\hookrightarrow\mu_{p^{n+1}}$ is induced
+by the identity on the source of $[p^n]:\mathbb G_m\to\mathbb G_m$
+and $[p]$ on the target. Thus on $\Pic(X)/p^n$ the transition
+is multiplication by $p$, while on $\Br(X)[p^n]$ it is inclusion.
+These are the maps from $\Z/p^n\hookrightarrow\Z/p^{n+1}$ on
+derived reduction, by the two-term resolution. Their direct limit
+gives \eqref{kum}.
+
+On $M^1_r[1/p]$ the map $F/p-1$ is invertible as a $\Q_p$-linear
+map. A fixed vector of $F/p$ would give eigenvalue $p^r$ for $F^r$,
+excluded by the weight-one eigenvalues of the base elliptic curve.
+Indeed pullback and the section identify rational cohomology in
+degree one by the rank computation. As $L^1_r$ has finite index in
+$M^1_r$, the induced map $L^1_r\otimes \D_1\to M^1_r\otimes \D_1$
+is surjective. Unless specified otherwise, these tensors are over
+$\Z_p$. The two free cohomology calculations above and the tensor
+of the triangle now give
+\[
+ H^2(C_X\lot \D_1)=
+ \ker\big(F/p-1:L^2_r\otimes \D_1\to M^2_r\otimes \D_1\big).
+\]
+Here the map is induced by the integral map $F/p-1$ from $L^2_r$
+to $M^2_r$. Tensoring an inclusion of lattices with $\D_1$ need
+not give an inclusion.
+
+The contribution of the trivial divisor lattice to this kernel
+is $(\D_r^{\sigma=1})^{22}=\D_1^{22}$. The fixed-point identity
+follows by writing $\D_r[p^n]=W_r/p^n W_r$ in Witt coordinates.
+This entire summand is the image of the first term in \eqref{kum}.
+Indeed the divisor classes in question are defined over $\F_p$ and span
+$\NS(\overline S)\otimes\Z_p$ by Shioda--Tate and the geometric
+torsion group of order two. The connected Picard group over $k_r$ is
+finite. The composite of the refined Chern class in the triangle
+with the ordinary map to crystalline cohomology is the crystalline
+first Chern class \cite[\S4]{Gr}. Thus these divisor classes map
+to the indicated basis in $M^2_r$, with the same lifts in $L^2_r$
+by injectivity before tensoring. Tensoring sends their generated
+group onto the full constant summand.
+
+On each of the two blocks above the first Nygaard piece is
+$pW_r a\oplus W_r b$. For $x,y\in W_r$ one has
+\[
+ (F/p-1)(px\,a+y\,b)
+       = p\Delta x\,a +(\sigma x+\Delta y)b .
+\]
+After tensoring, the kernel consists of pairs $x,y\in \D_r$
+satisfying $x=-\sigma^{-1}\Delta y$ and $p\Delta^2 y=0$.
+All operations commute with unramified base extension and with its
+Galois action. This proves the claimed model for $P_r$.
+
+\section{The characteristic-primary groups and their maps}
+An integral normal basis for $W_r$ over $\Z_p$ is obtained by
+lifting a finite-field normal basis. Thus $W_r$ with $\sigma$ is
+$\Z_p[t]/(t^r-1)$ with $t$ acting by multiplication. The cokernel
+of $\Delta^2$ on $W_r$ is
+\[
+ \Z_p[t]/(t^r-1,(t-1)^2)=\Z_p\oplus(\Z_p/r\Z_p)(t-1).
+\]
+For $r\ge2$ the Smith entries of $\Delta^2$ are $r-2$ units,
+one entry $p^{v_p(r)}$, and one zero. Multiplying them by $p$ and
+taking the kernel on $\D_r$ proves the asserted abstract group
+structure. For $r=1$ the map is zero. The claim about $P_r[p]$
+follows since $\D_r[p]\simeq k_r$ is killed by $p\Delta^2$.
+This completes Theorem~\ref{char} and
+Corollary~\ref{descent}.
+
+\begin{corollary}\label{norm}
+If $c_p=2p$ and $a\mid r$, restriction identifies $P_a$ with the
+$\Gal(k_r/k_a)$-fixed subgroup of $P_r$. Corestriction is the
+surjective Witt-vector trace on the indicated kernels. With
+$n=r/a$ and $t=v_p(n)$ its kernel is the direct sum of two copies
+of
+\[
+ \begin{cases}
+   (\Z/p\Z)^{r-a} & t=0,\\
+   (\Z/p\Z)^{r-a-2}\oplus(\Z/p^{1+t}\Z)^2 & t>0 .
+ \end{cases}
+\]
+\end{corollary}
+\begin{proof}
+The invariant statement follows from $\D_r^{\sigma^a=1}=\D_a$ in
+Witt coordinates. Since restriction is injective the norm identity
+identifies corestriction with $T_{r/a}=1+\sigma^a+\cdots+
+\sigma^{(n-1)a}$. Work with one copy of $K_r$ and write
+$J_r=\ker(\Delta^2:\D_r\to \D_r)$. There are exact sequences
+\[
+ 0\to k_r\to K_r\xrightarrow{p}J_r\to0,\qquad
+ 0\to \D_1\to J_r\xrightarrow{\Delta}\D_1[r]\to0 .
+\]
+The first uses divisibility of $\D_r$. For the second, in a normal
+basis $\Delta \D_r$ consists of tuples of sum zero, so a constant
+is in the image exactly when killed by $r$.
+Trace is surjective $k_r\to k_a$ and acts by multiplication by
+$n$ on the two outer groups of the second sequence, mapping onto
+$\D_1$ and $\D_1[a]$ respectively. Thus trace is surjective on $J_r$
+and $K_r$ with the corresponding target groups.
+
+For $x\in J_r$ put $d=\Delta x\in \D_1$. Then
+$T_{r/a}x=nx+a\binom n2 d$. Its vanishing forces $nd=0$ on
+applying $\Delta$, so $nx=0$ because $p$ is odd. The converse
+is immediate. Hence the trace kernel on $J_r$ is
+$J_r[n]\simeq(\Z/p^t\Z)^2$ by the Smith computation, including
+the trivial case $t=0$. If $U$ denotes the trace kernel on $K_r$,
+surjectivity of the trace on $k_r$ gives $pU=J_r[n]$, whereas
+$U[p]$ has dimension $r-a$. These two data give the displayed
+elementary divisors.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Geisser} T.~H. Geisser,
+\href{https://arxiv.org/pdf/2401.03709\#page=6}
+{\emph{Brauer and N\'eron--Severi groups of surfaces over finite fields}},
+J. Number Theory \textbf{284} (2026), 38--61.
+\bibitem{Gr} L. Grammatica,
+\href{https://arxiv.org/pdf/2507.08568v2}
+{\emph{Some applications of the Nygaard filtration and quasisyntomic
+descent in positive characteristic}}, Theorem 4.5 and \S5.2.
+\bibitem{SS} M. Sch\"utt and T. Shioda,
+\href{https://arxiv.org/pdf/0907.0298}{\emph{Elliptic surfaces}},
+especially \S6 on fiber components and the Mordell--Weil group.
+\bibitem{Surf} Anonymous,
+\emph{An elliptic surface for the positive extremal trace at level 256},
+release \texttt{d5-surface-2026-12-15}, 15 December 2026.
+\bibitem{Tower} Anonymous,
+\emph{Extremal traces for a weight-three newform of level 256},
+release \texttt{d5-extremal-2026-12-15}, 15 December 2026.
+\bibitem{Ulmer} D. Ulmer,
+\href{https://math.stanford.edu/~conrad/BSDseminar/refs/Ulmer.pdf}
+{\emph{Curves and Jacobians over function fields}},
+\S2.5, Proposition~5.3.1 and the comparison proof following it.
+\end{thebibliography}
+\end{document}

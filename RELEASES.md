@@ -1,5 +1,13 @@
 # Research releases
 
+## 15 December 2026 — Ramification, descent and the exact degree-sixteen intersection
+
+[Crystalline family](releases/d5-ramification-2026-12-15/paper/d5_ramification.pdf) · [Tate–Shafarevich groups](releases/d5-ramification-2026-12-15/paper/d5_sha.pdf) · [Auxiliary fields](releases/d5-ramification-2026-12-15/paper/d5_sixteen.pdf) · [Sources and checks](releases/d5-ramification-2026-12-15/README.md) · [RFC 3161](releases/d5-ramification-2026-12-15/timestamp/VERIFICATION.md) · [ZIP](archives/d5-ramification-2026-12-15.zip) · [Checksum](archives/d5-ramification-2026-12-15.zip.sha256)
+
+The local paper determines joint images, upper ramification groups and intersections of local towers. The geometric paper computes the primary parts at two and at the characteristic over all finite extensions of constants. The arithmetic supplement resolves the intersection for auxiliary bounds 16 through 31, of degree 2²⁸ and optimal guaranteed depth 21. The existence of an extremal prime remains open.
+
+The signed release manifest has SHA-256 962771fa709dc97e4951a23b8320d652c7d1f79d50bb097bc9c11533131b3ae7. Sigstore dated this digest to 2026-12-15 11:29:57 UTC. Archive SHA-256 is 8c29beaf25fe1562ce056b8c71f6712e42d79c0fb04c129de3ec7bd904e583c7. Earlier frozen versions are unchanged.
+
 ## 15 December 2026 — An elliptic surface for the extremal trace and exact dyadic intersections
 
 [Surface paper](releases/d5-surface-2026-12-15/paper/d5_surface.pdf) · [Arithmetic supplement](releases/d5-surface-2026-12-15/paper/d5_intersections.pdf) · [Sources and checks](releases/d5-surface-2026-12-15/README.md) · [RFC 3161](releases/d5-surface-2026-12-15/timestamp/VERIFICATION.md) · [ZIP](archives/d5-surface-2026-12-15.zip) · [Checksum](archives/d5-surface-2026-12-15.zip.sha256)
