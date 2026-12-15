@@ -1,0 +1,2 @@
+DEPTH16_OK parameters=256 order=256 bits=000,001,110,111
+WORD_SAMPLES_OK first=256 triples=240

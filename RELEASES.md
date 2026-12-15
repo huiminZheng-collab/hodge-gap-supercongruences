@@ -1,5 +1,13 @@
 # Research releases
 
+## 15 December 2026 — Limits of bounded-degree splitting tests for extremal traces
+
+[Addendum](releases/d5-bounded-2026-12-15/paper/d5_bounded.pdf) · [TeX](releases/d5-bounded-2026-12-15/paper/d5_bounded.tex) · [Checks](releases/d5-bounded-2026-12-15/README.md) · [RFC 3161](releases/d5-bounded-2026-12-15/timestamp/VERIFICATION.md) · [ZIP](archives/d5-bounded-2026-12-15.zip) · [Checksum](archives/d5-bounded-2026-12-15.zip.sha256)
+
+This note bounds the intersection of the [dyadic tower](releases/d5-extremal-2026-12-15/paper/d5_extremal.pdf) with the compositum of abelian extensions over fields of bounded degree and finite representations of bounded dimension in odd residue characteristic. It gives optimal containing layers for bounds from two to seven and a positive density of finite-depth primes passing any finite collection of the splitting tests. The extremal-prime question remains open.
+
+The signed release manifest has SHA-256 22a59816420a683c922efebd9770f31b91c6326984923214b322d48bef08ea21. Sigstore dated this digest to 2026-12-15 10:05:27 UTC. Archive SHA-256 is 63dfb147822c59edfb46e377e7e4f7601fec3890bd6204f7c7eebbeb9dd0b704. Earlier frozen versions are unchanged.
+
 ## 15 December 2026 — Extremal traces for a weight-three newform of level 256
 
 [Paper](releases/d5-extremal-2026-12-15/paper/d5_extremal.pdf) · [TeX](releases/d5-extremal-2026-12-15/paper/d5_extremal.tex) · [Checks](releases/d5-extremal-2026-12-15/README.md) · [RFC 3161](releases/d5-extremal-2026-12-15/timestamp/VERIFICATION.md) · [ZIP](archives/d5-extremal-2026-12-15.zip) · [Checksum](archives/d5-extremal-2026-12-15.zip.sha256)
