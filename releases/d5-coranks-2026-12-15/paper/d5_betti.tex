@@ -1,0 +1,762 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[letterpaper,margin=1.06in,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{19,62,103}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+
+\hypersetup{pdftitle={A single compactly supported Betti number and Frobenius kernels},pdfauthor={Anonymous}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\cork}{\operatorname{corank}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Sha}{\mathrm{Sha}}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\rig}{\mathrm{rig}}
+\newcommand{\cris}{\mathrm{cris}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\CH}{\operatorname{CH}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\title[A single Betti number and Frobenius kernels]{A single compactly supported Betti number\\ and Frobenius kernels}
+\author{Anonymous}
+\date{15 December 2026}
+\begin{document}
+\begin{abstract}
+Over an algebraic closure of a finite field we reduce comparison of
+compactly supported Betti numbers through degree $n$ to comparison in
+degree $n$ alone on smooth $(n+1)$-folds with one smooth connected
+boundary divisor and vanishing lower compactly supported cohomology.
+This also compares ranks of correspondences between degrees
+in that range on smooth projective varieties of arbitrary dimension. The argument
+realizes kernels of matrices of pullbacks by taking
+permutation quotients on both sides of a morphism. It applies to
+rational \'etale and rigid cohomology. For a surface associated to a
+weight-three form of level $256$ we obtain an open threefold on which
+the two dimensions would be four and two at an extremal prime, and
+both zero otherwise. We do not establish the existence of such a prime.
+\end{abstract}
+\maketitle
+
+\section{One degree and one boundary divisor}
+
+Let $k=\overline{\F}_p$. We compare any two of the theories $H$
+given by rational $\ell$-adic \'etale cohomology for $\ell\ne p$
+and rigid cohomology, with rational crystalline cohomology on smooth
+proper varieties in the latter case. We write $L$ for the coefficient
+field of a theory, $b_i=\dim_L H^i$, and $b_{i,c}=\dim_L H^i_c$.
+Use geometric cohomology, extending coefficients in rigid cohomology
+from a finite field of definition. Unless specified, an equality of
+dimensions below holds separately in each theory on the same varieties.
+
+Fix $n\ge1$. Consider pairs $(Y,B)$ over $k$ with
+\begin{itemize}
+\item $Y$ smooth connected projective of dimension $n+1$ and
+$B\subset Y$ a nonempty smooth connected divisor,
+\item $K_Y$, $K_B$ and $K_Y+B$ ample,
+\item $H^i_c(Y\setminus B)=0$ for $i<n$ in both theories.
+\end{itemize}
+Write $\mathcal P_n$ for this class. No ampleness of $B$ is required.
+
+\begin{theorem}\label{equiv}
+For the two theories the following are equivalent.
+\begin{enumerate}
+\item $b_{n,c}(Y\setminus B)$ agrees for every $(Y,B)\in\mathcal P_n$.
+\item On all separated finite type $k$-schemes, $b_{i,c}$ agrees for
+$0\le i\le n$.
+\item In addition to (2), all ranks of pullbacks on $H^i_c$ for proper
+morphisms between these schemes agree in the same range.
+\end{enumerate}
+\end{theorem}
+
+Van Dobben de Bruyn \cite[Theorems 4.6 and 6.6]{vdB} proved a set of
+equivalences for all degrees, including reduction to smooth
+quasi-projective varieties. We use his descent argument. The step
+studied here is to encode the linear algebra needed in a given
+range by the single number in (1), with the dimension and boundary
+conditions above. The theorem gives reductions, without asserting
+any of the three comparison statements in general.
+
+For a list $\mathbf X=(X_i)$ of smooth connected projective
+varieties put $V^d(\mathbf X)=\bigoplus_i H^d(X_i)$.
+A matrix of pullbacks $M:\mathbf X\to\mathbf Z$ means that its
+$(j,i)$ entry is a finite integral linear combination of pullbacks
+along morphisms $Z_j\to X_i$. Denote the action by $M_d$.
+The direction of a matrix is the direction on cohomology. Rational
+coefficients are allowed after clearing denominators.
+Products and sums of such matrices are again of this kind.
+
+\begin{theorem}\label{encoder}
+Suppose $M_d$ is an isomorphism in each theory under comparison
+for $0<d<n$. There is a pair in
+$\mathcal P_n$ with
+\[
+                H^n_c(Y\setminus B)\simeq\ker M_n .
+\]
+The same pair works in every theory satisfying the hypothesis.
+The isomorphism respects Frobenius over a common finite field of
+definition. In particular no assumption on $M_0$ is needed.
+\end{theorem}
+
+Theorem~\ref{corr} gives a formulation using correspondences and
+Proposition~\ref{number} treats number field coefficients under a
+larger degree bound. We apply these methods to Frobenius and
+Brauer groups, then treat the motivating surface. In this application the use of
+two permutation quotients removes auxiliary summands from the
+realization of the kernel.
+
+\section{Symmetric powers in a range of degrees}
+
+Write $\mathcal S(V)$ for the free graded-commutative algebra on a
+positively graded vector space over $L$. Odd generators are exterior
+and even generators polynomial. Algebra identifications through
+degree $n$ mean identifications after killing higher degrees.
+
+\begin{lemma}\label{sym}
+Let $X$ be smooth connected projective, and let $m\ge n$.
+Through degree $n$ there is a natural isomorphism
+\[
+ \mathcal S(H^{>0}(X))\ \xrightarrow{\ \sim\ }\
+ H^*(X^m)^{\mathfrak S_m},\qquad
+ v\longmapsto \sum_{a=1}^m\operatorname{pr}_a^*v .
+\]
+\end{lemma}
+\begin{proof}
+By K\"unneth the tensor factors are permuted with the graded signs.
+Decompose by the number $r$ of factors of positive degree. The
+invariants in the summands indexed by subsets of size $r$ identify,
+by restriction to one subset, with graded symmetric tensors of length
+$r$ on $H^{>0}(X)$. In total degree at most $n$ one has $r\le n$.
+A product of $r$ displayed sums has top component, on any specified
+$r$ slots, the signed symmetrization of its inputs. Terms using a
+slot more than once have lower length. Symmetrization identifies
+graded coinvariants with invariants up to the nonzero factor $r!$
+in characteristic zero. This proves the result by the length
+filtration, including the unit in length zero.
+\end{proof}
+
+We use the same argument for products of independent symmetric
+groups. To take quotients by free actions, choose a smooth projective
+complete intersection $W$ of dimension greater than $n$ on which a
+given finite constant group $G$ acts freely, by the Godeaux--Serre
+construction \cite[Corollary 3.7]{Kothari}. For the trivial group one
+can simply take projective space. In the cited construction the
+quotient is smooth and $W$ is a torsor under an \'etale group, even
+if $p$ divides $|G|$. The complete intersection is connected.
+In our range its cohomology is polynomial on its hyperplane class
+$\eta$ of degree two. This follows, for example, by lifting a
+defining regular sequence over the Witt ring. The lifted intersection
+is flat by the local flatness criterion for a lifted regular sequence,
+and smooth by the special fiber criterion and properness.
+Use comparison for the lift and weak Lefschetz in characteristic
+zero. The powers of the hyperplane class are nonzero by degree.
+The $G$-action is trivial in this range, since the sum of the
+translates of an ample class is ample and invariant.
+For a free action on a smooth projective variety, rational cohomology
+of the quotient is the invariant part by the two push-pull identities
+for a finite \'etale torsor. The transfers use rational coefficients
+also at primes dividing the order of $G$.
+
+\section{Realizing a matrix}
+
+\begin{proof}[Proof of Theorem~\ref{encoder}]
+First remove negative multiplicities. Writing $M=M^+-M^-$ with
+nonnegative formal sums, use the matrix
+\begin{equation}\label{pos}
+ \begin{pmatrix}M^+&M^-\\ I&I\end{pmatrix}
+\end{equation}
+on two copies of the input and with an extra copy of the input
+in the output. In every positive degree its kernel consists of
+$(x,-x)$ for $M_dx=0$, and it preserves the isomorphism condition.
+If a row or column is formally empty, add a constant map there,
+which acts by zero in positive degrees. Empty lists may first be
+augmented by points. All the lists are now nonempty. In the remainder
+of the proof $M$ denotes the nonnegative matrix. When the original
+entries are nonnegative we may omit \eqref{pos}.
+
+Write $f_{jiu}:Z_j\to X_i$ for its occurrences, repeating a morphism
+according to multiplicity. Let $m_i$ be $n$ times the total number
+in column $i$. Put
+\[
+ G=\prod_i\mathfrak S_{m_i},\qquad H_0=\prod_j\mathfrak S_n,\qquad
+ A=\prod_i X_i^{m_i},\qquad C=\prod_j Z_j^n .
+\]
+Label each slot for $X_i$ by $(j,u,a)$ with $1\le a\le n$.
+Embed $H_0$ in $G$ by permuting $a$ simultaneously in every
+occurrence in row $j$. This is faithful since each row is used.
+The morphism
+\[
+ C\longrightarrow A,\qquad
+ (z_{ja})\longmapsto \big(f_{jiu}(z_{ja})\big)_{i,j,u,a}
+\]
+is equivariant. Choose $W$ as above for $G$ and form
+\[
+ C_0=(C\times W)/H_0,\qquad A_0=(A\times W)/G .
+\]
+The map just defined and the identity on $W$ induce $h:C_0\to A_0$.
+By Lemma~\ref{sym}, through degree $n$ the pullback is
+\[
+ \mathcal S(V^{>0}(\mathbf X))\otimes L[\eta]
+       \longrightarrow
+ \mathcal S(V^{>0}(\mathbf Z))\otimes L[\eta].
+\]
+It acts on the generators by the given matrices and fixes $\eta$.
+Indeed a slot sum at $i$ pulls back to the sum over $j,u$ of
+the slot sums of $f_{jiu}^*v$. In particular there is no correction
+by products of classes of lower degree.
+
+Make this a closed immersion as follows. Take $C_1=C_0\times\PP^n$
+and an embedding $e:C_1\hookrightarrow\PP^N$ given by a very ample
+bundle on $C_0$ externally tensored with $\mathcal O(1)$. Enlarge $N$
+by a linear inclusion if necessary. Use
+\[
+ j=(h\circ\operatorname{pr}_1,e):
+             C_1\hookrightarrow A_1=A_0\times\PP^N
+\]
+of codimension at least two. We may take $\dim A_1>n+1$.
+The new degree-two generator on the source of $j^*$ maps to
+$t+c_1(\mathcal L)$, where $t$ is the hyperplane class on $\PP^n$
+and $\mathcal L$ the chosen bundle on $C_0$. Translation of $t$ by
+this class is an automorphism through degree $n$, since the first
+relation on $t$ has degree $2n+2$. Thus up to a target automorphism
+this adds just one common free generator. It follows that $j^*$ is
+an isomorphism below degree $n$ and has kernel $\ker M_n$ in degree
+$n$. Indeed in degree $n$ the generator space of that degree splits
+off from the products of lower-degree generators, on which the map
+is an isomorphism. Degree zero uses connectedness.
+
+Blow up $A_1$ along $C_1$, with exceptional divisor $D$,
+and write $\widetilde A$ for the result. If the codimension is $c$,
+the blowup formula adds the summands
+$H^{d-2a}(C_1)(-a)$ for $1\le a<c$ in degree $d$.
+By the projective bundle formula on $D$ the target of restriction
+has the same extra summands. The old part restricts by $j^*$,
+and the new parts map isomorphically to these extra summands.
+Indeed if $\xi=c_1(\mathcal O_D(1))$, the self-intersection formula
+sends the pushforward from $D$ of $\xi^{a-1}$ times a pullback to
+$-\xi^a$ times that pullback. This preserves the kernel statement
+and the isomorphisms below degree $n$.
+
+Cut $\widetilde A$ successively by general very ample divisors to a
+smooth projective $(n+1)$-fold $Y$, cutting $D$ at the same time to
+a smooth divisor $B$. Use high multiples of a common very ample
+class. Bertini over $k$ gives smooth successive sections and weak
+Lefschetz gives connectedness. By adjunction, sufficiently high
+multiples give ampleness of $K_Y,K_B$ and $K_Y+B$.
+Weak Lefschetz gives isomorphisms on ambient cohomology up to
+degree $n$, and on boundary cohomology below degree $n$ with
+injectivity in degree $n$. Thus the same kernel and lower-degree
+statements hold for $H^*(Y)\to H^*(B)$. The compact support exact
+sequence gives the claim. We use the standard Weil cohomology
+operations, weak Lefschetz and localization as in
+\cite[Definition 1.1, Examples 1.2--1.3 and 3.7--3.8]{vdB}.
+All data descend to a common finite extension. The constructions
+on cohomology, including the translation using the line bundle
+class with the appropriate twist, respect Frobenius over that field.
+\end{proof}
+
+\section{Ranks and one Betti number}
+
+\begin{proposition}\label{one}
+Given finitely many matrices of pullbacks in specified degrees
+$1\le d\le n$, there is a single pair in $\mathcal P_n$ whose
+$b_{n,c}$ determines all these ranks, using only additional numbers
+common to the theories.
+\end{proposition}
+\begin{proof}
+First consider one matrix $M$ in degree $d$. Put $s=n-d$. Multiply
+every variety by $E^s$ for an elliptic curve $E$, and replace every
+entry by its external product with
+$(1-[-1]^*)^{\otimes s}$. Expanding gives a matrix $M'$ of the
+allowed kind on lists $\mathbf X',\mathbf Z'$. Inversion on $E$
+acts as $-1$ on $H^1$ and as $+1$ elsewhere, including in
+characteristic two with rational coefficients. Thus
+$\rk M'_n=2^s\rk M_d$ by K\"unneth.
+
+Choose a common field of definition $\F_q$. Write $F$ for pullback
+by the base change of the $q$-power Frobenius endomorphism. In
+crystalline cohomology this is the linear Frobenius over the
+coefficient field of $\F_q$, subsequently extended by scalars.
+Let $P(t)$ be the product of the characteristic polynomials of $F$
+on degree $n$ of all the new varieties. This is an integral polynomial
+independent of the theory by the Weil conjectures and
+Katz--Messing \cite{KM}. On the sum of the two lists use
+\[
+        \begin{pmatrix}
+          P(F_{\mathbf X'})&0\\ M'&P(F_{\mathbf Z'})
+        \end{pmatrix}.
+\]
+In degrees less than $n$ the diagonal entries are invertible by
+purity. In degree $n$ they vanish by Cayley--Hamilton. Applying
+Theorem~\ref{encoder} gives
+\[
+ b_{n,c}=\dim V^n(\mathbf X')+\dim V^n(\mathbf Z')-2^s\rk M_d .
+\]
+Both dimensions are common to the theories.
+
+For a finite list, index the raised matrices by $j$ starting at
+zero. Choose an integer $D\ge2$ larger than all the raised source
+dimensions in degree $n$. Before the square block construction
+take the direct sum of $D^j$ copies of the $j$-th raised matrix,
+for all $j$. The deficit from the common sum of dimensions has
+base-$D$ digits equal to the raised ranks. This gives the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{equiv}]
+We explain the degree bound in the descent argument of
+\cite[Corollary 6.3, Theorem 6.6 and (6.6)--(6.8)]{vdB}.
+Assume (1). By Proposition~\ref{one}, ranks of matrices of
+pullbacks on smooth projectives agree through degree $n$.
+In degree zero the ranks follow from the maps of connected
+components. One may split all disconnected terms into components.
+
+For a separated finite type scheme $X$, use a compactification
+and compatible proper hypercovers of it and its boundary by
+smooth projectives as in the cited proof. The relative complex
+there has a first quadrant spectral sequence
+\[
+ E^{a,b}_1(X)=H^b(C_a(X))\quad\Longrightarrow\quad H^{a+b}_c(X).
+\]
+Here $C_a(X)$ denotes the list of terms in simplicial degree $a$
+of the relative construction, discarding zero summands. In
+particular the differential $d_X^a$ in a fixed row $b$ is a matrix
+of alternating sums of pullbacks. For a proper morphism
+$X'\to X$ use the compatible compactifications and hypercovers of
+the entire diagram from that proof. The maps $f^a$ from the
+$X$ row to the $X'$ row are again matrices of pullbacks.
+Only finitely many terms are needed, through total degree $n+1$
+for the differentials at issue. They can all be defined over a
+common finite field.
+
+Each row has weight $b$. Thus the spectral sequence degenerates
+at $E_2$, and the filtration in each total degree splits
+functorially according to weights. This uses relatively prime
+characteristic polynomials across weights and allows Jordan
+blocks within one weight. The dimension at $(a,b)$ on $E_2$ is
+the dimension on $E_1$ minus the two adjacent ranks. The rank
+of the induced map on $E_2$ is
+\[
+ \rk \begin{pmatrix}d_X^a&0\\ f^a&-d_{X'}^{a-1}\end{pmatrix}
+      -\rk d_X^a-\rk d_{X'}^{a-1}.
+\]
+Indeed projection of the block image to its first coordinate
+leaves in the kernel the image of cycles under $f^a$ plus the
+boundaries. For $a+b\le n$ only ranks in cohomological degrees
+$b\le n$ occur. Summing the dimensions and ranks gives (3).
+The implications (3) to (2) and (2) to (1) are immediate.
+\end{proof}
+
+The finite-list assertion also applies to the finitely many
+descent matrices for any specified finite collection of schemes
+and proper maps in this range. There is no bound here on the
+sizes of the intermediate products.
+
+\section{Cycles and Frobenius}
+
+\begin{corollary}\label{cycles}
+Condition (1) of Theorem~\ref{equiv} for $n=2r$, $r\ge1$, implies
+that the two cycle class maps on rational codimension-$r$ cycles
+on any smooth projective variety have the same kernel.
+\end{corollary}
+\begin{proof}
+Work on one connected component. By the Chern character isomorphism
+for a smooth variety, the cycle is a rational linear combination
+of degree-$r$ Chern characters of vector bundles. Pull to a common
+iterated flag bundle, which is injective on cohomology by the
+projective bundle formula. By the splitting principle one now has a
+linear combination of $r$-th powers of divisor classes. Every divisor
+class is a difference of very ample ones. Polarization expresses
+each product of $r$ very ample classes as a rational linear
+combination of $r$-th powers of their nonempty sums, which are
+again very ample. Embed by these bundles in a common $\PP^N$,
+$N\ge r$, using linear inclusions. The class under consideration
+is the value of a rational sum of pullbacks on the generator of
+$H^{2r}(\PP^N)(r)$. Its vanishing is precisely a rank-zero
+condition covered by Proposition~\ref{one}.
+\end{proof}
+
+The next lemma also holds with integral coefficients by the moving
+theorem of Friedlander--Lawson \cite[Theorem 3.1(a),(c),(d)]{FL}. In their
+notation take the ambient variety to be $X\times Y$ and move
+cycles of dimension $y$ against the fibers of dimension $x$.
+In a product embedding a single degree bound covers all the
+fibers and the finitely many cycles to move. Proper intersection
+with every fiber gives finiteness by properness. See also
+Morel--Suh \cite[Proposition 5.1]{MS} for self-correspondences
+with finiteness over both factors. We include an alternative
+argument for the rational version needed here.
+
+\begin{lemma}\label{finite}
+Let $X,Y$ be smooth connected projective over an algebraically
+closed field and put $x=\dim X$, $y=\dim Y$. Then
+$\CH^x(X\times Y)_\Q$ is spanned by classes of integral cycles
+finite and surjective over $Y$.
+\end{lemma}
+\begin{proof}
+The case $x=0$ is immediate. For $x>0$, the Chern character
+isomorphism gives generators $\operatorname{ch}_x(V)$ for vector
+bundles $V$ on $X\times Y$. The class $c_x(V^{\oplus m})$ is
+polynomial in $m$ of degree at most $x$. Its linear coefficient
+is
+\[
+  [t^x]\log c_t(V)=(-1)^{x-1}(x-1)!\operatorname{ch}_x(V),
+\]
+by the splitting principle. Interpolation using positive integers
+$m$ thus reduces to $c_x(V)$ with $\rk V=r\ge x$. For a fixed
+very ample bundle, $c_x(V(d))$ is polynomial in $d$. Interpolating
+again, we may assume $d$ as large as desired and work with $V(d)$.
+
+Put $N=y+1$ and $s=r-x+1$. For large $d$ the sections of $V(d)$
+can be prescribed independently at any $N$ distinct points.
+Indeed choose $d_0$ with $V(d_0)$ generated by sections and multiply
+by products of hyperplanes separating one point from each of
+the other $N-1$ points. Additional factors can be chosen nonzero
+at that point.
+
+Let $P$ be the affine parameter space of $s$ ordered sections,
+and let $D$ be their rank-drop locus for a given parameter.
+Consider the incidence of parameters with $N$ ordered distinct
+points in a common fiber over $Y$, all lying in $D$. The space
+of point configurations has dimension at most $y+Nx$. At a fixed
+configuration the conditions have codimension $Nx$ in $P$,
+by simultaneous evaluation and the codimension
+$r-s+1=x$ of the rank-drop locus of $r$ by $s$ matrices.
+The incidence has dimension at most $\dim P+y$.
+If $D$ has a positive-dimensional fiber over $Y$, the fiber
+of the incidence over that parameter has dimension at least
+$N$, by taking distinct points in that fiber. By the fiber
+dimension theorem the locus of such parameters has dimension
+at most $\dim P+y-N<\dim P$. Thus for a general parameter
+$D\to Y$ is proper and quasi-finite, hence finite.
+
+On the complement of $D$, the sections give a trivial subbundle
+with quotient of rank $x-1$, so $c_x(V(d))$ restricts to zero.
+Chow localization represents it by a cycle of dimension $y$
+on $D$. Every such component is finite and surjective over $Y$.
+This proves the lemma without a smoothness requirement on $D$.
+\end{proof}
+
+\begin{theorem}\label{corr}
+For each $n\ge1$ the conditions of Theorem~\ref{equiv} are also
+equivalent to agreement of ranks in degree $n$ of all matrices of
+degree-zero rational correspondences between smooth projective
+varieties of arbitrary dimensions. An entry from $X$ to $Y$
+here is a cycle in $\CH^{\dim X}(X\times Y)_\Q$ acting by
+pullback, intersection and pushforward, with connected components
+treated separately.
+\end{theorem}
+\begin{proof}
+If these ranks agree, use the elliptic curve construction of
+Proposition~\ref{one} to compare matrices of pullbacks in every
+positive degree up to $n$, since pullbacks are transposed graphs.
+The descent argument gives Theorem~\ref{equiv}(3).
+
+Conversely assume Theorem~\ref{equiv}(1).
+By Lemma~\ref{finite}, for one target $Y$ we can represent
+the entire row by combinations of cycles finite over $Y$.
+Choose a finite extension of $k(Y)$ over which all generic cycles
+split into rational points with multiplicities, allowing inseparable
+extensions. Take the normalization of $Y$ in this field and a
+smooth connected projective alteration $C$ of the normalization,
+giving a generically finite surjection $g:C\to Y$.
+We use de Jong's alteration theorem as in \cite[\S6]{vdB}.
+
+For each cycle $Z$ from $X$ to $Y$, pull back by $1\times g$.
+The class restricts to zero on the complement of the base change
+of its support, by compatibility with open restriction. Thus by
+localization it has a representative of dimension $\dim C$ on
+that base change, which is finite over $C$. Every such component
+dominates $C$ and is generically of degree one on its reduced
+structure, since the generic support is split. Its projection
+is finite birational to the normal variety $C$, hence an
+isomorphism. Thus the class is a sum of transposed graphs with
+rational coefficients. Its action is $g^*Z_*$ by the composition law.
+Since $g_*g^*=\deg g$, applying $g^*$ to the entire output
+row preserves the rank of the matrix. Doing this independently
+for each target reduces the computation to a matrix of pullbacks,
+so Proposition~\ref{one} applies.
+\end{proof}
+
+The same argument treats matrices between degrees $d\le n$ of
+one parity, with correspondence codimensions adjusted to the
+degrees. Indeed pad a degree $d$ by $\PP^{(n-d-e)/2}\times E^e$,
+where $e\in\{0,1\}$ is the common parity of $n-d$. Use the
+top class of the projective factor and $H^1(E)$ if $e=1$.
+Between projective factors of dimensions $a$ and $b$ the
+correspondence $[\PP^a]\times[\mathrm{pt}]$ sends the top class
+to the top class and kills lower degrees. On $E$ use the projector
+$(1-[-1]^*)/2$ when present. External product with these
+correspondences gives degree-zero entries whose joint rank in
+degree $n$ is $2^e$ times the original rank, by K\"unneth.
+
+\begin{corollary}\label{jordan}
+Let $X$ be smooth projective geometrically connected over $\F_q$.
+For any rational polynomial $R$, the kernel of $R(F)$ on $H^n(X)$
+can be realized as $H^n_c(Y\setminus B)$ for a pair in
+$\mathcal P_n$, after extension of the field of definition.
+Thus (1) compares the numbers of Jordan blocks of each size
+summed over the roots of each rational irreducible factor.
+In particular it compares semisimplicity and the full Jordan
+partition at every rational eigenvalue.
+\end{corollary}
+\begin{proof}
+Replace $R$ by its monic greatest common divisor with that
+characteristic polynomial. This preserves the kernel by
+B\'ezout and Cayley--Hamilton, including when $R$ is zero.
+All roots now have weight $n$, so after clearing denominators
+the resulting sum of pullbacks satisfies Theorem~\ref{encoder}.
+Use powers of each rational irreducible factor to recover
+the numbers of Jordan blocks of each size aggregated over
+its roots. Indeed the increase in nullity
+from exponent $j-1$ to $j$ counts the blocks of length at least
+$j$ over these roots. This argument need not distinguish individual
+conjugate roots.
+\end{proof}
+
+
+\begin{proposition}\label{number}
+Let $L_0/\Q$ be a finite Galois extension with group $G$, and
+let $d\ge1$ with $d|G|\le n$. Suppose condition (1) in
+Theorem~\ref{equiv} holds for every pair of theories under
+consideration, including all rational $\ell$-adic theories for
+$\ell\ne p$ and rigid cohomology. Then the rank in degree $d$
+of any matrix of degree-zero correspondences with coefficients
+in $L_0$ is independent of theory and of the embedding of $L_0$
+in the algebraic closure of the coefficient field.
+\end{proposition}
+\begin{proof}
+Let $A$ be the matrix. Precompose with rational K\"unneth
+projectors onto degree $d$. These are available by taking a
+polynomial in Frobenius, congruent to one modulo the degree-$d$
+characteristic polynomial and zero modulo the polynomials in
+other degrees, using purity and a common finite field of definition.
+The resulting action vanishes in other degrees.
+
+In one theory fix an embedding of $L_0$ and put
+$r(g)=\rk(gA)$ for $g\in G$, where $g$ acts on the coefficients.
+Choose an integer $B$ greater than the common source dimension
+in degree $d$ and at least two. Enumerate $G$ by distinct indices
+$i(h)=0,\ldots,|G|-1$. Let $M$ be the direct sum of $B^{i(h)}$
+copies of $hA$ for each $h$. For $1\le s\le |G|$ take the $s$-fold
+external product of $M$ with itself. Replace each coefficient by
+its regular multiplication matrix on $L_0$ in a fixed rational
+basis, giving a matrix of rational correspondences. Over an
+algebraic closure this last operation gives a direct sum over
+embeddings. Thus its rank in degree $sd$ is
+\[
+               \sum_{g\in G}\left(\sum_{h\in G} B^{i(h)}r(gh)\right)^s
+\]
+by K\"unneth and the projectors. These ranks are common by
+Theorem~\ref{corr} and the extension to lower degrees. Newton's
+identities recover the multiset of the $|G|$ integers in
+parentheses. Reading their digits determines the function $r$
+up to left translation, independently of the theory.
+
+Let $H\subset G$ stabilize one such function under left translation.
+For each $\ell\ne p$, the action on rational \'etale cohomology is
+defined over $\Q_\ell$ before adjoining the coefficients.
+Consequently the decomposition group of the chosen place of
+$L_0$ at $\ell$ stabilizes the function for this embedding, and
+is contained in a conjugate of $H$. By Chebotarev, every conjugacy
+class in $G$ meets $H$. If $H$ were proper, every element would
+fix a coset on $G/H$, and the identity would fix more than one.
+This contradicts the orbit counting formula for this transitive
+action. Hence $H=G$, proving the assertion.
+\end{proof}
+
+In particular, take $L_0$ to split a rational irreducible factor
+of Frobenius on $H^d$ and use $(F-\lambda)^a$ for each of its roots.
+Under the stronger hypothesis and bound of Proposition~\ref{number}
+this compares the individual Jordan partitions and makes them equal
+across conjugates. For the rational eigenvalue used below the
+two-theory calculation of Corollary~\ref{jordan} suffices.
+
+For a prime $\ell$, write $\cork_\ell G=\dim_{\Q_\ell}
+(T_\ell G\otimes_{\Z_\ell}\Q_\ell)$, with $T_\ell G=\varprojlim_m
+G[\ell^m]$ under multiplication by $\ell$. For groups of cofinite
+type this counts the divisible summands $\Q_\ell/\Z_\ell$.
+Write $\Br$ for the cohomological Brauer group.
+
+\begin{corollary}\label{brauer}
+For $X/\F_q$ as above there is a pair in $\mathcal P_2$ with
+\[
+ b_{2,c}(Y\setminus B)=\rk\Pic(X)+\cork_\ell\Br(X)
+\]
+in every theory, with $\ell=p$ for rigid cohomology. The groups on
+the right are arithmetic groups over $\F_q$, even when the pair
+requires an extension. In particular condition (1) in degree two
+implies independence of these Brauer coranks.
+\end{corollary}
+\begin{proof}
+Use $F-q$ in Theorem~\ref{encoder}. We recall the arithmetic
+dimension calculation to clarify the characteristic prime.
+The Picard group is finitely generated, by N\'eron--Severi and
+finiteness of the points of the Picard variety over $\F_q$.
+Flat Kummer theory gives
+\[
+ 0\to\Pic(X)^{\wedge}_\ell
+ \to H^2_{\mathrm{fppf}}(X,\Z_\ell(1))
+ \to T_\ell\Br(X)\to0 .
+\]
+Here the middle term uses the derived inverse limit of the
+$\mu_{\ell^m}$ complexes. Their degree-one groups are finite by
+Kummer, so the derived limit adds no term in degree two. The
+Picard quotients have surjective transition maps.
+
+For $\ell\ne p$ pass to rational \'etale cohomology and use
+Hochschild--Serre. The coinvariants of geometric $H^1(1)$ vanish
+by weights. The middle dimension is therefore the dimension of
+$\ker(F-q)$ in geometric $H^2$.
+For $\ell=p$ put $q=p^a$, $K=W(\F_q)[1/p]$ and write $\phi$ for
+semilinear crystalline Frobenius. By the flat comparison triangle
+of \cite[Theorem 4.5]{Gr}, after inverting $p$ the flat complex is
+the fiber of $\phi/p-1$ on rational crystalline cohomology. Indeed
+the first Nygaard piece becomes the whole complex after inverting
+$p$. On $H^1$ this map is bijective as a $\Q_p$-linear map since
+$\phi^a-q$ is invertible by weights. In degree two its kernel has
+$\Q_p$-dimension equal to the $K$-dimension of $\ker(\phi^a-q)$.
+On the latter space $\phi/p$ gives semilinear descent for
+$K/\Q_p$, since its $a$-th power is the identity there. This gives
+the same dimension formula with linear Frobenius $F=\phi^a$.
+No semisimplicity is used.
+\end{proof}
+
+\section{The extremal surface}
+
+Take a prime $p\equiv1\bmod16$. With $A=\eta(8z)$, $B_0=\eta(16z)$,
+$C=\eta(32z)$, $b=-2\sqrt{-2}$, define $c_m$ by
+\[
+ \sum_{m\ge1}c_m e^{2\pi imz}
+   =\frac{B_0^{12}}{AC^5}+bA^5C+
+ 4\frac{B_0^{12}}{A^5 C}-4bAC^5.
+\]
+Let $\pi:S\to E$ over $\F_p$ be the relatively minimal smooth
+elliptic surface of \cite{Surf} with generic fiber $\mathcal A$
+given by
+\[
+ E:\ v^2=u(1-4u^2),\qquad
+ \mathcal A:\ W^2=2(1-2u)(uZ^2-1)(uZ+v).
+\]
+Use two theories, rational $2$-adic \'etale and rigid.
+Write $\Sha_1=\Sha(\mathcal A/\F_p(E))$.
+
+\begin{theorem}\label{special}
+There is a pair $(Y,B)\in\mathcal P_2$ with $b_2(Y)=30$, such that
+for $U=Y\setminus B$ one has
+\[
+ \begin{array}{c|cc}
+   &b_{2,c,\et}(U,\Q_2)=\cork_2\Sha_1&
+    b_{2,c,\rig}(U)=\cork_p\Sha_1\\\hline
+   c_p\ne2p&0&0\\
+   c_p=2p&4&2
+ \end{array}
+\]
+For a common field of definition $\F_q$ of the construction,
+$q$-power Frobenius acts by $q$ on $H^2_c(U)$ in both theories.
+\end{theorem}
+\begin{proof}
+We specify the inputs from earlier project manuscripts.
+Write $F$ for pullback by $p$-power Frobenius over $\F_p$ and
+$\iota$ for inversion on the elliptic fibers. By
+\cite[\S\S2--6]{Surf}, $H^1(S)=\pi^*H^1(E)$ has dimension two, and
+\[
+  H^2(S)=A_S\oplus T,\qquad \dim A_S=22,\qquad\dim T=4.
+\]
+Here $A_S$ is the space of the given trivial divisor classes
+over $\F_p$ and $T=A_S^\perp$. The involution is $+1$ on $H^1$
+and $A_S$, and $-1$ on $T$. The characteristic polynomial on
+$T$ is $(t^2-c_pt+p^2)^2$. When $c_p=2p$, the quaternionic
+calculation gives $F=p$ on the $2$-adic $T$, while the crystalline
+calculation gives $(F-p)^2=0$ with $\rk(F-p)=2$ on the other $T$.
+The arithmetic coranks in the table follow from the two group
+calculations of \cite[\S1]{Sha}.
+
+Apply Theorem~\ref{encoder} to the single nonnegative sum
+$M=F+p\iota^*$ on $S$. It is invertible in degree one by purity.
+On $A_S$ it is $2p$, and on $T$ it is $F-p$. Thus
+\[
+                  H^2_c(U)=\ker(F-p\mid T)
+\]
+up to the stated isomorphism, giving the table and the Frobenius
+assertion. In this construction $G=\mathfrak S_{2(p+1)}$ and
+$H_0=\mathfrak S_2$ permutes each pair simultaneously.
+The ambient quotient $A_0$ has second Betti number
+$26+\dim\bigwedge^2 H^1(S)+1=28$. The extra projective factor
+and the blowup contribute one each, and cutting preserves the
+result in degree two.
+\end{proof}
+
+At equality $U$ could not be affine, by affine vanishing and
+duality in \'etale cohomology. Moreover this pair could not admit
+a simultaneous smooth projective lifting of the variety and
+divisor over the unramified Witt ring of a
+perfect field of definition. Indeed smooth proper base change
+and crystalline comparison with de Rham cohomology of the lift
+would compare the ranks of restriction in degrees one and two
+via characteristic-zero comparison, contradicting the table.
+For the latter comparison descend the generic pair to a finitely
+generated field over $\Q$ and embed that field in $\mathbb C$.
+
+
+There is a simple lower-dimensional check. For a smooth connected
+projective surface with one smooth connected boundary curve, the
+rank of restriction in degree two is one, by an ample divisor.
+In degree one its rank is twice the dimension of the image of the
+induced homomorphism on reduced Picard varieties, by the description
+of $H^1$ through the Albanese and isogeny decomposition of abelian
+varieties. To see the $H^1$ identification, the addition map
+from some power of a pointed smooth projective variety onto its
+Albanese is surjective. Its pullback is injective, by intersecting
+with a complementary power of an ample class and pushing down.
+By K\"unneth the pullback in degree one is the diagonal of the
+Albanese pullback. Equality of dimensions follows from \'etale
+Kummer theory and Katz--Messing. Thus localization gives agreement
+in compactly supported
+degree two for these open surfaces. The example in
+Theorem~\ref{special} has the next dimension. It turns the original
+question into a concrete comparison problem. It gives neither
+an exceptional prime nor an unconditional exclusion.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Surf} Anonymous, \emph{An elliptic surface for the positive
+extremal trace at level 256}, project manuscript,
+\texttt{d5-surface-2026-12-15/paper/d5\_surface.tex}.
+\bibitem{Sha} Anonymous, \emph{Two primary parts of the Tate--Shafarevich
+group at level 256}, project manuscript,
+\texttt{d5-ramification-2026-12-15/paper/d5\_sha.tex}.
+\bibitem{FL} E. M. Friedlander and H. B. Lawson, Jr.,
+\href{https://doi.org/10.1007/s002220050219}{\emph{Moving algebraic
+cycles of bounded degree}}, Invent. Math. 132 (1998), 91--119.
+\bibitem{Gr} L. Grammatica, \emph{Some applications of the Nygaard
+filtration and quasisyntomic descent in positive characteristic},
+\href{https://arxiv.org/pdf/2507.08568v2}{arXiv:2507.08568v2}.
+\bibitem{KM} N. Katz and W. Messing,
+\emph{Some consequences of the Riemann hypothesis for varieties
+over finite fields}, Invent. Math. 23 (1974), 73--77.
+\bibitem{Kothari} C. Kothari, \emph{Arbitrarily large jumps in the de
+Rham and Hodge cohomology of families in characteristic $p$},
+\href{https://arxiv.org/pdf/2304.07628}{arXiv:2304.07628}.
+\bibitem{MS} S. Morel and J. Suh,
+\href{https://web.math.princeton.edu/~smorel/sign_Crelle.pdf}{\emph{The
+standard sign conjecture for Shimura varieties}}, \S5.
+\bibitem{vdB} R. van Dobben de Bruyn,
+\emph{The equivalence of several conjectures on independence of $\ell$},
+\href{https://arxiv.org/pdf/1808.00119}{arXiv:1808.00119}.
+\end{thebibliography}
+\end{document}

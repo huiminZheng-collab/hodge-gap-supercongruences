@@ -1,5 +1,13 @@
 # Research releases
 
+## 15 December 2026 — Divisible coranks, a single Betti number and the image at five
+
+[Betti numbers](releases/d5-coranks-2026-12-15/paper/d5_betti.pdf) · [Selmer modules and pairings](releases/d5-coranks-2026-12-15/paper/d5_pairing.pdf) · [Odd primary groups and congruences](releases/d5-coranks-2026-12-15/paper/d5_odd.pdf) · [Sources and checks](releases/d5-coranks-2026-12-15/README.md) · [RFC 3161](releases/d5-coranks-2026-12-15/timestamp/VERIFICATION.md) · [ZIP](archives/d5-coranks-2026-12-15.zip) · [Checksum](archives/d5-coranks-2026-12-15.zip.sha256)
+
+The first paper reduces cohomology comparison through a fixed degree to one compactly supported Betti number. In the level-256 application an extremal prime would give dimensions four and two on one smooth open threefold. The other two papers compute the constant-tower modules and pairings, determine the odd images and give a signed test at five. All 50 archived candidates at dyadic depth at least 18 were checked by direct integer calculation. Six pass the new test and none give equality. Existence remains open.
+
+The signed release manifest has SHA-256 d7c85c681a40fe6817ea98e0a297808715811f91096ee57859de9efe406e06d2. Sigstore dated this digest to 2026-12-15 12:51:54 UTC. Archive SHA-256 is c8ee5936c724c9be33b648d1cb5976d082c83e8d9d5f42ccca11dc09ac9dfe69. Earlier frozen versions are unchanged.
+
 ## 15 December 2026 — Ramification, descent and the exact degree-sixteen intersection
 
 [Crystalline family](releases/d5-ramification-2026-12-15/paper/d5_ramification.pdf) · [Tate–Shafarevich groups](releases/d5-ramification-2026-12-15/paper/d5_sha.pdf) · [Auxiliary fields](releases/d5-ramification-2026-12-15/paper/d5_sixteen.pdf) · [Sources and checks](releases/d5-ramification-2026-12-15/README.md) · [RFC 3161](releases/d5-ramification-2026-12-15/timestamp/VERIFICATION.md) · [ZIP](archives/d5-ramification-2026-12-15.zip) · [Checksum](archives/d5-ramification-2026-12-15.zip.sha256)

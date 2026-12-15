@@ -1,0 +1,865 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[letterpaper,margin=1.05in,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{19,62,103}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\hypersetup{pdftitle={Odd primary groups and the exceptional image at five},pdfauthor={Anonymous}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\Sha}{\mathrm{Sha}}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\title[Odd primary groups at level 256]{Odd primary groups and the exceptional image at five}
+\author{Anonymous}
+\date{15 December 2026. Research draft for independent review}
+\begin{document}
+\begin{abstract}
+For the level-256 elliptic surface attached to alternating fifth powers
+we compute every primary Tate--Shafarevich group away from two and
+the characteristic in terms of two elementary divisors. The normalized
+odd images over the sixteenth cyclotomic field are independent and
+full special linear groups except at five. There the image is the
+inverse image of a quaternion group of order eight. We give joint
+densities for the elementary divisors and the alternatives at a
+hypothetical extremal prime. In particular the gap $2p-c_p$ cannot
+have valuation one at five. A ray character of order eight gives
+an explicit sign test modulo $25$ and a formula for all Fourier
+coefficients modulo five.
+\end{abstract}
+\maketitle
+
+\section{Statements}
+Let $K=\Q(\zeta_{16})$, $\eps=\chi_{-4}$, and use the weight-three
+newform of \cite[\S1]{Surf} with level $256$ and character $\eps$.
+Writing $A=\eta(8\tau)$, $B=\eta(16\tau)$, $C=\eta(32\tau)$,
+$b=-2\sqrt{-2}$ and $q=e^{2\pi i\tau}$, it is
+\[
+ f=B^{12}/(AC^5)+bA^5C+4B^{12}/(A^5C)-4bAC^5
+      =\sum_{n\ge1}c_n q^n .
+\]
+Its conjugate is $f\otimes\eps$ and its coefficient field is
+$\Q(\sqrt{-2})$. At a place above an odd prime $\ell$ let $r_\ell$
+be Deligne's arithmetic representation divided by the cyclotomic
+character. Thus its determinant is $\eps$ and its trace at an
+arithmetic Frobenius at $p\nmid2\ell$ is $c_p/p$.
+
+\begin{theorem}\label{images}
+Over $G_K=\Gal(\overline\Q/K)$ each $r_\ell$ has a model on
+$\Z_\ell^2$, unique up to integral isomorphism. Its image $H_\ell$ is
+\[
+ H_\ell=
+ \begin{cases}
+  \SL_2(\Z_\ell)&\ell\ne5,\\
+  \{g\in\SL_2(\Z_5):g\bmod5\in Q_8\}&\ell=5,
+ \end{cases}
+\]
+where $Q_8\le\SL_2(\F_5)$ is a quaternion group of order eight.
+Let $V/\Q$ be a finite Galois $2$-extension containing $K$ and
+unramified at five. The joint image of $G_V$ is the full product
+$\prod_{\ell\ {\rm odd}}H_\ell$.
+\end{theorem}
+
+Fix $p\equiv1\bmod16$. Over the elliptic curve $E/\F_p$ consider
+the elliptic curve $\A/\F_p(E)$ of \cite{Surf},
+\[
+ E:\ v^2=u(1-4u^2),\qquad
+ \A:\ W^2=2(1-2u)(uZ^2-1)(uZ+v).
+\]
+Write $\Sha_r=\Sha(\A/\F_{p^r}(E))$ and denote primary subgroups by
+braces. In the rest of the statements $\ell$ is odd and different
+from $p$. Let $g=r_\ell(\operatorname{Fr}_p)$ in the model of
+Theorem~\ref{images}. This makes sense since $p$ splits in $K$.
+Put $D_\ell=\Q_\ell/\Z_\ell$,
+$C_\ell(t)=\Z/\ell^t\Z$ for $t\ge0$ and
+\[
+ d_r=2p^r-\alpha^r-\beta^r,\qquad
+ s_r=v_\ell(d_r),\qquad
+ j_r=\sup\{j\ge0:g^r\equiv1\bmod\ell^j\},
+\]
+where $\alpha,\beta$ are the roots of $X^2-c_p X+p^2$.
+
+\begin{theorem}\label{groups}
+For every $r\ge1$ there is an identification compatible with
+restriction of constants
+\[
+            \Sha_r\{\ell\}=\ker(g^r-1:D_\ell^2\to D_\ell^2)^{\oplus2}.
+\]
+Corestriction from $r$ to $a\mid r$ acts by
+$S_{r,a}=1+g^a+\cdots+g^{r-a}$, with step $a$ in the exponents.
+Restriction identifies the group at $a$ with the fixed subgroup
+at $r$ for the extension of constants, and
+corestriction is surjective.
+
+If $c_p\ne2p$, then $2j_r\le s_r<\infty$ and
+\[
+       \Sha_r\{\ell\}\simeq
+         \big(C_\ell(j_r)\oplus C_\ell(s_r-j_r)\big)^{\oplus2}.
+\]
+The restriction cokernel and corestriction kernel are both
+isomorphic to $(\Z_\ell^2/S_{r,a}\Z_\ell^2)^{\oplus2}$.
+
+If $c_p=2p$ and $g=1$, then $\Sha_r\{\ell\}\simeq D_\ell^4$ for
+every $r$. If $c_p=2p$ and $g\ne1$, then
+\[
+            \Sha_r\{\ell\}\simeq
+         \big(D_\ell\oplus C_\ell(j_1+v_\ell(r))\big)^{\oplus2}.
+\]
+In both extremal cases the corestriction kernel is
+$C_\ell(v_\ell(r/a))^4$. The restriction cokernel is zero in the
+scalar case and $C_\ell(v_\ell(r/a))^2$ in the other case.
+\end{theorem}
+
+\begin{corollary}\label{five}
+If $5\mid 2p-c_p$, then $p\equiv\pm1\bmod5$,
+$25\mid 2p-c_p$ and $\Sha_1[5]\simeq(\Z/5)^4$.
+\end{corollary}
+
+The probability statements below are relative natural densities
+among primes splitting completely in a fixed $V$ as in
+Theorem~\ref{images}. Ramified primes and the finitely many
+auxiliary primes involved are omitted. Set
+\[
+ (h_\ell,u_\ell)=
+ \begin{cases}
+  (\ell(\ell^2-1),\ell^2-1)&\ell\ne 5,\\
+  (8,0)&\ell=5 .
+ \end{cases}
+\]
+
+\begin{theorem}\label{dens}
+For $c_p\ne2p$, put $j=j_1$ and $k=s_1-2j_1$ at each auxiliary
+prime. Their joint law at any finite set of odd primes is the
+product of the local laws
+\[
+ \Pr_\ell(j,k)=
+ \begin{cases}
+  1-(1+u_\ell)/h_\ell & j=k=0,\\
+  u_\ell(\ell-1)/(h_\ell\ell^k)& j=0,\ k\ge1,\\
+  (\ell^3-\ell^2)/(h_\ell\ell^{3j})&j\ge1,\ k=0,\\
+  (\ell^2-1)(\ell-1)/(h_\ell\ell^{3j+k})&j\ge1,\ k\ge1 .
+ \end{cases}
+\]
+The extremal set has relative density zero.
+\end{theorem}
+
+\section{The residual images}
+
+We first show that the residual representation of $f$ is absolutely
+irreducible for $\ell\ge5$. Use the representation before dividing
+by the cyclotomic character for this step. If it were reducible,
+the two characters in its semisimplification would be unramified
+outside $2,\ell$. By the local description of Deligne and Fontaine
+\cite[Proposition~1.1]{Peau}, in the nonordinary case the two inertia
+characters are the squares of the two fundamental characters of
+niveau two. They are exchanged by local Frobenius and distinct for
+$\ell\ge5$, so cannot be restrictions of global characters.
+In the ordinary case the two inertia characters are $1$ and the
+square of the mod-$\ell$ cyclotomic character. Removing these
+cyclotomic powers leaves two characters unramified outside two,
+of conductors dividing $256$ by the prime-to-$\ell$ Artin conductor
+bound \cite[Proposition~1.3]{Peau}. Thus by Kronecker--Weber at
+primes $q_0\equiv1\bmod256$, $q_0\ne\ell$, we would have
+$c_{q_0}\equiv1+q_0^2\bmod\ell$. But
+\[
+\begin{array}{c|rr}
+ q_0 & c_{q_0} & 1+q_0^2-c_{q_0}\\\hline
+ 257&-350&66400\\
+ 769&-362&591724
+\end{array}
+\]
+gives gcd four in the last column. Even if $\ell$ is one of the
+two primes the other row excludes it.
+
+\subsection*{Primes at least seven}
+We show that the residual projective image has order divisible by
+$\ell$. Otherwise a finite subgroup of $\operatorname{PGL}_2$
+of order prime to $\ell$ is cyclic, dihedral, or has all element
+orders at most five. For a quick proof, over the algebraic closure
+each nonidentity element fixes two points. Each nontrivial point
+stabilizer is cyclic by its faithful action on the tangent line.
+If the order of the group is $n>1$ and the stabilizer orders on the
+exceptional orbits are $m_i$, double counting gives
+$\sum_i(1-1/m_i)=2-2/n$. Two orbits give the cyclic case.
+Three give $(2,2,n/2)$ or $(2,3,m)$ for $m=3,4,5$. In the former
+case the size-two orbit gives a preserved pair, with a cyclic
+subgroup of index two acting diagonally and the other coset
+interchanging the lines.
+
+The cyclic case contradicts absolute irreducibility. In the
+dihedral case the quadratic character permuting the two lines
+is unramified at $\ell$. Indeed the projective inertia group is
+cyclic of order $(\ell-1)/2$ or $(\ell+1)/2$ by the same local
+description, under the prime-to-$\ell$ assumption. Its generator
+has order greater than two, so it preserves each line. The quadratic
+character is therefore unramified outside two and infinity.
+It must be trivial on Frobenius at three and five, since
+$c_3=b$ and $c_5=4$ are nonzero modulo the place and an interchange
+has zero trace. No nontrivial quadratic character of conductor
+dividing eight has both values one.
+
+The inertia orders exclude the last case for $\ell\ge13$.
+For $\ell=11$, the ratio $r$ of the eigenvalues at three satisfies
+$r+r^{-1}=8/9-2=5$ in $\F_{11}$. Hence $r^3+r^{-3}=0$ and $r$
+has order twelve since order four would give zero in place of five.
+For $\ell=7$ the discriminant before normalization at three is
+$b^2+4\cdot3^2=28$. It has valuation one, since seven is unramified
+in the coefficient field. A scalar reduction of an integral matrix
+would give a discriminant divisible by the square of the uniformizer,
+by $(a-d)^2+4bc$ in matrix entries. The reduction is therefore
+projectively of order seven. This proves the claim.
+
+A nontrivial unipotent and a conjugate with different fixed line
+now belong to the residual image of $G_K$. Indeed take an element
+of order $\ell$ in the linear image and use that $[K:\Q]$ is a
+power of two. The conjugate exists by absolute irreducibility.
+In particular the restriction remains absolutely irreducible.
+
+\subsection*{The exception at five}
+Put $\delta(n)=(\frac{n}{5})$ and $\eta_0=\eps\delta$. We claim
+that the residual representation has the quadratic self-twist
+$\eta_0$. Here and below we use the semisimple residual
+representation, already known to be absolutely irreducible.
+Write $\Theta=q\,d/dq$ and let $E_i$ be the usual normalized
+Eisenstein series, including the quasimodular $E_2$.
+For a form $F$ of weight $k$ define
+\[
+       \mathcal L_k(F)
+       =E_4\big(\Theta F-kE_2F/12\big)+kE_6 F/12.
+\]
+The Serre derivative in parentheses is modular of weight $k+2$,
+as follows by differentiating the transformation formula and using
+that of $E_2$. Thus $\mathcal L_k$ raises weight by six and
+preserves level and character. It reduces to $\Theta$ at five
+since $E_4\equiv1$ and $E_6\equiv E_2$ by the divisor sums.
+
+Iterate with the changing weights. The forms
+$\mathcal L^4 f$ and $E_4^3\mathcal L^2\bar f$ have weight 27,
+level 256 and character $\eps$. The Sturm bound
+\cite[Lemma~3.16]{Peau} is $27\cdot384/12=864$.
+The accompanying script \texttt{odd\_primary.py} checks by exact
+eta products that
+\[
+             n^4c_n\equiv n^2\eps(n)c_n\pmod5
+                        \qquad(1\le n\le864).
+\]
+Thus the congruence holds for every $n$. Since $n^2\equiv\delta(n)$
+for $5\nmid n$, this proves the trace identity at every good prime.
+Chebotarev and Brauer--Nesbitt give the self-twist, also after
+cyclotomic normalization.
+
+An intertwiner with this twist is nonscalar, with scalar square by
+Schur's lemma. Its two eigenlines are preserved by $\ker\eta_0$ and
+interchanged by the other coset. The projective image of
+$\ker\eta_0$ is a cyclic rotation group. For every group element
+with matrix $g$ the quantity $t=(\tr g)^2/\det g$ lies in $\F_5$,
+by Chebotarev and the rationality of $c_{q_0}^2$ at primes $q_0$.
+For a rotation with eigenvalue ratio $r$ this says that
+$r+r^{-1}=t-2$ lies in $\F_5$, so its order divides four or six.
+At three we have $t=8/9=2$ in $\F_5$, giving a rotation of order
+four. The rotation group therefore has order four and the full
+projective image is dihedral of order eight.
+
+The determinant $\eps$ factors through this projective image.
+In fact every projectively trivial matrix has $t=4$, a nonzero
+square. For Frobenius at a prime $q_0\equiv3\bmod4$ the value of
+$t$ is either zero or a nonsquare, since $c_{q_0}\in b\Z$ and
+$-b^2=8$ is a nonsquare at five. Chebotarev gives the assertion.
+The determinant is nontrivial on the generator of the rotations
+given by Frobenius at three. The projective image of $G_K$ lies
+in its kernel, a Klein four group. It contains the commutator of the
+dihedral group since $K/\Q$ is abelian. It also contains a
+reflection since $\eta_0$ ramifies at five. Thus it is the full
+Klein four group. In determinant one each lift of a nonidentity element
+has square $-I$. This gives exactly $Q_8$ as the linear image,
+which is absolutely irreducible.
+
+At three, \cite[\S5]{Tower} gives the full $\SL_2(\Z_3)$ over
+$\Q(i)$. This group has no nontrivial $2$-group quotient since its
+principal kernel is pro-$3$ and the elementary unipotents generate
+the residual group. Restriction to $K$ leaves this image unchanged.
+
+\section{Integral models and joint images}
+
+Choose a stable lattice in the coefficient field at $\ell$.
+For every $\gamma\in G_K$ the trace of $r_\ell(\gamma)$ lies in
+$\Z_\ell$. Indeed these traces are limits of the traces of
+Frobenius at rational primes splitting in $K$, by Chebotarev
+applied to the joint finite quotients. At those primes the traces
+are rational and integral at $\ell$. Absolute irreducibility of the
+residual restriction gives four group elements whose matrices
+$M_i$ form a basis of the full residual matrix algebra over the
+residue field, by the matrix algebra theorem over its algebraic
+closure. The trace matrix $(\tr(M_iM_j))$ of the lifted matrices
+has determinant a unit. The expansion of every group element in
+the $M_i$ has coefficients in $\Z_\ell$ by this trace pairing.
+Consequently the $\Z_\ell$-algebra generated by the group is
+\[
+                    R=\bigoplus_{i=1}^4\Z_\ell M_i .
+\]
+Its reduction is a central simple algebra over $\F_\ell$ since it
+becomes the full matrix algebra after residue field extension.
+By the finite division ring theorem the reduction is $M_2(\F_\ell)$.
+Lift a rank-one idempotent to an idempotent $e$ of $R$, for example
+by Newton iteration for $X^2-X$ in the complete algebra starting
+from a lift. Then $Re$ is free of rank two over $\Z_\ell$ and
+$R\to\operatorname{End}_{\Z_\ell}(Re)$ is an isomorphism by
+reduction. This gives the claimed model, since after scalar
+extension it is the standard simple module. Matrix units also
+show that any stable lattice in this simple module is homothetic
+to it. More generally on a direct sum of copies, any stable
+lattice is a direct sum of copies of $Re$, by taking a basis of
+its first idempotent summand and applying the off-diagonal
+matrix unit.
+
+For $\ell\ge7$ the two unipotents found above now lie in
+$\SL_2(\F_\ell)$ in the residual model. Take their distinct
+fixed lines as coordinate axes. By taking powers we get all
+upper and lower elementary unipotents, hence all $\SL_2(\F_\ell)$.
+For a lift $A=1+B$ of a nonidentity residual unipotent, one has
+$B^2=(\tr A-2)A\in\ell M_2(\Z_\ell)$ and
+\[
+                A^\ell\equiv1+\ell B\bmod\ell^2.
+\]
+The latter follows by the binomial theorem since $\ell\ge5$.
+Conjugating provides all three directions of the traceless
+matrices modulo $\ell$. Indeed the upper and lower elementary
+directions and the conjugate of one by the opposite unipotent
+span this space. Taking $\ell$th powers carries these three
+directions to each successive principal level, so closedness
+proves the full image.
+
+At five we verify the three directions separately. For $q_0=17,241$
+we have $q_0\equiv1\bmod16$ and $c_{q_0}=-10$. In both cases the
+matrix $A=r_5(\operatorname{Fr}_{q_0})$ has determinant one and
+trace of valuation one. Since $A^2=-I+(\tr A)A$,
+\[
+              A^4\equiv I-2(\tr A)A\bmod25.
+\]
+This gives the direction of the traceless residual matrix
+$\bar A$. At $241$ we have $\eta_0(241)=1$, giving the central
+rotation of order two in the projective group. At $17$ we have
+$\eta_0(17)=-1$, giving a reflection. Conjugating the latter
+Frobenius by Frobenius at three gives the other reflection of
+the four group. The conjugated element is still in $G_K$ and
+has the same trace. The three traceless lifts of the three
+projective classes are independent over $\F_5$. In the quaternion
+group they anticommute pairwise, so their trace pairings vanish
+off the diagonal while each square has trace $-2$. This fills
+the first principal level, and powering gives all deeper levels.
+
+Let $V$ be as in Theorem~\ref{images}. At $\ell\ne5$ the image is
+unchanged over $V$ by the same absence of a $2$-group quotient as
+at three. At five the image over $V$ contains the full pro-$5$
+principal kernel, so we need its image in $Q_8$.
+Inertia at five lies in $G_V$ and maps to a projective reflection
+since $\eta_0$ ramifies at five. A conjugate by Frobenius at three
+gives the other reflection, using normality of $G_V$ in $G_\Q$.
+These two lifts generate $Q_8$.
+
+Finally the factors have pairwise disjoint sets of finite simple
+quotients. For $\ell\ge7$ the only one is $\PSL_2(\F_\ell)$.
+Indeed the principal kernel is pro-$\ell$, and the group is perfect
+by elementary generation and conjugation by diagonal units whose
+squares differ from one modulo $\ell$. The usual simplicity theorem
+for $\PSL_2(\F_\ell)$ now applies. At three the only possible
+simple quotient is cyclic of order three, since $\SL_2(\F_3)$ is
+solvable and generated by elements of order three. At five only
+cyclic groups of order two or five are possible. Goursat's lemma
+applied to finite quotients gives the full product for any finite
+set of factors, by induction since a simple quotient of a direct
+product comes from one of its factors. Compactness proves
+Theorem~\ref{images}.
+
+\section{The surface and its primary groups}
+
+Use the smooth good model of \cite[\S2]{Surf}, and write $S$ for
+the relatively minimal elliptic surface over $\F_p$ and $\bar S$
+for its geometric fiber. Set
+\[
+ H=H^2_{\et}(\bar S,\Z_\ell(1)),\quad
+ \Lambda=\NS(\bar S)\otimes\Z_\ell,\quad
+ T=\Lambda^\perp\subset H.
+\]
+We recall precisely which geometric inputs are used.
+By \cite[\S\S2--5]{Surf} and \cite[\S3]{Primary},
+$\NS(\bar S)$ is torsion free, generated by classes defined over
+$\F_p$, of rank $22$ and determinant $-4$. The geometric Kummer
+sequence puts $\Lambda$ primitively in $H$, with torsion-free
+quotient the Tate module of the Brauer group. Thus $H$ is free.
+As in \cite[\S3]{Primary}, smooth proper comparison with the lift
+and integral Betti duality then show that degree three has no
+$\ell$-torsion. Indeed Poincar\'e duality identifies the second
+homology with the second cohomology of the complex surface, and
+the universal coefficient sequence in degree three applies.
+Since $\ell$ is odd we obtain the integral direct sum
+$H=\Lambda\oplus T$, with $T$ free of rank four.
+
+The newform correspondence of \cite[\S3]{Surf} identifies the
+rational complement of the trivial divisors on the lift, as a
+$G_K$-representation after extending scalars, with two copies of
+$r_\ell|_{G_K}$ up to duality. In fact the two embeddings of the
+coefficient field give isomorphic restrictions by the twist, and
+determinant one gives self-duality. This is an identification of
+representations from the correspondence. The isomorphism with
+the two copies of our rational model descends to $\Q_\ell$.
+The space of intertwiners is defined by linear equations over
+$\Q_\ell$, and its determinant polynomial is nonzero after scalar
+extension, hence nonzero at some rational point over this infinite
+field. The integral complement on the lift is $G_K$-stable because
+the divisor space is stable. It specializes to $T$ by comparison
+with the same trivial divisor classes, which have determinant
+$-16$. The matrix units of the preceding section therefore give
+two copies of the integral model on $T$. No integrality of the
+newform projector is needed.
+
+Grothendieck's comparison for the fibration with a section gives
+$\Sha_r\{\ell\}\simeq\Br(S_{\F_{p^r}})\{\ell\}$ with its natural
+restriction and Galois actions, as in \cite[\S2]{Primary}.
+For clarity, the arithmetic Kummer calculation here gives
+\[
+             \Br(S_{\F_{p^r}})\{\ell\}=(T\otimes D_\ell)^{g^r}.
+\]
+Indeed Hochschild--Serre for $D_\ell(1)$ identifies the arithmetic
+degree-two group with $(H\otimes D_\ell)^{g^r}$. The possible
+term in Galois cohomological degree one vanishes because the
+geometric $H^1$ identifies with the $\ell$-primary part of the
+connected Picard group, on which Frobenius minus one is surjective
+by Lang's theorem. The geometric coefficient change in degree two
+uses the torsion freeness in degree three just verified. The
+arithmetic Picard term maps onto $\Lambda\otimes D_\ell$ because
+the divisor generators descend and the rational points of the
+connected Picard group are finite. The direct sum removes precisely
+this term. One may invert Frobenius without changing the fixed
+groups or the norm on them.
+
+This proves the compatible kernel description in
+Theorem~\ref{groups}. The elementary divisors are independent of the
+choice of Frobenius over $p$, since they describe intrinsic groups.
+The norm identity and injectivity of restriction give the specified
+corestriction. If $c_p\ne2p$, neither normalized root is a root of
+unity by \cite[\S4]{Surf}. Thus $g^r-1$ is invertible over $\Q_\ell$.
+Its determinant is $d_r/p^r$ and the minimum valuation of its entries
+is $j_r$. Smith reduction gives the finite formula. On one copy
+multiplication by $g^r-1$ identifies the fixed group with
+$\Z_\ell^2/(g^r-1)\Z_\ell^2$. In those coordinates restriction
+from $a$ to $r$ is multiplication by $S_{r,a}$, and corestriction
+is the natural surjection in the opposite direction. The
+factorization $g^r-1=(g^a-1)S_{r,a}$ gives both assertions about
+kernels and cokernels.
+
+When $c_p=2p$, Cayley--Hamilton gives $(g-1)^2=0$.
+For $g=1$ the assertions follow from divisibility of $D_\ell$.
+Otherwise choose a primitive vector in the kernel and complete
+it to a basis. In suitable such coordinates $g=1+\ell^{j_1}E_{12}$,
+where $E_{12}$ is a matrix unit. The fixed group on one copy is
+$D_\ell\oplus D_\ell[r\ell^{j_1}]$ and
+\[
+ S_{r,a}=n\left(1+\frac{a(n-1)}2(g-1)\right),\qquad n=r/a .
+\]
+The parenthetical factor is an integral automorphism preserving
+these fixed groups since $\ell$ is odd. Multiplication by $n$
+is onto the group at $a$ and its kernel on one copy is
+$D_\ell[n]^2$. The restriction cokernel on one copy is cyclic
+of order $\ell^{v_\ell(n)}$. This finishes Theorem~\ref{groups}.
+
+If $5\mid d_1$, then $g$ at five reduces to the identity, because
+the only trace-two element in the residual quaternion group is
+the identity. Its quadratic character $\eta_0$ is
+therefore trivial at $p$. Since $\eps(p)=1$, this gives
+$p\equiv\pm1\bmod5$. The determinant of $g-1$ is divisible by
+$25$ and all four five-torsion directions are fixed, proving
+Corollary~\ref{five}.
+
+\section{Densities and the scope of the corank calculation}
+
+At any finite set of odd primes the image over $V$ is a direct
+product by Theorem~\ref{images}. Conditions on finite truncations
+of $j_1,s_1$ are invariant under conjugation by $G_\Q$.
+Indeed the coefficient-ring lattice used for the trace pairing
+becomes the same integral model after extending scalars.
+More explicitly $R\otimes\cO_\lambda=M_2(\cO_\lambda)$ in that
+lattice by the residual basis, so matrix units identify it with the
+extension of $Re$. Minimum entry valuations are therefore unchanged
+under the original integral conjugations. Chebotarev in the joint
+finite quotients gives Haar probabilities conditional on splitting
+in $V$.
+
+For one odd $\ell$ let $h=h_\ell$ be the order of the reduction and
+$u=u_\ell$ its number of nonidentity trace-two elements. In the
+full residual group, trace two gives the equation $x^2+yz=0$ for
+the three entries of the difference from the identity, the last
+diagonal entry being $-x$. This has $\ell^2$ solutions including
+zero. In the quaternion case only the identity occurs. This gives
+the first row of Theorem~\ref{dens}. At a nonidentity trace-two
+element of the full residual group the trace is a smooth coordinate.
+Indeed its derivative on a tangent vector $gX$ is $\tr(gX)$
+with $X$ traceless, and this functional vanishes identically only
+for a scalar $g$. Each further lift of the trace thus has uniform
+last digit, giving the second row.
+
+For $j\ge1$, the event $g\equiv1\bmod\ell^j$ has probability
+$1/(h\ell^{3j-3})$. Conditionally write
+\[
+ g=1+\ell^j
+       \begin{pmatrix}x&y\\z&w\end{pmatrix},\qquad
+ w=\frac{-x+\ell^j yz}{1+\ell^j x}.
+\]
+The variables $x,y,z$ are independent uniform $\ell$-adic integers
+by bijectivity at every finite level. Exact depth $j$ requires
+their reductions to be a nonzero triple. Then
+$k=v_\ell(x^2+yz)$. There are $\ell^3-\ell^2$ nonzero values
+counted with multiplicity over the triples, and $\ell^2-1$ nonzero
+triples giving zero. Each of the latter is a smooth point, so again
+the next digit is uniform. This gives the last two rows of the
+theorem. The probabilities for the finite pairs sum to one.
+Each finite pair is detected at finite level, hence their complement
+with $c_p=2p$ has upper density zero. This proves
+Theorem~\ref{dens}.
+
+In particular every prescribed finite collection of local group
+types allowed by the displayed laws occurs with positive density
+even after imposing completely split Frobenius in any fixed layer
+of the dyadic tower together with $K$. At five a nontrivial
+primary group must have all four cyclic factors nontrivial.
+For any other odd auxiliary prime, any pair of finite elementary
+divisors is possible, repeated twice. Such finite conditions alone
+cannot certify an extremal prime.
+
+In the equality branch, \cite{Primary} gives divisible coranks
+four at two and two at $p$ over every finite constant field.
+Theorem~\ref{groups} gives at every remaining prime the alternatives
+four for scalar Frobenius and two for nonscalar Frobenius.
+Neither alternative changes under a finite extension of constants.
+The calculations give no prime with $c_p=2p$ and no exclusion
+of such a prime.
+
+\section{The ray character and a signed test at five}\label{fivefilter}
+
+Put $\delta(n)=(\frac n5)$ as before and take $F=\Q(\omega)$,
+$\omega=\sqrt{-5}$. Its quadratic character is $\eta_0=\eps\delta$.
+Write $\mathfrak p_2=(2,1+\omega)$ and $\mathfrak p_5=(\omega)$.
+
+\begin{theorem}\label{explicitfive}
+Let $p\equiv1\bmod4$ be a prime other than five.
+If one of the representations below exists over $\Z$, then
+$c_p\equiv 2ps\bmod25$ with the indicated sign.
+\[
+\begin{array}{c|c|c}
+p\bmod8 & \text{representation} & s\\\hline
+1 &p=X^2+80Z^2 & (-1)^Z\delta(X)\\
+5 &p=16Z^2+5Y^2 & (-1)^{Z+1}\delta(Z)
+\end{array}
+\]
+Otherwise $c_p\equiv0\bmod5$. In particular $5\mid 2p-c_p$
+if and only if the representation exists with $s=1$.
+\end{theorem}
+
+In addition we give all the Fourier coefficients modulo five.
+For an integral ideal $\mathfrak a$ let $N\mathfrak a$ be its
+absolute norm. We use both ideal classes of $F$ to evaluate the
+following series.
+
+\begin{theorem}\label{idealseries}
+There is a ray character $\widetilde\theta$ of order eight and
+conductor $\mathfrak p_2^6\mathfrak p_5$ with
+$\widetilde\theta((n))=\delta(n)$ for $(n,10)=1$. For
+\[
+ G(q)=\sum_{(\mathfrak a,10)=1}
+           \widetilde\theta(\mathfrak a)q^{N\mathfrak a}
+\]
+one has $G\in\Z[\sqrt{-2}][[q]]$ and
+\[
+                 f(q)-4f(q^5)\equiv\Theta G(q)\pmod5 ,
+                 \qquad \Theta=q\,d/dq .
+\]
+The sum is over nonzero integral ideals. An explicit formula for the
+character is given below.
+\end{theorem}
+
+\subsection*{A character on ideals}
+Use the mod-five representation with cyclotomic normalization. On
+$G_F$ the two eigenlines of the self-twist intertwiner have
+characters $\theta,\theta^\iota$, where $\iota$ denotes the
+nontrivial automorphism of $F/\Q$ acting by conjugation on the
+Galois argument. Their product is $\eps$. The projective image
+of $G_F$ is cyclic of order four. A generator has determinant
+$-1$ and ratio of eigenvalues of order four. If $t$ is one
+eigenvalue, the ratio is $-t^2$, hence $t^4=-1$. The projective
+kernel has determinant one and consists of scalars $\pm I$ in
+the image. Therefore $\theta$ has order eight,
+$\theta^4=\eps|_{G_F}$ and $\theta^\iota=\theta^3$.
+
+Regard $\theta$ as a character on ideals prime to ten by
+arithmetic Artin reciprocity. For rational integers $n$ prime
+to ten we have $\theta((n))=\delta(n)$. Indeed at a split
+rational prime $l$ the value is the product of the two
+eigenvalues, $\eps(l)$. At an inert prime the Frobenius in
+$G_F$ is represented by the square of the matrix interchanging
+the lines, giving $-\eps(l)$. These give the identity since
+$\eta_0=\eps\delta$ and $\delta(-1)=1$.
+
+The character ramifies only above two and five. By
+\href{https://math.mit.edu/classes/18.785/2021fa/LectureNotes22.pdf\#page=10}{Artin reciprocity with the conductor}
+and the
+\href{https://math.mit.edu/classes/18.785/2021fa/LectureNotes21.pdf\#page=5}{ray class exact sequence}
+(Sutherland, MIT 18.785, Fall 2021, \S22.5 and Theorem~21.8),
+its value on a principal ideal generated by $\alpha=X+Y\omega$
+prime to ten has the form
+\[
+                 \theta((\alpha))=\theta_2(\alpha)\delta(X),
+\]
+where $\theta_2$ is a character of the units at two trivial on
+$\Z_2^\times$. Indeed the character on principal generators
+factors through the local unit groups at two and five. These are
+each at a single prime, and rational integers can approximate any
+pair of rational local units by the Chinese remainder theorem.
+The identity for $(n)$ determines the two rational restrictions.
+At five a character of order dividing eight kills the principal
+units and the residue field is $\F_5$, so the rational restriction
+determines it entirely. At two, conjugation is inversion modulo
+rational units by the norm identity. Consequently
+$\theta_2^{-1}=\theta_2^3$ by $\theta^\iota=\theta^3$ and
+approximation, giving $\theta_2^4=1$.
+
+The ring of integers is $\Z[\omega]$, with
+$(2)=\mathfrak p_2^2$ and $(5)=\mathfrak p_5^2$.
+Modulo $\Z_2^\times$, the units at two with odd first coordinate
+are precisely $u_z=1+z\omega$ for $z\in2\Z_2$. The others are
+their products with $\omega$, whose class has order two. The first
+subgroup is topologically generated by $u_2$. Its multiplication
+law on parameters is
+\[
+                    (z,z')\longmapsto(z+z')/(1-5zz').
+\]
+Squaring raises the valuation of the parameter by one. The
+subgroups given by $2^j\mid z$, $j\ge1$, have index two in
+their predecessors for $j\ge2$. Thus the powers of $u_2$
+generate every finite quotient by these subgroups. The displayed
+law is addition modulo eight, so
+\[
+                  \theta_2(u_z)=\theta_2(u_2)^{z/2\bmod4}.
+\]
+
+Put $\mathfrak p_3=(3,1+\omega)$. We have
+$\mathfrak p_2\mathfrak p_3=(1+\omega)$ and
+$\mathfrak p_3^2=(-2+\omega)$. At three the normalized trace is
+$b/3$, so, interchanging the two eigenlines if necessary, we may take
+\[
+   t=\theta(\mathfrak p_3)=-b\bmod5,\qquad t^2=2,\qquad t+t^3=b/3.
+\]
+Indeed $t,t^3$ have product $-1$ and this trace. Then
+\[
+       t^2=\delta(-2)\theta_2(\omega)\theta_2(u_{2/5}),
+\]
+so $\theta_2(u_2)$ has order four. To determine the sign use
+$61=4^2+5\cdot3^2$ and $c_{61}=-28$ from the eta products.
+The normalized trace is two modulo five and the determinant one,
+so both residual eigenvalues at $61$ are one. Since $\delta(4)=1$
+and $4+3\omega=3\omega u_{-4/15}$ with $\theta_2(u_{-4/15})=-1$,
+we obtain
+\[
+                 \theta_2(\omega)=-1,\qquad \theta_2(u_2)=t^2 .
+\]
+The conductor exponent at two is exactly six. The character
+kills $1+\mathfrak p_2^6=1+8\Z_2[\omega]$ locally but takes
+the value $-1$ on $1+4(1+\omega)\in1+\mathfrak p_2^5$.
+At five the nontrivial residue character has conductor exponent one.
+
+\subsection*{The two ideal classes}
+The Minkowski bound $(2/\pi)\sqrt{20}<3$ leaves only the
+principal class and the class of $\mathfrak p_2$, which is
+nonprincipal since two is not a norm. For a dyadic unit
+$A_0+D_0\omega$, define $e(A_0,D_0)\in\{0,1,2,3\}$ by
+\[
+ e(A_0,D_0)\equiv
+ \begin{cases}
+ (D_0/2)/A_0, & A_0\ \text{odd},\\
+ 2-(A_0/2)/(5D_0), & D_0\ \text{odd}
+ \end{cases}\pmod4 .
+\]
+The two cases correspond to the classes of $u_{D_0/A_0}$ and
+$\omega u_{-A_0/(5D_0)}$ modulo rational dyadic units.
+For every integral ideal $\mathfrak a$ prime to ten we now have
+\begin{align*}
+ \theta((X+Y\omega))&=\delta(X)t^{2e(X,Y)},\\
+ \theta((X+Y\omega)/\mathfrak p_2)
+   &=\delta(X)t^{1+2e((X+5Y)/2,(Y-X)/2)}\qquad(X,Y\ \text{odd}).
+\end{align*}
+In the second case $\mathfrak p_2\mathfrak a=(X+Y\omega)$, so
+$X^2+5Y^2=2N\mathfrak a$ forces both coordinates odd. Dividing
+$\mathfrak a$ by $\mathfrak p_3$ gives the principal generator
+\[
+     \frac{X+Y\omega}{1+\omega}
+          =\frac{A_0+D_0\omega}{3},\qquad
+     A_0=\frac{X+5Y}{2},\quad D_0=\frac{Y-X}{2}.
+\]
+Its reduction at $\mathfrak p_5$ is $X$ and its norm is
+$N\mathfrak a/3$. This proves the second formula. The only
+global units are $\pm1$, so choosing $X>0$ in these two
+parametrizations counts each ideal exactly once.
+
+\begin{proof}[Proof of Theorem~\ref{explicitfive}]
+If $\delta(p)=-1$, then $p$ is inert in $F$ and interchange of
+the two lines gives trace zero modulo five. In the split case
+$p=X^2+5Y^2$. Indeed a nonprincipal prime would give
+$2p=X^2+5Y^2$ with both coordinates odd, impossible modulo
+eight. The representation is unique up to signs by conjugation
+of the two prime ideals. The two eigenvalues are $\theta$ and
+$\theta^3$ at one of the primes and their product is one.
+If the even coordinate is twice an odd integer, the formula for
+$e$ gives two eigenvalues of order four, with sum zero.
+Otherwise the following alternatives exhaust the possibilities
+by reduction modulo eight.
+\begin{itemize}
+\item If $4\mid Y$, write $Y=4Z$. Then $p\equiv1\bmod8$
+and both eigenvalues are $\delta(X)(-1)^Z$.
+\item If $4\mid X$, write $X=4Z$. Then $p\equiv5\bmod8$
+and both eigenvalues are $\delta(Z)(-1)^{Z+1}$.
+\end{itemize}
+In either case the residual matrix on the two eigenlines is
+scalar $sI$. For a lift $g$ of determinant one,
+$\det(g-sI)=2-s\tr(g)$ is divisible by $25$ since the coefficient
+field $\Q(\sqrt{-2})$ is unramified at five. Taking the normalized
+representation gives the stated integer congruence.
+\end{proof}
+
+For completeness let $p\equiv3\bmod4$ be prime. If
+$\delta(p)=1$ then $c_p\equiv0\bmod5$ by inertness. Otherwise
+$p$ splits into nonprincipal primes, since a norm cannot be
+three modulo four. Write $2p=X^2+5Y^2$ with $X,Y$ odd.
+Putting $e=e((X+5Y)/2,(Y-X)/2)$, we get
+\[
+              3c_p\equiv pb\,\delta(X)(-1)^{\lfloor e/2\rfloor}
+                         \pmod5 .
+\]
+Indeed the trace adds $\delta(X)t^{1+2e}$ and its cube, and
+$t^4=-1$. It is independent of the choices of signs.
+
+\begin{proof}[Proof of Theorem~\ref{idealseries}]
+Fix a prime above five in $\Q(\zeta_8)$ and lift $\theta$ by
+the inverse of reduction on eighth roots of unity. This gives
+$\widetilde\theta$ with the same conductor. Sending
+$\zeta_8$ to $\zeta_8^3$ acts on the character as conjugation
+of ideals, so the coefficients of $G$ lie in the integers
+of the fixed field $\Q(\sqrt{-2})$. Five is inert in this field.
+
+For a prime $l\nmid10$, set
+$a_l=\sum_{N\mathfrak a=l}\widetilde\theta(\mathfrak a)$.
+The series of local coefficients of $G$ at $l$ is
+\[
+ \sum_{j\ge0}[q^{l^j}]G\,U^j=(1-a_l U+\eps(l)U^2)^{-1}.
+\]
+In the split case this follows by multiplying the two geometric
+series and using $\delta(l)=\eps(l)$. In the inert case the
+single prime has norm $l^2$ and value $\delta(l)=-\eps(l)$.
+We have $la_l\equiv c_l\bmod5$ by the normalized trace.
+Replacing $U$ by $lU$ gives the local coefficients of $\Theta G$,
+agreeing modulo five with the Hecke recurrence for $f$.
+Both coefficient sequences are multiplicative away from ten.
+Both vanish at even indices. At five $c_5=4$ and the recurrence
+$c_{5n}=4c_n-25c_{n/5}$, with a nonintegral index giving zero,
+removes every multiple of five from $f(q)-4f(q^5)$ modulo five.
+This proves the congruence at all indices.
+\end{proof}
+
+The script \texttt{five\_filter.py} checks both prime formulas and
+the ideal series against the eta products through degree $8192$.
+
+\begin{corollary}\label{nearmiss}
+Let $W/\Q$ be any finite Galois extension containing $K$,
+let $h\ge1$, and fix lower bounds $j_1\ge m_\ell\ge1$ for
+finitely many odd auxiliary primes. The nonextremal primes splitting
+completely in $W$ with $2^h\mid 2p-c_p$ and satisfying all these
+lower bounds have positive natural density.
+\end{corollary}
+\begin{proof}
+Take the compositum of $W$ with the finite fields cut out by
+the global coefficient-ring representations reduced modulo
+$\ell^{m_\ell}$, and by a stable lattice in the dyadic representation
+reduced modulo $2^h$. A normalized representation or the original
+one together with the cyclotomic character gives the same test
+of normalized Frobenius. Complete splitting in this compositum
+suffices. At two, congruence of the normalized matrix to the
+identity gives the trace congruence in the coefficient ring,
+hence in $\Z_2$ by rationality. At the other primes the integral
+models agree after extending scalars, as above. The conditions
+themselves are conjugacy invariant at finite level, so their
+intersection has a natural density by Chebotarev. It contains
+the completely split set of the compositum. Deleting the
+density-zero extremal set preserves positivity.
+\end{proof}
+
+For each fixed cutoff this gives genuine false positives for
+the finite tests. Over a field $V$ as in Theorem~\ref{images},
+the two signs in Theorem~\ref{explicitfive} have relative densities
+$1/8$ each and absence of the representation has density $3/4$.
+Indeed in $Q_8$ the scalar elements are $\pm I$ and the other
+six have trace zero. These proportions also hold conditional on
+any nonempty conjugacy-stable selection of Frobenius classes in
+$\Gal(V/K)$ stable under $\Gal(V/\Q)$, among primes split in $K$.
+The full image over $G_V$ makes the conditional image in $Q_8$
+uniform over each specified element of $\Gal(V/K)$.
+
+\subsection*{A finite check at large primes}
+The earlier scan in \cite{Surf} records $50$ primes below $2^{32}$
+of depth $v_2(2p-c_p)\ge18$. The script \texttt{deep\_filter.py}
+uses the archived rows and tests the sign directly by squares.
+The counts by exact depth are
+\[
+\begin{array}{c|rrr}
+ v_2(2p-c_p)&\text{no representation}&s=-1&s=1\\\hline
+ 18&16&3&3\\
+ 19&19&2&3\\
+ 20&1&0&0\\
+ 21&3&0&0
+\end{array}
+\]
+Among the six positive signs two also satisfy $3\mid 2p-c_p$.
+Only one has $9\mid 2p-c_p$. In this case
+\begin{align*}
+ p&=3919931969=30567^2+80\cdot6109^2,\\
+ c_p&=-5962017662,\qquad
+ 2p-c_p=2^{19}\cdot3^4\cdot5^2\cdot13.
+\end{align*}
+The integer coefficient calculation from \cite{Surf} was repeated
+for the six positive signs and the four primes of depth at least
+twenty. These checks reuse the search range of that paper.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Peau} B. Peaucelle,
+\href{https://arxiv.org/pdf/2010.13426v2}{\emph{Explicit small
+image theorems for residual modular representations}},
+arXiv:2010.13426v2, Propositions 1.1, 1.3 and Lemma 3.16.
+\bibitem{Surf} Anonymous,
+\emph{An elliptic surface for the positive extremal trace at level 256},
+release \texttt{d5-surface-2026-12-15}.
+\bibitem{Primary} Anonymous,
+\emph{Two primary parts of the Tate--Shafarevich group at level 256},
+release \texttt{d5-ramification-2026-12-15}.
+\bibitem{Tower} Anonymous,
+\emph{Extremal traces for a weight-three newform of level 256},
+release \texttt{d5-extremal-2026-12-15}.
+\end{thebibliography}
+\end{document}
