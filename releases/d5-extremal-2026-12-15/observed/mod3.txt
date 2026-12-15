@@ -1,0 +1,14 @@
+FIELDS_OK cubic_disc=-324 quartic_polynomial_disc=-1327104 sublattice_discriminant=-5184
+p,t,c_mod3,signs_of_the_five_elements,vector_sign
+5,3,1,--+--,-
+13,7,2,----+,+
+17,4,2,-+---,+
+29,28,2,+-+-+,+
+37,20,2,+-+--,+
+MOD3_CERTIFICATE_OK primes=8 lift=e1*e3 ambiguity=sign
+GL2_OK determinant_one_trace_counts=6,9,9 determinant_minus_one=12,6,6
+TRACE_TWO,1,9,24
+TRACE_TWO,2,99,648
+TRACE_TWO,3,891,17496
+TRACE_TWO,4,8505,472392
+MOD3_EXTRA_OK limit=8544 primes=1064 split_counts=197,205,127

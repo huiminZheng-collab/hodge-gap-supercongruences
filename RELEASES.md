@@ -1,5 +1,13 @@
 # Research releases
 
+## 15 December 2026 — Extremal traces for a weight-three newform of level 256
+
+[Paper](releases/d5-extremal-2026-12-15/paper/d5_extremal.pdf) · [TeX](releases/d5-extremal-2026-12-15/paper/d5_extremal.tex) · [Checks](releases/d5-extremal-2026-12-15/README.md) · [RFC 3161](releases/d5-extremal-2026-12-15/timestamp/VERIFICATION.md) · [ZIP](archives/d5-extremal-2026-12-15.zip) · [Checksum](archives/d5-extremal-2026-12-15.zip.sha256)
+
+For the form in the [fifth-power paper](releases/d5-unweighted-2026-12-15/paper/d5_unweighted.pdf), this draft determines the joint densities of the extremal congruences at all powers of two and three. It gives explicit tests over two quadratic fields and a nonnormal quartic field, a counting bound using Dedekind ERH, and an exhaustive search below $2^{30}$. The existence of a prime with $c_p=2p$ remains open.
+
+The signed release manifest has SHA-256 92e144969262e0a254e14fb92457f4a3eeb1a158859e3161ff956592d5c49049. Sigstore dated this digest to 2026-12-15 09:55:35 UTC. Archive SHA-256 is 41bfa7174fbc6542c955a8c766ea595c107a2c20c3feac0a08dcaf4dd1337280. Earlier frozen versions are unchanged.
+
 ## 15 December 2026 — Nonordinary primes and an exact boundary law
 
 [Supplement](releases/d5-residues-2026-12-15/paper/d5_residues.pdf) · [TeX](releases/d5-residues-2026-12-15/paper/d5_residues.tex) · [Checks](releases/d5-residues-2026-12-15/README.md) · [RFC 3161](releases/d5-residues-2026-12-15/timestamp/VERIFICATION.md) · [ZIP](archives/d5-residues-2026-12-15.zip) · [Checksum](archives/d5-residues-2026-12-15.zip.sha256)

@@ -1,0 +1,484 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[letterpaper,margin=1.06in,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{19,62,103}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\hypersetup{pdftitle={Extremal traces for a weight-three newform of level 256},
+pdfauthor={Anonymous},pdfsubject={Two local images and alternating fifth powers}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\ii}{\mathbf i}
+\newcommand{\jj}{\mathbf j}
+\newcommand{\kk}{\mathbf k}
+\newcommand{\ord}{v_2}
+\newcommand{\nrd}{\operatorname{Nrd}}
+\newcommand{\z}{\zeta_8}
+\newcommand{\vv}{\mathcal V}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\title[Extremal traces at level 256]{Extremal traces for a weight-three newform of level 256}
+\author{Anonymous}
+\date{15 December 2026. Research draft for independent review}
+\begin{document}
+\begin{abstract}
+For the newform governing an unweighted alternating fifth power, we determine the densities of $c_p\equiv2p$ at all powers of two and three, jointly. Over $\Q(i)$ the normalized dyadic representation takes values in a quaternion division algebra. Thus equality is equivalent to complete splitting in an infinite tower. We describe its largest subextension abelian over $\Q(\z)$ by two binary quadratic forms. The two quadratic fields give exact tests through depth nine. Among primes splitting in the maximal abelian subextension, exactly half have depth nine. Ray classes over a nonnormal quartic field raise the guaranteed depth to eleven. A separate polynomial test detects the congruence modulo three. A positive kernel gives a square-root counting bound with leading constant $1/6$ using Dedekind ERH. No equality occurs below $2^{30}$. Existence remains open.
+\end{abstract}
+\maketitle
+
+\section{The extremal question}
+Put $q=e^{2\pi i\tau}$, $A=\eta(8\tau)$, $B=\eta(16\tau)$, $C=\eta(32\tau)$, $b=-2\sqrt{-2}$, and
+\begin{align*}
+ (D_1,D_3,D_5,D_7)&=(B^{12}/(AC^5), A^5 C, B^{12}/(A^5 C), AC^5),\\
+ f&=D_1+bD_3+4D_5-4bD_7=\sum_{n\ge1}c_nq^n.
+\end{align*}
+We use the Hecke calculation of \cite[\S3]{Main}, which identifies $f$ as a normalized newform of weight three, level $256$, character $\eps=\chi_{-4}$ and coefficient field $\Q(\sqrt{-2})$. Each $D_j$ is supported on $j\bmod8$. In particular $c_p$ is integral for primes $p\equiv1\bmod4$. We use the congruence of \cite[\S2]{Res}
+\[
+ [q^n]D_j\equiv\sigma_1(n)/s_j\pmod4\qquad(n\equiv j\bmod8),\qquad
+ (s_1,s_3,s_5,s_7)=(1,4,-2,8).
+\]
+Here $\sigma_1$ sums the positive divisors. These modular inputs suffice for the local arguments below.
+
+The motivation comes from $S(p)=\sum_{0\le k<p}(-1)^k(4^{-k}\binom{2k}k)^5$. By \cite{Main,Res}, the case $S(p)\equiv0\bmod p$, $c_p\ne0$ at an odd prime is equivalent to $c_p=2p$. Then $p\equiv1\bmod16$ and $p=x^2+64z^2$. Our question is whether this case ever occurs. It forces the good Hecke polynomial to be $(T-p)^2$. By Coleman and Edixhoven \cite[Cor.~3.2]{CE} it would entail a failure of semisimplicity for the relevant crystalline Frobenius at $p$. See also \cite{BW} for the context of irregular primes. Our scalar Frobenius calculation takes place at the auxiliary prime two. It gives no semisimplicity assertion at $p$.
+
+For $p\equiv1\bmod4$ write $v(p)=\ord(2p-c_p)$, with $v_2(0)=+\infty$. All densities are natural densities within the primes unless a conditioning set is specified.
+
+\begin{theorem}\label{main}
+For every $n\ge1$, the condition $p\equiv1\bmod4$, $v(p)\ge n$ is equivalent to complete splitting in a Galois extension $L_n/\Q$ of degree $2I_n$, unramified away from two and infinity. These fields form a tower, with
+\begin{align*}
+ (I_1,\ldots,I_8)&=(1,2,4,8,8,16,32,64),\\
+ I_{2r}&=2^{3r-6},\qquad I_{2r+1}=2^{3r-5}\qquad(r\ge4).
+\end{align*}
+Adding $c_p\equiv2p\bmod3^j$, $j\ge1$, gives density
+\begin{equation}\label{joint}
+ \frac{1}{2I_n}\ \frac{4-3^{-\lfloor j/2\rfloor}}{8\cdot3^{j-1}}.
+\end{equation}
+In particular equality has density zero. With the Dedekind zeta input specified in \S\ref{analytic}, its counting function satisfies
+\[
+ N(X)=\#\{p\le X:c_p=2p\}
+ \ \le\ \frac{\sqrt X}{6}+O\left(\frac{\sqrt X\log\log X}{\log X}\right).
+\]
+\end{theorem}
+
+\begin{theorem}\label{binary}
+Let $K=\Q(\z)$, with $\z$ a primitive eighth root of unity. The maximal subfield of $\bigcup_n L_n$ abelian over $K$ has degree $4096$ over $\Q$. An odd prime splits completely there exactly when
+\begin{equation}\label{filter}
+ p\equiv1\pmod{32},\qquad p=x^2+1024y^2=u^2+2048z^2,\qquad
+ y\equiv z\equiv(p-1)/32\pmod 2
+\end{equation}
+for integers $x,y,u,z$. This is necessary for $v(p)\ge14$. It implies $v(p)\ge9$. Among primes satisfying \eqref{filter}, half have $v(p)=9$ and none has $v(p)=10$.
+\end{theorem}
+
+We give exact tests down to lower powers in \S\ref{rays}. Theorem~\ref{quarticray} sharpens the restriction using a different base field. The example $p=75553$ satisfies \eqref{filter} with $(x,y,u,z)=(273,1,-239,3)$ and $c_p=-34750$, so $v(p)=9$. The calculation of $I_n$ is by hand. The ray fields use a small exhaustive group calculation. Section~\ref{three} proves the second local factor in \eqref{joint}, and \S\ref{quartic} gives a polynomial test for its first step. The independent search appears in \S\ref{search}.
+
+\section{A division algebra at two}\label{dyadic}
+For a field $M$ write $G_M$ for its absolute Galois group. At a place over $\ell=2,3$ take Deligne's representation of $f$ over the completed coefficient field, with arithmetic Frobenius, and divide by the $\ell$-adic cyclotomic character \cite{Del}. The resulting $r_\ell$ has determinant $\eps$, is unramified away from $2,\ell,\infty$, and has trace $c_p/p$ on $\Fr_p$ at each remaining prime. All generated subgroups and derived groups below are closed.
+
+Put $G=r_2(G_\Q)$. A stable lattice exists by compactness. On reducing modulo $\sqrt{-2}$ all odd-prime Frobenius traces vanish, by the eta expansion and the congruence for $D_1$. Alternatively $f\equiv D_1\equiv A^3$ modulo $\sqrt{-2}$, supported on odd squares by Jacobi's identity. Chebotarev gives trace zero on the entire residual image. This excludes order three in $\GL_2(\F_2)$. The congruence kernel is pro-$2$, so $G$ is pro-$2$.
+
+Let $s$ be the image of complex conjugation and let $x=r_2(\Fr_5)$ using any lift. Then $G=\langle s,x\rangle$. Indeed all quadratic characters unramified outside $2,\infty$ are generated by $\eps$ and $\delta=\chi_8$. The pairs $(\eps,\delta)$ on the two lifts are $(-1,1)$ and $(1,-1)$ respectively. Any proper closed subgroup lies in an index-two subgroup, by passing to a finite $2$-group quotient. Thus $H=r_2(G_{\Q(i)})=\langle x,y\rangle$ with $y=sxs$, since $s^2=1$ and $\det s=-1$.
+
+\begin{lemma}\label{ham}
+In the Hamilton algebra $D=(-1,-1)_{\Q_2}$ with $\ii\jj=\kk=-\jj\ii$, identify a quaternion with its scalar and three pure coordinates. The group $H$ identifies with the subgroup of norm one generated by
+\[
+ x=(t,d+1,d-1,w),\qquad y=(t,d-1,d+1,-w),\qquad t=2/5,
+\]
+where $d,w\in\Z_2^\times$ and $w^2=21/25-2d^2-2$. Conjugation by $s$ exchanges the first two pure coordinates and negates the last.
+\end{lemma}
+\begin{proof}
+Set $u=\sqrt{-2}\,s$. Then $u^2=-2$, $\tr u=0$, and $\tr x=4/5$. Put $d=-\tr(ux)/4$. Approximate the conjugacy class of the product of our two lifts by primes using Chebotarev in finite quotients of the joint image with the cyclotomic character modulo eight. These primes satisfy $p\equiv3\bmod8$. At them $-\sqrt{-2}\,c_p/(4p)=-[q^p]D_3/p$ is an odd $2$-adic integer. The set $\Z_2^\times$ is closed in $\Q_2(\sqrt{-2})$, giving the assertion for $d$.
+
+For $T=x-t$ we have $T^2=-21/25$ and $uT+Tu=\tr(ux)$. Hence $W=T-du$ anticommutes with $u$ and $W^2=-21/25+2d^2$. The required $w$ exists since its square is $1\bmod8$. In $D$ the pair $\ii+\jj,\ii-\jj+w\kk$ satisfies the same relations as $u,W$ and generates the algebra (the two orthogonal vectors and their cross product are independent). The norm is the sum of four squares. A primitive integral tuple has norm of valuation $0,1$ or $2$ according as the number of odd entries is odd, two or four. Thus $D$ is a division algebra. The relations, with basis $1,u,W,uW$, give a unital homomorphism to the matrix algebra, necessarily injective. Trace and determinant restrict to reduced trace and norm. Conjugation by $s$ is conjugation by $u$, which gives the displayed coordinates.
+\end{proof}
+
+Write $v_D(z)=\ord(\nrd z)$ and $U_n=\{g\in D^1:v_D(g-1)\ge n\}$ in the norm-one group. The norm-integral quaternions are the integral tuples together with the all-odd tuples divided by two. This follows from the primitive norm calculation. The set is additively closed, giving the ultrametric inequality by division and multiplicativity. The $U_n$ are normal in $D^1$ and stable under $s$. For $g=(a,V)$ of norm one,
+\[
+ \nrd(g-1)=2(1-a)=2-\tr g.
+\]
+In particular a prime $p\equiv1\bmod4$ has $v(p)=v_D(r_2(\Fr_p)-1)$. Equality $c_p=2p$ forces $r_2(\Fr_p)=1$.
+
+For depth $m=v_D(g-1)\ge3$ finite, $v_2(a-1)=m-1$ and $v_2(V\cdot V)=m$. A primitive triple has squared norm of valuation zero or one. Thus for $r\ge2$, $U_{2r}$ is the coordinate kernel modulo $2^r$, and
+\[
+ U_{2r}/U_{2r+2}\ \longrightarrow\ \F_2^3,\qquad (a,V)\longmapsto 2^{-r}V\bmod2
+\]
+is an injective additive description, with $U_{2r+1}$ given by even coordinate sum. The homomorphism property follows by quaternion multiplication. Squaring preserves the vector on shifting $r$ to $r+1$, since the pure part becomes $2aV$. Consequently surjectivity on these three bits by a closed subgroup at one such level implies containment of the whole $U_{2r}$, by successive lifting.
+
+\begin{proposition}\label{index}
+We have $U_8\subset H$ and $[H:H\cap U_n]=I_n$.
+\end{proposition}
+\begin{proof}
+Write $x=(t,a)$, $y=(t,b_0)$ with vectors $a,b_0$. Set
+\[
+ \begin{gathered}h=xy=(\sigma,R+C_0),\quad yx=(\sigma,R-C_0),\quad \sigma=1-4d^2,\\
+ R=t(a+b_0),\qquad C_0=a\times b_0=2d(-w,w,2).\end{gathered}
+\]
+Using $2(1-\mathrm{scalar})$ and the scalar squaring rule $z\mapsto2z^2-1$, the depths of $x,x^2,x^4,x^8$ are $1,2,6,8$. Those of $h,h^2,h^4,h^8$ are $3,5,7,9$. Odd positive powers preserve positive depth by the geometric sum identity.
+
+For $h^3(yx)^{-1}$ the pure part equals
+\[
+ 2\sigma R+4\sigma(2\sigma^2-1)C_0+2(4\sigma^2-1)R\times C_0 .
+\]
+Indeed $h^3=(4\sigma^2-1)h-2\sigma$. The cross product is $8td^2(1,-1,w)$, so the last summand vanishes modulo $32$. In the first two summands the first two coordinates cancel modulo $16$ (each contribution is eight times a unit), and their coordinate sum is $8\sigma td\equiv16\bmod32$. The third coordinate is $16\bmod32$. The scalar is $1\bmod4$ by multiplication, and the norm equation then puts the element in $U_8$. Its vector is $101$ or $011$. The vector of $h^8$ is $110$ since its pure part is eight times an odd unit times $R+C_0$. The vector of $x^8$ has odd sum. These three vectors prove $U_8\subset H$ and give all successive factors thereafter, alternately two and four.
+
+Modulo $U_8$, $x^{-1}hx=yx=h^3$. Both $x,h$ have order eight there and their nonidentity powers have disjoint depth sets. Hence the quotient is $C_8\rtimes_3 C_8$, with unique words $x^i h^j$, $0\le i,j<8$. Below eight the depth of a product is the smaller depth, reading the identity as depth infinity. Counting these words gives the first eight indices.
+\end{proof}
+
+Let $L_n$ be the fixed field of $r_2^{-1}(H\cap U_n)$, and $L_\infty=\bigcup_n L_n$. Normality and the trace identity give the first assertion of Theorem~\ref{main}. Chebotarev gives density $1/(2I_n)$, tending to zero. In particular depth four never occurs, even though all the lower-bound tests have positive density.
+
+\section{Two ray class tests and their common limit}\label{rays}
+We identify the two quadratic fields used in the tests. The quotient $H/(H\cap U_2)$ has order two. Its nontrivial character extends to $G$ with value $+1$ on $s$. On $x$ the value is $-1$, so this character is $\delta$. Thus $L_2=K$. Put $K_a=\Q(\sqrt{-a})$ for $a=1,2$ and
+\[
+ H_1=H,\qquad H_2=r_2(G_{K_2})=\langle xs,ys\rangle,\qquad
+ J=r_2(G_K)=\langle x^2,xy,yx\rangle.
+\]
+Indeed $H_2$ is the kernel of $\eps\delta$, which is negative on both $x,s$. Separating a word according to its parity gives the stated generators since $sx=ys$. In $H$ the generators $x,y$ both have negative $\delta$, and the even words are generated by $x^2,xy,yx$ (in particular $y^2=(yx)x^{-2}(xy)$).
+
+Let $D',E',F'$ denote the derived groups of $H_1,H_2,J$ respectively. Use subscripts $n$ for their images modulo $H\cap U_n$ when $n\ge2$. All three groups lie in $J$. For a prime $p\equiv1\bmod8$ write
+\[
+ p=X_a^2+aY_a^2,\qquad X_a\equiv1\bmod4,\qquad Y_a>0\quad (a=1,2),
+\]
+with $Y_1$ even. These representations exist and are unique by norm Euclidean division in both rings (round each coordinate). In a column for $a$, the entry $bc$ denotes the two conditions
+\[
+ X_a\equiv1\bmod 2^b,\qquad Y_a\equiv0\bmod 2^c.
+\]
+A superscript $*$ adds $(X_a-1)/2^b\equiv Y_a/2^c\bmod2$.
+
+\begin{proposition}\label{table}
+For $5\le n\le14$ and $p\equiv1\bmod8$, the corresponding test in each of the last two columns of Table~\ref{tab:ray} is equivalent to trivial Frobenius in the maximal abelian subextension of $L_n/K_a$. For $5\le n\le9$, both tests together are equivalent to $v(p)\ge n$. For $10\le n\le14$ they are necessary, with the index of the complete splitting condition within the pair of tests given by the column $m_n$.
+\end{proposition}
+\begin{table}[ht]
+\caption{Images of derived groups and the two tests. Here $m_n=|D'_n\cap E'_n|$.}\label{tab:ray}
+\centering
+\begin{tabular}{rrrrrrrr}
+\toprule
+$n$ & $I_n$ & $|D'_n|$ & $|E'_n|$ & $m_n$ & $|F'_n|$ & $a=1$ & $a=2$\\
+\midrule
+5 & 8&1&1&1&1&$33$&$32$\\
+6 &16&2&1&1&1&$33$&$33$\\
+7 &32&2&2&1&1&$34$&$33$\\
+8 &64&4&2&1&1&$34$&$33^*$\\
+9 &128&4&4&1&1&$35$&$33^*$\\
+10 &512&8&8&2&2&$45$&$44$\\
+11 &1024&16&16&4&2&$45$&$44$\\
+12 &4096&32&32&4&4&$45^*$&$45$\\
+13 &8192&64&64&8&8&$45^*$&$45$\\
+14 &32768&256&128&16&16&$45^*$&$45^*$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+We detail the finite proof, reproduced in \texttt{checks/tower.py}. First, compute the three normal closures. They are normal in $G$ since the corresponding original groups are normal. Killing the pairwise commutators of a generating set makes its image abelian. Therefore use the following seeds, with $[a,b]=ab(ba)^{-1}$.
+\[
+ \begin{array}{c|c|c}
+ &\text{seeds}&\text{coordinate modulus}\\ \hline
+ D'&[x,y]&128\\
+ E'&x^2(y^2)^{-1}&128\\
+ F'&[x^2,xy],\ [x^2,yx],\ [xy,yx]&256
+ \end{array}
+\]
+For $E'$ use $(xs)(ys)=x^2$ and $(ys)(xs)=y^2$. The larger modulus detects $U_{16}$. Run over all odd $1\le d,w<256$ with
+$25(2d^2+2+w^2)\equiv21\bmod512$. These 256 pairs cover every parameter of Lemma~\ref{ham}, since changing a representative by 256 does not change this congruence. For each pair use $t=2\cdot5^{-1}\bmod256$ and the following algorithm in each row.
+\begin{enumerate}
+\item Start with subgroup $\{1\}$, empty generating list and the indicated queue of seeds.
+\item Remove the next element $z$ from the queue. If it is outside the current subgroup, add it to the generating list and enqueue $xzx^{-1},szs^{-1}$. Close the subgroup by right multiplication by every generator until no element is new.
+\item Repeat until the queue is empty. Inverses in the quaternion group negate the pure part. Finiteness gives closure under inverses and both conjugations when the procedure stops.
+\end{enumerate}
+The three subgroup sizes at the working moduli are $256,128,128$ for every pair. At depth $2r$ take distinct reductions modulo $2^r$. At $2r+1$ append the sum modulo two of bit $r$ of the three pure coordinates, counting from bit zero. Indeed if the quotient of two elements agreeing at $2r$ is $1+2^r V$, the difference divided by $2^r$ is a unit times $V$ with $V$ having even scalar part. For the elements being compared here the unit is $1$ modulo two, since the seed commutators and their conjugates are $1$ modulo two. Thus the pure parity rule applies. Count the sets and intersect the first two after projection. This gives the four group columns of the table.
+
+It remains to name the kernels of the two abelian quotients. By the ray class sequence and reciprocity \cite{CFT}, the maximal abelian pro-$2$ Galois group over $K_a$ unramified outside two is
+\[
+ R_a=\Z_2[\sqrt{-a}]^\times/\mathcal O_{K_a}^\times .
+\]
+Here there is a unique prime above two with residue field $\F_2$, and the class number is one. A split prime ideal maps to a generator up to global units, or its inverse under the opposite convention. We use both conjugate primes. Coordinate representatives $X+Y\sqrt{-a}$ have $X\equiv1\bmod4$ and, when $a=1$, $Y$ even. These representatives are unique. The tests specify subgroups of $R_a$. Their indices, by counting representatives modulo a large power of two, are
+\[
+ 2^{b+c-2-\mathbf1_{a=1}+\mathbf1_{\rm star}} .
+\]
+These are exactly $I_n/|D'_n|$ and $I_n/|E'_n|$, since $|H_1/(H\cap U_n)|=|H_2/(H\cap U_n)|=I_n$.
+
+To prove the identifications it suffices to generate each proposed subgroup by known split primes at that depth. In a test without a star, use the coordinates $((X-1)/2^b,Y/2^c)$. Multiplication adds them modulo two and squaring preserves their two bits at $(b+1,c+1)$. Indeed $b\ge3$ and $2c+\ord(a)-b\ge2$ throughout. Thus two independent bit pairs suffice by lifting. In a starred test one element with bits $(1,1)$ and its conjugate suffice. Their product and quotient have bits $(1,0)$ and $(0,1)$ at $(b+1,c+1)$, by the same estimates. This argument works within the indicated subgroups, where multiplication already preserves the chosen representative.
+
+Use just the following rows, always with $v(p)\ge n$ for the test under consideration. The coefficient calculation is the integer sum of \S\ref{search}.
+\[
+\begin{array}{r|r|r|rr|rr}
+p& c_p &v(p)& X_1&Y_1&X_2&Y_2\\\hline
+113&-190&5&-7&8&9&4\\
+353&130&6&17&8&-15&8\\
+1217&770&7&-31&16&33&8\\
+1777&1250&8&-39&16&25&24\\
+4177&-5470&9&9&64&-55&24\\
+45697&44290&11&-191&96&65&144\\
+339617&580930&15&209&544&-303&352\\
+512641&1282&13&321&640&-703&96
+\end{array}
+\]
+Substitution gives the required bits in every column. For example, $339617$ supplies both starred tests at $14$, and $512641$ supplies the other direction for $a=2$ at $13$. By complete splitting in $L_n$ both primes over each listed $p$ are in the corresponding kernel whenever $n\le v(p)$. The equal indices prove equality of subgroups. Finally simultaneous triviality in the two quotients puts Frobenius in $D'_n\cap E'_n$. Chebotarev gives the claimed ratio.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{binary}]
+The last image for $F'$ has size $128$ modulo $U_{16}$ and size $16$ modulo $U_{14}$. It fills $U_{14}/U_{16}$, whence $U_{14}\subset F'$ by squaring. Since $F'\subset D'\cap E'$ and the images agree at depth fourteen,
+\[
+ F'=D'\cap E',\qquad [G:F']=2I_{14}/16=4096.
+\]
+This proves the maximality over $K$. The last row of Table~\ref{tab:ray} is exactly \eqref{filter}, using $\ord(X_a+1)=1$ and
+$(p-1)/32\equiv(X_a-1)/16\bmod2$ when $32\mid Y_a$ and $16\mid X_a-1$. Conversely $32\mid Y_a$ and $p\equiv1\bmod32$ force $16\mid X_a-1$ with the chosen sign. The images of $F'$ have orders $1,2,2$ at depths $9,10,11$, proving the last assertions. Note that at $11$ the intersection of the projected groups is larger than the projection of their intersection.
+\end{proof}
+
+In fact no finite abelian extension of $K$ can make complete splitting imply depth ten. Pass to its normal closure over $\Q$, still abelian over $K$. The commutator of lifts in $G_K$ of $x^2$ and $xy$ acts trivially there. Its image has depth nine since
+$x^2h-hx^2$ has pure part $4t\,a\times(R+C_0)$ in the notation of Proposition~\ref{index}, which is $16$ times a vector of parities $110$. The commutator minus one has the same norm valuation. Chebotarev in the compositum with $L_{10}$ gives a positive density of such primes.
+
+\section{A further test over a nonnormal quartic field}\label{higher}
+The limitation at depth nine concerns abelian extensions of $K$. We can pass it by taking ray classes over another field. Put
+\[
+ M=\Q(i,\theta),\qquad\theta^2=1+i,\qquad e=\theta-1,\qquad
+ \mathcal O=\Z[i]+\theta\Z[i].
+\]
+Define a subgroup $V$ of $(\mathcal O/64\mathcal O)^\times$ by the following six generators
+\[
+ i,\quad e,\quad
+ \alpha_\pm=12+3i\pm(4+17i)\theta,\quad
+ \beta_\pm=21-4i\pm(5+8i)\theta.
+\]
+Use the following test in addition to \eqref{filter}. Require complete splitting in $M$ and, for each of the four prime ideals above $p$, require a generator whose residue lies in $V$.
+
+\begin{theorem}\label{quarticray}
+Every prime with $v(p)\ge14$ passes the combined test. Its density is $1/16384$ among all primes. Among the primes passing it, one half have depth eleven, one quarter depth thirteen, and the remaining quarter depth at least fourteen. No other depths occur.
+\end{theorem}
+\begin{proof}
+The polynomial $T^4-2T^2+2$ of $\theta$ is Eisenstein at two with discriminant $512$. Hence $\mathcal O=\Z[\theta]$ is the full ring of integers, by local maximality at two and the discriminant away from two. The Minkowski bound is less than four. The prime at two is generated by $\theta$, and there is no prime of norm three since $i\in M$. Thus the class number is one.
+
+The two conjugate quartic fields, obtained from $1+i$ and $1-i$, lie in $L_\infty$. Indeed over $\Q(i)$ the square classes unramified outside two are generated by $i,1+i$ by unique factorization. The quotient $H/U_8$ already has two independent quadratic characters by its presentation. On the two primes of $\Q(i)$ over five, $1+i$ reduces to $3$ and $4$ in some order, giving opposite square characters. Consequently the images of the two absolute Galois groups, in some order, are
+\[
+ A_1=\langle x^2,y,xyx^{-1}\rangle,\qquad
+ A_2=\langle y^2,x,yxy^{-1}\rangle.
+\]
+These are the index-two subgroups of $H$ testing the parity of $x$ and of $y$ respectively.
+
+Compute $A_1',A_2',F'$ as in \S\ref{rays}, this time closing the three pairwise commutators of each displayed generating triple under conjugation by that triple alone. This distinction matters since $A_1,A_2$ are interchanged by $s$. For each of the 256 parameter pairs, \texttt{checks/quartic.py} gives the sizes
+\[
+ \begin{array}{c|rrr}
+  & A_1'& A_2'& F'\\\hline
+ \bmod U_{16}&512&512&128\\
+ \bmod U_{14}&64&64&16
+ \end{array}
+\]
+and the common intersection of all three images modulo $U_{14}$ is
+\[
+ (1,0,0,0),\qquad (1,32,32,64),\qquad (1,64,64,0),\qquad (1,96,96,64).
+\]
+In each case the size ratio eight gives containment of $U_{14}$ by squaring. Hence the intersection computed here is also the image of the intersection. In particular $|A_i/A_i'|=32768/(2\cdot64)=256$.
+
+We verify that $V$ describes precisely this abelian quotient for $M$. Let $\mathcal R=\mathcal O\otimes\Z_2$. By reciprocity and class number one, $\mathcal R^\times$ maps onto the quotient of order $256$, killing global units. Both $i,e$ are units, and $\alpha_\pm,\beta_\pm$ have absolute norm $339617$. This prime has depth fifteen, so their ideals have trivial image. The closed subgroup generated by the six elements therefore lies in the kernel.
+
+Modulo four, $i,e$ generate a subgroup of order $16$ among $128$ units, by direct multiplication. The four elements
+\[
+ e\alpha_-,\quad i e^3\alpha_+,\quad e^3\beta_-,\quad -i e\beta_+
+\]
+lie in $1+4\mathcal R$. In the basis $1,i,\theta,i\theta$, their logarithms divided by four give the rows modulo $64$ of
+\[
+ \begin{pmatrix}
+ 10&60&60&53\\10&60&30&20\\10&4&29&21\\10&4&61&52
+ \end{pmatrix}.
+\]
+Use $\log(1+4z)/4\equiv z-2z^2+48z^3-16z^4\bmod64$. The determinant is $32\bmod64$ and every cofactor is even. Thus the actual row lattice has index $32$ and contains $16\mathcal R$ by the adjugate formula. The logarithm identifies $1+4\mathcal R$ with $4\mathcal R$, so the generated subgroup contains $1+64\mathcal R$ and has index at most $8\cdot32=256$. The index of the quotient forces equality. Reduction gives exactly $V$, of order $32768$, and membership is independent of the prime generator.
+
+Under \eqref{filter} the Frobenius element belongs to $F'\subset H'\subset A_1\cap A_2$. Thus $p$ already splits in $M$. Checking all four prime ideals means checking all conjugates of Frobenius in the abelian quotient for $M$. The conjugate kernels in $G$ are $A_1',A_2'$. The combined condition therefore cuts out the displayed intersection. Its four classes have depths at least fourteen, eleven, thirteen and eleven respectively. Chebotarev gives the stated proportions and density $4/(2I_{14})$.
+\end{proof}
+
+For $75553$ the factors $7\pm(4+12i)\theta$ pass the quartic test but $12+11i\pm3i\theta$ fail it. The prime $615137$ passes the combined test and the test modulo three below, yet $c_p=-987710$ gives $2p-c_p=2^{11}\cdot1083$. The prime $683681$ passes the combined dyadic test at depth thirteen. Both are verified by direct summation and explicit ideal generators in the certificate.
+
+\section{The normalized image at three}\label{three}
+The coefficient field splits at three. Choose either place, and use a stable lattice to view $r_3$ in $\GL_2(\Z_3)$.
+
+\begin{proposition}\label{image3}
+The image of $r_3$ is $\{g\in\GL_2(\Z_3):\det g=\pm1\}$. Its finite reductions have only the determinant as a nontrivial $2$-group quotient.
+\end{proposition}
+\begin{proof}
+The ambient projective group modulo three acts as $S_4$ on the four lines, with determinant equal to sign. At seven, $c_7=-4b$ is nonzero modulo three and the determinant is $-1$. The discriminant is a nonsquare, so the permutation is an odd derangement, a four-cycle. An eigenvalue in $\F_9$ has norm $-1$, so the fourth power of the matrix is $-I$.
+
+For $A_0=r_3(\Fr_{13})$, $\det A_0=1$ and $\tau_0=\tr A_0=20/13\equiv5\bmod9$. Thus $\det(A_0-I)=2-\tau_0$ has valuation one at three. Modulo three the matrix is a nontrivial unipotent, giving a three-cycle. A subgroup of $S_4$ with both cycle types is $S_4$, since its order is divisible by twelve and the unique index-two subgroup is even. The presence of $-I$ gives full linear image modulo three.
+
+The kernel at step $k\ge1$ maps by $1+3^k T\mapsto T\bmod3$ into the additive space of trace-zero matrices. At the first step Cayley--Hamilton gives
+\[
+ A_0^3-I=(\tau_0+1)((\tau_0-1)A_0-I),\qquad
+ (A_0^3-I)/3\equiv I-A_0\pmod3.
+\]
+This nonzero square-zero matrix has conjugates spanning that space. They include $E_{12},E_{21}$, and conjugation of the first by $I+E_{21}$ adds a diagonal direction. Cubing carries each vector to the same vector one step deeper, as $(I+3^k T)^3\equiv I+3^{k+1}T\bmod 3^{k+2}$. Closedness proves the image assertion. Finally the higher kernels are $3$-groups at finite level, and elementary unipotents of order three generate $\SL_2(\F_3)$. This proves the quotient assertion.
+\end{proof}
+
+The fields of the two finite reductions in Theorem~\ref{main} therefore intersect precisely in $\Q(i)$. Conditional on splitting in $L_n$, $r_3(\Fr_p)$ modulo $3^j$ is distributed, for conjugacy-invariant tests, over the determinant-one group modulo $3^j$. Trace two there means
+\[
+ \begin{pmatrix}1+u&v\\w&1-u\end{pmatrix},\qquad u^2+vw=0.
+\]
+The number $T_j$ of triples has $T_0=1,T_1=9$ and
+\[
+ T_j=8\cdot3^{2j-2}+27T_{j-2}\qquad(j\ge2).
+\]
+Indeed eight nonzero points are smooth modulo three and have nine lifts per step. At the origin factor out three in the variables, leaving three free final digits. Dividing by $24\cdot3^{3j-3}$ gives the second factor of \eqref{joint} by induction. This proves the joint density, including a factor $3/8$ at the first step. The same factor applies to Theorem~\ref{quarticray} since its test is a union of conjugacy classes in the dyadic quotient at depth fourteen, all with determinant one. Requiring both that test and $c_p\equiv2p\bmod3$ therefore gives density $3/131072$.
+
+No fixed finite list of congruences $c_p\equiv2p$ modulo integers can preclude equality by exhausting its passing primes. Take the compositum of finite reductions of the normalized compatible representations at places over the prime divisors of those moduli, to the required precision, and include $\Q(i)$. Complete splitting guarantees every congruence. Chebotarev gives positive density, while equality has density zero.
+
+\section{A polynomial test at three}\label{quartic}
+\begin{proposition}\label{polys}
+Put $P(t)=t^4-16t+12$ and $Q(t)=t^3+2t^2+2t-4$. For $p\equiv1\bmod4$,
+\[
+ c_p\equiv2p\pmod3\quad\Longleftrightarrow\quad
+ P(t)=0,\quad z^2=-3Q(t)\quad\text{for some }t,z\in\F_p .
+\]
+Absence of any root of $P$ is equivalent to $3\mid c_p$. Whenever there is a root, the square test has the same answer at every root.
+\end{proposition}
+
+\begin{proof}
+Use the \emph{untwisted} residual representation, before division by the cyclotomic character. It has the same projective action and determinant as in Proposition~\ref{image3}. We identify the four projective points and then the character on a fixed line. All extensions from this representation are unramified outside $2,3,\infty$.
+
+\smallskip\noindent\textit{The three pairings.}
+The $S_3$ quotient permuting the three pairings has quadratic field $\Q(i)$. There is at most one such extension with the indicated ramification. Indeed the cyclic cubic character over $\Q(i)$ is anti-invariant under conjugation. By equivariant ray class reciprocity and class number one, it comes from local units at two and three. At two the units form a pro-$2$ group. At the inert prime three the residue units have order eight, and the logarithm identifies principal units modulo cubes with the additive group $\F_9$. Conjugation has negative eigenspace of dimension one on the dual. Thus all possible nonzero characters have the same kernel. The splitting field of
+\[
+ g(t)=t^3-3t-4
+\]
+works, since $g$ is irreducible modulo five with discriminant $-324$. Match its three roots $\lambda_i$ to the pairings equivariantly.
+
+\smallskip\noindent\textit{The four points.}
+Write $\lambda=\lambda_1$. Over $\Q(\lambda)$ the action on the two blocks of this pairing gives a quadratic class $\alpha$. Its norm is a square. To see this, mark in each pairing the block containing one chosen point. Transport a square root $r_1$ of $\alpha$ to $r_i$ by a permutation taking the first marked block to the $i$th marked block. This is well defined because the stabilizer of the marked block fixes $r_1$. A permutation permutes the three radicals and changes the signs precisely for reversed marks. There are zero or two reversals, since distinct points share a block in exactly one pairing. Hence $r_1r_2r_3$ is rational.
+
+The cubic field has signature $(1,1)$ and Minkowski bound at most $16/\pi<6$. The two distinct principal ideals of $\lambda-2,\lambda+1$ have norm two and exhaust the primes above two by reduction of $g$. The quotient $(\lambda-1)/(\lambda+1)$ is integral and has norm three. It generates the unique prime above three, since only $\lambda=1$ occurs in residue characteristic three. There is no prime of norm five. Thus the class number is one. With $S$ the three finite primes above two and three, any class of even valuation off $S$ has an $S$-unit representative. By the unit theorem these square classes have dimension five over $\F_2$. Norm has rank three, by the rational classes $-1,2,3$. The kernel contains $\lambda$ and $2(\lambda+1)$ of norms $4$ and $16$. At the unique linear roots $3,8$ of $g$ modulo $7,11$ their respective sign pairs are $(-,+)$ and $(-,-)$, proving independence. Both Frobenius elements are four-cycles since $c_7=-4b$, $c_{11}=-5b$. Each interchanges the blocks in the unique fixed pairing. Thus $\alpha=\lambda$ modulo squares.
+
+After dividing by conjugate square factors we have $r_i^2=\lambda_i$. Arrange $r_1r_2r_3=2$ by a common sign. Each point now gives a signed sum of the $r_i$ according to its three blocks relative to the marks. The four sums have an even number of minus signs and transform as the four points. Their polynomial is
+\[
+ t^4-2\Big(\sum_i\lambda_i\Big)t^2-8r_1r_2r_3t
+ +\Big(\sum_i\lambda_i\Big)^2-4\sum_{i<j}\lambda_i\lambda_j=P(t).
+\]
+Its discriminant is $-1152^2$, so the description applies at every $p>3$.
+
+\smallskip\noindent\textit{Vectors on one line.}
+For a root $t$ let $B_1=\Q(t)$. The action on the two nonzero vectors of its line is a quadratic character of $G_{B_1}$, with square class $h$ of even valuation away from two and three. The following table gives integral elements with their characteristic polynomials, obtainable by multiplication modulo $P$.
+\[
+\begin{array}{r|l|l}
+ j&4e_j&\text{characteristic polynomial}\\ \hline
+ 1&2-t^2&X^4-2X^3+3X^2+2X-1\\
+ 2&26-t^2-2t^3&X^4-2X^3-21X^2-26X+1\\
+ 3&4-6t-2t^2-t^3&X^4+8X^3+6X^2+8X+4\\
+ 4&10-2t-t^2-t^3&X^4+2X^3-3X^2-6X-3\\
+ 5&t^2-6&X^4+6X^3+15X^2+14X+3
+\end{array}
+\]
+The lattice on $1,t,e_1,e_4$ has discriminant $-5184$. The signature is $(2,1)$ and the Minkowski bound is at most $27/\pi<9$. Above two the polynomial of $e_1$ reduces to $(X^2+X+1)^2$ and $t^2=2(1-2e_1)$ forces even ramification index. There is a single prime of norm four generated by $e_3$. At three, $P$ reduces to $t(t-1)^3$. The primes for $0,1$ are generated by $e_5,e_4$ respectively by reduction and norms. At five the only linear factor has root $3$ and $5$ does not divide the polynomial discriminant. The norm of $t-3$ is $45$, so its ideal is the norm-five prime times the square of the prime over three with $t=0$. There is no root at seven. This proves class number one.
+
+For the three primes above two and three the $S$-unit square classes have dimension six. The following degree-one places give the signs of $e_j$, and the final column is the eigenvalue $c_p/2$ modulo three as a sign. Each displayed $t_p$ is the unique root modulo the indicated prime.
+\[
+\begin{array}{rrr|ccccc|c}
+ p&t_p&c_p&e_1&e_2&e_3&e_4&e_5& h\\\hline
+ 5&3&4&-&-&+&-&-&-\\
+ 13&7&20&-&-&-&-&+&+\\
+ 17&4&-10&-&+&-&-&-&+\\
+ 29&28&20&+&-&+&-&+&+\\
+ 37&20&20&+&-&+&-&-&+
+\end{array}
+\]
+Indeed for determinant one a fixed line gives a repeated eigenvalue, while trace zero gives no line. Coding minus by one gives rank five for the five middle columns. All these places kill $-1$, which is nonsquare by a real embedding. Thus the five classes and $-1$ form a basis. The last column is the product of columns one and three, so $h$ is represented by $\pm e_1e_3=\pm Q(t)/4$. Its sign ambiguity disappears for all $p\equiv1\bmod4$. The norm of $Q(t)$ is $-1024$, ensuring nonvanishing at all relevant roots. The required eigenvalue is $p\bmod3$, equal as a sign to $(-3/p)$ by quadratic reciprocity. This gives the asserted test and its independence of the root.
+\end{proof}
+
+\section{Bounding the number of equalities}\label{analytic}
+Use the following analytic input only in this section. For every sufficiently large $r$, the zeros of the Dedekind zeta function of $L_{2r}$ in the open critical strip lie on the critical line. For every number field $B$, \texttt{dedekindZeta\_criticalLine} in \cite{ERH} supplies an entire $g$ with $g(1)\ne0$, $g(s)=(s-1)\zeta_B(s)$ on $\Re s>1$, and all its strip zeros on the critical line. Uniqueness of continuation identifies its strip zeros with those used here. The reported Lean checks cover the ERH challenge statement \texttt{extended\_riemann\_hypothesis}. The deductions in this paper are separate mathematical arguments.
+
+\begin{lemma}\label{disc}
+For $r\ge4$ let $d_r=[L_{2r}:\Q]=2^{3r-5}$ and let $\Delta_r$ be its absolute discriminant. Then $\log\Delta_r/d_r\le(r+O(1))\log2$.
+\end{lemma}
+\begin{proof}
+Inertia at two surjects at every finite stage. Otherwise it lies in an index-two subgroup and gives a quadratic field unramified at every finite prime. Thus the tower is totally ramified locally with the same Galois group $G$. The group is compact $2$-adic analytic, as is also clear from its open subgroup $U_8$. The levels $U_{2r}$ form a Lie filtration up to a fixed shift. In fact in the order $\mathcal L$ of integral Hamilton tuples the $2$-adic logarithm and exponential on $1+2^r\mathcal L$ and $2^r\mathcal L$ are inverse for $r\ge4$. Quaternion conjugation sends a norm-one element to its inverse, so $U_{2r}$ corresponds exactly to the pure lattice $2^r(\Z_2\ii+\Z_2\jj+\Z_2\kk)$. Squaring doubles logarithms.
+
+By Sen's theorem \cite[Thm.~1.3.11]{Ben} over the base $\Q_2$ of absolute ramification index one, $G^{r+c}\subset U_{2r}$ for a fixed $c$, with upper numbering. Upper numbering passes to quotients. The normalized different exponent at level $2r$ is the integral over $[-1,\infty)$ of $1-1/|\Gal(L_{2r}/\Q)^u|$ by \cite[\S1.3.9]{Ben}. It is at most $1+r+c$. The only finite prime that ramifies is $2$, proving the estimate.
+\end{proof}
+
+\begin{proof}[Proof of the counting bound in Theorem~\ref{main}]
+Let $L=\log X$ and choose the least $r\ge4$ with $d=d_r\ge\sqrt X L$. Thus $d\asymp\sqrt X L$, and $\log\Delta_r/d\le L/6+O(\log L)$. Use
+\begin{align*}
+ g(t)&=e^{-t/2}\mathbf1_{[0,L]}(t),\qquad \widetilde g(t)=g(-t),\\
+ B_0(t)&=(g*\widetilde g)(t)=e^{-|t|/2}(1-e^{|t|-L})_+,\\
+ W(t)&=B_0(t)+\tfrac12 B_0(t-L)+\tfrac12 B_0(t+L).
+\end{align*}
+Here $W\ge0$, $W(0)=1-1/X$, and its Fourier transform is $|\widehat g(\xi)|^2(1+\cos(L\xi))\ge0$. The function is continuous, compactly supported and piecewise exponential. The divided difference $(W(0)-W(t))/t$ on $t>0$ extends from the right at zero and has bounded variation, with tail $W(0)/t$. Thus the explicit formula of \cite[Defs.~2.1--2.2 and (2.2)]{GM} applies. Its zero sum is nonnegative by the analytic input. The integral of $(W(0)-W(t))/(2\sinh(t/2))$ on the positive axis is $O(1)$ by uniform boundedness and a uniform Lipschitz bound. The real-place term is zero. Also
+\[
+ 4\int_0^\infty W(t)\cosh(t/2)\,dt
+ =2L(1-X^{-1})(1+\cosh(L/2))=O(d),
+\]
+using $\int_{\mathbb R} B_0(t)e^{t/2}dt=L(1-X^{-1})$. Consequently
+\[
+ 2\sum_{\mathfrak p}\log N\mathfrak p\sum_{m\ge1}
+ \frac{W(m\log N\mathfrak p)}{(N\mathfrak p)^{m/2}}
+ \le (1-X^{-1})\log\Delta_r+O(d).
+\]
+For $2\le p\le X$,
+\[
+ 2W(\log p)\sqrt{X/p}=1-\frac1p+\frac{2\sqrt X}{p}-\frac2{\sqrt X}
+ \ \ge\ 1-X^{-1}.
+\]
+Each prime in our fixed equality set supplies $d$ prime ideals of norm $p$. Keeping their first powers gives
+$\sum_{p\le X,\ c_p=2p}\log p\le\sqrt X(L/6+O(\log L))$. Partial summation proves the claim.
+\end{proof}
+
+\section{Searching for a counterexample}\label{search}
+\begin{proposition}\label{finite}
+For every odd prime $p<2^{30}$ one has $c_p\ne\pm2p$. In the class $1\bmod8$ below that bound exactly one prime has $v(p)\ge20$. It satisfies
+\[
+ p=528288193,\quad c_p=-202763390,\quad 2p-c_p=1201\cdot2^{20}.
+\]
+\end{proposition}
+\begin{proof}
+For $p\equiv3\bmod4$ the coefficient is purely imaginary or zero. For $p\equiv5\bmod8$ it is divisible by four. It suffices to exhaust the remaining class. Write
+\[
+ \psi(T)=\sum_{k\ge0}T^{k(k+1)/2},\qquad
+ \phi(T)=\sum_{j\in\Z}(-1)^jT^{j^2},\qquad R(T)=\psi(T)\phi(T^2).
+\]
+Jacobi's product identities in the eta quotients give
+\[
+ c_{8n+1}=[T^n]R(T)\phi(T^2)^4,\qquad
+ c_{8n+5}=4[T^n]R(T)\psi(T)^4 .
+\]
+The coefficient of $R$ counts $8n+1=(2k+1)^2+16j^2$ with sign $(-1)^j$. The signed four-square formula gives constant one and coefficient $8(-1)^m\sum_{d\mid m,\ 4\nmid d}d$ at $T^{2m}$ for $m>0$ in $\phi(T^2)^4$, and zero at odd exponents. Also $[T^m]\psi(T)^4=\sigma_1(2m+1)$.
+
+The finite certificate \texttt{extreme.cpp} splits $n$ by parity for the first product. Each resulting convolution uses two arrays of length $2^{26}$ padded to $2^{27}$, so no term wraps around. It uses a number-theoretic transform separately at primes $2013265921$ and $2281701377$, with quadratic nonresidues $31$ and $3$ respectively, checking these properties. For either modulus $M$ its $M-1$ has valuation $27$ at two. A sieve crosses out the appropriate odd multiples of each odd divisor from its square onward. For a surviving $p\equiv1\bmod8$, $c_p\equiv2\bmod4$. Together with the residue modulo $M$ this determines $c_p$ uniquely in $[-2p,2p]$ by Deligne's bound \cite{Weil}, since $M>p$. An equality would also be detected directly by this lift.
+
+There are $13\,598\,631$ primes in the class. For $n=9,\ldots,21$ the counts with $v(p)\ge n$ are
+\[
+ 212336,\ 53201,\ 26445,\ 6433,\ 3203,\ 788,\ 404,\ 109,\ 57,\ 17,\ 8,\ 1,\ 0.
+\]
+Neither sign gives equality. Both transforms give matching reports. The extra class $5\bmod8$ through $p<2^{29}$ is a control. Direct product expansions through $2^{15}$ and an independent integer summation for eighteen selected coefficients, including the depth-twenty example, are supplied with the logs.
+\end{proof}
+
+The smallest positive $2p-c_p$ in the searched class $1\bmod8$ is $44$ at $17$ and $97$. Among the $3\,399\,396$ primes passing the previous test $p\equiv1\bmod16$, $p=x^2+64z^2$, the smallest gap is $192$ at $1201$. Deep dyadic agreement and a small real gap are different tests. The remaining question is whether any odd rational prime splits completely in the entire tower.
+
+\subsection*{Scope}
+This anonymous, AI-assisted draft records a mathematical argument and reproducible finite certificates. The internal adversarial review is separate from external peer review. No proof of existence or nonexistence of an extremal prime is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{Main} Anonymous, \emph{Alternating fifth powers of normalized central binomial coefficients and a twisted symmetric square}, 15 December 2026, release \texttt{d5-unweighted-2026-12-15}.
+\bibitem{Res} Anonymous, \emph{Nonordinary primes and an exact boundary law for alternating fifth powers}, 15 December 2026, release \texttt{d5-residues-2026-12-15}.
+\bibitem{Ben} D. Benois, \emph{An introduction to $p$-adic Hodge theory}, \href{https://www.math.u-bordeaux.fr/~dbenoua/Documents/p-adic-Hodge-final.pdf\#page=13}{\S\S1.3.9--1.3.11}, including Sen's ramification theorem.
+\bibitem{BW} A. Betina and C. Williams, \emph{Arithmetic of $p$-irregular modular forms, families and $p$-adic $L$-functions}, \href{https://arxiv.org/abs/2011.02331}{arXiv:2011.02331}.
+\bibitem{CE} R. F. Coleman and B. Edixhoven, \emph{On the semi-simplicity of the $U_p$-operator on modular forms}, \href{https://arxiv.org/pdf/alg-geom/9611013\#page=4}{Corollary 3.2}.
+\bibitem{Del} P. Deligne, \emph{Formes modulaires et repr\'esentations $\ell$-adiques}, S\'eminaire Bourbaki, \href{https://archive.numdam.org/book-part/SB_1968-1969__11__139_0/}{exp.~355}, 1968/69, 139--172.
+\bibitem{Weil} P. Deligne, \emph{La conjecture de Weil. I}, Publ. Math. IH\'ES \textbf{43} (1974), 273--307.
+\bibitem{GM} L. Greni\'e and G. Molteni, \emph{Explicit bounds for generators of the class group}, \href{https://arxiv.org/pdf/1607.02430\#page=3}{arXiv:1607.02430}, equation (2.2).
+\bibitem{CFT} J. S. Milne, \href{https://www.jmilne.org/math/CourseNotes/CFT.pdf}{\emph{Class Field Theory}}, ray class sequence and global reciprocity.
+\bibitem{ERH} OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Main.lean}{\emph{Extended Riemann Hypothesis}, family 384}, revision \texttt{0a7d702ba75d}, 12 December 2026. See A. Sutherland's \href{https://math.mit.edu/~drew/erh/}{verification report} for the scope of the checks.
+\end{thebibliography}
+\end{document}
