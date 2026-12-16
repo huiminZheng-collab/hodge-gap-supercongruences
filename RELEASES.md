@@ -1,5 +1,13 @@
 # Research releases
 
+## 16 December 2026 — Four branch sections and correspondence actions
+
+[Descent and classification](releases/d5-descent-2026-12-16/paper/d5_descent.pdf) · [Quaternionic actions](releases/d5-descent-2026-12-16/paper/d5_actions.pdf) · [Sources and checks](releases/d5-descent-2026-12-16/README.md) · [RFC 3161](releases/d5-descent-2026-12-16/timestamp/VERIFICATION.md) · [ZIP](archives/d5-descent-2026-12-16.zip) · [Checksum](archives/d5-descent-2026-12-16.zip.sha256)
+
+With four sections and extra vertical fibers, the first paper classifies exactly when a double cover admits one specified map and shows why the reverse map cannot coexist. It also treats arbitrarily many translated automorphism graphs and smooth elliptic branch curves with odd projection degrees. The second paper gives an intersection test for a fifth direction on the level-256 surface. The extremal trace question remains open.
+
+The signed release manifest has SHA-256 2a49a62235f3c9cef751d50cbe8d1fadcb7411f14fa91a327a9f830b3655d8f6. Sigstore dated this digest to 2026-12-16 14:45:44 UTC. Archive SHA-256 is cebac7b207cd8565b3a91cb4ee2da4e5aca3c9bc00e85bc3cc4a9c6c188279f0. Earlier frozen versions are unchanged.
+
 ## 15 December 2026 — Lifting surfaces and the level-256 trace
 
 [Extremal trace and lifting](releases/d5-lifting-2026-12-15/paper/d5_lifting.pdf) · [Sharp exponents for K₀](releases/d5-lifting-2026-12-15/paper/d5_exponent.pdf) · [Prescribed Witt length](releases/d5-lifting-2026-12-15/paper/d5_witt.pdf) · [Jordan blocks](releases/d5-lifting-2026-12-15/paper/d5_nilpotent.pdf) · [Sources and checks](releases/d5-lifting-2026-12-15/README.md) · [RFC 3161](releases/d5-lifting-2026-12-15/timestamp/VERIFICATION.md) · [ZIP](archives/d5-lifting-2026-12-15.zip) · [Checksum](archives/d5-lifting-2026-12-15.zip.sha256)

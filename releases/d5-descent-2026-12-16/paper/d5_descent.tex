@@ -1,0 +1,1911 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.02in,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\hypersetup{pdftitle={Double covers of an elliptic square and descent at starred fibers},pdfauthor={Anonymous}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\setlength{\emergencystretch}{2em}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\A}{\mathcal A}
+\newcommand{\G}{\mathbb G}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Nm}{\operatorname{Nm}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\OO}{\mathcal O}
+\title{Double covers of an elliptic square and descent at starred fibers}
+\author{Anonymous}
+\date{16 December 2026}
+\begin{document}
+\begin{abstract}
+We study double covers of an elliptic square as possible sources
+of correspondences on an elliptic surface of height two. For an
+arbitrary positive number of translated automorphism graphs in
+the branch divisor, even with extra fibers in both directions, the
+two required dominant maps cannot coexist. For up to four such
+graphs each direction is impossible separately. The two-direction
+obstruction extends to smooth elliptic branch curves whose two
+projections have odd degrees, even with tangencies and inseparability.
+The proof combines
+the descent action on a semistable Jacobian with a two-torsion
+identity on the generic curve. We also construct a degree-two map
+in one direction when a slope of degree two is admitted. For exactly
+four sections with arbitrary endomorphism parts and extra vertical
+fibers, we classify all branch data allowing that direction, prove
+uniqueness of the quadratic extension in that case, and rule out
+the reverse direction.
+\end{abstract}
+\maketitle
+\section{The question and the results}
+Put $k=\overline{\mathbb F}_p$, with $p\equiv1\bmod16$. Let
+\[
+ E:\ v^2=u(1-4u^2),\quad O=\infty,\quad P=(0,0),\quad H=\{O,P\},
+ \qquad \rho(u,v)=(-u,iv),\quad i^2=-1 .
+\]
+Let $S\to E$ be the smooth relatively minimal elliptic surface with generic
+fiber
+\[
+      \A:\quad W^2=2(1-2u)(uZ^2-1)(uZ+v).
+\]
+Use the model calculation of \cite[\S2]{Surf}. The only bad fibers
+are $I_8^*,I_4^*$ at $P,O$ respectively.
+The question comes from the level-$256$ weight-three form governing
+alternating fifth powers. On the orthogonal complement of the trivial
+lattice, four explicit graph actions are known. The companion note
+\cite[\S5]{Act} shows that a fifth independent dyadic action would
+exclude a repeated Hecke root. This motivates looking for algebraic
+correspondences whose projection to the base square is dominant.
+Here we analyze a first possible degree. At degree one the generic
+curve over the first base would be a constant elliptic curve, which
+cannot map nontrivially to the generic fiber with a pole of $j$.
+
+Write $E_x,E_y$ for the two copies of $E$. Let $Y$ have function field
+quadratic over $k(E_x\times E_y)$. A map in the $x$-direction will
+mean a dominant rational map $Y\dashrightarrow S$ inducing $x$ on
+the base, and similarly for $y$. Use the reduced branch divisor on the
+smooth base square, i.e.\ the primes of odd valuation of a radicand.
+All unramified twists are allowed.
+
+\begin{theorem}\label{main}
+Suppose the reduced branch divisor is
+\[
+ (V_x\times E_y)\ \cup\ (E_x\times V_y)\ \cup\
+ \bigcup_{j=1}^m \{y=\alpha_j x+c_j\},
+\]
+where $V_x,V_y\subset E(k)$ are finite, $m>0$, the $c_j\in E(k)$
+are arbitrary and the moving graphs are distinct.
+\begin{enumerate}
+\item If the $\alpha_j$ are automorphisms fixing $O$, then there
+cannot be maps in both directions. For $m\le4$ there is no map even
+in one direction.
+\item Allow the $\alpha_j$ to be arbitrary nonzero endomorphisms,
+including inseparable ones. A map in the $x$-direction requires
+$V_x=H$. In particular no such map exists for a union of graphs
+alone.
+\item For the slopes $1,-\rho,1-\rho$, with translations zero and
+$V_x=H$, $V_y=\{O\}$, there exists a double cover with a map in
+the $x$-direction of generic degree two. It admits no map in
+the $y$-direction.
+\end{enumerate}
+\end{theorem}
+
+The translations here need not be rational over the prime field.
+The argument keeps track of homomorphisms on the function field
+itself. A geometric isogeny after a finite extension need not descend.
+The result leaves both the existence of an extremal prime and the
+search for an independent action outside these constructions open.
+In \S\ref{sec:positive} the example and its transpose give a
+degree-four cover with both maps, but the resulting action vanishes.
+Theorem~\ref{thm:classification} shows that the example generates
+all solutions for a single projection with exactly four sections,
+by a base change and an affine change of the second coordinate.
+Finally Theorem~\ref{thm:odd-branches} extends the exclusion in
+both directions to elliptic branch curves with odd projection degrees.
+
+\subsection*{First obstruction for transverse sections}
+For the local calculation below it suffices that $k$ be algebraically
+closed of characteristic greater than three.
+\begin{theorem}\label{thm}
+Let $Y$ be an integral surface with a dominant rational map of generic
+degree two to $E_x\times E_y$. Assume that the reduced branch divisor
+of the function field extension on this product is a nonempty union
+of distinct graphs
+\[
+ y=\alpha_i(x)+c_i,\qquad
+ \alpha_i\in\operatorname{Aut}(E,O),\quad c_i\in E(k).
+\]
+Then $Y$ has no dominant rational map to $S$ inducing the first
+coordinate on the base. The same holds for the second coordinate.
+\end{theorem}
+
+In particular, the proof works for arbitrary four translations and all
+choices of unramified twist. It uses only one bad fibre. A vertical
+branch divisor at the chosen bad fibre changes the argument and is
+excluded by hypothesis. The statement concerns maps on the given
+function field. It does not assert the absence of geometric isogeny
+factors over the algebraic closure of the base function field.
+
+\section{Local obstruction}
+
+Let $R=k[[t]]$, $K=k((t))$, $s^2=t$, $L=k((s))$, with involution
+$\sigma(s)=-s$. For an abelian variety over $K$ semistable over $L$,
+take the torus of the identity component of its N\'eron special fibre
+over $k[[s]]$. Its descent action by $\sigma$ is an action over $k$.
+
+\begin{lemma}\label{torus}
+Let $\mathcal B/R$ be a smooth proper curve with geometrically connected
+fibres, and let $f:C\to\mathcal B_K$ be a double cover of smooth proper
+geometrically connected curves. Assume its nonempty branch locus
+consists of distinct $K$-rational points. Suppose their closures in
+$\mathcal B$ have pairwise distinct tangent lines wherever they meet,
+and the double cover is unramified at the generic point of the
+special fibre of $\mathcal B$. Then $\Jac(C)$ is semistable over $L$
+and $\sigma$ acts trivially on its torus.
+\end{lemma}
+
+\begin{proof}
+Blow up each point of the special fibre through which at least two
+branch sections pass. These blowups separate all sections. At a
+point where $r\ge2$ sections meet, the cover before the blowup is
+locally given, up to squares in the completed fraction field, by
+\[
+                     z^2=\prod_{i=1}^r (w-b_i(t)).
+\]
+Indeed $w$ is a relative parameter, the only prime divisors with odd
+valuation in this neighbourhood are those sections, and units are
+squares by Hensel's lemma. The $b_i(0)$ are zero and the $b_i'(0)$
+are pairwise distinct. This description follows by factoring on a
+regular local surface and then completing.
+
+Denote by $D$ the original special component after blowup, and by
+$D_r$ the exceptional component at the chosen point. The parity
+of the covering function along $D$ is even and along $D_r$ it is
+$r\bmod2$. Base change by $t=s^2$ and take the normalization in the
+generic double cover. The normalization is finite by excellence and
+gives a flat proper model over $k[[s]]$. The following completed local
+calculations apply also to the finite normalization since the rings
+are excellent.
+
+At the smooth points of a component, before base change the equation
+has the form $z^2=t^\epsilon h$, with $\epsilon$ the component
+parity and $h$ either a unit or a parameter for a single transverse
+branch section, after removal of squares. After base change use
+$z/s^\epsilon$. The model is smooth there, and on the open part
+of each even component the descent action is the identity on the
+special cover. At a node between $D$ and $D_r$, choose parameters
+$a,b$ with $ab=t$ and $a=0$ defining $D_r$. The local equation of the
+cover is $z^2=a^\epsilon$ up to squares, where $\epsilon=r\bmod2$.
+There are two cases.
+\begin{itemize}
+\item If $r$ is even, there are two copies of $ab=s^2$, both normal.
+      The involution from base change fixes both nodes individually
+      and preserves each branch since their base components are
+      distinct. In the local splitting the square root of the removed
+      unit was chosen over the original complete local ring.
+\item If $r$ is odd, the normalization has $a=A^2,b=B^2,AB=s$.
+      This is finite, birational on the cover and regular. There is
+      just one node over the base node. The cover of $D_r$ is connected,
+      branched at its $r$ marked points and at this attachment.
+      It has no other attachment to the rest of the special fibre.
+\end{itemize}
+
+We obtain a nodal curve. Its special fibre is connected, also directly
+from the construction: if the inverse image of $D$ has two components,
+there are no odd attachments or single branch points on $D$, and an
+even tail joins the two components. Each odd tail attaches by a bridge.
+All other edges are fixed with their two branches. Thus $\sigma$
+acts trivially on the integral first homology of the dual graph.
+
+The relative $\Pic^0$ of the nodal curve is semiabelian, and the
+character lattice of its special torus is canonically the first
+integral homology of the dual graph \cite[\S1, (1.1) and Lemma 1.8]{Or}.
+The identification is equivariant by the normalization exact sequence,
+in which torus coordinates are gluing parameters at the nodes.
+This semiabelian model is the identity component of the N\'eron model
+\cite[\S7.4, Proposition 3 and Corollary 4]{BLR}. These assertions also
+follow by resolving the nodes of thickness two, which subdivides
+edges in the graph. This proves the claim.
+\end{proof}
+
+\begin{corollary}\label{obs}
+Let $A/K$ be the twist by $t$ of an elliptic curve of split
+multiplicative reduction. Under the assumptions of Lemma~\ref{torus},
+\[
+                \operatorname{Hom}_K(A,\Jac(C))=0.
+\]
+In particular there is no nonconstant $K$-morphism $C\to A$.
+\end{corollary}
+
+\begin{proof}
+Over $L$ the special torus for $A$ is $\G_m$ with descent action
+given by inversion. Indeed the identity component for the split
+multiplicative model commutes with local base change by
+\cite[\S7.4, Proposition 3 and Corollary 4]{BLR}, and the quadratic
+twist changes the action by $[-1]$.
+
+If $h:A\to\Jac(C)$ were a nonzero homomorphism, the polarization
+adjoint would give $h':\Jac(C)\to A$ with $h'h=[n]$, $n>0$,
+by pulling back an ample line bundle to $A$. For a nonconstant
+morphism $g:C\to A$ one can just use $g^*$ and $\Nm_g$, with
+$n=\deg g$ including the inseparable part. Extend the two
+homomorphisms to the N\'eron models over $k[[s]]$. By uniqueness
+they commute with descent. On the special fibre a homomorphism
+from a torus to a semiabelian variety factors through the torus,
+since there are no nonzero homomorphisms from a torus to an abelian
+variety. Thus $h$ on the torus is zero, as inversion on the source
+and identity on the target allow only the zero lattice homomorphism.
+But the composite is $[n]$ on $\G_m$, which is nonzero even if $p$
+divides $n$.
+\end{proof}
+
+\section{Application to the elliptic surface}
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Put $D_0=1-2u$. Substituting $X=D_0(Z+v/u)$ and
+$Y_0=D_0W/(\sqrt2 u)$ gives
+\[
+ Y_0^2=X(X^2+aX+b),\qquad
+ a=-2D_0v/u,\quad b=-4uD_0^2,\quad a^2-4b=4D_0^2/u.
+\]
+Over the completion at $P$ or $O$ take a uniformizer $t$. Write
+$X=t^{-2m}X'$, $Y_0=t^{-3m}Y'$ with $m=1$ at $P$ and $m=2$ at $O$,
+and set $a'=t^{2m}a,b'=t^{4m}b$. The valuations are
+\[
+\begin{array}{c|ccc|ccc}
+ &u&v&D_0&a'&b'&(a')^2-4b'\\\hline
+ P&2&1&0&1&6&2\\
+ O&-2&-3&-2&1&2&6 .
+\end{array}
+\]
+The equation with coefficients $a'/t,b'/t^2$ has nodal reduction:
+at $P$ it has double root zero and a simple nonzero root, and at
+$O$ it has a simple root zero and a double nonzero root. Its
+$c_4=16((a'/t)^2-3b'/t^2)$ is a unit in both cases. Hence it is
+minimal with split multiplicative reduction, and $\A$ is its twist
+by $t$.
+
+The generic fibre over the first factor of the normalization of
+$E_x\times E_y$ in $k(Y)$ is a smooth geometrically connected double
+cover of $E_y$ because the branch sections are distinct at the
+generic point and nonempty. A dominant rational map $Y\dashrightarrow S$
+over $E_x$ would restrict to a nonconstant morphism from this generic
+curve to $\A$. Complete at $O$. The base special fibre is absent
+from the branch divisor. Distinct graph sections through the same
+special point have distinct linear parts since their translations
+are determined by that point and their linear parts. On an invariant
+differential the four automorphisms $1,-1,\rho,-\rho$, with
+$\rho(u,v)=(-u,iv)$, act by distinct fourth roots of unity, so these
+sections are transverse. Corollary~\ref{obs} rules out the morphism.
+The inverse graphs have the same form, proving the other assertion.
+\end{proof}
+
+\paragraph{Scope.}
+A set of branch points on the generic curve alone need not determine
+the vertical ramification of a double cover. Multiplying by an arbitrary
+element of $k(E_x)^\times$ can change this parity. If vertical fibres
+and horizontal fibres are also allowed, the same proof forces the
+branch divisor to include $\{O,P\}\times E$ and $E\times\{O,P\}$
+for dominance in both directions. Indeed constant sections have
+tangent slope zero and remain transverse to the graphs. This is
+a necessary condition only.
+
+\section{Four sections with odd contact orders}\label{depth}
+
+Retain the notation of Lemma~\ref{torus}, except that now we impose
+no transversality. We still exclude vertical branching.
+There are exactly four branch sections. The construction of the
+nodal model below works for any positive number of sections. The
+classification in the lemma uses four. For
+sections specializing to the same point their \emph{contact order}
+is the valuation of the difference of their relative parameters in
+a smooth chart. This is their intersection multiplicity and does
+not depend on the parameter. Assume every positive contact order
+is odd. In particular sections given by arbitrary distinct morphisms
+$E\to E$ satisfy the assumption. Their pairwise differences are
+translations of homomorphisms. If two meet, the corresponding
+homomorphism is nonzero and the intersection multiplicity is its
+inseparable degree, a power of $p$, since a separable isogeny
+is \'etale. An odd ramification index in the base preserves the
+oddness assumption.
+
+\begin{lemma}\label{odddepth}
+The torus of $\Jac(C)$ over $k[[s]]$ has a nonzero negative part
+under $\sigma$ exactly in the following case. Three sections
+specialize to one point, the fourth to a different point, and
+the three positive contact orders of the triple are $d,d,e$ with
+$e>d$. In that case the torus has rank one with action by inversion.
+The two sections in the closest pair lift to ramification points
+specializing to smooth points on a single irreducible component of
+the nodal model. The dual graph has one cycle of length $4(e-d)$
+when an edge for $ab=s^m$ is given length $m$.
+\end{lemma}
+
+\begin{proof}
+We give the construction including the descent action. At a collision
+of $r\ge2$ marked sections in a smooth chart, choose a relative
+parameter $w$ vanishing on one section and let $n$ be the minimum
+of the pairwise contact orders in this chart. Blow up the ideal
+$(w,t^n)$. Locally the blowup has charts $w=t^n\lambda$ and
+$w\eta=t^n$. On the first chart the sections are finite, and at
+least two have distinct specializations. The second chart has the
+node attaching the new projective line to the old component. The
+ideal is the unit ideal away from the centre, so these local
+modifications glue. Repeat on the new smooth chart for each remaining
+collision. At each such step fewer sections meet. The depth of a
+new component is the sum of the successive $n$ along its path from
+the original component. Its depth is the minimum of the original
+contact orders in the group of sections defining it, since division
+by $t^n$ subtracts $n$ from each such order. Thus the first step
+on any path has odd $n$, and every later step has even $n$.
+
+Let $\epsilon$ be the parity of the covering function along a parent
+component, starting with zero on the original component. The parity
+on its child is $\epsilon+nr\bmod2$. Indeed the equation at the node
+$w\eta=t^n$ before base change is
+\[
+                    z^2=t^\epsilon w^r
+\]
+up to squares. The $r$ branch factors become $w$ times units
+at this node, and the sections away from the centre contribute only
+units. Over $t=s^2$ the descent involution acts by $(-1)^\epsilon$
+on $z/s^\epsilon$. On a smooth chart after normalization this acts
+on the special cover of the parent by the same sign.
+
+For odd $r$ the normalized node above the attachment has equation
+$AB=s^n$, with $w=A^2,\eta=B^2$. There is just one such edge,
+so it cannot contribute to a cycle. For even $r$ there are two
+nodes of thickness $2n$. Their branches are fixed individually
+when $\epsilon=0$, and the two nodes are exchanged when $\epsilon=1$.
+These formulas follow by dividing by the square factors of $w^r$
+in the preceding equation. All charts at smooth points are the
+smooth double covers of the separated branch sections as in
+Lemma~\ref{torus}. This is a nodal model.
+
+In a group of even initial size all descendant components have
+parity zero, because the later steps have even $n$. No negative
+part of the graph homology can arise there. The only odd initial
+size requiring a blowup is three. Its first attachment is a bridge.
+If the three separate immediately there are no other edges above
+this group. If two remain together they have contact order $e>d$
+in the original chart and separate at the next step of length
+$n=e-d$. The component corresponding to the triple has a connected
+double cover branched at the first attachment and at the separated
+singleton. The last component has a connected double cover branched
+at the two sections of the pair. Both are rational. The original
+component has a connected double cover branched at the remaining
+section and at the first attachment. The last two components
+created by the blowups are joined by two edges of length $2(e-d)$
+each, exchanged by $\sigma$. This gives exactly one cycle with its
+orientation reversed. The conclusion follows by the same torus
+identification as in Lemma~\ref{torus}.
+\end{proof}
+
+\begin{corollary}\label{colors}
+Let $Q_i$ be the ramification points of $C$ above the four sections.
+Let $g:C\to A$ be a $K$-morphism to an elliptic curve.
+\begin{itemize}
+\item If $A$ has good reduction, any two of the $Q_i$ lying over
+      sections that collide without all four colliding have the same
+      image on the special elliptic curve.
+\item If $A$ has split multiplicative reduction after the quadratic
+      extension and its torus has negative sign, a nonconstant $g$
+      requires the $d,d,e$ configuration of Lemma~\ref{odddepth}.
+      The two $Q_i$ in the closest pair have images in the same
+      connected component of the N\'eron special fibre of $A_L$.
+\end{itemize}
+\end{corollary}
+
+\begin{proof}
+In the good reduction case, extend $g_L$ to the smooth locus of the
+nodal model by the N\'eron mapping property. Each exceptional
+component over a collision of two sections is rational and
+therefore maps constantly. For a collision of three with no closer
+pair, the exceptional double cover is branched at four points.
+The descent involution acts on it by the covering involution, while
+it acts trivially on the good target. The map thus factors through
+a rational curve and is constant there.
+
+For a triple with a closer pair, the two rational exceptional
+components are connected by nodes. To see that their constants
+coincide, resolve the nodes of thickness greater than one by
+inserting chains of rational curves. Eliminate the indeterminacies
+of the map to the proper good elliptic model by blowups at closed
+points \cite[Tag 0C5H]{Stacks}. The resulting connected union of
+rational curves over this collision has constant image. The
+extensions agree on the old smooth locus by separatedness, so
+this proves the assertion for the marked points.
+
+The multiplicative case follows from Lemma~\ref{odddepth} and the
+proof of Corollary~\ref{obs} by restricting to the negative torus.
+The ramification points of the closest pair lie in the connected
+smooth part of one component, so the extension to the smooth locus
+maps them to the same connected component of the N\'eron fibre.
+\end{proof}
+
+\section{Why the tangency hypothesis matters}
+
+Here we allow graphs of endomorphisms followed by translation.
+There are double covers with four such graphs, no vertical branch
+divisor and a \emph{negative} one-dimensional torus at $O$. This
+exhibits a limitation of the obstruction. It does not construct a morphism to
+$\A$.
+
+Let $F_E$ denote the $p$-power endomorphism obtained from the
+$\mathbb F_p$-model and choose the four graphs
+\[
+ f_1(x)=x,\qquad f_2(x)=x+[2]F_E(x),\qquad
+ f_3(x)=\rho x,\qquad f_4(x)=-\rho x+P.
+\]
+Let $B$ be their sum as a reduced divisor on $E^2$. It is divisible
+by two in $\Pic(E^2)$. To check this, first remove from $\OO(B)$ the
+pullbacks of its restrictions to the two axes. Their degrees are
+$4$ and $\sum_i\deg f_i$, both even. In fact $f_2$ is separable and
+induces the identity on $E[2]$, so it has odd degree. Both restrictions
+have square roots over $k$. The remaining rigidified line bundle
+corresponds by the Picard functor to the homomorphism
+\[
+ E_x\longrightarrow\Pic^0(E_y)\simeq E_y,\qquad
+    x\longmapsto\sum_i(f_i(x)-f_i(O))=[2](1+F_E)(x).
+\]
+Here the identification uses $Q\mapsto [(Q)-(O)]$. The normalized
+Poincar\'e bundle pulled back along $1+F_E$ supplies a square root.
+Taking a square root of the canonical section of $\OO(B)$ on the
+resulting line bundle gives a double cover branched precisely at $B$
+in codimension one.
+
+Complete at $x=O$ with parameter $t$. In the second factor use the
+local parameter $w$ of $y-x$ at $O$. At $x=O$ the first three
+sections meet, while the fourth specializes to $P$. The first two
+sections have contact order $p$, since $[2]$ is \'etale and $F_E$
+is purely inseparable of degree $p$. The third is transverse to both.
+Up to removing squares the local cover is
+\[
+             z^2=w(w-t^p a(t))(w-tb(t)),\qquad a,b\in R^\times.
+\]
+Blow up the triple point once. Over $t=s^2$, set $w=t\lambda$
+and $z=tsZ$. On the exceptional chart the equation becomes
+\[
+      Z^2=\lambda(\lambda-s^{2(p-1)}a(s^2))(\lambda-b(s^2)).
+\]
+The special exceptional cover is irreducible and has an ordinary
+self-node at $\lambda=0$. Its normalization is rational. Near that
+node remove the square root of the last unit factor and complete
+the square in $\lambda$. The completed equation takes the form
+$AB=s^{4(p-1)}$ up to a unit. This ring is normal. At the other
+end of the exceptional component, the same odd attachment calculation
+as in Lemma~\ref{torus} gives a single separating node. The main
+component is the smooth double cover of $E_y$ branched at $O,P$,
+of genus two. These local charts account for the whole nodal model.
+
+The action of $\sigma$ fixes $\lambda$ and sends $Z$ to $-Z$.
+Consequently it interchanges the two branches of the self-node,
+so it reverses the unique loop of the dual graph. The torus of the
+Jacobian over $k[[s]]$ therefore has rank one, with $\sigma$ acting
+by inversion. Even after resolving the node of thickness $4(p-1)$,
+the action on graph homology remains multiplication by $-1$.
+In this example the linear part of $f_2$ is not one of the four
+automorphisms of $E$ fixing $O$, so Theorem~\ref{thm} does not apply.
+
+\section{A two-torsion identity over the function field}
+\label{sec:mark}
+Return to the hypotheses of Theorem~\ref{main}, allowing arbitrary
+nonzero endomorphisms. Denote the generic target over $K=k(E_x)$ by
+$A_x$. For later reference put $T_\pm=(\pm1/2,0)$.
+
+There is a useful elementary restriction on the linear parts.
+Every endomorphism of $E$ commutes with $\rho$. Indeed over
+$\mathbb F_p$ all four two-torsion points are rational, so the
+Frobenius trace is $2\bmod 4$, and by the Hasse bound is nonzero
+modulo $p$. The two Frobenius roots have different $p$-adic
+valuations. Any endomorphism is defined over a finite extension and
+commutes on a rational Tate module away from $p$ with a power of
+Frobenius. The two eigenspaces are unchanged by taking powers, so
+all the endomorphisms commute there and hence on $E$. As $\rho$
+fixes $P$ and exchanges $T_+,T_-$, its centralizer on $E[2]$ is
+\[
+                        0,\quad 1,\quad \rho,\quad 1+\rho .
+\]
+Only the last has rank one, with kernel and image $H$. We will call
+the restrictions $1,\rho$ the two types when all the slopes have odd
+degree.
+
+\subsection*{A marking of the branch points}
+Let $f:C\to E_y$ be the smooth projective model of the generic double cover
+over $K$, with involution $\tau$. The branch values $R_j$ on $E_y$
+are $K$-rational, one from each graph and one from each point of
+$V_y$, with rational ramification points $Q_j$. A dominant map to the first surface gives a nonconstant
+$g:C\to A_x$. The image $B$ of
+$g^*:A_x^\vee\to\operatorname{Pic}^0(C)$ is an elliptic curve isogenous
+over $K$ to $A_x$, since the norm composed with pullback is
+$[\deg g]$, including the inseparable case.
+
+We record why every elliptic curve in this $K$-isogeny class has just
+one nonzero rational two-torsion point. Use $t=u(x)$, $D=1-2t$ and the
+equation
+\[
+ Y^2=X(X^2+aX+b),\qquad a=-2Dv(x)/t,\quad b=-4tD^2.
+\]
+Both $a^2-4b=4D^2/t$ and $16b$ have nonsquare class $t$ in $K$,
+as $\operatorname{div}(t)=2(P-O)$ and $P-O$ is not principal.
+The first is the discriminant for the two other roots of $A_x$,
+the second for the two other roots of its quotient by $(0,0)$, with
+coefficients $-2a,a^2-4b$. An isogeny out of $A_x$ can be factored
+by first dividing by the two-primary part of its kernel. After removing
+a full $2$-power torsion subgroup by a multiplication, the remaining
+two-primary kernel is cyclic. A cyclic subgroup of order four defined
+over $K$ would give a rational order-two subgroup on the quotient
+different from the dual kernel, a contradiction. Thus the remaining
+two-primary degree is one or two. The final odd-degree isogeny preserves
+two-torsion.
+
+Set $B'=B^\vee$. There is a morphism $h:C\to B'$ taking a designated
+$Q_j$ to zero such that
+$h^*:B\to\operatorname{Pic}^0(C)$ is the inclusion.
+Indeed, restrict the normalized Poincar\'e bundle to $C\times B$
+and regard it as a family of degree-zero line bundles on $B$ indexed
+by $C$. The assertion follows by biduality. This replacement matters
+because $g^*$ could have killed some two-torsion. The map
+$h+h\tau$ factors through $E_y$ and must be constant. The constant
+curve $E_y$ is not isogenous even geometrically to $B'$, since a
+pole of $j(A_x)$ remains a pole after finite extension. Thus
+$h\tau=-h$ by the chosen origin, and
+\[
+             h(Q_j)\in\{0,T'\},
+\]
+where $T'$ is the unique nonzero $K$-rational element of $B'[2]$.
+
+\begin{lemma}\label{lem:marked-branches}
+Write $D_{T'}=\mathcal O_{B'}((T')-(0))$ and
+$D_P=\mathcal O_{E_y}((P)-(O))$. Then
+\[
+             h^*D_{T'}\simeq f^*D_P .
+\]
+Each label occurs an even number of times. For either label the
+sum of the linear parts of the graphs with that label has rank one
+on $E[2]$. If all moving graphs have odd degree, each of the two labels $0,T'$ occurs on an odd number of graphs
+of restriction $1$ and an odd number of restriction $\rho$.
+For four odd-degree graphs there are therefore two of each type,
+with different labels within each pair. For any number of odd-degree graphs, if there are exactly two
+constant sections, they have the same label.
+\end{lemma}
+\begin{proof}
+Take a nonrational two-torsion point $M$ of $B'$ over a separable
+closure. The invariant divisor $(M)-(0)$ defines a line bundle
+linearized under inversion. Its signs on fixed points are negative
+at $M,0$ and positive elsewhere, as inversion acts by $-1$ on a
+uniformizer modulo its square. The pullback $L=h^*\mathcal O((M)-(0))$
+therefore has negative signs at exactly the $Q_j$ for which $h(Q_j)=0$.
+Write $J$ for this set of indices.
+
+Over an algebraic closure, twisting $L$ by
+$-\sum_{j\in J}Q_j$ kills all negative signs. The result descends
+along $f$: at a ramification point a local generator with positive
+fiber sign can be averaged with its image under $\tau$ to get an
+invariant generator, and away from the ramification locus this is
+ordinary \'etale descent. In particular $|J|$ is even and
+\[
+ L=\mathcal O_C\Big(\sum_{j\in J}Q_j\Big)\otimes f^*N,\qquad
+ N^{\otimes2}=\mathcal O_{E_y}\Big(-\sum_{j\in J} R_j\Big).
+\]
+For the second equality we used injectivity of $f^*$ on degree-zero
+line bundles. Indeed any kernel class is killed by two by the norm
+identity. A nontrivial such class would give an \'etale double cover
+through which $f$ factors, contrary to ramification, as in \cite[pp.~331--332]{Mum}.
+
+The differences $\sigma L-L$ in the Picard group, as $\sigma$
+ranges over Galois, have exactly two values because $h^*$ is injective
+and $M$ has orbit of size two. The $Q_j$ are rational, so
+$\sigma N-N$ also takes exactly two values. All square roots here are
+defined over separable extensions since $p\ne2$. Using the origin to
+identify each degree component of the Picard group with $E_y$, $N$
+is a half of $-\sum_{j\in J}R_j$. Put
+$\beta=\sum_{j\in J,\ {\rm graph}}\alpha_j$.
+The constant term has a half in $E(k)$, so the differences of halves
+are the image $\beta(E[2])$. Indeed the four halves of the generic
+$x$ are permuted by the full translation group $E[2]$ because
+$[2]:E\to E$ is a connected Galois cover. Consequently $\beta$
+has rank one on $E[2]$. The signs of the summands disappear on
+$E[2]$, and $\rho$ fixes $P$ and interchanges $T_+,T_-$. The only
+rank-one combination is $1+\rho$ on $E[2]$, with kernel and image
+both $H$. More explicitly, for any choice of $x/2$ the cocycle
+$\sigma N-N$ is
+\[
+             (1+\rho)\big(\sigma(x/2)-x/2\big).
+\]
+Its nonzero value is $P$, while the nonzero difference of conjugates
+of $M$ is $T'$. This proves the line-bundle identity, which holds
+over $K$ since the bundles are defined there and $C$ has a rational
+point. Equivalently the nontrivial quotient character has kernel $H$
+in the translation group of the $[2]$-cover. It cuts out
+$K(\sqrt{t})$, also the field of definition of the two nonrational
+two-torsion points computed above.
+
+The opposite linearization replaces $J$ by its complement, so
+both parts have even cardinality and the same rank-one test applies.
+For odd degrees the restrictions are invertible, hence of the
+two indicated types. In this case the rank-one condition says $J$ contains an odd number of graphs of
+each type. With only four
+graphs this means one of each type in $J$ and one of each type
+outside it. If there are two constant sections, they are either both
+in $J$ or both outside by parity.
+\end{proof}
+
+\subsection*{Exclusion of extra branch fibers}
+\begin{lemma}\label{lem:extra-branch}
+A dominant map in the $x$-direction implies $V_x\subseteq H$.
+\end{lemma}
+\begin{proof}
+Suppose $a_0\in V_x\setminus H$. Use the local field $k((\pi))$
+at $a_0$. Both $A_x$ and its isogenous curve $B'$ have good reduction.
+Remove the vertical branch locally by multiplying the quadratic
+radicand by $\pi$, and denote the resulting cover by $\widetilde C$.
+The two covers agree over $k((s))$, $s^2=\pi$. In this identification
+the quadratic descent action for $C$ is the original one for
+$\widetilde C$ followed by the deck involution.
+
+On the original constant base curve $E_y$, specialize the branch
+sections at $a_0$. Group together those meeting at each point,
+counting an isolated section as a group of size one. At the generic
+point of this special fiber, the normalized untwisted cover is
+unramified in the vertical parameter. Its residue cover
+$f_0:C_0\to E_y$ after normalization is branched at precisely the
+groups of odd size. Indeed, locally at such a group the untwisted
+radicand is, up to squares, a unit times the product of the local
+equations of its sections. This argument only uses their
+multiplicities on the special fiber.
+
+If there is an odd group then $C_0$ is connected and ramified.
+Work after the above quadratic base change, at the discrete valuation
+ring over the generic point of the central component, with residue
+field $k(C_0)$. The nontrivial descent automorphism acts on the
+residue curve as its deck involution. By properness $h$ extends
+at this valuation, and the good target has trivial descent action on
+the special fiber. Its reduction $h_0$ thus satisfies $h_0\tau=h_0$.
+But $h\tau=-h$, so $h_0$ has constant value in the two-torsion of
+the reduced target.
+
+To see the contradiction, take the \'etale double covers associated
+to $D_{T'}$ and $D_P$ on the respective good elliptic models. These
+exist because the sections of order two extend at good reduction
+and the base ring is local. Specifically the squares of the
+degree-zero line bundles are pulled back from the base and are
+trivial there. Their pullbacks by $h$ and $f$ agree on the generic
+curve over $k((s))$. Indeed Lemma~\ref{lem:marked-branches}
+identifies the underlying line bundles, and the two trivializations
+of their squares differ by a scalar of $k((\pi))^\times$, which
+is a square over $k((s))$. At the above valuation the pulled-back
+covers are finite \'etale and still isomorphic by normality.
+On passing to the residue field the first one splits by constancy of
+$h_0$ and algebraic closedness of $k$. The second one cannot split
+because $f_0$ is a ramified double cover, so $f_0^*D_P$ is nontrivial
+by the same kernel argument used above. This is impossible.
+
+If every group is even, apply the construction in
+Lemma~\ref{odddepth} to the untwisted cover. Its chart calculation
+works with arbitrarily many sections. The first depth is odd and
+all subsequent increments are even, so every retained component has even
+parity. After the quadratic base change the untwisted descent action
+on the normalization of each component is the identity. For $C$
+it is therefore the deck transformation. The extension of $h$ to
+the smooth locus of the model has constant image on each component,
+since $h\tau=-h$ and the good target has trivial descent action.
+Resolve the nodes and any indeterminacies as in
+Corollary~\ref{colors}. Every added rational curve maps constantly.
+The degree of the pullback of a positive-degree line bundle on the
+good target is now zero on the special fiber and positive on the
+generic fiber, contradicting constancy of degree in a proper flat
+family of curves.
+\end{proof}
+
+\subsection*{The two bad places}
+The quotient of $A_x$ by $(0,0)$ is the translate of this elliptic
+curve by $P$ on the base. Indeed translation has coordinates
+$(-1/(4t),v(x)/(4t^2))$. The ratios of its coefficients to
+$-2a,a^2-4b$ are $\lambda^2,\lambda^4$ for
+$\lambda=v(x)/(2tD)$. We use the split Tate description after
+quadratic base change \cite[Appendix C]{Sil}.
+
+For use in either direction, retain the marking
+$h:C\to B'$, the double cover $f:C\to E_y$, and the labels $0,T'$
+in the notation of Lemma~\ref{lem:marked-branches}. A group of
+sections at a base point consists of all branch sections with a given
+specialization there, including a single section if it meets no other.
+
+\begin{lemma}\label{lem:even-bad}
+Assume a dominant map in the $x$-direction.
+There is a point $b_1\in H$ at which every group of sections has
+even size.
+\end{lemma}
+\begin{proof}
+At one of the two bad points $T'$ specializes into the identity
+component after the ramified quadratic extension giving split
+multiplicative reduction. Indeed at $O$ the quotient of $A_x$ by
+its rational subgroup of order two doubles the pole order of $j$,
+since the quotient is the translate by $P$. On a Tate curve with
+parameter $q$ the quotient by $-1$ has parameter $q^2$, whereas
+the quotient by a point represented by $r$ with $r^2=q$ has
+parameter $r$. Thus the subgroup in question is in the identity
+component at $O$. The translated curve has the corresponding
+property at $P$. The final odd-degree isogeny to $B'$ takes the
+nontrivial two-torsion point to $T'$ and preserves the identity
+component. This gives $b_1$.
+
+Use the completed local field $k((\pi))$ at $b_1$, followed by
+$L=k((s))$ with $s^2=\pi$. We verify that the \'etale double cover
+associated with $D_{T'}$ can be extended to the minimal proper
+regular model of $B'_L$, with trivial pullback to the normalization
+of each special component. Indeed extend the line bundle by taking
+the difference of the closures of the two sections $T'$ and $0$.
+They meet the same component, each in the smooth locus. The square of this line bundle
+is generically trivial, so is represented by a vertical divisor.
+The intersection of this divisor with every component is zero.
+For a split multiplicative fibre the components form a polygon
+after normalization and gluing, with every multiplicity one. The
+intersection matrix has kernel generated by the whole fibre,
+as follows from the graph Laplacian, including the irreducible
+case. Hence the vertical divisor is an integral multiple of the
+whole fibre and is principal. A trivialization of the square gives
+a finite \'etale cover. On the normalization of any component it
+splits since that normalization is a projective line over $k$.
+
+Suppose a group has odd size. After the quadratic base change the
+double cover at the generic point of the original special fibre
+is unramified in $s$. Its residue curve, after normalization,
+gives a connected ramified double cover $f_0:C_0\to E_y$, branched
+precisely at the odd groups. This follows by removing the vertical
+factor, now a square, and restricting the local product of the
+branch equations to the original special fibre. Let $R_0$ be the
+discrete valuation ring above that generic point, with residue
+field $k(C_0)$ and uniformizer $s$.
+
+By properness $h$ extends at $R_0$ to the regular model just used.
+The pullback to $R_0$ of its \'etale double cover splits on the
+residue field. Indeed the residue point maps either to a closed
+point or to the generic point of a component. In the latter case
+it factors through the normalization there. In contrast, the
+pullback by $f$ of the constant \'etale double cover defined by
+$D_P$ stays nonsplit on the residue field. Otherwise $f_0$ would
+factor through an \'etale double cover of $E_y$, contrary to its
+ramification and degree two.
+
+Finally these two pullbacks are isomorphic over $R_0$. To check
+the possible scalar ambiguity, Lemma~\ref{lem:marked-branches}
+identifies the two line bundles on the smooth proper geometrically
+connected generic curve over $L$. Their square trivializations
+therefore differ by some $\gamma\in L^\times$. Both torsors are
+\'etale over $R_0$, so $v_{R_0}(\gamma)$ is even, as is seen by
+trivializing both line bundles over the discrete valuation ring.
+Since $s$ is a uniformizer of $R_0$, this gives even valuation in
+$L$ as well, and every unit of $k[[s]]$ is a square. The generic
+isomorphism extends by normality over $R_0$, a contradiction.
+\end{proof}
+
+We can now prove Theorem~\ref{main}(2). At the point $b_1$
+of Lemma~\ref{lem:even-bad} all groups are even. If there is no
+vertical branch there, all components of the nodal model over
+$k[[s]]$ have even parity by the contact-order calculation above.
+Every even attachment has its two nodes individually fixed and
+an odd attachment is separating. Thus the entire graph torus has
+trivial action. This contradicts Corollary~\ref{obs} by its torus
+argument. Consequently $b_1\in V_x$.
+
+Finally $|V_x|+\sum_j\deg\alpha_j$ is even by restricting the
+branch line bundle to a general horizontal fiber. Indeed the
+reduced branch divisor is twice a divisor class, by taking the
+principal divisor of the radicand modulo two. The number of
+odd-degree graphs is even. To see this, reduce the total sum of
+linear parts on $E[2]$ using the two labels. The result is zero,
+as it is twice $1+\rho$. Each odd-degree graph fixes $P$, and
+each even-degree one kills $P$. Evaluation at $P$ proves the claim.
+Thus $|V_x|$ is even. Lemma~\ref{lem:extra-branch} now gives
+$V_x=H$.
+
+\section{Four translated automorphism graphs}
+\begin{proposition}\label{prop:four-one-sided}
+Let a quadratic extension of $k(E_x\times E_y)$ have reduced branch
+divisor consisting of
+\[
+ (V_x\times E_y)\ \cup\ (E_x\times V_y)\ \cup\
+ \bigcup_{j=1}^4 \{y=\alpha_jx+c_j\},
+ \qquad
+ \alpha_j\in\{1,-1,\rho,-\rho\},\quad c_j\in E(k),
+\]
+where the four graphs are distinct and $V_x,V_y$ are arbitrary finite
+sets of geometric points, possibly empty.
+No model of this extension admits a dominant rational map to the
+original surface inducing the first base projection. The same is true
+for the second projection upon taking inverse graphs.
+\end{proposition}
+
+\subsection*{Two local tests}
+By Lemma~\ref{lem:marked-branches} fewer than four moving graphs
+are already impossible when all slopes have odd degree. In the
+following tests use just the $x$-direction. The number of
+constant sections may be arbitrary. At a collision the tangent slopes
+are distinct, as they are among $0,\pm 1,\pm i$ in invariant
+coordinates and distinct translates of the same homomorphism never meet.
+
+We use the following explicit chart in both tests. Write $\pi$ for a
+local parameter on $E_x$. At a collision of $m\ge 2$ sections take
+a coordinate $z$ centered at the collision on $E_y$, then blow up by
+putting $z=\pi Z$. The local radicand, up to square factors, is
+\[
+ \pi^{m+\delta}u\prod_{j=1}^m (Z-a_j(\pi)),
+ \qquad
+ \delta=\begin{cases}
+ 1 &\text{at a vertical branch fiber},\\
+ 0 &\text{otherwise},
+ \end{cases}
+\]
+where $u$ is a unit with constant reduction $u_0$ and the $a_j(0)$
+are distinct. After $\pi=s^2$ divide the double-cover coordinate by
+$s^{m+\delta}$. In a neighborhood of the affine exceptional line the
+resulting smooth chart has special fiber
+\[
+                 W^2=u_0\prod_j(Z-a_j(0)).
+\]
+This fiber is connected and contains the specializations of all $m$
+ramification points. Here one may take the local coordinates \'etale
+locally before blowing up. The chart is smooth over the new trait
+along the full affine exceptional curve, since the branch roots there
+are simple. The N\'eron mapping property extends $h$ on this chart.
+
+\smallskip
+\noindent\textit{Good points.}
+If two sections with different labels meet over a point outside $H$,
+then at least four sections meet at their common point.
+In fact $B'$ has good reduction and $\delta=0$ by
+Lemma~\ref{lem:extra-branch}. If $m=2$, the exceptional double cover
+is rational, so its map to the good elliptic fiber is constant.
+If $m=3$, inertia $s\mapsto-s$ on this component acts as the
+covering involution and on the target special fiber as the identity.
+Since $h\tau=-h$, the image is in two-torsion, again constant.
+In either case the labels must agree since distinct two-torsion
+points have distinct reductions at good places.
+
+\smallskip
+\noindent\textit{A distinguished bad point.}
+There exists $b_0\in H$ at which different labels cannot meet, for
+any collision size. To prove this, first consider $A_x$ at $P$.
+After a quadratic extension giving split multiplicative reduction,
+its nonzero rational two-torsion point is outside the identity
+component of the N\'eron model. Indeed the quotient by this point
+is the translate of $A_x$ by $P$ on the base, as follows from the
+two-isogeny formula. The $j$-pole order changes from $8e$ to $4e$
+with $e$ the local ramification index. If the point belonged to the
+identity component, it would be $-1$ on the Tate curve and its quotient
+would have Tate parameter $q^2$, doubling the pole order. Likewise
+the nonzero rational two-torsion point on the translated curve is
+outside the identity component at $O$. Both arguments remain valid
+after any further extension.
+
+By the two-primary argument above, $B'$ is an odd-degree quotient
+of one of these two curves. Its rational nonzero two-torsion point
+$T'$ stays outside the identity component at the corresponding
+$b_0$. Otherwise the dual isogeny, which preserves identity components
+on N\'eron models, would send it into the identity component on the
+source, whereas the odd multiple of the source point is the point
+itself. Hence $0$ and $T'$ have specializations in distinct components.
+The connected exceptional curve in the displayed chart cannot contain
+ramification points with both labels. In addition, at least one
+collision must occur above $b_0$: with all branch points distinct,
+removing the vertical twist by a quadratic extension gives a smooth
+proper model of the double cover. This would force potentially good
+reduction of its Jacobian, contrary to the factor $B$.
+
+\subsection*{The four translates}
+We finish the proof of Proposition~\ref{prop:four-one-sided} using
+only these tests in the $x$-direction.
+By Lemma~\ref{lem:marked-branches} there are two graphs of each type,
+bearing different labels within each type.
+
+First suppose the two graphs of one type have opposite slopes,
+$\alpha x+r$ and $-\alpha x+r'$. If $r=r'$ they meet over both
+$O,P$, contradicting the test at $b_0$. Otherwise their intersection
+consists of four points with sets of first and second coordinates
+\[
+                    X=x_0+E[2],\qquad Y=y_0+E[2].
+\]
+Indeed $2\alpha x_0=r'-r\ne O$, so $X\cap E[2]=\varnothing$.
+All four intersections are over good points. Each must involve at
+least two more sections, by the good-point test. At most one
+constant section passes through each point. Each graph of the other
+type meets the first graph in only two points, since their slope
+difference has degree two. Hence each of the four intersections
+involves exactly one graph of the other type and one constant section.
+Both other graphs occur. All intersections between types are
+accounted for, as the four pairs across the types have two
+intersections each and the four displayed points consume two of
+these incidences each.
+
+Every moving graph carries $X$ bijectively to $Y$, since its affine
+automorphism has linear part preserving $E[2]$ and takes one point of
+$X$ into $Y$. In particular no constant section in $Y$ meets a moving
+graph over $H$. This also shows directly that translating either
+coordinate set by $P$ preserves it.
+
+There can be no constant section with value $c\notin Y$.
+Otherwise choose one graph of each type bearing the label opposite
+to that of this section. Each meets it. If either meeting were over a
+good point, it would involve at least three moving graphs and hence
+an intersection between types, impossible outside $Y$. So both
+meetings lie over $H$. Since each linear part fixes $H$ pointwise,
+the translation constants of the two chosen graphs differ by an
+element of $H$. Their slope difference on $E[2]$ has image $H$,
+so these two graphs meet over some point of $E[2]$. This contradicts
+the exhaustion of intersections between types above $X$.
+
+Thus no constant meets a moving graph over $b_0$. No graphs of
+different types meet there either, and the two of the same type
+have opposite labels so cannot meet there. This contradicts the
+necessity of a collision at $b_0$.
+
+Finally suppose the two graphs of each type are parallel. At most
+three sections can meet at any point, including at most one constant
+section. Choose one graph of each type with different labels. Their
+intersection projects to a coset of $H$, the kernel of the difference
+of their linear parts. By the good-point test this coset is contained
+in $H$, so it is $H$ itself. In particular these different labels meet
+over $b_0$, again a contradiction.
+\hfill$\square$
+
+\section{Any number of translated graphs in both directions}
+\label{sec:unbounded}
+
+\begin{theorem}\label{thm:unbounded}
+Let $k=\overline{\mathbb F}_p$ with $p\equiv1\bmod16$, and let
+$V_x,V_y$ be arbitrary finite subsets of $E(k)$. Suppose a quadratic
+extension of $k(E_x\times E_y)$ has reduced branch divisor
+\[
+ (V_x\times E_y)\ \cup\ (E_x\times V_y)\ \cup\
+ \bigcup_{j=1}^{m}\{y=\alpha_j x+c_j\},
+ \qquad
+ \alpha_j\in\{1,-1,\rho,-\rho\},\quad c_j\in E(k),
+\]
+with $m>0$ and all graphs distinct. No model of this field admits
+dominant rational maps to both copies of $S$ over the respective
+base projections.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:unbounded}]
+Assume both dominant maps exist. The local torus obstruction forces
+$H\subseteq V_x$ and $H\subseteq V_y$. In fact the sections at a
+collision have distinct tangent directions, also in the presence of
+constant sections. Lemma~\ref{lem:extra-branch} in both directions
+then gives $V_x=V_y=H$.
+
+In the $x$-direction the two constant sections have the same label.
+This holds for arbitrary $m$: each label occurs on an even number
+of sections, of which an odd number are moving graphs of each of
+the two types, by Lemma~\ref{lem:marked-branches}. Each label
+therefore occurs on an even number of constant sections.
+At a distinguished bad point $b_0\in H$ the point $T'$ is outside
+the identity component after quadratic base change, so sections
+of distinct labels cannot meet there, by the connected exceptional
+chart at a collision. Neither can they meet over the other bad point.
+Indeed adding $P$ to $x$ adds $P$ to every moving section and
+interchanges the two constant values as a set, preserving the labels.
+
+Apply Lemma~\ref{lem:even-bad} in the $y$-direction, in which the
+moving sections are the inverse graphs. Choose $b\in H$ such that
+every group over $y=b$ has even size. In the $x$-direction take a
+moving graph carrying the label opposite to that of the constants.
+Such a graph exists by the marking lemma. Its unique intersection
+with $y=b$ is $(a,b)$ with $a\notin H$, by the preceding paragraph.
+At this point the $y$-direction counts just the moving graphs, since
+$x=a$ is not a constant branch section. Thus an even number of
+moving graphs meet there.
+
+In the $x$-direction the same collision includes exactly one more
+section, the constant $y=b$. The total size is odd and at least
+three. At a good point with an odd number of colliding sections the
+exceptional double cover after quadratic base change carries the
+covering involution as the descent action, exactly as for a triple
+collision. The target has good reduction. Its descent action on the
+special fibre is trivial, whereas $h\tau=-h$. Thus the entire
+connected exceptional chart maps to one point of the target's
+two-torsion. All labels in this group must agree because distinct
+two-torsion points remain distinct under good reduction. This
+contradicts the choice of the moving graph. The argument never
+identifies the markings in the two directions.
+\end{proof}
+
+\section{A double cover with a map in one direction}\label{sec:positive}
+
+Let $k=\overline{\mathbb F}_p$ with $p\equiv1\pmod {16}$,
+let $E:v^2=u(1-4u^2)$, and write $O$ for the origin at infinity,
+$P=(0,0)$, $H=\{O,P\}$, and $\rho(u,v)=(-u,iv)$ with $i^2=-1$.
+Put $\beta=1-\rho$, and use additive notation for endomorphisms.
+Write $K=k(E)$, $x$ for the generic point of the first copy of $E$,
+$t=u(x)$ and $A_x$ for the elliptic curve
+\[
+ w_0^2=2(1-2t)(tZ^2-1)(tZ+v(x)).
+\]
+It has $j=256(1-t^2)^3/t^4$, good reduction off $H$, and
+potentially multiplicative additive reduction of types $I_8^*,I_4^*$
+at $P,O$ respectively.
+
+\begin{proposition}
+There is a geometrically integral double cover of $E_x\times E_y$
+whose reduced branch divisor consists precisely of
+\[
+ y=x,\qquad y=-\rho x,\qquad y=O,\qquad y=\beta x,\qquad x=O,\qquad x=P.
+\]
+Its smooth generic curve $C/K$ in the first direction has a degree-two
+$K$-map to $A_x$. This gives a dominant rational map over the first
+projection to the elliptic surface with generic fibre $A_x$.
+The cover has no such dominant rational map over the second projection.
+\end{proposition}
+
+\begin{proof}
+Let $R$ be the sum of the four points $x,-\rho x,O,\beta x$ on $E_y/K$.
+They are distinct and their sum in the group law is $2\beta x$.
+The degree-two bundle
+\[
+ \mathcal L=\mathcal O_{E_y}([O]+[\beta x+P])
+\]
+satisfies $\mathcal L^{\otimes2}\simeq\mathcal O_{E_y}(R)$ by the
+description of $\operatorname{Pic}^2$ of an elliptic curve. A choice of
+this isomorphism gives a smooth double cover $C_0\to E_y$ branched
+at $R$, with involution $\tau$. Varying the isomorphism permits
+every scalar twist by $K^\times/K^{\times2}$. All four ramification
+points are $K$-rational, including the point above $O$.
+
+\smallskip
+\noindent\emph{The two elliptic quotients.}
+Choose $m$ with $(1+\rho)m=x$. This is a degree-two separable
+extension, with the two choices differing by $P$. In fact
+\[
+ u((1+\rho)m)=\frac{i(1-4u(m)^2)}{8u(m)}
+             =\frac{i}{8}\left(\frac{v(m)}{u(m)}\right)^2.
+\]
+Since $\operatorname{div}(t)=2[P]-2[O]$ and $[P]-[O]$ is not
+principal, $K(m)=K(\sqrt t)$. Now $2m=\beta x$. With $y'=y-m$
+and $Q=\rho m$, the translated branch points are $\pm Q,\pm\rho Q$.
+In this coordinate $\mathcal L$ is represented by
+$[O]+[P]\sim 3[O]-[P]$, since the sum of a representing divisor
+decreases by $2m$. Set $U=u(y')$ and $a=u(Q)$. Over $K(m)$ the
+equations for the cover are
+\[
+ V^2=U(1-4U^2),\qquad W^2=\lambda U(U^2-a^2)
+               \qquad(\lambda\in K(m)^\times).
+\]
+Indeed the divisor of the second right hand side is the translated
+branch divisor plus $2[P]-6[O]$. We keep the possibly nonsquare
+scalar $\lambda$.
+
+The reflection $y\mapsto\beta x-y$ is defined over $K$.
+Its two lifts over $K(m)$ are
+$(U,V,W)\mapsto(U,-V,\pm W)$. Their quotients are the elliptic
+curves with affine models
+\[
+ D_1:\ W^2=\lambda U(U^2-a^2),\qquad
+ D_2:\ B^2=\lambda(1-4U^2)(U^2-a^2),\quad B=VW/U .
+\]
+The first has $j=1728$. For the second use the cross ratio
+$((2a-1)/(2a+1))^2$ of the branch points to get
+\[
+ j(D_2)=\frac{4(16a^4+56a^2+1)^3}{a^2(1-4a^2)^4}
+       =\frac{256(1-t^2)^3}{t^4}.
+\]
+The last equality uses $x=(1-\rho)Q$ and
+$t=-i(1-4a^2)/(8a)$. Both formulas for $u$ of a sum follow by the
+chord law on $E$.
+
+\smallskip
+\noindent\emph{Descent and the scalar twist.}
+Galois permutes the two lifts, since the base reflection is rational
+and two lifts differ by $\tau$. Their quotient $j$-invariants are
+distinct elements of $K$, so each lift descends separately to $K$.
+Consequently the quotient map $C_0\to D_2$ is defined over $K$,
+even though the translated coordinate used to find it need not be.
+The image of the ramification point above $O$ supplies its rational
+origin. The involution induced by $\tau$ on $D_2$ fixes this origin
+and is nontrivial, as seen from $B\mapsto-B$, so it is inversion.
+In particular the scalar twist of $C_0$ by $\gamma\in K^\times$
+induces the quadratic twist of $D_2$ by the same class.
+
+Since $j(D_2)=j(A_x)$ is nonconstant, a unique quadratic twist class
+identifies $D_2$ with $A_x$ over $K$. Explicitly, take short Weierstrass
+coefficients $(a_0,b_0)$ for this descended $D_2$ and $(a_1,b_1)$ for
+$A_x$ over $K$. All are nonzero and
+$(a_1/a_0)^3=(b_1/b_0)^2$, so take
+$\gamma=(b_1/b_0)/(a_1/a_0)$. Then $a_1=\gamma^2a_0$ and
+$b_1=\gamma^3b_0$. Write $C$ for the resulting twisted double cover
+and $g:C\to A_x$ for the induced degree-two morphism.
+In particular $g\tau=-g$.
+
+\smallskip
+\noindent\emph{The vertical part of the branch divisor.}
+Normalize $E_x\times E_y$ in $K(C)$. The horizontal branch curves
+are exactly the four displayed graphs. The pairwise differences
+of their slopes are units or associates of $1-\rho$, so their
+sections are disjoint off $H$ and all collisions are transverse.
+At a place off $H$, over the completed local ring with uniformizer
+$\pi$, the double cover is a scalar twist of one with good reduction.
+Indeed extend the square-root line bundle over the regular model of
+$E_y$ by closing a representing divisor. Its square differs from the
+branch line bundle only by a multiple of the principal special fibre.
+The remaining twist is determined by the parity of the vertical
+valuation, since the residue field is algebraically closed and $2$
+is invertible. If the vertical valuation were odd, after adjoining
+$\sqrt\pi$ the nontrivial inertia element would act on the smooth
+special fibre by $\tau$. Its action on $g^*H^1(A_x,\mathbb Q_\ell)$,
+$\ell\ne p$, would then be $-1$, by smooth proper base change and
+$g\tau=-g$. Good reduction of $A_x$ makes this action trivial,
+contradicting injectivity of pullback.
+
+At $O$ the four sections meet in one group of size four.
+At $P$ they meet in two groups of size two. The transverse torus
+obstruction at each point (or Theorem~\ref{main}(2)) therefore
+forces both vertical fibers into the branch divisor. This argument concerns the total
+cover after twisting, and does not prescribe the divisor of
+a particular representative of $\gamma$.
+
+\smallskip
+\noindent\emph{Reverse projection.}
+At $y=P$ there is no vertical branch for the reverse projection.
+The inverse sections $x=y$, $x=\rho y$ and the constant $x=P$
+meet transversely at $P$. The constant $x=O$ and the two local
+solutions of $\beta x=y$ reduce to three distinct points
+$O,(1/2,0),(-1/2,0)$. The last two sections exist over the completed
+local ring since $\beta$ is separable of degree two.
+There is just one triple collision. Blowing it up and making
+the quadratic base change gives a connected main double cover and
+a single connected tail joined at one ramified node.
+The dual graph is a tree, so the Jacobian has potentially good
+reduction. This excludes the potentially multiplicative $A_y$ as
+an isogeny factor, and rules out a dominant map over $y$.
+\end{proof}
+
+\subsection*{What happens on taking the compositum}
+It is tempting to use this example twice, interchanging the two bases.
+Let $Y_1$ denote the double cover just constructed, $Y_2$ its transpose,
+and $Y$ the normalization of the square in the compositum. These
+quadratic extensions are distinct. For instance $x=P$ belongs to the
+branch divisor of $Y_1$ but not of $Y_2$. Thus $Y$ is integral and
+biquadratic over the square. Pulling the two maps back to $Y$ does
+give simultaneous dominant maps $g_1,g_2$ to $S$, over $x,y$
+respectively.
+
+Let $Z$ be the closure of the joint image, with its generic
+multiplicity. It has dimension two because it dominates the base
+square. The automorphism changing just the first quadratic generator
+sends $(g_1,g_2)$ to $(\iota g_1,g_2)$, where $\iota$ denotes fiberwise
+inversion. Consequently $(\iota\times1)_* Z=Z$. On projecting both
+sides to the complement $T$ of the trivial lattice as in
+\cite[\S5]{Act}, the resulting action equals its own negative, since
+$\iota^*|_T=-1$. It is zero over either rational coefficient field.
+The same argument applies whenever an automorphism over the base
+square inverts one map and fixes the other. In particular this
+construction does not yield a fifth direction.
+
+\section{Classification with exactly four sections}\label{sec:four-end}
+
+We now count a constant section as one of the four graphs.
+There is no restriction on the endomorphism parts. Write $F$ for
+the $p$-power morphism of $E$ from its model over $\mathbb F_p$.
+We classify extensions up to isomorphism over the function field
+of the fixed base square.
+
+\begin{theorem}\label{thm:classification}
+Specify four distinct sections
+\[
+ y=f_j(x)=\alpha_j x+c_j,\qquad
+ \alpha_j\in\operatorname{End}(E),\quad c_j\in E(k),
+\]
+and a finite set of vertical fibers $x\in V$ as the entire reduced
+branch divisor. A quadratic extension with these data admitting a
+map in the $x$-direction exists if and only if $V=H$ and the
+unordered set of sections has the form
+\begin{equation}\label{eq:four-end-shape}
+ \{ f_j(x) \}
+   = C+\nu z+\lambda\{0,1,-\rho,1-\rho\}\,F^n z ,
+ \qquad z=x-x_0 ,
+\end{equation}
+where $x_0\in H$, $C\in E(k)$, $\nu\in\operatorname{End}(E)$,
+$\lambda\in\{1,-1,\rho,-\rho\}$ and $n\ge0$.
+When it exists, this extension is unique. It has no map in the
+$y$-direction.
+\end{theorem}
+
+\subsection*{Consequences of the marking}
+Suppose the map in the $x$-direction exists.
+If all slopes vanish the marking argument of
+Lemma~\ref{lem:marked-branches} gives an immediate contradiction,
+since a sum of zero slopes cannot have rank one.
+Thus $V=H$ by Theorem~\ref{main}(2).
+Use the primitive map $h$ of \S\ref{sec:mark} and denote its target
+by $B'$ and its unique nonzero rational two-torsion point by $T$
+in this section. Call the two labels marks. Both occur, so there
+are two of each. Index the equal marks as $1,2$ and $3,4$.
+Lemma~\ref{lem:marked-branches} gives
+\begin{equation}\label{eq:four-end-torsion}
+       h^*T=f^*P,\qquad
+       (\alpha_1-\alpha_2)|_{E[2]}
+        =(\alpha_3-\alpha_4)|_{E[2]}=(1+\rho)|_{E[2]} .
+\end{equation}
+Here $f$ is the projection of the generic double cover, and
+two-torsion points in the pullback identity stand for divisor
+classes of degree zero. At a good place any collision of
+different marks forces all four sections to meet by
+Corollary~\ref{colors}. The contact orders are powers of $p$.
+
+At the bad place where $T$ is outside the identity component
+after quadratic splitting, points with different marks cannot
+lie on the smooth part of one component of the nodal model.
+Indeed the smooth part is connected and $h$ extends there by
+the N\'eron mapping property. The construction of
+Lemma~\ref{odddepth} is unchanged over the splitting field by
+the vertical twist. At the other bad place, where $T$ lies in
+the identity component, the normalized main cover of $E_y$ is
+a connected \'etale double cover with kernel $H$ on pullback of
+degree-zero classes. For this slight strengthening of
+Lemma~\ref{lem:even-bad}, all groups are even by that lemma.
+At the generic point of each main component the identical
+torsor comparison shows that the pullback of $D_P$ splits.
+The local ring still has uniformizer $s$ after the quadratic
+base change. A component mapping with degree one is therefore
+impossible. The remaining connected \'etale double cover has
+pullback kernel of order two, hence exactly $H$.
+More generally, if the pullback identity uses any nonzero
+constant two-torsion class in place of $P$, the same comparison
+still excludes ramification on the main normalization. It only
+uses the identity of classes and the local branch multiplicities,
+not global rationality of the individual branch sections.
+
+\subsection*{The four affine functions}
+For indices $i,j$ set $\delta_{ij}=\alpha_i-\alpha_j$.
+Put $e=\alpha_1 P=\alpha_2 P$, $e'=\alpha_3 P=\alpha_4 P$.
+Both belong to $H$ by \eqref{eq:four-end-torsion}.
+Call $i,j$ a mixed pair if one index is in $\{1,2\}$ and
+one in $\{3,4\}$. Let $X$ be the set of all good points at
+which all four sections meet. By the local consequences, for
+every mixed pair the good points of its equality locus are
+precisely $X$.
+
+Suppose first that $e=e'$. The partitions by coincident values
+at $O,P$ are identical. Both have even groups, and disjoint mixed
+pairs are impossible since at one of the two places $T$ is outside
+the identity component. Thus the partitions are either a single
+group of four or the two pairs of equal marks. In both cases
+every mixed equality locus is the same set: $X\cup H$ in the
+first case, $X$ in the second. It is nonempty since at least
+one mixed difference of slopes is nonzero (the two equal-mark
+slopes are distinct by \eqref{eq:four-end-torsion}).
+All mixed differences are therefore nonzero and have the same
+geometric kernel, obtained by translating the common equality
+set to the origin. They all kill $P$, so on $E[2]$ they act by
+$0$ or $1+\rho$, and equality of their kernels forces equal action.
+This contradicts $\delta_{12}|_{E[2]}\ne0$.
+
+Hence $e\ne e'$. Every mixed difference has odd degree, so the
+equality locus of a mixed pair has odd cardinality and contains
+at most one element of $H$. Since its part away from $H$ is
+always $X$, either each mixed pair meets once above $H$ or
+none does. In either case the four mixed differences have the
+same geometric kernel. Indeed if none meets above $H$, the
+four equality sets all equal $X$; if each meets once and $X$
+is nonempty, translating by any element of $X$ gives subgroups
+of odd order. In the latter case these subgroups coincide:
+the unique possible points of the original equality sets over
+$H$ cannot differ, since after translation two such points
+would be odd-order elements differing by $P$.
+If $X$ is empty all four kernels are trivial.
+
+Write
+\[
+ a=\delta_{13},\quad b=\delta_{23},\quad
+ c=\delta_{14},\quad d=\delta_{24},\qquad a+d=b+c.
+\]
+All four have the form $\epsilon F^j\Delta$, where $\Delta$ is
+one common separable isogeny $E\to E$ and
+$\epsilon\in\{1,-1,\rho,-\rho\}$. To see this, separate the
+inseparable Frobenius factor from each isogeny and use commutativity.
+The four separable parts have the same kernel and differ by
+automorphisms. In the relation $a+d-b-c=0$, cancel $\Delta$
+and group terms of equal Frobenius exponent. Each group sums to
+zero separately. Otherwise take the lowest exponent with a
+nonzero coefficient. After canceling this Frobenius power, the
+nonzero sum of at most four Gaussian units would be divisible
+by $F$ in the endomorphism ring. Its degree is the Gaussian
+norm, at most $16<p$, which is impossible. A zero sum of at most
+four Gaussian units splits into opposite pairs. Since no opposite
+pair here can equate two equal-mark slopes, we get
+\[
+     d=-a,\qquad b=-c,\qquad
+     \alpha_1+\alpha_2=\alpha_3+\alpha_4=:\beta .
+\]
+
+If there were no mixed meeting above $H$, the even groups
+at the identity place of $T$ would force
+$c_1=c_2=C_0,\ c_3=c_4=C_1$ with $C_0\ne C_1$.
+Take any $z\in X$; the set is nonempty in this case.
+Since $a z=d z=C_1-C_0$ and $d=-a$, this difference is
+two-torsion. The two-primary part $z_2$ of $z$ thus lies in
+$E[2]$ since $a$ has odd degree. Here all $k$-points are torsion.
+Since $\delta_{12}z=0$, \eqref{eq:four-end-torsion} gives
+$z_2\in H$. We obtain $C_1-C_0=a z_2\in H$, giving a mixed
+meeting over $H$, a contradiction.
+
+Every mixed pair therefore meets once above $H$.
+At the place with $T$ in the identity component, all groups
+are even. If there are two disjoint groups of size two with mixed
+marks there, the remaining
+two mixed pairs meet at the other place, with no triple since
+each equal-mark pair then has distinct values at both places.
+This conflicts with the distinct components of the two labels.
+In every remaining case there is one point $x_0\in H$ with all
+four sections meeting, and the other point $x_0+P$ has the two
+equal-mark pairs. Write $z=x-x_0$, $C=f_j(x_0)$. Thus
+$f_j=C+\alpha_j z$.
+
+In fact $T$ lies in the identity component at $x_0$.
+For this, let $d_a,d_c$ denote the inseparable degrees of $a,c$.
+If they differ, the contact orders at $x_0$ are the smaller of
+$d_a,d_c$ except for the two disjoint mixed pairs corresponding
+to the larger one. This follows because
+$\delta_{12}=a+c,\ \delta_{34}=c-a$.
+These two terminal mixed pairs force the assertion.
+If $d_a=d_c$ then $c=\pm\rho a$ by the common-kernel description,
+since $c=\pm a$ would equate equal-mark slopes. All six contacts
+now have the same order, since $1\pm\rho$ is separable.
+The four sections separate on the same component with connected
+double cover, which again forces the assertion.
+
+\subsection*{Using the actual unramified twist}
+The half-sum bundle $\mathcal L$ on the generic $E_y$ giving the
+double cover has degree two and is represented under the group
+law by $2C+\beta z+\epsilon$ with $\epsilon\in E[2]$.
+At $x_0$ the main double cover has square-root class $\epsilon$.
+Indeed extend the bundle to the constant model by using the
+indicated point and $O$. After quadratic base change the vertical
+scalar is a square. Removing the double zero of the square root
+at the specialization of the four branch values subtracts $2[C]$
+from the specialized degree-two bundle. By the identity-component
+calculation above the resulting unramified cover has kernel $H$
+under pullback. Thus $\epsilon=P$.
+
+Make the base change $z=2Z$, and translate $y$ by subtracting
+$C+\beta Z$. The branch values become
+\[
+      \pm Q,\quad \pm R,\qquad
+      Q=\delta_{12} Z,\qquad R=\delta_{34} Z.
+\]
+The translated square-root class is represented by $[O]+[P]$.
+Writing $U=u(y-C-\beta Z)$, $A=u(Q)$ and $B_0=u(R)$,
+the geometric double cover is the compositum of the two equations
+\[
+       V^2=U(1-4U^2),\qquad W^2=U(U-A)(U-B_0).
+\]
+Here a scalar twist is immaterial over the geometric function field.
+The second radicand has divisor the four branch points plus
+$2[P]-6[O]$ on the translated $E_y$.
+The Jacobian of this genus-three curve is geometrically isogenous
+to the product of $E_y$ and the two elliptic curves with branch
+sets over the $U$-line
+\[
+ D_1:\quad\{0,\infty,A,B_0\},\qquad
+ D_2:\quad\{1/2,-1/2,A,B_0\}.
+\]
+Indeed the three quotient maps give independent pullbacks in
+first cohomology, since the three images afford the three
+distinct nontrivial characters of the Klein four group, and
+their dimensions sum to six. One of $D_1,D_2$ must be geometrically
+isogenous to $A_x$.
+
+Choose $Z_0$ with $2Z_0=P$. The point $(1+\rho)Z_0$ is one
+of $T_\pm$, since $(1+\rho)^2 Z_0=P$.
+By commutation and \eqref{eq:four-end-torsion},
+$(1+\rho)Q(Z_0)=(1+\rho)R(Z_0)=P$ and
+$2Q(Z_0)=2R(Z_0)=O$. Also $Q(Z_0)+R(Z_0)=cP=P$.
+Thus $Q(Z_0),R(Z_0)$ are the two different points $T_\pm$.
+In particular $D_1$ has good reduction up to scalar twist at
+$Z_0$, whereas $j(A_x)$ has a pole there.
+Consequently $D_2$ is geometrically isogenous to $A_x$.
+
+If a nonzero odd-order point $W_0$ belongs to the kernel of
+$\delta_{12}$, specialize instead at $Z_0+W_0$. Then $Q$ has
+the same value as at $Z_0$, and $R$ differs by an odd-order
+point from its old value. Thus $R$ cannot equal $Q$ or $-Q$.
+The branch set of $D_2$ has either one double collision or
+two disjoint double collisions there. In either case the cross
+ratio can be ordered to specialize to zero, so $j(D_2)$ has a
+pole. But $x=x_0+P+2W_0$ is a good place, impossible.
+The argument with the two equal-mark pairs interchanged
+excludes any nonzero odd-order point in the kernel of
+$\delta_{34}$ as well.
+
+For either of these two endomorphisms, the two-primary part
+of the geometric kernel is $H$: it has just one nonzero point
+of order two, and an invariant cyclic subgroup of order four
+would give an action of $\rho$ on it squaring to $-1$, impossible.
+Thus both separable degrees are two. Their inseparable degrees
+are equal, say $p^n$, by the preceding calculation of
+$\delta_{12}=a+c,\delta_{34}=c-a$.
+Both endomorphisms are therefore $(1+\rho)F^n$ times a unit.
+The two units differ by a factor $\pm\rho$ since $a,c$ are
+nonzero. Taking the half-sum and half-difference now shows that
+$a,c$ are $F^n$ times units differing by a factor $\pm\rho$.
+The four original slopes are
+$\alpha_3+\{0,a,-c,a-c\}$, which is
+\eqref{eq:four-end-shape} upon changing the anchor if necessary.
+
+\subsection*{Existence and uniqueness}
+Conversely pull back the cover in \S\ref{sec:positive} along
+\[
+       x'=F^n(x-x_0),\qquad y'=\lambda^{-1}(y-C-\nu(x-x_0)).
+\]
+This finite purely inseparable base change has degree $p^n$.
+It preserves the quadratic degree. The four sections pull back
+with multiplicity one, and the two vertical fibers pull back with
+odd multiplicity $p^n$ at the two points of $H$. Thus the prescribed
+branch divisor is realized. The map to $A_{x'}$ over $k(E_x)$
+can be followed by the iterated Verschiebung to $A_z$, since the
+family is defined over $\mathbb F_p$. If $x_0=P$, follow this by
+the two-isogeny over translation by $P$ to reach $A_x$.
+
+The point $x_0$ is uniquely determined by the fourfold collision,
+since one difference of slopes is a unit times $F^n$. The local
+calculation of $\epsilon$ determines the square-root bundle uniquely:
+it is the half of the branch divisor class whose specialization at
+$x_0$, after subtracting $2[C]$, is $P$. Indeed all four halves
+differ by the constant two-torsion and specialize distinctly.
+Consequently any other admissible cover differs from this one by
+a scalar twist in $K^\times/K^{\times2}$, where $K=k(E_x)$.
+
+In the displayed form, $R=\pm\rho Q$ in the quotient calculation,
+so $B_0=-A$ and $D_1$ has constant $j=1728$. Only $D_2$ can contribute
+to homomorphisms to $A_x$, and it is geometrically isogenous to it.
+The geometric endomorphism ring of $A_x$ is $\mathbb Z$. Indeed
+extend any endomorphism over a finite extension at a pole of $j$,
+enlarged to split multiplicative reduction. On the special torus
+it induces an integer $[r]$. Subtracting $[r]$ gives zero on the
+torus, impossible for a nonzero isogeny by composing with its dual.
+Thus the geometric space of homomorphisms from the Jacobian to
+$A_x$, tensored with $\mathbb Q$, has dimension one. The deck
+involution acts by $-1$ on it since its invariant quotient is the
+constant $E_y$. The constructed cover provides a nonzero rational
+homomorphism, so the Galois action on this line is trivial. A
+nonsquare scalar twist changes that action by a nontrivial quadratic
+character and leaves no nonzero rational homomorphism. This proves
+uniqueness.
+
+\subsection*{All maps in the permitted direction}
+Write $D$ for the generic curve of the unique cover and
+$h_0:D\to A_x$ for the map furnished by the construction.
+Its degree is
+\[
+ d=\begin{cases}
+ 2p^n & \text{if }x_0=O,\\
+ 4p^n & \text{if }x_0=P.
+ \end{cases}
+\]
+It is separable. In fact $A_z$ is ordinary since its $j$-invariant
+is nonconstant. Otherwise over the algebraic closure multiplication
+by $p$ would be purely inseparable of degree $p^2$, identifying
+$A_z^{(p^2)}$ with $A_z$. Thus all the Verschiebung factors are
+separable.
+
+The homomorphism $(h_0)_*$ is indivisible over $\overline K$.
+Indeed, divisibility by a prime $\ell$ would express $h_0$, up to
+translation, as $[\ell]$ composed with a nonconstant map by
+restriction to an Abel image of $D$. Separability excludes $\ell=p$,
+and $\ell^2\mid d$ leaves only $\ell=2$ with $x_0=P$. But
+$h_0^*$ is nonzero on geometric two-torsion. The initial degree-two
+map from the genus-three curve to $A_{F^n z}$ is ramified by
+Riemann--Hurwitz, so its pullback is injective on two-torsion.
+Verschiebung has odd degree and the final two-isogeny induces a
+rank-one pullback on two-torsion. This excludes divisibility by two.
+
+Since the rational homomorphism space above has dimension one,
+every integral homomorphism is an integer multiple of $(h_0)_*$.
+Indeed a denominator in lowest terms would divide $(h_0)_*$ by
+B\'ezout's identity. It follows that all nonconstant $K$-maps in
+this direction are exactly
+\[
+       [m]h_0+Q,\qquad 0\ne m\in\mathbb Z,\quad Q\in A_x(K),
+\]
+with degrees $m^2d$. The translation is $K$-rational, as one sees
+by evaluating at a rational ramification point.
+
+
+\subsection*{Reversing the projection}
+Assume a map in the reverse direction exists. We first consider
+the case where all four slopes are nonzero. In the reverse direction
+the two constant sections are $x=x_0,x_0+P$. To treat the
+inverse graphs, write $\alpha_j=F^{n_j}\eta_j$ with $\eta_j$
+separable and take $M\ge\max_j n_j$. Make the purely inseparable
+base change $y=C+F^M Y$ and normalize. The reduced generic
+branch points from the $j$th graph are
+\[
+                         \eta_j z=F^{M-n_j}Y.
+\]
+Each has odd multiplicity $p^{n_j}$ before reduction, so remains
+in the branch divisor. These are local \'etale sections, with a
+transitive Galois action on the sheets of each graph over $k(E_Y)$:
+the graph is the base change of the connected finite \'etale
+isogeny $\eta_j$ by a purely inseparable morphism. Distinct
+graphs share no generic sheet. All collisions are over
+$y=C,C+P$, since all mixed differences have geometric kernel
+$\{O\}$, equal-mark differences have geometric kernel $H$,
+and these are the images of $H$ under the graphs taken together.
+If $C\notin H$ there is no collision at $y=O$ or $P$, precluding
+a potentially multiplicative factor. Hence $C\in H$.
+
+Construct
+the primitive map $h$ now over $k(E_Y)$, taking the rational
+ramification point over $x=x_0$ to zero. This construction
+does not require rationality of the other ramification points.
+The purely inseparable change of base leaves the Galois action
+on the geometric two-torsion unchanged.
+At $y=C+P$, the section $x=x_0$ is isolated. Moreover every
+sheet coming from a slope with $\alpha_j P=O$ reduces to a point
+outside $H$, hence is isolated as well. The main normalization
+is a connected double cover branched at the isolated sections,
+which all lie on its smooth locus. Thus all their labels must
+specialize into the identity component of the split N\'eron
+model, as that is the component containing zero.
+If such an orbit of sheets had a nonrational label, it would
+also carry its distinct conjugate. Of the two nonrational
+order-two points at least one is outside the identity component
+after the local quadratic splitting: there is only one nonzero
+two-torsion point in the multiplicative identity component, and
+reduction on prime-to-$p$ torsion in that component is injective.
+This is impossible. A slope with $\alpha_j P=P$ gives an orbit
+of odd cardinality, which cannot have an equivariant surjection
+to a two-element orbit. The two constant sections are rational.
+Thus all ramification labels are rational.
+
+For completeness this last fact already implies that $h^*T$
+is $f^*Q_0$ for some nonzero constant two-torsion point $Q_0$
+on $E_x$, with $T$ denoting the nonzero rational two-torsion
+point of the reverse target. Indeed the invariant divisor
+$h^*([T]-[0])$ has odd coefficient at every ramification point.
+Indeed at these fixed points both involutions negate suitable
+local parameters, so equivariance forces the local degree to be odd.
+Subtracting the entire ramification divisor gives a pullback,
+and the entire ramification divisor is linearly equivalent to a
+pullback. The norm identity and injectivity of pullback give
+the assertion. No ordering of individual nonrational ramification
+points is used.
+
+At $y=C$ the section $x=x_0$ lies in a group of size five, one
+from every moving graph and the section itself. At $y=C+P$
+it is isolated. Thus the main normalization is ramified at both
+bad places. This contradicts the identity-component argument
+at the place where $T$ is in the identity component.
+The pure base change made above has odd ramification degree,
+so it preserves this distinction between the bad places.
+
+Finally if one slope is zero, the parallelogram in
+\eqref{eq:four-end-shape} has a vertex at the zero slope.
+The other three slopes are two units differing by a factor
+$\pm\rho$ and their sum, all multiplied by $F^n$.
+In the reverse direction take $y=C+F^n Y$. The only collisions
+are above $y=C,C+P$, and the sole vertical branch in this direction
+is $y=C$. If $C\notin H$ there is no collision at either bad place.
+If $C\in H$, consider $Y=P$. The two inverse unit sections and
+$x=x_0+P$ have one transverse triple collision, while $x=x_0$
+and the two inverse sections from the degree-two sum specialize
+to the distinct points $x_0,x_0+T_+,x_0+T_-$. The graph is a tree
+as in \S\ref{sec:positive}, excluding a potentially multiplicative
+factor. There cannot be two zero slopes by the displayed form.
+This proves Theorem~\ref{thm:classification}.
+\hfill$\square$
+
+\section{Elliptic branch curves with odd projection degrees}
+\label{sec:odd-branches}
+
+Let $k=\overline{\mathbb F}_p$, $p\equiv1\bmod16$, and retain
+$E:v^2=u(1-4u^2)$, $P=(0,0)$, $O=\infty$, $H=\{O,P\}$ and
+$\rho(u,v)=(-u,iv)$, $i^2=-1$.
+
+\begin{theorem}\label{thm:odd-branches}
+Suppose the reduced branch divisor of a quadratic extension of
+$k(E_x\times E_y)$ consists of arbitrary vertical and horizontal
+fibers and a nonempty finite collection of distinct smooth elliptic
+curves $D_j$. Suppose both projections of each $D_j$ are finite of
+odd degree. Then no model of the extension has dominant rational
+maps to both copies of $S$ inducing the designated base projections.
+The projections of the branch curves may be inseparable, and
+intersecting curves may be tangent.
+\end{theorem}
+
+\subsection*{Splitting over an odd-degree cover}
+Let $V_x,V_y$ be the sets of vertical and horizontal branch parameters.
+Choose an odd integer $N>0$ divisible by all projection degrees.
+Assume the two maps exist. For each $D_j$ choose an origin above $x=O$
+and write its two projections as $a_j$ and $b_j+c_j$, with $a_j,b_j$
+isogenies and $c_j\in E(k)$. Put $n_j=\deg a_j$.
+Under $x=[N]q$ the pullback of $D_j$ is given by
+\[
+        X=a_j^\vee[N/n_j]q+z,\qquad z\in\ker a_j ,
+\]
+since $a_j a_j^\vee=[n_j]$. Translation by this particular solution
+identifies the fiber product with $E_q\times\ker a_j$.
+The original closed immersion of $D_j$ remains a closed immersion
+after base change. Hence the reduced pullback consists of the
+distinct graphs
+\[
+  y=\beta_j q+c_j+b_j z,\qquad
+  \beta_j=b_j a_j^\vee[N/n_j],\qquad z\in\ker a_j(k).
+\]
+Each occurs with multiplicity the inseparable degree of $a_j$,
+always odd. Different original curves cannot give a common graph,
+since its image would be dense in both. Vertical fibers likewise
+have odd multiplicities, and horizontal fibers have multiplicity
+one. Thus all these components remain in the branch locus after
+base change. The slopes $\beta_j$ have odd degree.
+
+Every such slope acts on $E[2]$ by either $1$ or $\rho$.
+As proved in \S\ref{sec:mark}, the invertible action of an odd-degree slope on $E[2]$
+centralizes the transposition induced by $\rho$ on the three
+nonzero points. In particular $\beta_j P=P$.
+
+\subsection*{The marking on the new base}
+The first dominant map gives a nonconstant morphism from the
+generic double cover $f:C\to E_y$ over $K=k(E_q)$ to $A_{[N]q}$.
+The cover is smooth after normalization and has rational branch
+values $R_j(q)$, the individual moving graphs and the constants.
+Here and below the indexing of the $R_j$ is over the individual
+sheets. The calculation of the unique rational nonzero two-torsion
+point applies to the new target and every isogenous elliptic curve
+over $K$. Indeed $t=u([N]q)$ remains nonsquare by the odd degree of
+$[N]$. Its square class is also that of $u(q)$, since pullback
+of $P-O$ on $\operatorname{Pic}^0(E)$ by $[N]$ fixes its class.
+
+As in Lemma~\ref{lem:marked-branches}, use the primitive map
+$h:C\to B'$ for which $h^*$ is injective, $B'$ is isogenous to
+$A_{[N]q}$, and $h\tau=-h$ for the deck involution $\tau$.
+Write $T'$ for the nonzero rational point of order two of $B'$.
+The labels of the ramification points are $0,T'$. For each label
+the index set $J$ of sections bearing it has even cardinality.
+The Kummer differences for the half of $-\sum_{j\in J}R_j(q)$ are
+\[
+                 \Big(\sum_{j\in J}\beta_j'\Big)
+                       \big(\sigma(q/2)-q/2\big),
+\]
+where $\beta_j'$ is the corresponding slope, zero for a constant.
+These differences have exactly two values by injectivity of $h^*$
+and conjugacy of the two nonrational two-torsion points.
+Thus the sum of slopes on $E[2]$ is $1+\rho$, with kernel and
+image $H$. In particular
+\[
+         h^*\mathcal O_{B'}((T')-(0))
+              \simeq f^*\mathcal O_{E_y}((P)-(O)).
+\]
+Each label occurs on an odd number of moving sections acting by
+$1$ on $E[2]$ and an odd number acting by $\rho$. Each occurs on
+an even number of constant sections.
+
+The ramification index of $[N]$ at each point is
+$e=p^{v_p(N)}$ since $E$ is ordinary (its Frobenius trace is prime to $p$). The two pole orders of the original
+$j$-function become $8e$ and $4e$ above $P$ and $O$.
+The ramified quadratic sign remains ramified because $e$ is odd.
+Pair every $q_0$ above $O$ with $q_0+P$ above $P$.
+The two-isogeny quotient still exchanges these poles, since
+$[N](q_0+P)=[N]q_0+P$. At one place of each pair $T'$ belongs
+to the identity component after quadratic splitting, and at the
+other it lies outside it. This follows as in
+Lemma~\ref{lem:even-bad} from the Tate-parameter calculation and
+the final odd-degree isogeny, applying also its dual.
+
+\subsection*{The local tree and a semistable model}
+
+Two distinct sections on the split base through the same point have
+intersection multiplicity $p^j$ for some $j\ge0$. In fact the
+difference of the slopes is a nonzero endomorphism of $E$, whose
+inseparable degree is $p^j$ and whose separable part is \'etale.
+This includes a constant section paired with a moving one, whose
+contact order is the inseparable degree of the moving slope.
+All such multiplicities are
+congruent to $1$ modulo $16$.
+
+Work over $k[[\pi]]$ at a point of the split base. By a cluster we
+mean the sections with a given common value at that point. A singleton
+has size one. Within each cluster of size at least two, separate the
+sections by successive blowups where their strict transforms still
+meet. The sections always meet the smooth locus, since in the chart with a
+new exceptional coordinate $(z-z_0)/\pi$ a section has a finite
+value and the attaching point to the preceding component is at
+infinity. We retain the original central component and the exceptional
+components on which sections actually separate into two or more
+groups, counting a separated mark as one group. The other components
+are unmarked bivalent rational curves. The depth of the central
+component is zero. The depth $d$ of each retained exceptional
+component is the number of blowups on the path to it, equivalently
+the order of contact of two sections which separate there. Thus
+$d\equiv1\bmod16$.
+
+Here are explicit local details for using this shortened tree.
+A link from a parent of depth $d$ to a child of depth $d'$ has
+length $l=d'-d$. Suppressing the intervening unmarked chain gives
+an attaching node of thickness $l$, with completed equation
+$uv=\pi^l$. To obtain this chart directly, center a coordinate $u$
+on a section in the child group on the parent chart and blow up
+$(u,\pi^l)$. The other chart has coordinate $u/\pi^l$. Repeating
+this construction at the still coincident groups gives the same
+retained components. If $m$ sections pass into the child and $w$ is
+the radicand valuation at the parent, the local quadratic class at
+this node is
+\[
+                         \pi^w u^m\cdot\text{unit}.
+\]
+Indeed the factors from the child sections are
+$u-\pi^l a_j=u(1-v a_j)$, while the other local factors are units
+after extracting the common vertical power. One can also see the
+formula by successive substitution on the smooth parent chart
+before making the indicated blowup. Hence the valuation at the
+child is $w+lm$ modulo two. The initial parity is the indicator
+$\delta$ of vertical branching. In the whole subtree of a cluster
+of size $m_0$ the parity at retained exceptional components is
+$\delta+m_0$, since the first depth is odd and all further
+differences are even.
+
+After $\pi=s^2$, normalize the double cover. The only nodes over a
+link as above are two nodes of thickness $2l$ for $m$ even, or one
+node of thickness $l$ for $m$ odd. For the latter take
+$u=a^2,v=b^2,ab=s^l$ after removing square factors.
+These finite local charts are normal and have the required generic
+quadratic algebra. Units in the completed local ring have square
+roots. Away from the nodes the vertical multiplicities are even and
+the remaining branch sections are disjoint, so the normalization
+is smooth there over $k[[s]]$. A node of thickness $n$ is resolved by
+inserting a chain with $n$ unit edges between its endpoints, as is
+also seen by successively blowing up $(u,s)$ in $uv=s^n$.
+This gives a regular semistable model with all ramification
+sections on smooth points of components over retained vertices.
+
+Two consequences will be useful.
+First, if all clusters are even and $\delta=0$, the double cover
+is semistable already over $k[[\pi]]$. The retained vertical
+valuations are then even. For $m$ odd in a link the length $l$
+must be even, so the same construction works with $ab=\pi^{l/2}$.
+Second, the part of the semistable fiber above each nonsingleton
+cluster, leaving out the link to the central component, is connected.
+At a terminal vertex there is a branched connected cover, due to
+its marks. Induct upwards. If the cover of an internal component
+splits, the two sheets are joined via a child subtree, since the
+attaching point has one preimage on each sheet and that subtree
+is connected. Suppressed chains do not change this assertion.
+
+\subsection*{The vertical fibers and parity at the bad places}
+At a good point with vertical branching, an odd cluster forces a
+ramified cover of the central component after the quadratic base
+change. The specialization of the two order-two classes in
+Lemma~\ref{lem:extra-branch} excludes this case. If all clusters
+are even, the preceding semistability statement applies after removal
+of the vertical twist and gives the same contradiction with good
+reduction of the elliptic factor. Thus $V_x\subseteq H$.
+The number of constant sections is even. Repeating in the other
+direction shows that each of $V_x,V_y$ is either empty or $H$.
+
+At the bad point of each lifted pair where $T'$ belongs to the
+identity component after quadratic splitting, the argument with the
+order-two class on the Tate polygon in Lemma~\ref{lem:even-bad}
+only uses the generic point of the central component and the parity
+of the cluster sizes. It applies even without vertical branching,
+since the quadratic base change removes either vertical parity.
+Every cluster is therefore even. Translation by $P$ preserves the
+constant sections as a set and translates all moving values by $P$.
+Thus both bad points of each pair have only even clusters.
+Semistability for even clusters in the absence of vertical branching
+now forces $V_x=H$, since otherwise a ramified quadratic times
+unipotent action would occur in a unipotent representation.
+Interchanging the two directions gives $V_y=H$.
+
+\subsection*{The two constant-label tests}
+
+At a good point an odd cluster has constant label. Indeed the
+nontrivial element of $\operatorname{Gal}(k((s))/k((\pi)))$
+acts as the deck involution on every component over a retained
+exceptional vertex of this cluster, including exchanging the sheets
+when the component splits. This follows by dividing the covering
+coordinate by $s^w$ with $w$ the odd local vertical valuation.
+The map $h$ to the good elliptic model extends over the regular
+semistable model. For this last fact, eliminate indeterminacy by
+point blowups of the regular surface \cite[Tag 0C5H]{Stacks}.
+The exceptional trees are contracted since rational curves have
+constant maps to an elliptic curve. The graph closure is thus
+proper and quasi-finite over the original regular source, hence
+finite, and is an isomorphism by normality. As $h\tau=-h$, the
+specialized morphism maps all retained exceptional components in
+the cluster into two-torsion. The remaining chains are rational
+and map constantly. Connectedness gives constancy of the label.
+
+At the bad point where $T'$ is outside the identity component,
+the component group of $B'$ after $\pi=s^2$ is cyclic of order
+$L$ with $v_2(L)=4$. To check this for $A_{[N]q}$ or its
+two-isogeny quotient, the relevant place is exactly the pole of
+order $8e$, which becomes $16e$ after the quadratic extension.
+For an odd-degree isogeny the induced maps on the two-primary
+parts of the component groups are isomorphisms, since both
+composites with the dual are multiplication by the odd degree.
+The image of $T'$ in $\mathbb Z/L$ is $L/2$, nonzero modulo $16$.
+
+Apply the component-group map of
+$h_*:\operatorname{Jac}(C)\to B'$ after this same base change.
+By Raynaud's description for a regular semistable curve
+\cite[Appendix A, (A.5)--(A.6)]{Bak}, the class of a difference of
+two sections is the difference of the vertices they meet, in the
+degree-zero vertex group modulo the graph Laplacian. In particular
+on a chain of unit edges $v_0,\ldots,v_n$ with bivalent interior,
+the relations
+\[
+               2v_i-v_{i-1}-v_{i+1}=0,\qquad 0<i<n,
+\]
+give $[v_n-v_0]=n[v_1-v_0]$. All links within the subtree of a
+single cluster have lengths divisible by $16$, as they are $l$ or
+$2l$ with $l$ the difference of two positive retained depths.
+Thus the image under $h_*$ of the difference of any two marked
+vertices in this connected subtree vanishes modulo $16$ in the
+target component group. Vertices over the same retained base vertex
+on different sheets, if needed, are connected by paths of these
+same lengths. A difference of labels would instead give $L/2$.
+This contradiction proves the constant-label property at the
+second bad point, and translation by $P$ gives it at the first.
+
+\subsection*{Comparing the two directions}
+The two constant sections have the same label by the marking result.
+Take a moving section of opposite label. Since its slope is an
+isogeny, it meets $y=O$ at some $q=a$. Then $x_*=[N]a$ does not
+lie in $H$, by constancy of the label in each bad cluster.
+At this good point the cluster meeting $y=O$ has even size, since
+an odd cluster would have constant label.
+
+Let $m$ be the number of original $D_j$ through $(x_*,O)$.
+Each contributes exactly one geometric sheet there on the split
+base at $q=a$. Indeed the fiber of the pulled-back curve at this
+specified point is a single point of the kernel-scheme description
+after reduction, even if it has higher multiplicity. In particular
+the cluster contains $m+1$ sections including $y=O$.
+In the other direction use any lift of $y=O$ under $[N]$.
+The same argument counts one section for each of these $m$ curves.
+No constant section occurs at $x_*$ since $x_*\notin H$.
+This cluster has even size by the parity at bad places in the
+other direction. Thus $m+1$ and $m$ would both be even. This proves
+Theorem~\ref{thm:odd-branches} without comparing labels in the two
+different directions.
+\hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{Bak} M. Baker,
+\href{https://arxiv.org/pdf/math/0701075\#page=25}
+{\emph{Specialization of linear systems from curves to graphs}},
+Appendix A, (A.5)--(A.6).
+\bibitem{Act} Anonymous, \emph{Quaternionic actions on an elliptic
+surface of height two}, companion manuscript, 16 December 2026.
+\bibitem{Surf} Anonymous, \emph{An elliptic surface for the positive
+extremal trace at level 256}, 15 December 2026, \S2.
+\bibitem{Mum} D. Mumford,
+\href{https://www.dam.brown.edu/people/mumford/alg_geom/papers/1974a--PrymVar-I-NC.pdf\#page=8}
+{\emph{Prym varieties I}}, Contributions to Analysis, Academic Press,
+1974, 325--350.
+\bibitem{Sil} J. H. Silverman,
+\href{https://www.math.ens.psl.eu/~obenoist/refs/Silverman.pdf\#page=204}
+{\emph{The Arithmetic of Elliptic Curves}}, second edition, Springer,
+2009, Chapter VII and Appendix C, Theorem 14.1.
+\bibitem{BLR} S. Bosch, W. L\"utkebohmert and M. Raynaud,
+\emph{N\'eron Models}, Ergebnisse der Mathematik 21, Springer,
+1990, \S7.4. See also D. Robert,
+\href{https://www.math.u-bordeaux.fr/~damienrobert/pro/publications/books/avtheory.pdf\#page=35}
+{\emph{Theory of abelian varieties and their moduli spaces}},
+Proposition 3.1.14.
+\bibitem{Or} G. Orecchia,
+\href{https://arxiv.org/pdf/1806.05552\#page=8}
+{\emph{A criterion for existence of N\'eron models of jacobians}},
+\S1, equation (1.1) and Lemma 1.8.
+\bibitem{Stacks} The Stacks Project Authors,
+\href{https://stacks.math.columbia.edu/tag/0C5H}{Tag 0C5H}.
+\end{thebibliography}
+\end{document}

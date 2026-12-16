@@ -1,0 +1,18 @@
+p 17 A -10 D(F) 4224 quotient tests 12 map tests 80
+histogram [(-4, 4), (-2, 2), (4, 4), (6, 4)]
+p 97 A 150 D(F) 60544 quotient tests 76 map tests 3744
+p 113 A -190 D(F) 59904 quotient tests 124 map tests 6680
+histogram [(-20, 4), (-14, 2), (-12, 16), (-4, 12), (-2, 8), (2, 8), (4, 12), (6, 24), (10, 8), (12, 16), (14, 8), (18, 4), (20, 4)]
+p 193 A -170 D(F) 480384 quotient tests 204 map tests 19328
+p 241 A -10 D(F) 928896 quotient tests 268 map tests 32048
+p 257 A -350 D(F) 566784 quotient tests 252 map tests 31784
+p 337 A 450 D(F) 1007104 quotient tests 316 map tests 53400
+p 353 A 130 D(F) 1926144 quotient tests 316 map tests 55624
+p 401 A 502 D(F) 1564800 quotient tests 396 map tests 79504
+p 433 A -10 D(F) 2999424 quotient tests 396 map tests 85296
+GEOMETRY_OK 10 primes
+E[4] shifts, labeled cases 492032
+both bad points excluded 31296
+good mixed pair too small 459840
+no collision at b0 896
+INCIDENCES_OK 0 survivors

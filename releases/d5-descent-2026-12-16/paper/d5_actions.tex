@@ -1,0 +1,701 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.08in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\hypersetup{pdftitle={Quaternionic actions on an elliptic surface of height two},pdfauthor={Anonymous}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Fil}{\operatorname{Fil}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\nrd}{\operatorname{Nrd}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Cent}{\operatorname{Cent}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\id}{\operatorname{id}}
+\setlength{\emergencystretch}{2em}
+\title{Quaternionic actions on an elliptic surface of height two}
+\author{Anonymous}
+\date{16 December 2026}
+\begin{document}
+\begin{abstract}
+For a particular elliptic surface of height two we determine the
+rational actions of all geometric algebraic correspondences on the
+orthogonal complement of the trivial lattice in degree two.
+Two explicit maps generate the Hamilton algebra. For distinct Hecke
+roots the actions span dimension eight in both dyadic and crystalline
+cohomology. At a repeated root the dimensions would be four and
+eight, respectively. We give a five-intersection criterion for
+detecting an action outside the four known directions, classify
+dominant self-maps and determine the image in characteristic zero.
+The existence of a repeated root remains open.
+\end{abstract}
+\maketitle
+
+\section{Inputs and conventions}
+Let $p\equiv1\bmod 16$, $k=\overline{\F}_p$ and
+\[
+ E:\ v^2=u(1-4u^2),\qquad
+ \A:\ W^2=2(1-2u)(uZ^2-1)(uZ+v).
+\]
+Write $P=(0,0)$, $O=\infty$, and let $\pi:S\to E$ be the smooth relatively
+minimal elliptic surface with origin $o$ at infinity on the cubic.
+We use just the geometric model calculation in \cite[\S2]{Surf}. The fibers at $P,O$ are $I_8^*,I_4^*$ with components
+defined over $\F_p$, all other fibers are smooth, and $S$ lifts smoothly
+and properly to $\Z_p$ with the displayed trivial divisors. Thus
+$\chi(\OO_S)=2$, $q_{\rm irr}=1$, $p_g=2$, $b_2=26$.
+The fiber, zero section and components disjoint from it span the
+nondegenerate trivial lattice $L$ of rank 22 with determinant $-16$.
+Write $T=L^\perp$ inside untwisted rational degree-two cohomology, either
+geometric $2$-adic or crystalline over $\Q_p$. It has dimension four.
+No assertion about the Picard number of the reduction is an input.
+For cycles defined over a finite extension one can extend crystalline
+coefficients to the corresponding unramified field. The rational
+Frobenius operator on the original $\F_p$-space will always be extended
+\emph{linearly} when computing a centralizer.
+
+\section{Two operators over the base}
+Set $D=1-2u$, $x=D(Z+v/u)$ and $y=DW/(\sqrt2 u)$. Then
+\[
+ y^2=x(x^2+a x+b),\qquad a=-2Dv/u,\quad b=-4uD^2.
+\]
+The functions $j=256(1-u^2)^3/u^4$ and
+$a^2-4b=4D^2/u$ show that $j$ has degree 12 and that $(0,0)$ is the
+unique nonzero rational two-torsion point on the generic fiber.
+Indeed $\operatorname{div}(u)=2(P-O)$ and $P-O$ has order two in
+$\operatorname{Pic}^0(E)$, so $u$ is not a square even over $k(E)$.
+The two base operations are negation $R$ and translation $U$ by $P$,
+\[
+ R(u,v)=(u,-v),\qquad U(u,v)=\bigl(-1/(4u),v/(4u^2)\bigr).
+\]
+They commute. Choose $i^2=-1$ in $\F_p$. Above $R$ take
+$J(x,y)=(-x,iy)$. Above $U$ take
+\[
+ \Psi(x,y)=\left(\lambda^2(x+a+b/x),
+                   \lambda^3 y(1-b/x^2)\right),\qquad
+ \lambda=\frac{v}{2uD}.
+\]
+Both preserve the zero section generically. They are defined over
+$\F_p$ and have degrees one and two.
+
+\begin{proposition}
+As rational maps one has
+$J^2=[-1]$, $\Psi^2=[-2]$ and $\Psi J=[-1]J\Psi$.
+\end{proposition}
+\begin{proof}
+The map before multiplication by $(\lambda^2,\lambda^3)$ is the
+quotient by $(0,0)$, with coefficients $-2a,a^2-4b$. This follows
+by substitution and the order of the pole of $x+a+b/x$ at zero.
+At $U(u,v)$ the coefficients are $2D_U v/u,D_U^2/u$ where
+$D_U=1+1/(2u)$. Their ratios to the quotient coefficients are
+$\lambda^2=D_U/(2D)$ and $\lambda^4$. The next quotient has the
+dual kernel by uniqueness of the nonzero rational two-torsion point.
+Thus $\Psi^2$ is $[2]$ up to an origin-preserving automorphism of a
+curve of nonconstant $j$, hence up to sign. On relative $dx/(2y)$
+the pullback multiplier is $1/\lambda$ and
+$\lambda(U)\lambda=-1/2$, which selects $[-2]$. Under $R$ the
+functions $a,\lambda$ change sign and $b$ is fixed. The other
+relations follow by substitution.
+\end{proof}
+
+\section{Composition on the two realizations}
+For a rational map $f$ we use the graph pullback
+$(\pr_1)_*([\Gamma_f]\cup \pr_2^*(-))$.
+All maps in this section are generically group homomorphisms over
+automorphisms of $E$. Graph pushforward preserves $L$ because the
+zero section goes to a multiple of the zero section up to vertical
+classes, and every vertical class belongs to $L$. Hence pullback
+preserves $T$.
+
+\begin{lemma}
+On $T$ graph pullbacks compose contravariantly.
+The operator $[n]^*$ equals $n$ for each nonzero integer $n$ and
+$f_*f^*=\deg(f)$ on $T$ for the maps under consideration.
+\end{lemma}
+\begin{proof}
+In $S^3$ take the refined intersection defining the composition of
+two graph cycles. Its support lies over the two prescribed base graphs.
+Above the generic point of the first base it is just the graph of the
+composite with multiplicity one. Indeed the graph equations determine
+the two later coordinates successively. Equivalently one can first
+restrict to the common open set of bases on which the two maps are
+everywhere defined morphisms between abelian schemes. After proper
+pushforward to $S^2$ the result is represented by a cycle on the
+corresponding relative product. By localization, every error term is
+a two-cycle on a finite union of products of two fibers, hence a sum of
+products of components. These kill $T$. The same argument for the
+pushforward after pullback gives $\deg(f)$ times the diagonal,
+since the generic pushforward of the graph onto its target has that
+degree.
+
+In the rational Picard group of the generic square of the elliptic
+curve, the theorem of the square gives
+\[
+ [\Gamma_{[n]}]=n[\Delta]+(n^2-n)[0\times\A]+(1-n)[\A\times0].
+\]
+Indeed the right and left sides have the same restrictions to each
+vertical fiber by the group law in $\operatorname{Pic}^0$, and the same
+restriction to the horizontal zero section by symmetry of $\OO(0)$.
+Apply the see-saw principle. Spreading out this equality in
+$S\times_E S$ gives only products of components as extra terms.
+The two zero-section terms act through $o_*\pi_*$ and $\pi^*o^*$,
+which vanish on $T$ by orthogonality to the fiber and zero section.
+\end{proof}
+
+\begin{proposition}
+The operators $I=J^*$ and $K=\Psi^*$ on $T$ give a faithful action of
+\[
+ B=(-1,-2)_{\Q}=\Q\langle I,K\rangle/(I^2+1,K^2+2,IK+KI).
+\]
+Over either coefficient field $D_0$ the centralizer is
+$(B\otimes D_0)^{\rm op}$. It is a division algebra over $\Q_2$.
+The adjoints of $I,K$ are $-I,-K$.
+\end{proposition}
+\begin{proof}
+The relations follow from the lemma and faithfulness from simplicity.
+Replacing $K$ by $(1+I)K/2$ identifies $B$ with the Hamilton algebra.
+Its norm, the sum of four squares, is anisotropic over $\Q_2$, as is
+seen by reducing a primitive zero modulo eight. Over $\Q_p$ the
+algebra splits since $i\in\Q_p$. In either case the four-dimensional
+left module is the regular module. The centralizer consists of right
+multiplications. The formula for $f_*f^*$ gives the asserted adjoints,
+since the two invertible pullbacks preserve $T$ and pushforward
+preserves $L$. More explicitly $f_*|_T=\deg(f)(f^*|_T)^{-1}$
+by surjectivity of $f^*|_T$.
+\end{proof}
+
+After identifying $T$ with the left regular module, its pairing is
+$c\operatorname{Trd}(\overline x y)$ for a nonzero scalar $c$.
+Indeed it has the form $\ell(\overline x y)$ by the adjoint identities,
+and symmetry forces $\ell$ to kill pure quaternions. Consequently a
+right multiplication by an invertible element acts by a similitude
+with multiplier its reduced norm.
+The Frobenius $F$ is the pullback by the $p$-power endomorphism over
+$\F_p$, equivalently geometric Frobenius on the untwisted
+$2$-adic cohomology. It commutes with both operators and multiplies
+the pairing by $p^2$. Hence on $T$
+\[
+ \nrd(F)=p^2,\qquad \det(X-F)=(X^2-A X+p^2)^2,\quad
+ 2A=\tr(F\mid T).
+\]
+The characteristic polynomials agree by the trace formula for smooth
+proper varieties and weights \cite{KM}, or by the projector below and its power
+traces. Here $A$ is rational and is the sum of two algebraic integers,
+so $A\in\Z$. Identifying $A$ with a particular newform coefficient
+uses separate input. In the notation of \cite[\S\S3--4]{Surf},
+$A=c_p$ for the weight-three level-$256$ form attached to
+alternating fifth powers. We keep both signs of a repeated root
+in all geometric arguments. The next argument does not use that identification.
+
+\section{A point count modulo eight}
+\begin{proposition}
+$A\equiv2\bmod4$. In every case $\rho(S_k)=22$. The eigenvalues of
+$F/p$ on $T$ can be roots of unity only when $A=\pm2p$.
+\end{proposition}
+\begin{proof}
+For a good rational point $Q$ of the base let
+$a_Q=p+1-\#\A_Q(\F_p)$. By counting points on the two split trees of
+components, the bad fibers contribute $12p$ and $8p$ in excess of
+$p+1$ respectively. In cohomology $\pi^*$ identifies $H^1(E)$ with
+$H^1(S)$ by the section and the Betti numbers. Duality identifies the
+trace on $H^3(S)$ with $p$ times that on $H^1(E)$. Comparing the two
+counts of $\#S(\F_p)$ gives
+\[
+                       2A=-\sum_{Q\ {\rm good}} a_Q.
+\]
+The Klein group generated by $R,U$ preserves these traces. Indeed $J$
+and $\Psi$ are isogenies over $\F_p$ at the generic fibers and extend
+at good places by the N\'eron mapping property, with inverses up to a
+factor of one or two. Equivalently the two rational Tate modules
+are isomorphic over the good locus. The rational two-torsion section
+makes every $a_Q$ even. Four-element orbits therefore contribute zero
+modulo eight. Translation $U$ has no fixed point. The remaining
+good orbits consist of $\{(\pm1/2,0)\}$ and two pairs in $2Q=P$.
+The latter four points have $u=\pm i/2$ and $v^2=\pm i$ with
+matching signs. These are all rational. On each pair one can choose
+a representative with $u$ a square and $D\ne0$ (use $-1/2$ in the
+first pair). The cubic then has three rational roots, so each of
+these traces is $2\bmod4$. Hence $2A\equiv4\bmod8$.
+
+If one root of the normalized quadratic is a root of unity, then
+$A/p$ is a rational algebraic integer of absolute value at most two.
+The congruence just proved leaves only $\pm2$. Suppose first that
+$A=2\epsilon p$, $\epsilon=\pm1$. On the crystalline $T$ the
+operator $F$ cannot be the scalar $\epsilon p$. Indeed the
+smooth proper lift and crystalline comparison make the filtered
+Frobenius module of $H^2$ weakly admissible \cite{BC}. Its two-dimensional
+$\Fil^2$ lies in $T$ since $L$ consists of divisor classes and
+$\Fil^3H^4=0$. If $F$ were scalar on $T$, a line in $\Fil^2$ would
+have Hodge number two and Newton number one. This violates the
+subobject inequality. Thus $N=F-\epsilon p$ is nonzero, with $N^2=0$
+by the reduced quadratic equation. It has rank two since it is right
+multiplication by a rank-one matrix on $M_2(\Q_p)$. The adjoint of
+$F$ is $p^2 F^{-1}$, hence $N^\dagger=-N$. This makes
+$\ker N=\operatorname{im}N$ totally isotropic. On the $2$-adic $T$,
+in contrast, $N$ vanishes in a division algebra.
+
+Any extra divisor class orthogonal to $L$ is defined over a finite
+extension, so its crystalline class belongs to
+$\ker(F^r-p^r)$ for some positive even $r$ after scalar extension.
+In the repeated-root case this is $\ker N$. In the other case the
+kernel is zero. The Hodge index theorem and nondegeneracy of $L$
+preclude any nonzero orthogonal complement to $L$ in the rational
+N\'eron--Severi group in either case.
+\end{proof}
+
+\section{All geometric correspondences}
+With a basis of divisors $D_i$ for $L$ and intersection matrix $G$,
+put $\Pi_L=\sum_{i,j}(G^{-1})_{ij} D_i\times D_j$. In the algebra
+of actions of correspondences, use
+\[
+         \Pi_T=(1-\Pi_L)\,(1-[-1]^*)/2.
+\]
+The inversion on the fibers extends to the relatively minimal smooth
+surface. It acts identically on $H^0,H^1,H^3,H^4$, preserves $L$,
+and acts by $-1$ on $T$. Thus $\Pi_T$ is an orthogonal projector in
+cohomology with sole image $T$. Throughout this section all
+correspondences have rational coefficients, lie on $S_k\times S_k$
+in codimension two and are sandwiched between two $\Pi_T$'s. Their
+traces and all traces of their products are common rational numbers
+in both realizations, by intersection with the diagonal. No Chow
+idempotence is needed.
+
+\begin{proposition}
+If $A=\pm 2p$, the $\Q_2$-span of the actions on $T_2$ is exactly
+$B_2=B\otimes\Q_2$ of dimension four, and the $\Q_p$-span on the
+crystalline $T$ is $B_p[N]$ of dimension eight. In all other cases
+the spans are $B_\ell[F]$ of dimension eight in both realizations.
+\end{proposition}
+\begin{proof}
+Each correspondence is defined over some $\F_{p^r}$ and hence
+commutes with $F^r$ on $T$. In the distinct-root case the two
+eigenvalues of $F^r$ remain distinct because their ratio is not a
+root of unity. In the repeated-root case $F$ is scalar or is a scalar
+plus a square-zero operator. Thus in all cases commuting with $F^r$
+implies commuting with $F$. On the crystalline side the matrix a
+priori has entries in $W(\F_{p^r})[1/p]$. A degree-zero
+correspondence also commutes with semilinear crystalline Frobenius
+$F\sigma$, where $\sigma$ acts on coefficients. This follows from
+the Frobenius weight of the cycle class and the compensating weight
+of the projection pushforward. It now commutes with $\sigma$ and
+therefore descends to $\Q_p$.
+
+In the tensor description
+$\End(T)=B_\ell\otimes B_\ell^{\rm op}$ the second factor contains
+$F$. For nonscalar $F$ its centralizer in that factor is the
+two-dimensional algebra generated by $F$, as is seen over a
+splitting field using a nonscalar $2$ by $2$ matrix. This gives the
+claimed upper bounds and the graph operators attain them.
+
+It remains to treat the dyadic repeated-root case. Use the rational
+operation
+\[
+ \mathcal P(X)=\tfrac14\sum_{b\in\{1,I,K,IK\}} bXb^{-1}.
+\]
+This projects onto the second factor by killing pure quaternions
+in the first. In particular
+$X=\sum_{b\in\{1,I,K,IK\}} b\,\mathcal P(b^{-1}X)$.
+Each coefficient is again represented by a rational correspondence.
+Its crystalline action is $s+tN$ with $s$ rational by the trace.
+The characteristic polynomial on the dyadic side is therefore
+$(X-s)^4$ by equality of power traces. The coefficient belongs to
+the division algebra $B_2^{\rm op}$ and must equal $s$.
+This proves the upper bound over $\Q$ before extending scalars.
+\end{proof}
+
+In particular, a single geometric correspondence with dyadic action
+outside $B_2$ would exclude both repeated roots. This is a criterion,
+not an existence proof. In the distinct-root case the Frobenius graph
+itself witnesses the larger algebra, so using that graph as the test
+requires an independent proof that it is nonscalar.
+
+The corresponding numerical quotient is $B$ in the repeated-root
+case and $B\otimes_{\Q}\Q[F]$ otherwise. Indeed in the first case the
+rational dyadic image equals $B$ and its trace pairing is
+nondegenerate. In the second case the eight rational operators
+$b,bF$ for $b=1,I,K,IK$ have nondegenerate trace pairing, as follows
+after extending scalars to an algebraic closure, where their span
+is a product of two full matrix algebras. The pairing of every
+rational correspondence with them is rational, so its coordinates
+in this basis are rational. The kernel of this trace test is exactly
+numerical triviality for sandwiched cycles, since the intersection
+with an arbitrary cycle of complementary dimension is a trace
+against its transpose, which can itself be sandwiched. One may
+further identify the latter algebra with $M_2(\Q[F])$ by the local
+invariant theorem for quaternion algebras. The field $\Q[F]$ is
+imaginary quadratic and remains a field at two by its embedding into
+the dyadic division centralizer. It splits the Hamilton algebra at
+both of its ramified places.
+
+\subsection*{Testing a proposed fifth direction}
+Write $\mathcal B=\{1,I,K,IK\}$, with the identity represented by
+$\Pi_T$. For a sandwiched rational correspondence $X$ put
+\[
+ \mathcal D(X)=4\tr(X^\dagger X)
+    -\sum_{b\in\mathcal B}\frac{\tr(b^\dagger X)^2}{\nrd(b)} ,
+ \qquad \nrd(b)=1,1,2,2
+\]
+in the indicated order. These five traces are intersection numbers
+of the projected cycles on the square. Indeed the adjoint is induced
+by transpose, and after projection only the even cohomological degree
+two contributes to the diagonal trace formula.
+
+\begin{corollary}
+One has $\mathcal D(X)\ge0$, with strict inequality exactly when
+the dyadic action of $X$ is outside $B_2$. In particular a positive
+value, or a dyadic action of rank two, implies $|A|<2p$.
+\end{corollary}
+\begin{proof}
+Work in the rational dyadic image. The trace pairing
+$(X,Y)\mapsto\tr(X^\dagger Y)$ on $B$ has diagonal Gram matrix
+$\operatorname{diag}(4,4,8,8)$ in $\mathcal B$. In the distinct-root
+case the second summand $B(F-A/2)$ is orthogonal to the first.
+Indeed the trace of $b(F-A/2)$ is zero, by the left-right tensor
+description over a splitting field and the vanishing reduced trace
+of the second factor. On this summand the form is the first form
+multiplied by $p^2-A^2/4>0$, since $F^\dagger=A-F$ there.
+Thus $\mathcal D$ is four times the squared length remaining after
+orthogonal projection. Membership of a rational action in $B_2$
+implies membership in $B$ by the four rational coordinates from
+the Gram matrix. Finally any nonzero element of $B_2$ acts
+invertibly.
+\end{proof}
+
+The control $X=F$ gives $\mathcal D(F)=4(4p^2-A^2)$, so a
+useful certificate needs a way of proving strict positivity
+independently of the desired strict trace bound. The argument
+does not identify the kernels of different cycle class maps.
+For instance at $A=2p$ the crystalline operator $F-p$ would be
+nonzero even though its dyadic realization vanishes.
+
+\section{No descent along an elliptic pencil}
+In this section work over $k$. We allow the target to be a
+genus-one fibration without section, with a smooth geometrically
+integral generic fiber. Suppose a dominant rational map to it
+respects the two fibrations, inducing $h:E\to C$ between smooth
+proper base curves. The map of generic fibers over $k(E)$ extends
+to a morphism since they are smooth proper curves. Its value at the
+origin gives a point, identifying the target generic fiber after
+base change with its Jacobian. After translation the map is an
+isogeny of a fixed degree $\delta$ to the base change of an elliptic
+curve over $k(C)$.
+
+\begin{lemma}
+Over a complete discretely valued field with algebraically closed residue field
+$k$, two isogenous elliptic curves have the same potential
+multiplicative places. At such a place they have the same quadratic
+sign character. If $n_i$ are the positive orders of their $j$-poles
+and the isogeny has degree $\delta$, then
+\[
+            v_2(\delta)\equiv v_2(n_1)-v_2(n_2)\pmod 2.
+\]
+\end{lemma}
+\begin{proof}
+Potentially good reduction is equivalent to finite inertia on the
+rational Tate module. At a pole, each representation is the
+unipotent Tate representation times a quadratic character
+\cite[Appendix C, Theorem 14.1]{Silverman}. Inertia traces distinguish
+the signs. Pass to a common extension of index $e$ splitting the
+twists. For Tate parameters $q_i$ we have $v(q_i)=e n_i$.
+Units have compatible $2$-power roots, by Hensel's lemma. Choosing
+the same roots of unity and uniformizer tower in both Tate bases, an
+element mapping to $1$ in the $2$-primary tame quotient acts by
+$\left(\begin{smallmatrix}1&e n_i\\0&1\end{smallmatrix}\right)$.
+The integral intertwiner has matrix
+$\left(\begin{smallmatrix}a&b\\0&c\end{smallmatrix}\right)$ since
+it preserves the unique invariant line. Thus $a n_1=c n_2$.
+The valuation of $ac$ equals $v_2(\delta)$ since the lattice index
+is the size of the kernel on $2$-power torsion, obtained by taking
+the quotient of rational by integral Tate modules. This proves the
+claim, including isogenies with inseparable part.
+\end{proof}
+
+\begin{proposition}
+There is no such map to a genus-one fibration over $\mathbb P^1$,
+in particular to a genus-one fibered K3 surface with the specified
+compatibility of pencils. If the target base has positive genus,
+it has genus one and $h$ has separable degree one.
+\end{proposition}
+\begin{proof}
+The preimage of the set of poles of the target Jacobian's $j$ is
+exactly $\{P,O\}$. At both points the source has ramified quadratic
+sign because its fibers are starred \cite[\S5.4, (16)]{SS}.
+The local ramification indices $e_P,e_O$ of $h$ must be odd, since
+pullback multiplies the valuation of the twisting square class by
+the index and all units are squares locally. This holds also for
+wild or inseparable base change. If the target has one pole of
+order $m$, its pullback has pole orders $me_P,me_O$. Applying the
+lemma twice to the same $\delta$ gives a contradiction since
+$v_2(8)-v_2(4)=1$ and $e_P,e_O$ are odd.
+
+Thus there are exactly two target poles, each with a unique
+preimage. If $C=\mathbb P^1$, pull back the divisor of a ratio of
+linear forms vanishing at the two poles. This makes
+$(\deg h)(P-O)$ principal, impossible since $\deg h=e_P$ is odd.
+If $g(C)>0$, factor the purely inseparable part through Frobenius
+and use Riemann--Hurwitz. The base must have genus one, and the
+separable part is unramified, hence has degree one by the unique
+preimage condition.
+\end{proof}
+
+\begin{corollary}
+There is no dominant rational map in either direction between $S$
+and a sectioned elliptic surface of height one over a genus-one
+curve. There is no dominant rational map from a K3 surface to $S$.
+\end{corollary}
+\begin{proof}
+In the first assertion both displayed fibrations realize the
+Albanese up to translation. Indeed the section splits the induced
+map of Albanese varieties and the irregularity is one by Leray and
+the negative degree of $R^1\pi_*\OO$. Thus any dominant rational
+map respects the fibrations. A nonconstant map between the two
+bases is an isogeny up to translation with all ramification indices
+powers of $p$. For a map from $S$ the preceding proposition forces
+two starred pole fibers on the height-one target. For a map to $S$
+the pullback retains the two ramified signs at all points above
+the poles, forcing at least two starred pole fibers on the
+height-one source. Their discriminant degree is at least $7+7$,
+exceeding $12$. The last assertion follows from the trivial
+Albanese of a K3 surface. These uses of the Albanese also follow
+by resolving a rational map and contracting exceptional rational
+curves in the map to the base.
+\end{proof}
+
+\begin{proposition}
+For a separable dominant map respecting genus-one fibrations the
+target is birational to $S$. Up to the isomorphism of bases,
+translation, and isomorphisms of generic elliptic curves, the
+generic isogeny is multiplication or multiplication followed by
+the displayed two-isogeny.
+\end{proposition}
+\begin{proof}
+Separability of a generically finite map forces separability on the
+base and generic fiber. This follows also by factoring the determinant
+of the differential into base and relative factors. The base map
+is therefore an isomorphism. The target generic fiber already has a
+point over the original field.
+
+A separable isogeny of degree divisible by $p$ would give a
+separable quotient of degree $p$ over $k(E)$ by the order-$p$
+subgroup of its \'etale kernel. Its dual is then purely inseparable
+of degree $p$, so the source $\A$ is the Frobenius twist of the
+quotient by a relative Frobenius factorization. This is impossible
+since $j(\A)$ has a pole of order eight.
+
+For an odd prime $\ell\ne p$, a rational cyclic subgroup of order
+$\ell$ would give a quotient elliptic surface $S'$. At each of $P,O$,
+pass to the quadratic extension splitting the multiplicative
+reduction. The tame unipotent parameters $16,8$ are nonzero
+modulo $\ell$. The unique inertia-stable line is then
+$\mu_\ell$. Taking its quotient replaces a Tate parameter $q$ by
+$q^\ell$, by $z\mapsto z^\ell$ in Tate uniformization. The original
+quadratic signs are retained under isogeny, hence $S'$ has at least
+the fibers $I_{8\ell}^*$ and $I_{4\ell}^*$. The elliptic surface
+formulas \cite[\S6]{SS} give $\chi(\OO_{S'})\ge1+\ell$ and so
+$p_g(S')\ge1+\ell$ since the base has genus one and there is a
+section. A separable dominant rational map between smooth proper
+surfaces injects global regular two-forms by pullback, since it is
+defined outside a subset of codimension at least two and is
+generically separable. This contradicts $p_g(S)=2$.
+
+Finally a cyclic subgroup of order four would double to $(0,0)$.
+For a generator the $x$-coordinate must be rational since its two
+choices of generator differ by negation. The duplication formula
+gives $x^2=b=-4uD^2$, which is not a square. Any prime-to-$p$
+finite subgroup not already cyclic contains full $m$-torsion for
+the smaller invariant factor $m$ and becomes cyclic after quotient
+by that subgroup. This proves the list. The sole nontrivial cyclic
+quotient is birationally $S$ by the displayed map over $U$.
+\end{proof}
+
+These arguments exhaust maps compatible with the given pencils.
+An unrelated rational map from $S$ to a K3 surface whose elliptic
+pencil does not pull back to the chosen pencil on $S$ is outside
+this result. The existence of rational correspondences is a
+separate issue as well.
+
+\section{All dominant rational self-maps}
+Here $F_S$ and $F_E$ denote the base changes to $k$ of the $p$-power
+endomorphisms over $\F_p$. On a generic elliptic fiber their
+compatibility is the relative Frobenius morphism to the twist.
+
+\begin{proposition}
+Every dominant rational self-map of $S_k$ has generic homomorphism
+part
+\[
+                [n]F_S^r J^a\Psi^b,\qquad
+       n\in\Z\setminus\{0\},\quad r\ge0,\quad a,b\in\{0,1\}.
+\]
+The remaining translation is by a point of the target fiber over
+the source function field. It makes no change to the action on $T$.
+\end{proposition}
+\begin{proof}
+By the Albanese property the map respects $\pi$. The proof for
+the two poles shows that the base map $h$ has separable degree one
+and preserves the unordered pair $\{P,O\}$. Thus $h=\alpha F_E^r$,
+with $\alpha$ a base automorphism preserving that pair. Since
+$j(E)=1728$, every such $\alpha$ is $U^b\rho^c$, where
+$\rho(u,v)=(-u,iv)$ and $\rho^2=R$. This description also follows
+by first translating the image of $O$ back to $O$.
+
+Write $M=k(E)$. We first verify
+$\End_{\overline M}(\A)=\Z$. Each geometric endomorphism is defined
+over a finite extension. At a place above $P$, after a further
+finite extension, the dyadic representation still has nontrivial
+unipotent inertia by Tate uniformization. An endomorphism commutes
+with this unipotent, so it has a repeated eigenvalue on the dyadic
+module. The eigenvalue is rational by the integral trace and
+integral by the characteristic polynomial, hence an integer $m$.
+Subtracting $[m]$ gives an endomorphism of determinant zero, which
+must be zero since every nonzero endomorphism is an isogeny.
+
+The ratios of the coefficients of $\rho^*\A$ to those of $\A$
+are $d,d^2$ for $d=-i(1+2u)/(1-2u)$. This has the square class of
+$u$ and is nonsquare. There is no nonzero $M$-homomorphism from
+$\A$ to this twist. Over the quadratic extension an isomorphism
+identifies every such homomorphism with an integer multiplication,
+whereas the nontrivial Galois element would act on it by negation.
+The same argument applies to $\rho^3$. Composing on the target
+with Verschiebung removes the $F_E^r$ from the base map, and
+composing with the pullback of the dual two-isogeny removes $U^b$.
+These operations do not kill a nonzero homomorphism. Thus $c$ is even.
+
+For the remaining base maps, put $g=F_S^r J^a\Psi^b$ on the generic
+fiber. Composition with its dual injects the group of homomorphisms
+to the specified target over $\overline M$ into $\Z$. This group
+is cyclic and $g$ is primitive in it. Indeed its degree is
+$2^b p^r$, so only $p$ could divide it as a homomorphism. The
+generic curve is ordinary since $j$ is nonconstant, and $[p]$ has
+separable degree $p$. This cannot divide the separable degree
+$2^b$ of $g$.
+
+Finally, on the generic product the translated graph differs from
+the original graph by a divisor class pulled back from each factor
+in sum. To see this, the two graphs are the inverse images of two
+points under the difference homomorphism
+$(X,Y)\mapsto Y-[n]g(X)$. Apply the theorem of the square to the
+degree-zero difference of the points. Spread this identity to the
+relative product above the graph of $h$. The term from the source
+factor acts through integration on a target fiber and kills $T$.
+The term from the target factor has image in the fiber line, since
+it pulls back a class from the first base. Both statements follow
+by taking closures of the respective divisors and factoring the
+resulting correspondences through the base curve. The additional
+vertical products kill $T$ as before. Since $\NS(S_k)_\Q=L_\Q$,
+both graph pullbacks preserve $T$ by the projection formula, so the
+difference vanishes on $T$. This argument also works when $h$ is
+inseparable.
+\end{proof}
+
+In particular the action of each individual dominant self-map belongs
+to the rational span of $bF^r$ for the corresponding fixed $r$ and
+$b=1,I,K,IK$. This description uses the geometric factorization of
+that map before testing whether $F$ is scalar. The graph composition
+argument above still applies to $F_S^r$ because it is everywhere
+defined and the exceptional fibers remain over a finite set.
+
+\section{The characteristic-zero geometric image}
+\begin{proposition}
+On the characteristic-zero model of the same surface over
+$\overline{\Q}$, the rational image of all algebraic self-correspondences
+of degree zero sandwiched by $\Pi_T$ is exactly $B$. This also holds
+after any algebraically closed extension in characteristic zero.
+\end{proposition}
+\begin{proof}
+Work first on the common geometric dyadic space of the surface over
+$\Q$. The graph constructions of $J,\Psi$ and the trivial projector
+are defined over $\Q(i,\sqrt2)$, and this field splits at $17$ and
+$113$. For the two chosen primes, take geometric Frobenius lifts at
+fixed places in this field. Smooth proper base change identifies the
+operator at either prime with the corresponding good-reduction
+Frobenius. The trivial lattice specializes to the trivial lattice by
+the good model. Both operators on the common space belong to the
+same centralizer $B_2^{\rm op}$.
+
+The good fibers give the following pairs of trace and multiplicity.
+\begin{align*}
+17:\quad &(-4,4),(-2,2),(4,4),(6,4),\\
+113:\quad &(-20,4),(-14,2),(-12,16),(-4,12),(-2,8),(2,8),(4,12),\\
+          &(6,24),(10,8),(12,16),(14,8),(18,4),(20,4).
+\end{align*}
+These finite sums can be checked by running $u$ through
+$1,\ldots,p-1$ and $v$ through $0,\ldots,p-1$, retaining
+$v^2=u(1-4u^2)$ in $\F_p$. For $u=1/2$ use $u=-1/2$ in the next
+formula by translation $U$. The entry is
+\[
+      -\sum_{z=0}^{p-1}
+          \chi_p\!\left(2(1-2u)(uz^2-1)(uz+v)\right),
+\]
+where $\chi_p(0)=0$ and $\chi_p$ is the quadratic character.
+The sums of the traces are $20,380$ respectively, so $A$ is $-10$
+and $-190$. The two discriminants are
+$-16\cdot66$ and $-576\cdot26$.
+The respective quadratic fields generated by the two Frobenius
+operators in $B_2^{\rm op}$ are distinct because $33/13$ is a
+$2$-adic unit congruent to five modulo eight. Neither quadratic
+operator has a positive scalar power by the root-of-unity test.
+
+Every geometric correspondence over $\overline{\Q}$ is defined
+over a number field and hence its dyadic action commutes with a
+positive power of each chosen Frobenius. The four coefficients
+obtained by applying $\mathcal P(b^{-1}(-))$ lie in the centralizer
+of each power inside $B_2^{\rm op}$. Those centralizers are precisely
+the two distinct quadratic fields, whose intersection is $\Q_2$.
+Each coefficient is rational since its trace is rational.
+The reverse inclusion is given by the geometric graph operators.
+Betti comparison gives the same result in every characteristic-zero
+realization. Finally a cycle over an algebraically closed extension
+can be spread out in a flat family over a connected finite-type
+$\overline{\Q}$-scheme and specialized to a closed point. For the
+constant ambient variety the rational \'etale cycle class is
+constant in this family. One may take a smooth connected open of
+the base and use smooth proper base change on the ambient product.
+This proves the assertion over the extension.
+\end{proof}
+
+\section{Scope of two nearby theorems}
+Guo--Yang \cite[Theorems 1.1 and 4.33]{GY} require height
+$\deg (R^1\pi_*\OO)^\vee=1$ in their genus-one base result.
+The height here is two. A quadratic twist removing both stars
+changes the elliptic curve. Lodh \cite[Theorem 1.1, (PS) and
+Corollary 1.2]{Lodh} requires partial semisimplicity for the full
+elliptic modular surface, or allows a density-zero exceptional set.
+The normalization there is $\phi=F/p$ and the condition over
+$\F_{p^r}$ is
+$\ker((\phi^r-1)^2)=\ker(\phi^r-1)$ in crystalline cohomology.
+In particular a dyadic division-algebra argument cannot discharge
+that hypothesis.
+
+\begin{thebibliography}{9}
+\bibitem{Surf} Anonymous, \emph{An elliptic surface for the positive
+extremal trace at level 256}, research draft, 15 December 2026,
+\S\S2--4, companion file \texttt{d5\_surface.tex}.
+\bibitem{BC} O. Brinon and B. Conrad, \href{https://math.stanford.edu/~conrad/papers/notes.pdf}{\emph{CMI Summer School Notes on $p$-adic Hodge Theory}}, Hodge--Tate representations, crystalline comparison and weak admissibility.
+\bibitem{KM} N. M. Katz and W. Messing, \emph{Some consequences of the Riemann hypothesis for varieties over finite fields}, Invent. Math. \textbf{23} (1974), 73--77.
+\bibitem{GY} H. Guo and Z. Yang,
+\href{https://arxiv.org/pdf/2501.18541\#page=47}{The Tate conjecture for
+surfaces of geometric genus one --- embracing singularities},
+Theorem 4.33.
+\bibitem{Lodh} R. Lodh,
+\href{https://www.numdam.org/item/JTNB_2020__32_1_193_0.pdf\#page=2}{On
+Tate's conjecture for the elliptic modular surface of level $N$ over
+a prime field of characteristic $1\bmod N$},
+J. Th\'eor. Nombres Bordeaux 32 (2020), 193--204.
+\bibitem{SS} M. Sch\"utt and T. Shioda,
+\href{https://arxiv.org/pdf/0907.0298\#page=19}{Elliptic surfaces},
+\S\S5--6.
+\bibitem{Silverman} J. H. Silverman,
+\href{https://www.math.ens.psl.eu/~obenoist/refs/Silverman.pdf\#page=456}{The
+Arithmetic of Elliptic Curves}, second edition, Appendix C, Theorem 14.1.
+\end{thebibliography}
+\end{document}
