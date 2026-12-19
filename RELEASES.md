@@ -1,5 +1,13 @@
 # Research releases
 
+## 20 December 2026 — From Dixon summation to deformed cubic supercongruences
+
+[Paper](releases/d3-sun-transfer-2026-12-20/paper/d3_transfer.pdf) · [Sources and checks](releases/d3-sun-transfer-2026-12-20/README.md) · [RFC 3161](releases/d3-sun-transfer-2026-12-20/timestamp/VERIFICATION.md) · [ZIP](archives/d3-sun-transfer-2026-12-20.zip) · [Checksum](archives/d3-sun-transfer-2026-12-20.zip.sha256)
+
+The positive cubic sum and a normalized half-index sum occur in a family with three independent upper parameters. The draft derives all-depth recurrences, computes the leading split discrepancy and proves a sign rule at inert primes. It recovers Sun's 2.6 and 2.7, and gives the half-length congruences in Swisher's (H.3) for primes greater than three. The small prime has its own bound. This is a preprint for review.
+
+The signed release manifest has SHA-256 ce0a1a8b2d0626b38ebec49cac0b1c4a6918b5e0d62b1eecfb336f34f6c8c9f8. Sigstore dated this digest to 2026-12-19 23:55:28 UTC. Archive SHA-256 is e9b5e743a9bea37a0b6d3c713ca2bab9a42f0296f43693a723687b0c2a73ee56. Earlier frozen versions are unchanged.
+
 ## 16 December 2026 — Four branch sections and correspondence actions
 
 [Descent and classification](releases/d5-descent-2026-12-16/paper/d5_descent.pdf) · [Quaternionic actions](releases/d5-descent-2026-12-16/paper/d5_actions.pdf) · [Sources and checks](releases/d5-descent-2026-12-16/README.md) · [RFC 3161](releases/d5-descent-2026-12-16/timestamp/VERIFICATION.md) · [ZIP](archives/d5-descent-2026-12-16.zip) · [Checksum](archives/d5-descent-2026-12-16.zip.sha256)

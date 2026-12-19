@@ -1,0 +1,812 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.03in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\hypersetup{pdftitle={From Dixon summation to deformed cubic supercongruences},pdfauthor={Anonymous}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Oa}{\mathcal O}
+\newcommand{\Latt}{\mathcal L}
+\newcommand{\la}{\boldsymbol\lambda}
+\newcommand{\zero}{\mathbf 0}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vpp}{v_p}
+\newcommand{\ag}{\alpha}
+\newcommand{\gm}{\Gamma_p}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\T}{\mathcal T}
+\title[Deformed cubic supercongruences]{From Dixon summation to deformed cubic supercongruences}
+\author{Anonymous}
+\date{20 December 2026}
+\begin{document}
+\begin{abstract}
+We compare three independently displaced upper parameters in a
+truncated cubic hypergeometric sum. On the diagonal, Dixon summation
+determines two coefficients of a digit transfer after division by
+a telescoping difference. Symmetry then gives the linear term for
+all displacements. This yields a common all-depth recurrence for the
+positive cubic sum and a normalized half-index Ap\'ery-like sequence.
+At split primes we compute the first digit in which their successive
+quotients can differ. At inert primes we obtain a two-step estimate
+including a separate bound at three. The undisplaced specialization
+gives the half-length congruences of Swisher's (H.3) for primes
+greater than three, as well as full-length versions.
+\end{abstract}
+\maketitle
+
+\section{Statements}
+Let $p$ be an odd prime, $N$ a positive odd integer and
+$\la=(\lambda_1,\lambda_2,\lambda_3)\in\Z_p^3$. Set
+\[
+ h_N=(N-1)/2,\quad
+ B_k(N;\la)=\prod_{i=1}^3\frac{((1-\lambda_iN)/2)_k}{k!},
+ \qquad U_N(\la)=\sum_{k=0}^{h_N}B_k(N;\la).
+\]
+Here $(b)_k=\prod_{j=0}^{k-1}(b+j)$, with empty product one.
+All summands are integral by continuity of binomial polynomials.
+The two specializations motivating the comparison are
+\[
+ U_N(\zero)=\sum_{k=0}^{h_N}\ag_k^3,\qquad
+ U_N(1,0,0)=4^{1-N}G_{h_N},\qquad
+ \ag_k=4^{-k}\binom{2k}{k},
+\]
+where
+\[
+ G_n=\sum_{j=0}^n 4^j\binom{2j}{j}\binom{2n-2j}{n-j}^2.
+\]
+Indeed $G_n/16^n=\sum_{k=0}^n(-1)^k\binom nk\ag_k^2$
+by \cite[Theorem 2.1]{Sun}. Equivalently, apply the Pfaff
+transformation to the generating function
+$(1-z)^{-1/2}{}_2F_1(1/2,1/2;1;z)$.
+
+Write $M$ for a positive odd integer and $e=\vpp(M)$. We use
+Morita's normalization $\gm(n)=(-1)^n\prod_{1\le j<n,\ p\nmid j}j$.
+The words split and inert refer to $\Q(i)$.
+
+\begin{theorem}\label{main}
+For $p\equiv1\bmod4$ put $\mu=-\gm(1/4)^4$. Then
+\begin{align}
+ U_{pM}(\la)&\equiv
+ (\mu+p^2M^2 C_p(\la))U_M(\la)\pmod{p^{2e+3}},\label{split}\\
+ U_{pM}(\zero)&\equiv\mu U_M(\zero)\pmod{p^{3e+3}}.\label{splitzero}
+\end{align}
+The quadratic form over $\F_p$ in \eqref{split} is
+\[
+ C_p(\la)=\sum_{d=0}^{h_p}\ag_d^3
+ \left(\sum_{i=1}^3\lambda_i^2 E_d+
+             \sum_{1\le i<j\le3}\lambda_i\lambda_j H_d^2\right),
+\]
+where
+\[
+ H_d=\sum_{j=1}^d\frac1{2j-1},\quad
+ E_d=\sum_{1\le j<k\le d}\frac1{(2j-1)(2k-1)}.
+\]
+Any lift of this form may be used.
+For $p\equiv3\bmod4$, one has $U_M(\la)\in p^e\Z_p$ and
+\begin{align}
+ U_{p^2M}(\la)-p^2U_M(\la)&\in
+ \begin{cases}
+ p^{3e+4}\Z_p & p\ge7,\\
+ 3^{\max(2e+3,3e+2)}\Z_3 & p=3,
+ \end{cases}\label{inert}\\
+ U_{p^2M}(\zero)-p^2U_M(\zero)&\in
+ \begin{cases}
+ p^{3e+5}\Z_p & p\ge7,\\
+ 3^{3e+4}\Z_3 & p=3 .
+ \end{cases}\label{inertzero}
+\end{align}
+Both \eqref{splitzero} and \eqref{inertzero} also hold with
+$U_N(\zero)$ replaced throughout by $\sum_{k=0}^{N-1}\ag_k^3$.
+\end{theorem}
+
+For $p>3$, set $M=p^{r-1}$ in \eqref{splitzero} and $M=p^{r-2}$
+in \eqref{inertzero}. This gives the exponents $3r$ and $3r-1$
+of \cite[\S7, (H.3)]{Swisher}. The initial inert congruence
+$U_p(\zero)\equiv0\bmod p^2$ is proved below as well. At three,
+$U_9(\zero)-9=-16297605/2097152$ has valuation four.
+For both cutoffs at split primes Guo
+\cite[(1.9)--(1.10)]{Guo} obtains the modulus $p^{r+1}$.
+For an inert result at $r=2$ see \cite{GuoInert}. No unit assumption on the starting sum
+is required here.
+
+\begin{corollary}\label{transfer}
+At a split prime, for any two triples $\la,\boldsymbol\nu$,
+\begin{align*}
+ &U_{pM}(\la)U_M(\boldsymbol\nu)
+       -U_{pM}(\boldsymbol\nu)U_M(\la)\\
+ &\quad\equiv
+ p^2M^2(C_p(\la)-C_p(\boldsymbol\nu))
+ U_M(\la)U_M(\boldsymbol\nu)\pmod{p^{2e+3}} .
+\end{align*}
+In particular the difference of the two successive quotients for
+$\la=(1,0,0)$ and $\boldsymbol\nu=\zero$ at $M=5^{r-1}$, $p=5$,
+has valuation exactly $2r$ for every $r\ge1$. Its quotient by
+$5^{2r}$ is $2\bmod5$ in this order.
+\end{corollary}
+\begin{proof}
+Cross-multiply \eqref{split}. For $p=5$, $C_5(1,0,0)=2$ and both
+starting sums are one, hence units persist by \eqref{split}.
+\end{proof}
+
+The quotients matter here. Direct subtraction already fails modulo
+$5^4$ at $N=25$, as the difference of the two sums has valuation two.
+In fact that valuation stays two at $5^r$ for all $r\ge1$ by
+\eqref{split} and the value at $5$.
+
+\begin{corollary}\label{sun}
+For every prime $p\equiv3\bmod4$,
+\[
+ G_{h_{p^2M}}-p^2G_{h_M}\in p^{2e+3}\Z_p .
+\]
+For $p\equiv1\bmod4$,
+\[
+ G_{h_{pM}}\equiv
+ 4^{(p-1)M}\big(\mu+p^2M^2 C_p(1,0,0)\big)G_{h_M}
+ \pmod{p^{2e+3}}.
+\]
+\end{corollary}
+\begin{proof}
+Undo the normalization. In the inert case use
+$4^{(p^2-1)M}-1\in p^{e+1}\Z_p$ and $\vpp(G_{h_M})\ge e$.
+\end{proof}
+
+The inert statement gives Sun's Conjecture 2.6 by taking
+$M=mp^{r-2}$ with $m$ odd. The split statement concerns the
+same half-indices as Conjecture 2.7. The calibration
+below only requires gamma quotients. We discuss its Hecke
+interpretation separately at the end.
+
+\subsection*{Strategy}
+Instead of trying to sum the singly displaced series, displace all
+three parameters equally. This choice gives an exact alternating
+binomial cube and a reflection of the digit rows. Reflection removes
+one of the two possible remainders of polynomial division. Dixon's
+formula determines the other through first order. The symmetry in
+the three displacements is used only at the undisplaced point.
+The inert assertion of Corollary~\ref{sun} was proved in \cite{Prev}.
+We use its difference operator and its cancellation of complete
+digit blocks. A reflection and a calculation on the diagonal allow
+us to treat arbitrary triples by elementary polynomial division.
+
+\section{Rows, weights and endpoints}
+Put $h=h_p$, $\Oa=\Z_p\langle a\rangle$ with its Gauss norm, and
+$\Latt=\Z_p+p\Oa$. We suppress $\la$ when fixed. Define
+\begin{align*}
+ J_M(f)&=\sum_{k=0}^{h_M} B_k(M;\la)f(k),\\
+ (D_M f)(a)&=a^3 f(a)-\prod_{i=1}^3(a+(1-\lambda_iM)/2)f(a+1).
+\end{align*}
+We also allow $M\in\Z_p$ in $D_M$ and in the row formulas below.
+For $Y\in\Z_p$ put $A_i=(1-p\lambda_i Y)/2$ and
+\[
+ V(a;Y)=\prod_{i=1}^3\prod_{\ell=0}^{a-1}
+ \frac{\prod_{0\le j<p,\ j\ne h}(p\ell+j+A_i)}
+      {\prod_{j=1}^{p-1}(p\ell+j)},\qquad
+ w_d(a;Y)= V(a;Y)\prod_{i=1}^3\frac{(pa+A_i)_d}{(pa+1)_d}.
+\]
+The initial definition of $V$ uses integers $a\ge0$.
+Write
+\[
+ (T_Y f)(a)=\sum_{d=0}^{p-1} w_d(a;Y)f(pa+d),\qquad
+ T=T_0,\qquad S_Y=T_Y 1,\qquad S=S_0 .
+\]
+Thus the argument $Y$ of $T_Y$ is the \emph{lower} index.
+All weights at $Y=0$ are independent of $\la$.
+
+\begin{lemma}\label{end}
+For $M$ a positive odd integer and $f\in\Oa$,
+\[
+ J_M(D_M f)\in M^3\Z_p,\qquad
+ J_{pM}(f)-J_M(T_M f)\in p^3M^3\Z_p.
+\]
+Both errors vanish when at least one $\lambda_i=1$.
+For full cutoffs $0\le k<M$ and $\la=\zero$, the second error
+vanishes and the first is still in $M^3\Z_p$.
+\end{lemma}
+\begin{proof}
+In the first formula telescope the ratio of successive summands.
+Only the upper endpoint remains. At $k=h_M$ the three upper
+factors are $(1-\lambda_i)M/2$. At the full cutoff one can
+instead use $-M^3B_M(M;\zero)f(M)$.
+For the second formula cancellation gives the polynomial identity
+\[
+ B_{pa+d}(pM;\la)=B_a(M;\la)w_d(a;M).
+\]
+Each numerator omits exactly the indices $j=h$ in the complete
+blocks, while the denominator omits multiples of $p$. The final
+row with $a=h_M$ is missing digits $d>h$. For each such digit
+the product contains all three factors $pM(1-\lambda_i)/2$,
+and all remaining denominators are units. Full cutoffs use all digits.
+\end{proof}
+
+\section{Elementary coefficient bounds}
+For a series in $Y$ let $[Y^j]$ denote coefficient extraction.
+Let $b(i)=i-\lfloor\log_p i\rfloor$ for $i>0$ and $b(0)=0$.
+
+\begin{lemma}\label{weights}
+The $w_d$ belong to $\Z_p\langle a,Y\rangle$. For each $Y\in\Z_p$
+the coefficient of $a^i$ in $w_d(a;Y)$ is divisible by $p^i$.
+For $f\in\Oa$, the coefficients in $a$ of $T f$ and of
+$[Y]T_Y f$ have valuations at least $i$ and $b(i)$ respectively
+in degree $i$. Moreover $[Y]T_Y f\in p\Oa$ and
+\[
+ T_Y f=T f+Y [Y]T_Y f+p^2Y^2 R_f(a,Y),
+ \qquad R_f\in\Z_p\langle a,Y\rangle .
+\]
+For $p\ge5$ the coefficients of $[Y]T_Y f$ in degrees one and
+two have valuations at least two and three, respectively.
+In degree three the bound is four for $p\ge5$.
+Also for $p\ge5$ one has
+\[
+ [Y^2]T_Y f\in p^2\Latt,\qquad
+       \sum_{j\ge3}Y^j[Y^j]T_Y f\in p^3Y^3\Z_p\langle a,Y\rangle .
+\]
+\end{lemma}
+
+\begin{proof}
+For a single numerator with $A\equiv1/2\bmod p$, the complete
+product in $V$ is
+\[
+ \frac{\gm(A+pa)}{\gm(A)}
+ \frac{\gm(1)}{\gm(1+pa)}.
+\]
+Approximate $A$ by $1+L$, with $L$ nonnegative integral. The
+expression becomes
+$\prod_{1\le j\le L,\ p\nmid j}(1+pa/j)$.
+A coefficientwise convergent subsequence of the polynomials in
+$X=pa$ exists by compactness of $\Z_p$. It gives a series
+in $\Z_p[[X]]$ with the prescribed values, uniquely so by
+analyticity in $a$. This proves the asserted pure degree bound,
+including the digit factors. Substitution $f(pa+d)$ preserves it.
+
+We verify the parameter estimates directly. In the logarithm of
+$V(a;Y)/V(a;0)$ each numerator contributes the series
+\[
+ -\sum_{m\ge1}\frac{(p\lambda_iY/2)^m}{m}
+   \sum_{r\ge0}(-p)^r\binom{m+r-1}r
+        L_{m+r}\,P_r(a),
+\quad
+ L_b=\sum_{\substack{0\le j<p\\j\ne h}}(j+1/2)^{-b},
+ \quad P_r(a)=\sum_{\ell=0}^{a-1}\ell^r .
+\]
+Use $0^0=1$. The Stirling expansion of powers in falling factorials
+shows that $P_r$ has degree $r+1$ and denominator loss at most
+$\lfloor\log_p(r+1)\rfloor$, since the discrete primitive of a
+falling factorial of order $k$ is the one of order $k+1$ divided
+by $k+1$. Also $L_b\equiv0\bmod p$ unless $(p-1)\mid b$.
+Consequently the terms have valuation at least
+\[
+ m+r-\vpp(m)-\lfloor\log_p(r+1)\rfloor
+            +{\bf1}_{p-1\nmid m+r}.
+\]
+This tends to infinity. For $m=1$ the bound in degree $i\ge1$
+is at least $b(i)$, since $b$ is nondecreasing. For $p\ge5$
+it is at least $2,3,4$ in degrees $1,2,3$ respectively.
+For $m\ge2$ it is at least two. For $p\ge5$ it is at least
+three for all $m\ge2$ (at $m=2,r=0$ use $L_2$).
+Exponentiating preserves these bounds. For the terms of order
+at least three in $Y$, use $\vpp(k!)\le(k-1)/(p-1)$ in
+the exponential. At $p\ge5$ the entire logarithm is in $p^2$
+and at $p=3$ products of two or more terms still have valuation
+at least two after division by the factorial.
+
+The finite digit product outside $V$ has coefficients in degree
+$a^iY^j$ divisible by $p^{i+j}$. Multiplication proves all the
+claims, including the assertions for arbitrary $f$.
+\end{proof}
+
+\begin{lemma}\label{small}
+For $p\ge5$ and $f\in\Oa$ of degree at most one modulo $p$,
+\[
+ \vpp([a^i]Tf)\ge i+1 \qquad (1\le i<p-1).
+\]
+For inert primes $S\in p^2\Oa$. If $p\ge7$ is inert,
+$[Y]S_Y\in p^2\Oa$.
+\end{lemma}
+\begin{proof}
+In the compactness argument at $Y=0$ take $L=(p^n-1)/2$.
+Modulo $(p,X^{p-1})$ each complete group of residues in that
+product contributes one and the single numerator product reduces to
+$(1+X)_h/h!$. Thus after multiplying by the digit factors, the
+series in $X$ for $Tf$ reduces to
+\[
+ \frac1{(h!)^3}\sum_{d\in\F_p}(1+X+d)_h^3\,\bar f(X+d).
+\]
+Here $\bar f$ is a polynomial. We used $1/2=1+h$ in the residue
+field. Before truncation the degree of the summand is at
+most $3h+1<2(p-1)$ for $p\ge5$, and summing the powers of $d$
+shows that only the constant term survives. Indeed, for
+$p\le k<2(p-1)$, $\binom{k}{p-1}=0$ in $\F_p$.
+This proves the gain under the stated degree restriction.
+
+At an inert prime $p\ge7$ the sum
+$\sum_{d=0}^h(-1)^d\binom hd^3$ vanishes by antisymmetry.
+For the constant term $S(0)$ and its first variation, set
+$c_d=(-1)^d\binom hd^3$ for $0\le d\le h$.
+The upper-parameter derivative of a single factor at $-h$
+has logarithmic derivative $H'_{h-d}-H'_h$, where
+$H'_i=\sum_{j=1}^i1/j$. After summation against $c_d$ this is
+$-\sum c_dH'_d$, also the sum for a lower-parameter shift.
+By the preceding finite-field calculation the derivative with
+respect to $X$ of the summed digit product at $X=0$ vanishes
+modulo $p$. The prefactor from $V$ contributes zero since the
+constant sum vanishes. Terms with $d>h$ have a triple zero.
+Hence $-6\sum c_dH'_d=0$ in $\F_p$. Taylor expansion at $-h$
+with upper shifts $p(1-\lambda_iY)/2$ proves
+$S_Y(0)\in p^2\Z_p\langle Y\rangle$.
+Use the coefficient bounds for positive degrees. At $p=3$,
+the first two terms at $a=0$ give $1+1/8$, the third is in $27\Z_3$,
+and the linear coefficient in $a$ gains another factor three
+because each pure weight is a cube in $X$. This proves the assertions.
+\end{proof}
+
+\begin{lemma}\label{descend}
+For inert $p$, every positive odd $M$ and every triple $\la$,
+\[
+ J_M(\Oa)\subseteq p^{\max(0,e-1)}\Z_p,\qquad
+ J_M(\Latt)\subseteq p^e\Z_p.
+\]
+\end{lemma}
+\begin{proof}
+For any $Y\in\Z_p$, $T_Y\Oa\subseteq\Latt$ by the fixed-$Y$
+bound. Also $S_Y\in p\Oa$, and for $p\mid Y$ we have
+$S_Y\in p^2\Oa$ by Lemmas~\ref{weights} and \ref{small}.
+Consequently $T_Y\Latt\subseteq p\Oa$, improving to
+$p\Latt$ when $p\mid Y$. Now induct on $e$ with Lemma~\ref{end}.
+At each step the endpoint error has valuation at least $3e$ at
+the current upper index of valuation $e$.
+\end{proof}
+
+\section{A two-dimensional remainder to first order}
+Set $l=1$ at split primes and $l=2$ at inert primes. Put $q=p^l$,
+and define the row sum
+\[
+ P(a,Y;\la)=
+ \begin{cases}
+ S_Y(a) & l=1,\\
+ (T_Y S_{pY})(a) & l=2.
+ \end{cases}
+\]
+The coefficient of $Y^j$ is a homogeneous symmetric polynomial
+of degree $j$ in the displacements. Write
+\[
+ P(a,Y;\la)=P_0(a)+Y(\lambda_1+\lambda_2+\lambda_3)P_1(a)
+                  +Y^2P_{\ge2}(a,Y;\la).
+\]
+In particular $P_1$ is extracted with $(1,0,0)$, even at three.
+Let $D=D_0$ and $Af(a)=(a+1/2)^2 f(a+1)/2$. Then
+$D_Y=D+Y(\sum\lambda_i)A+O(Y^2)$ with integral coefficients.
+
+\begin{lemma}\label{div}
+There are series $u_0,u_1\in\Oa$ and affine polynomials
+$r_0,r_1$ in $a$ over $\Q_p$, independently of $\la$, such that
+\[
+ P_0=D u_0+r_0,\qquad P_1=A u_0+D u_1+r_1.
+\]
+The following exponents give lower bounds for coefficient valuations.
+\[
+\begin{array}{c|cc|c}
+ &u_0&u_1&P_{\ge2}\\\hline
+ p\equiv1\bmod4&3&3&2\\
+ p\equiv3\bmod4,\ p\ge7&5&5&4\\
+ p=3&4&3&3
+\end{array}
+\]
+For $p\ge5$ the last column gains one power on every nonconstant
+coefficient in $a$. At split primes more precisely
+$P_{\ge2}\equiv p^2 C_p(\la)\pmod{p^3}$ coefficientwise in $a,Y$.
+\end{lemma}
+
+\begin{proof}
+We first explain the division, and then check the small degrees.
+Use a formal parameter $Z$ with $Z^2=0$. On $a^k$ the leading
+term of $(D+ZA)a^k$ is $(-(2k+3)+Z)a^{k+2}/2$.
+Thus a polynomial modulo $Z^2$ admits unique division with
+remainder of degree at most one in $a$. Set
+\[
+ B(i)=\vpp((2i-1)!!),\qquad L(i)=\lfloor\log_p(2i-1)\rfloor.
+\]
+For an input monomial $a^i$, the losses in the constant and
+linear parts in $Z$ of the quotient and remainder are at most
+$B(i)$ and $B(i)+L(i)$, respectively. For an input $Za^i$
+only the bound $B(i)$ is needed. Indeed descending elimination
+along any path uses each pivot at most once. Taking the term
+linear in $Z$ may use one additional copy of one pivot.
+All off-diagonal entries are integral.
+
+As $B(i)\le i/(p-1)+L(i)/2$ by counting odd multiples of each
+$p^j$, these divisions extend termwise to both input coefficients
+of valuation at least $i-O(\log(i+2))$ in degree $i$.
+The answer is continuous under polynomial approximation with
+such a uniform bound. The quotients converge in $\Q_p\langle a\rangle$.
+We apply the procedure to $P_0+ZP_1$.
+
+Here are useful integer inequalities for $i\ge2$:
+\begin{align*}
+ p=3:\ &i-B(i)-L(i)\ge1\quad (i\ne2,5),\\
+ p=5:\ &i-B(i)-L(i)\ge3\quad (i\ge5),\\
+ p\ge7:\ &i-B(i)-L(i)\ge3\quad
+                    (i\ne2,\ (p,i)\ne(7,4)).
+\end{align*}
+For $i\ge20$ these follow already from
+$i/2-(3/2)\log_3(2i)\ge3$. For $2\le i<20$ insert
+$B(i)=\sum_{j=1}^{L(i)}\lfloor(\lfloor(2i-1)/p^j\rfloor+1)/2\rfloor$.
+For the last line it suffices to check $7$, and $11$ for $i=4$,
+by monotonicity in $p$.
+
+\smallskip
+\noindent\emph{Split case.}
+The input bounds for $P_0,P_1$ are $i,b(i)$, with the gains
+in Lemmas~\ref{small} and \ref{weights}.
+They give the required quotient bounds immediately except for
+the contribution of $P_0$ to $u_1$ at $p=5$ in degrees three and
+four. In fact $B(3)=B(4)=1$ at five, both input coefficients
+of $P_0$ are in $5^4$, and those of $P_1$ are in $5^4$ as well.
+
+For this case defer the last power for $u_1$, using only
+$u_1\in5^2\Oa$ for now. We will use the reflection of the
+quotient in Lemma~\ref{reflection}. For $P_{\ge2}$ apply
+Lemma~\ref{weights} at $a=0$. The complete product there is
+one. For $d\le h$ expand
+$\ag_d^3\prod_{i=1}^3\prod_{j=1}^d(1-pY\lambda_i/(2j-1))$
+to degree two. The remaining digits are divisible by $p^3$
+coefficientwise.
+
+\smallskip
+\noindent\emph{Inert case.}
+Here $P_0=TS$ and
+\[
+ P_1=T' S+pT S',\qquad
+ T'=[Y]T_Y,\quad S'=T'1
+\]
+with displacement $(1,0,0)$.
+We have $S\in p^2\Oa$, and $S/p^2$ is affine modulo $p$.
+For $p\ge7$ this follows from Lemma~\ref{small}, and for $p=3$
+the coefficient in degree two gains one power because the
+pure weights are cubes in $X=pa$. Thus in degree $i\ge2$
+the bound for $P_0$ is $i+2$, with an additional power for
+$i<p-1$ at $p\ge7$. At $p=3$ we have that additional power
+for $i=2,5$: in $X$ the product of a cube with an affine
+polynomial modulo three has no degree $2\bmod3$.
+The estimates on $B(i)+L(i)$ now give the required bounds
+for $u_0$ and its contribution to $u_1$. At three use also
+$B(2)=1,\ B(5)=3$, and $i-B(i)\ge2$ for $i\ge3$.
+
+The bound for $P_1$ is at least $2+b(i)$ for all inert primes.
+For $p\ge7$ it is at least five in degree two, by
+Lemma~\ref{weights} and $S'\in p^2\Oa$. At $p=7,i=4$ the
+bound $2+b(4)=6$ suffices. At three use
+$b(2)-B(2)=b(5)-B(5)=1$. These inequalities suffice since
+$P_1$ loses only $B(i)$.
+
+To bound $P_{\ge2}$, expand $T_Y S_{pY}$.
+Terms in which the outer order is at least two carry $p^2$
+from the outer operator and $p^2$ from the inner series.
+The product of the two linear terms carries $p\cdot p\cdot p^2$
+when $p\ge7$, and $p\cdot p\cdot p$ at three.
+The inner terms of order at least two carry $p^4$.
+At $p\ge7$ in the first group the outer operator after removal
+of $p^2$ has constant reduction in $a$ by Lemma~\ref{weights}.
+For the linear pair use $T'\Oa\subseteq p\Latt$.
+For the final group with outer order zero use
+$T\Oa\subseteq\Latt$. These prove the remaining assertions.
+\end{proof}
+
+\section{Reflection and diagonal evaluation}
+For diagonal displacement $\la=\one=(1,1,1)$ write
+$R=(Y-1)/2$. Thus $D_Y f=a^3f(a)-(a-R)^3f(a+1)$.
+In this section all row reflections concern this displacement,
+including its specialization at $Y=0$.
+
+\begin{lemma}\label{reflection}
+Both $r_0$ and $r_1$ of Lemma~\ref{div} are constant in $a$.
+The deferred estimate $u_1\in5^3\Oa$ holds.
+\end{lemma}
+\begin{proof}
+Index the $q$ summands of $P$ by $0\le j<q$.
+For $q=p^2$, $j=pb+d$ specifies the product
+$w_b(a;Y)w_d(pa+b;pY)$. Let $P^-,P^+$ be the parts for
+$j\le h_q$ and $j>h_q$ respectively. Write
+$P^+(a,Y)=(a-R)^3 C(a,Y)$. This is actual factor removal:
+for two digits use the outer factor if $b>h$, and when
+$b=h,d>h$ use $pa+h+(1-pY)/2=p(a-R)$.
+The single-digit calculation just uses the exceptional numerator.
+In particular $C$ is analytic, and its constant and linear
+coefficients in $Y$ have valuations at least $i-O(\log(i+2))$
+in degree $i$ in $a$. This follows from the same finite digit
+products after factor removal and the estimates on $V$ in
+Lemma~\ref{weights}. The inner affine substitution $pa+b$
+only improves convergence.
+
+For positive odd $Y$, the row masses before cancellation are
+$(-1)^k\binom{h_{qY}}k^3$. Reflect $k=qa+j$ to $h_{qY}-k$.
+Since $h_{qY}=qR+h_q$ and $h_q$ is even, the signs under
+reflection on the two levels agree. For $0\le a\le R$ the
+lower part goes to row $R-a$, and the upper part goes to row
+$R-a-1$ when present. The ratio of two successive lower-level
+masses is $(a-R)^3/(a+1)^3$. Consequently
+\[
+ P^-(R-a,Y)=P^-(a,Y),\qquad
+ P^+(R-a,Y)=a^3 C(a-1,Y).
+\]
+For the second identity one can first take $1\le a\le R$.
+These integer pairs are dense in $\Z_p^2$ since $R$ can be
+chosen arbitrarily large in a prescribed residue class.
+Continuity gives the identities everywhere, hence also as
+identities of series. In particular
+\begin{equation}\label{refl}
+ P(R-a,Y)-P(a,Y)=D_Y(C(a-1,Y)).
+\end{equation}
+
+Reflection of the argument carries $D_Y f$ to
+$D_Y(f(R+1-a))$. For polynomials, division modulo $Y^2$
+therefore commutes with reflection on the affine remainder,
+and uses the shifted reflection on the quotient. This remains
+true on the series being divided: approximate the input by
+polynomials and apply the bounds of Lemma~\ref{div}.
+Translation and reflection modulo $Y^2$ preserve the uniform
+coefficient bound $i-O(\log(i+2))$. On the right of
+\eqref{refl} approximate $C$ itself first, so the remainder is
+zero and the quotient is $C(a-1,Y)$ modulo $Y^2$.
+Use $Z=3Y$ in the division, over $\Q_p$ even at three.
+The remainder $r_0+3Yr_1$ is invariant under $a\mapsto R-a$,
+so the two linear coefficients in $a$ vanish. The quotient
+in degree zero in $Y$ satisfies
+\[
+ u_0(1/2-a)-u_0(a)=C(a-1,0).
+\]
+
+At $p=5$ we have $C(a,0)\in5^4\Oa$. After removing
+$5^3(a+1/2)^3$ from the two upper digits, their reductions are
+constant in $a$ and their ratio is $((3+1/2)/4)^3=-1\bmod5$.
+Write $g$ for the quotient by $D$ of the part of $P_0$ of degree
+at most four. The contributions to $u_0$ from degree $i\ge5$
+are in $5^4$ since $i-B(i)\ge4$. The coefficient of $a^2$
+in $g$ is in $5^4$ because its pivot $-7/2$ is a unit.
+The shifted reflection just proved now gives
+$g\equiv g(0)\bmod 5^4$, since $g$ is affine modulo $5^4$.
+To obtain the linear quotient contribution of these low degrees
+divide $-Ag$ by $D$. Its constant-input part $-g(0)A(1)$ has
+degree two with unit pivot and coefficients in $5^3$.
+The remaining part loses at most one power. This supplies the
+deferred estimate and completes the proof.
+\end{proof}
+
+\begin{lemma}\label{Dixon}
+Let $M$ tend to zero through positive powers of $q$. For the diagonal
+displacement,
+\[
+ \frac{U_{qM}(\one)}{U_M(\one)}
+ =\kappa+O(M^2),\qquad
+ \kappa=\begin{cases}\mu&l=1,\\ p^2&l=2.\end{cases}
+\]
+The valuation of $U_M(\one)$ is zero for $l=1$ and $e$ for $l=2$.
+\end{lemma}
+\begin{proof}
+Every index used is $1\bmod4$. With $n=(M-1)/4$,
+the alternating binomial cube gives by Dixon's identity \cite{Dixon}
+\[
+ U_M(\one)=(-1)^n\frac{(3n)!}{(n!)^3}.
+\]
+For a split prime, removing multiples of $p$ in the factorials gives
+\[
+ \frac{U_{pM}(\one)}{U_M(\one)}
+ =(-1)^{(p-1)/4}
+ \frac{\gm((1+3pM)/4)}{\gm((3+pM)/4)^3}.
+\]
+Indeed, for $n'=(pM-1)/4$ the floors of $n'/p$ and $3n'/p$
+are $n$ and $3n$. For an inert prime put $b=(pM-3)/4$.
+For $n''=(p^2M-1)/4$ the corresponding floors are $b$ and
+$3b+2$, and on dividing these by $p$ the floors are $n$ and $3n$.
+This gives
+\[
+ \frac{U_{p^2 M}(\one)}{U_M(\one)}
+ =p^2
+ \frac{\gm((1+3p^2 M)/4)}{\gm((3+p^2 M)/4)^3}
+ \frac{\gm((3+3p M)/4)}{\gm((1+p M)/4)^3}.
+\]
+There is no alternating sign change since $8\mid p^2-1$.
+These exact formulas starting from $U_1=1$ give the valuations.
+
+For clarity, the facts on $\gm$ needed here are elementary.
+The defining product extends continuously to $\Z_p$, since the
+product of the units modulo $p^j$ is $-1$ by inverse pairing.
+The step ratio is $-x$ on units and $-1$ elsewhere. It gives
+$\gm(x)\gm(1-x)=(-1)^{a_p(x)}$, where $1\le a_p(x)\le p$
+represents $x$ modulo $p$, by checking at integers and using
+continuity. The gamma function is analytic on each $x+p\Z_p$.
+To see the required expansion directly, for nonnegative integers
+$u$ write $\gm(x+pu)/\gm(x)$ as a product of $u$ blocks.
+Each factor for block $\ell$ is
+$C_x\prod_{0\le j<p,\ x+j\in\Z_p^\times}(1+p\ell/(x+j))$
+with $C_x=-\prod_{j,\ x+j\in\Z_p^\times}(x+j)\equiv1\bmod p$
+over the same index range. Its summed logarithm is $u\log C_x$
+plus a series with $r$th term, $r\ge1$, an integral multiple of
+$p^rP_r(u)/r$. The bounds on $P_r$ used above show convergence
+in $p\Z_p\langle u\rangle$, also for $p=3$. Exponentiating and
+using continuity proves the assertion.
+
+Reflection equates the logarithmic derivatives at $1/4$ and $3/4$.
+Each of the displayed gamma ratios therefore has zero first
+derivative in $M$ at zero. Their constant terms, including the
+indicated prefactors, give $\kappa$ by the same reflection formula.
+For instance at a split prime $a_p(1/4)=(3p+1)/4$.
+\end{proof}
+
+\begin{proposition}\label{cal}
+The two affine remainders are $r_0=\kappa$ and $r_1=0$.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{reflection} the remainders are scalars. On the
+diagonal, for $M$ as in Lemma~\ref{Dixon}, we have
+\[
+ P(a,M;\one)=r_0+3Mr_1+D_M(u_0+3M u_1)+M^2 R(a,M)
+\]
+with $R$ integral analytic. Apply $J_M$ and use the exact
+terminating identities of Lemma~\ref{end}. In the split case
+$J_M(R)/U_M(\one)$ stays integral. In the inert case its
+valuation is at least $-1$ by Lemmas~\ref{descend} and
+\ref{Dixon}. Thus
+\[
+ \kappa+O(M^2)=r_0+3M r_1+O(M^2).
+\]
+Here $O(M^2)$ in $\Q_p$ allows a constant depending on $p$.
+Take the limit, then subtract the constants, divide by $M$
+and take the limit again. Even at three we are working over
+$\Q_p$, so $3r_1=0$ gives $r_1=0$.
+\end{proof}
+
+\section{Descent to the finite sums}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Put $s=\sum_i\lambda_i$. By symmetry the two coefficients just
+determined apply to every triple:
+\[
+ P(a,M;\la)=\kappa+D_M(u_0+Ms u_1)+M^2 W(a,M).
+\]
+The bounds on $u_0,u_1$ in Lemma~\ref{div} imply that
+$W\equiv p^2 C_p(\la)\bmod p^3$ in the split case,
+$W(\cdot,M)\in p^4\Latt$ in the inert case $p\ge7$, and
+$W(\cdot,M)\in 3^3\Oa$ at three. At zero displacement $W=0$
+identically, as $P=P_0$ and $D_M=D$.
+
+At a split prime apply $J_M$. Both the truncated final row and
+the telescope contribute errors divisible by $p^3M^3$, by
+Lemma~\ref{end} and $u_0,u_1\in p^3\Oa$. This proves
+\eqref{split} and \eqref{splitzero}.
+At an inert prime,
+\[
+ U_{p^2 M}(\la)-J_M(P(\cdot,M;\la))\in p^5 M^3\Z_p.
+\]
+Indeed the first endpoint has factor $p^6M^3$ and the second
+has factor $p^3M^3$ times the content $p^2$ of $S_{pM}$.
+The telescope contributes at least $5+3e$ powers for $p\ge7$.
+At three it contributes at least $\min(4+3e,3+4e)$ powers,
+and at zero displacement at least $4+3e$.
+The remaining term $M^2J_M(W)$ has valuation at least $3e+4$
+for $p\ge7$, or $2e+3+\max(0,e-1)$ at three, by
+Lemma~\ref{descend}. This proves \eqref{inert} and
+\eqref{inertzero}. For the pure full-length assertions only
+the telescope error is present and has the same bound.
+The initial inert assertion $U_p(\zero)\in p^2\Z_p$ follows from
+$S(0)\in p^2\Z_p$ and the last-row estimate.
+\end{proof}
+
+\begin{corollary}\label{hecke}
+Let $p\equiv1\bmod4$ and $p=x^2+4y^2$. For every positive odd
+$m$ and $r\ge2$,
+\[
+ G_{h_{mp^r}}\equiv(4x^2-2p)G_{h_{mp^{r-1}}}
+             -p^2G_{h_{mp^{r-2}}}\pmod {p^r}.
+\]
+\end{corollary}
+\begin{proof}
+Write $\omega$ for the Teichm\"uller character and
+$\chi=\omega^{-(p-1)/4}$. In the chosen $p$-adic embedding,
+the Jacobi sum $J(\chi,\chi)$ is
+$-\gm(1/4)^2/\gm(1/2)$ by the Gross--Koblitz formula
+\cite[Theorem 4.2]{Mc} and the Gauss sum quotient.
+Its square is $\mu$ since $\gm(1/2)^2=-1$. This Jacobi sum is
+a Gaussian integer of norm $p$, by the classical Gauss sum
+norm formula. Its real part is odd, by pairing $t$ with $1-t$
+in the sum, leaving the single term $\chi(1/4)=\pm1$.
+Therefore $\mu+p^2/\mu=4x^2-2p$ by uniqueness of the
+sum-of-two-squares representation. Corollary~\ref{sun} gives
+\[
+ G_{h_{mp^j}}-\mu G_{h_{mp^{j-1}}}\in p^j\Z_p
+ \qquad (j\ge1)
+\]
+because $4^{(p-1)mp^{j-1}}\equiv1\bmod p^j$.
+Subtract $p^2/\mu$ times this relation at $j=r-1$ from the
+one at $j=r$. This is precisely Conjecture 2.7 of \cite{Sun}.
+\end{proof}
+
+
+\begin{corollary}\label{inert-cross}
+At an inert prime put $N_j=mp^j$ for positive odd $m$.
+For any two triples $\la,\boldsymbol\nu$ and $r\ge1$, set
+$b_r=2r-{\bf1}_{p=3}$ and
+\[
+ \Delta_r=U_{N_r}(\la)U_{N_{r-1}}(\boldsymbol\nu)
+       -U_{N_r}(\boldsymbol\nu)U_{N_{r-1}}(\la).
+\]
+Then $\Delta_r\in p^{b_r}\Z_p$ and
+\[
+ p^{-b_r}\Delta_r\equiv(-1)^{r-1}p^{-b_1}\Delta_1\pmod p .
+\]
+For $m=1$, $\la=(1,0,0)$ and $\boldsymbol\nu=\zero$,
+$p^{-b_1}\Delta_1$ reduces to one at three and to three at seven.
+In both cases the bound is exact at every layer.
+For $p\ge7$ and $m=1$ the exponent $2r-1$ in the original
+Conjecture 2.6 is attained for every even $r\ge2$ whenever
+$p^2\nmid 4^{p-1}-1$, in particular at $p=7$.
+\end{corollary}
+\begin{proof}
+Let $s_j=j$ for $p=3$ and $s_j=2\lceil j/2\rceil$ for $p\ge7$.
+At three Lemma~\ref{descend} gives the initial divisibility at $j=1$.
+For $p\ge7$, $S_Y\in p^2\Oa$ for all $Y$ by Lemmas~\ref{weights}
+and \ref{small}, so $U_{pm}(\la)$ is divisible by $p^2$.
+For $j\ge2$ the error in \eqref{inert} has valuation at least
+$2j-1$ at three and $3j-2$ otherwise. Both exceed the respective
+$s_j$. Since $s_j=s_{j-2}+2$, induction gives
+\[
+ V_j(\la):=p^{-s_j}U_{N_j}(\la)\in\Z_p,\qquad
+ V_j(\la)\equiv V_{j-2}(\la)\pmod p\quad(j\ge2).
+\]
+The determinant of two successive rows of $V$ changes sign
+modulo $p$ at each step, and $s_r+s_{r-1}=b_r$. For the given
+specializations $U_1=1$ and the differences at $N=p$ are
+$-3/8$ and $-2597/4096$ at three and seven respectively.
+For $m=1$ and even $j$ the valuation of $U_{N_j}(\la)$ equals
+$j$ since $V_0=1$. For $p\ge7$ and even $r\ge2$, undo the
+normalization in \eqref{inert} with $M=p^{r-2}$ and $\la=(1,0,0)$.
+The term from $p^2(4^{(p^2-1)M}-1)G_{h_M}$ has valuation
+$2+(r-1)+(r-2)=2r-1$ by lifting the exponent. The other term
+has valuation at least $3r-2>2r-1$.
+\end{proof}
+
+\subsection*{Scope}
+The diagonal determines the constant and first order terms of the
+row operator. Corollary~\ref{transfer} detects a genuine discrepancy
+at the next order. The argument is specific to the positive
+cubic data. It makes no claim about a general Hodge-gap prediction
+or about repeated Frobenius roots in the alternating fifth powers.
+
+\begin{thebibliography}{9}
+\bibitem{Dixon} A. C. Dixon, \emph{On the sum of the cubes of the
+coefficients in a certain expansion by the binomial theorem},
+Messenger of Mathematics \textbf{20} (1891), 79--80.
+See also \href{https://mathworld.wolfram.com/DixonsIdentity.html}{Dixon's identity}.
+\bibitem{Guo} V. J. W. Guo,
+\href{https://arxiv.org/pdf/2310.15207\#page=4}
+{\emph{Dwork-type $q$-congruences through the $q$-Lucas theorem}},
+arXiv:2310.15207, (1.9)--(1.10).
+\bibitem{GuoInert} V. J. W. Guo,
+\href{https://arxiv.org/abs/2001.08079}
+{\emph{A family of $q$-congruences modulo the square of a cyclotomic
+polynomial}}, arXiv:2001.08079.
+\bibitem{Mc} D. McCarthy,
+\href{https://dermotmccarthymath.github.io/publications/Dwork.pdf\#page=6}
+{\emph{The number of $\F_p$-points on Dwork hypersurfaces and
+hypergeometric functions}}, Theorem 4.2.
+\bibitem{Sun} Z.-H. Sun,
+\href{https://arxiv.org/pdf/2004.07172v2\#page=9}
+{\emph{New congruences involving Ap\'ery-like numbers}},
+arXiv:2004.07172v2, \S2.
+\bibitem{Swisher} H. Swisher,
+\href{https://arxiv.org/pdf/1504.01028\#page=16}
+{\emph{On the supercongruence conjectures of van Hamme}},
+arXiv:1504.01028, \S7, (H.3).
+\bibitem{Prev} \href{https://arxiv.org/abs/2609.23355}
+{\emph{A two-step supercongruence for an Ap\'ery-like sequence}},
+arXiv:2609.23355 (2026).
+\end{thebibliography}
+\end{document}
