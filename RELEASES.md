@@ -1,5 +1,13 @@
 # Research releases
 
+## 20 December 2026 — Differential independence of binomial layer series
+
+[Paper](releases/layer-independence-2026-12-20/paper/layer_independence.pdf) · [Sources and checks](releases/layer-independence-2026-12-20/README.md) · [RFC 3161](releases/layer-independence-2026-12-20/timestamp/VERIFICATION.md) · [ZIP](archives/layer-independence-2026-12-20.zip) · [Checksum](archives/layer-independence-2026-12-20.zip.sha256)
+
+This five-page note treats all primitive multipliers and both truncations at fixed power, including rational substitutions and extraction of arithmetic progressions of layers. A binary digit argument allows the power to vary under a common odd-part condition. The proof is self-contained and independent of BSD.
+
+The signed release manifest has SHA-256 5e0256b07a2d44196d6da2e9f32569d65aa8b08af634a74a49eafb22faa3c422. Sigstore dated this digest to 2026-12-20 03:51:55 UTC. Archive SHA-256 is 763bf7e835e56d90a7bfe0914142b51beb1f85a0cad77471db3c918003bd99e8. Earlier frozen versions are unchanged.
+
 ## 20 December 2026 — An elliptic surface of level 256 over all odd finite fields
 
 [Paper](releases/d5-constant-fields-2026-12-20/paper/d5_constants.pdf) · [Arithmetic note](releases/d5-constant-fields-2026-12-20/filtered-differences.md) · [Sources and checks](releases/d5-constant-fields-2026-12-20/README.md) · [RFC 3161](releases/d5-constant-fields-2026-12-20/timestamp/VERIFICATION.md) · [ZIP](archives/d5-constant-fields-2026-12-20.zip) · [Checksum](archives/d5-constant-fields-2026-12-20.zip.sha256)

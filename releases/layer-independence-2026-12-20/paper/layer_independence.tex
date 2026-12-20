@@ -1,0 +1,394 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[letterpaper,margin=1.02in,headheight=14pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{19,62,103}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\hypersetup{pdftitle={Differential independence of binomial layer series},
+pdfauthor={Anonymous},pdfsubject={Joint differential transcendence and substitutions of positive order}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\vv}{v_2}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\newcommand{\tht}{\vartheta}
+\title[Differential independence of binomial layer series]{Differential independence of binomial layer series}
+\author{Anonymous}
+\date{20 December 2026. Research draft for independent review}
+\begin{document}
+\begin{abstract}
+We prove joint differential algebraic independence of the generating
+series of alternating central binomial sums along prime-power layers.
+At fixed positive integral power the family includes both truncations,
+all odd primes, all multipliers prime to the layer prime, and all
+distinct rational substitutions vanishing at zero. We also allow the
+power to vary at a fixed multiplier. In this case equal leading
+valuation terms are separated by a contraction argument for binary
+digit sums. The proofs use only the last summand and formal series.
+\end{abstract}
+\maketitle
+
+\section{Two families}
+Write $\alpha_j=4^{-j}\binom{2j}{j}$. For $d,m\ge1$ integral put
+\[
+ S_d(m)=\sum_{j=0}^{m-1}(-1)^j\alpha_j^d,\qquad
+ F_d(m)=\sum_{j=0}^{(m-1)/2}(-1)^j\alpha_j^d
+ \quad(m\text{ odd for }F).
+\]
+For an odd prime $p$ and $W\in\{S,F\}$ put
+\[
+ G_i(t)=\sum_{a\ge0}g_i(a)t^a,\qquad
+ g_i(a)=W_d(mp^a),\qquad i=(p,d,m,W).
+\]
+An index is primitive if $p\nmid m$. All the families below are
+indexed without repetitions. Differential independence over a
+differential field means algebraic independence over that field of
+all the listed functions together with all their derivatives of
+positive order. We work formally at zero.
+
+\begin{theorem}\label{main}
+Let $L$ be any field of characteristic zero with zero derivation
+on $L$ and $t'=1$. In each case the following family is differentially
+independent over $L(t)$.
+\begin{enumerate}
+\item Fix $d$. Take every primitive $i$ of that power and every
+$G_i(\phi(t))$ with $\phi\in L(t)$ nonzero and $\phi(0)=0$.
+\item For each $p$ fix an odd $u_p\ge1$ prime to $p$. Take every
+primitive $i$ with $m=2^e u_p$, $e\ge0$, and arbitrary $d$. Take
+every $G_i(\phi(t))$ with $\phi\in L(t)$ of positive order and
+leading coefficient one.
+\end{enumerate}
+\end{theorem}
+
+In particular the second family contains all powers and both
+truncations with $m=1$ at once. The first includes, for example,
+$G_i(t),G_i(-t),G_i(t+t^2)$ and $G_i(t^2)$ together. Primitivity
+removes a necessary relation. If $m=p^a m_0$, then
+\[
+ G_{p,d,m,W}(x)=x^{-a}\left(G_{p,d,m_0,W}(x)
+                 -\sum_{j<a}W_d(m_0p^j)x^j\right).
+\]
+Thus at fixed $d$ these shifts account for every differential
+polynomial relation, in the sense that replacing each imprimitive
+series by the right side reduces any relation to an identity.
+
+\subsection*{Context}
+For a single rational-coefficient series, the positive local radius
+theorem of Sibuya and Sperber \cite[p.~112, (III$'$)]{SS} already
+gives differential transcendence from the growth below. See also
+\cite[p.~2]{KR}. The step from one series to a family must address
+cancellation between different series, including those with the same
+leading growth. We use partial derivatives of a minimal relation to
+isolate its terms with one large index. Compare the use of partial
+derivatives and tails for Dirichlet series in \cite[pp.~12--14]{O}.
+The earlier note \cite[\S5]{Prev} used the last summand to exclude
+linear differential equations. We include every step needed here.
+No modularity or conjecture on algebraic cycles is required.
+
+\section{An estimate for several substituted series}
+Let $K$ be a finite extension of $\Q_2$, with $\vv(2)=1$.
+Let $\A$ be the ring of power series over $K$ of positive
+$2$-adic radius and $\M$ its fraction field. Equivalently the
+coefficients $a_n$ of a member of $\A$ satisfy
+$\vv(a_n)\ge-C(n+1)$ for some $C$. Write $\vv(0)=+\infty$.
+We prove both parts over $\M$ in place of $K(t)$, with substitutions
+in $\A$ subject to the same conditions.
+
+\begin{theorem}\label{growth}
+Suppose $G_i=\sum_{a\ge0}g_i(a)t^a\in K[[t]]$ with
+\begin{equation}\label{growthrate}
+ \vv(g_i(a))=-b_i p_i^a+O(a+1)\quad (a\to\infty)
+\end{equation}
+for primes $p_i$ and positive rational numbers $b_i$. Suppose
+$b_i/b_{i'}\notin p_i^{\Z}$ whenever $i\ne i'$ and $p_i=p_{i'}$.
+Then all $G_i(\phi)$ with $0\ne\phi\in t\A$ are differentially
+independent over $\M$.
+\end{theorem}
+
+\begin{proof}
+Assume a relation on a finite subfamily. Put
+$\tht_x=x\,d/dx$. By the chain rule we can use the variables
+\[
+ H_{i\phi j}=(\tht_x^jG_i)(\phi(t))
+           =\sum_{a\ge0}a^j g_i(a)\phi(t)^a,\qquad 0^0=1.
+\]
+Indeed the transformation from ordinary jets is triangular with
+nonzero diagonal over $\M$, since $(d/dt)H_{i\phi j}
+=(\phi'/\phi)H_{i\phi,j+1}$. Clear denominators. Choose
+$P\in\A[Y]$ nonzero, of least total degree in the variables $Y$,
+with $P(H)=0$. Every variable occurring in $P$ has
+\[
+ D_{i\phi j}=(\partial P/\partial Y_{i\phi j})(H)\ne0
+\]
+by minimality and characteristic zero.
+
+\subsection*{The first nonzero coefficient after grouping}
+Group the variables by $(i,k)$ with $k=\ord_t\phi$.
+Write $\phi=t^k u_\phi$ and define for $r,a\ge0$
+\[
+ A_{ik,r}(a)=[t^r]\sum_{\phi,j}a^j u_\phi(t)^a D_{i\phi j}(t),
+\]
+summing within this group. For fixed $r$ this is an exponential
+polynomial $\sum_c c^a Q_c(a)$ over $K$, with $c=u_\phi(0)\ne0$.
+Indeed the binomial expansion of $(u_\phi/c)^a$ stops at the
+$r$th term modulo $t^{r+1}$. For each occurring group there is a
+least $r_{ik}$ with $A_{ik,r_{ik}}$ not identically zero. Otherwise
+\[
+ \sum_{\phi}u_\phi^a\sum_j a^jD_{i\phi j}=0
+ \quad\text{in }K((t))\text{ for all }a\ge0.
+\]
+The $u_\phi$ are distinct in this field even when they have the
+same constant term. Exponential polynomials with distinct nonzero
+bases are independent in the following sense. If their sum is zero,
+all the polynomial coefficients vanish. To see this, let $E$ shift
+$a$ by one. For each unwanted base $v$ apply $(E-v)$ more times
+than its polynomial degree. This kills its terms and acts invertibly
+on the space for each surviving base of bounded polynomial degree.
+We get $D_{i\phi j}=0$ for all variables in this group, a contradiction.
+
+For any nonzero such exponential polynomial $A(a)$ there are
+arbitrarily large $a$ with $\vv(A(a))=O(a+1)$. After combining equal
+bases, choose a base $c_*$ of smallest valuation with nonzero
+polynomial. In $c_*^{-a}A(a)$ the unit-base part is nonzero for
+some integer $a_0\ge0$ by the shift argument. Along
+$a=a_0+(|\mathbb F_K|-1)2^l$, with $\mathbb F_K$ the residue field
+of $K$, this part tends to its nonzero value at $a_0$. Indeed
+each unit raised to the residue group order is a principal unit
+whose $2^l$th powers tend to one. The other terms tend to zero.
+This proves the assertion.
+
+\subsection*{One large index}
+Expanding each monomial of $P$, at most one index in $[t^n]$ can
+have $ka>n/2$. The contribution of such a factor is counted exactly
+by the corresponding partial derivative, including its multiplicity.
+Thus
+\begin{equation}\label{expansion}
+ 0=[t^n]P(H)=R_n+
+  \sum_{i,k}\sum_{\substack{n/2<ka\le n}}g_i(a)A_{ik,n-ka}(a).
+\end{equation}
+Let $\lambda=\max p_i^{1/k}$ over occurring groups. Uniformly,
+\begin{equation}\label{tail}
+ \vv(R_n),\quad \vv(A_{ik,n-ka}(a))
+              \ \ge -C(\lambda^{n/2}+n+1)
+\end{equation}
+in the indicated ranges. Here $R_n$ sums all contributions in which
+every index satisfies $ka\le n/2$.
+Inside $A$ the other indices cost at most $n-ka<n/2$ in degree.
+Each such $g_i(a)$ costs $O(\lambda^{n/2}+n+1)$ in valuation.
+There are boundedly many of them. Coefficients of powers $u_\phi^a$
+through degree $n$ cost $O(n+1)$ since $a\le n$, by the linear
+bound for $\A$ applied to their products. The same linear bound
+holds for the original analytic coefficients of $P$. These estimates
+survive addition by the ultrametric inequality.
+
+Among groups with $p_i^{1/k}=\lambda$ choose the largest
+\[
+                  B=b_i\lambda^{-r_{ik}}.
+\]
+Equality of the growth bases forces the same prime $p$ and the
+same $k$ by unique factorization. Equality of two candidate values
+of $B$ would give that $p^{(r_{ik}-r_{i'k})/k}$
+is rational, hence an integral power of $p$. Thus the maximum
+is unique. For its group take $n=ka+r_{ik}$ along the subsequence
+above. The term at this $a$ and $r_{ik}$ has valuation $-B\lambda^n+O(n+1)$. Every other
+nonzero term has valuation at least
+\[
+             -(B-\epsilon)\lambda^n-O(\lambda^{n/2}+n+1)
+\]
+for some fixed $\epsilon>0$ and all large $n$. Indeed smaller growth
+bases contribute $o(\lambda^n)$, and increasing $r$ by one loses
+a factor $\lambda$ in $b_i\lambda^{-r}$. There are only finitely
+many groups. This contradicts \eqref{expansion}.
+\end{proof}
+
+\section{Last terms and equal growth rates}
+Write $s(x)$ for the number of ones in the binary expansion of a
+positive integer, with $s(0)=0$. By the factorial valuation formula
+$\vv(\alpha_j)=s(j)-2j$. The difference from the preceding valuation
+is $-1-\vv(j)$ for $j\ge1$, so only the last summand gives the
+valuation of each truncation. For $M=mp^a$ this yields
+\begin{equation}\label{digits}
+\begin{aligned}
+ \vv(S_d(M))&=-2dM+d\big(s(M)+\vv(m)+1\big),\\
+ \vv(F_d(M))&=-dM+d\,s(M) \qquad (M\text{ odd}).
+\end{aligned}
+\end{equation}
+Indeed $s(M-1)=s(M)-1+\vv(M)$, and for odd $M$ division of $M-1$
+by two preserves its digit sum. Thus \eqref{growthrate} holds with
+$b_i=2dm$ for $S$ and $b_i=dm$ for $F$. At fixed $d,p$ their
+quotients are powers of $p$ only for identical primitive indices,
+since $p\nmid m$ and the half-length multiplier is odd.
+This proves the local version of Theorem~\ref{main}(1).
+
+For the second part, for example, $S_3(3^{a-1})$ and $F_2(3^a)$
+both have leading term $-2\cdot3^a$ in their valuations.
+We separate terms of this kind using the following elementary lemma.
+Logarithms below are natural unless marked otherwise.
+
+\begin{lemma}\label{block}
+Fix odd $p$ prime, $u$ odd and positive, finitely many nonzero
+polynomials $Q_i\in K[x]$ and integers $h_i$. For any fixed $C>0$
+and all large integers $N$, there is an interval of consecutive
+integers of length at least $C\log N$ in $[N,2N]$ throughout which
+\[
+ s(up^x)\ge c\log N,\qquad
+ \vv(Q_i(x+h_i))\le C'\log\log N\quad\text{for every }i.
+\]
+Here $c>0$ and $C'$ are independent of $N$.
+\end{lemma}
+\begin{proof}
+Put $H=\lfloor\log_2 N\rfloor$. The order of $p$ modulo $2^H$ is
+$\gg_p 2^H$ since $\vv(p^{2^j}-1)=\vv(p^2-1)+j-1$ for $j\ge1$
+by successive squaring. Each residue $up^x$ occurs $O_p(1)$ times
+on this interval. The number of $H$-bit strings with at most $H/4$
+ones is at most $3^{H/4}(1+1/3)^H$, by weighting each one by $1/3$.
+This is $O(N^\eta)$ with $\eta<1$, bounding the number of exceptions
+to the digit condition for a suitable $c$.
+
+For a polynomial of degree $D>0$ and leading coefficient $a_D$,
+the integers $x$ with $\vv(Q_i(x+h_i))>\vv(a_D)+De$ lie in at
+most $D$ residue classes modulo $2^e$. Otherwise interpolate on
+$D+1$ representatives. Each summand of the leading coefficient
+has valuation greater than $\vv(a_D)$, an impossibility.
+Take $e=\lceil3\log_2\log N\rceil$. Constants are harmless.
+Altogether there are $O(N^\eta+N/(\log N)^3+1)$ exceptional integers.
+The complementary intervals cannot all be shorter than $C\log N$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}(2) over $\M$]
+Repeat the argument through \eqref{tail}. Since each $u_\phi(0)=1$,
+the first nonzero $A_{ik,r_{ik}}$ is now a polynomial in $a$.
+Keep \emph{all} groups attaining the largest $B$ at the largest
+$\lambda$. They share $p$ and $k$. Their $r_i=r_{ik}$ are congruent
+modulo $k$, since the $b_i$ are rational. Let $r_0$ be the least of
+these $r_i$, set $l_i=(r_i-r_0)/k$, and write $n=kx+r_0$.
+All remaining terms in \eqref{expansion} still have a fixed
+exponential gap. The tied terms have indices $a=x-l_i$ and,
+by \eqref{digits}, valuations
+\begin{equation}\label{tie}
+ -B\lambda^n+d_i X(x-l_i)+c_i+\vv(Q_i(x-l_i)),
+ \qquad X(y)=s(u_p p^y),
+\end{equation}
+where $Q_i=A_{ik,r_i}\ne0$ and $c_i$ is constant. Here multiplication
+by $2^e$ preserves the digit sum. The $d_i$ in this group are
+pairwise distinct by the fixed-power argument.
+
+Apply Lemma~\ref{block} with shifts $-l_i$ for the $Q_i$ on an interval $I$.
+The digit bound is only needed at the end of the iteration.
+On $I$ the polynomial valuations are also bounded below by the
+minimum valuation of their coefficients. Thus all tied terms have
+valuation $-B\lambda^n+O(x+1)$ and cannot cancel against the
+remaining terms unless at least two tied terms attain the minimum.
+A single tied term is therefore impossible. Let $*$ denote the
+unique least $d_i$. For every $x\in I$ some $j\ne *$ must have
+valuation at most that of $*$. By \eqref{tie} this forces
+\[
+ X(x-l_j)\le \rho X(x-l_*)+O(\log\log N),
+ \qquad \rho=\max_{j\ne *}d_*/d_j<1 .
+\]
+Start with $x$ near the middle of $I$ and replace it at each step
+by $x+l_*-l_j$. Since $(x+l_*-l_j)-l_*=x-l_j$, we can iterate even when
+the competitor changes. Each step has bounded length. Choose
+$A>2/|\log\rho|$, then take $C$ in the lemma larger than
+$4(A+1)(1+\max_i l_i)$. For $\lceil A\log N\rceil$ steps both
+$x$ and $x-l_*$ stay in $I$. Since $X$ starts at $O(N)$, the
+geometric sum gives $X(x-l_*)=O(\log\log N)$ at the end.
+This contradicts the digit condition.
+\end{proof}
+
+\subsection*{Passage to an arbitrary constant field}
+A hypothetical relation in Theorem~\ref{main} involves only finitely
+many constants of $L$, including the coefficients of all rational
+substitutions used. Their field over $\Q$ embeds in a finite
+extension of $\Q_2$. Indeed, choose algebraically independent images
+of a finite transcendence basis in $\Q_2$ by uncountability, then
+extend across the finite algebraic extension in an algebraic closure.
+All rational substitutions regular at zero become analytic germs,
+with their orders and distinctness preserved. Indeed the denominator
+has a nonzero constant term and its reciprocal has positive radius.
+Since the original
+$g_i(a)$ are rational, the relation carries over coefficient by
+coefficient, contradicting the local results. This completes the
+proof of Theorem~\ref{main}.
+
+\section{Taking arithmetic progressions of layers}
+The distinction between composition and extraction of coefficients
+matters here. For example the series $G_i(t^2)$ has zero odd
+coefficients, whereas the series of even layers has coefficients
+$g_i(2a)$ at all powers $t^a$.
+
+\begin{corollary}
+Fix $d$. For every primitive index $i$ of that power, every $h\ge1$
+and $0\le b<h$ set
+\[
+ U_{i,h,b}(t)=\sum_{a\ge0}g_i(ha+b)t^a.
+\]
+All these functions together are differentially independent over $L(t)$.
+\end{corollary}
+\begin{proof}
+For a finite selection, complete each set of residues and take $H$
+a common multiple of the selected strides $h$. Enlarge the constant
+field to contain the $H$th roots of unity. For an indeterminate $z$,
+\[
+ U_{i,h,b}(z^H)
+ =\frac{z^{-bH/h}}{h}\sum_{\zeta^h=1}\zeta^{-b}
+                      G_i(\zeta z^{H/h}).
+\]
+For each pair $(i,h)$ this is an invertible Fourier matrix followed
+by invertible diagonal scaling. The orders $H/h$ distinguish the
+different strides. Hence all the series on the left are differentially
+independent over the enlarged rational function field in $z$ by
+Theorem~\ref{main}(1). Indeed the change on jets of any fixed order
+is block triangular with the same invertible matrix on the diagonal.
+A nonzero differential relation in $t$ would remain nonzero after
+$t=z^H$, since $d/dt$ then acts as $(Hz^{H-1})^{-1}d/dz$, another
+invertible triangular change. This is a contradiction.
+\end{proof}
+
+\subsection*{A common leading coefficient}
+In Theorem~\ref{main}(2) one can prescribe any common nonzero leading
+coefficient $\gamma_{p,k}$ for each prime and order $k$. Indeed
+$A_{ik,r_i}(a)=\gamma_{p,k}^aQ_i(a)$. In a tie the added valuation
+is $x\vv(\gamma_{p,k})-l_i\vv(\gamma_{p,k})$. The first term is
+common and the second is constant, so neither changes the contraction.
+
+\subsection*{Scope}
+The second argument uses a common odd part of the multipliers
+at each prime and a common leading coefficient for each prime and
+order. We make no assertion covering simultaneous arbitrary
+variation of both $d$ and $m$. The results concern formal functions,
+with no conclusion about algebraic independence of particular values.
+We make no claim of priority.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Prev} Anonymous,
+\emph{Higher differences and layer generating functions of alternating
+binomial powers} (in Chinese), \texttt{filtered-differences.md},
+release \texttt{d5-constant-fields-2026-12-20}, \S5.
+\bibitem{KR} C. Krattenthaler and T. Rivoal,
+\href{https://arxiv.org/abs/2502.09259}{\emph{Arithmetic properties of the
+Taylor coefficients of differentially algebraic power series}}.
+\bibitem{O} A. Ostrowski,
+\emph{On Dirichlet series and algebraic differential equations},
+Math. Z. 8 (1920), 241--298.
+\href{https://arxiv.org/abs/2211.02088}{English translation by
+E. C. Hansen, Y. Stone and J. Wolfson}.
+\bibitem{SS} Y. Sibuya and S. Sperber,
+\emph{Arithmetic properties of power series solutions of algebraic
+differential equations}, Ann. Math. (2) 113 (1981), 111--157.
+\end{thebibliography}
+\end{document}

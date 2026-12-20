@@ -1,0 +1,9 @@
+exact last-term valuations 625
+same-tangent leading term verified for n=2..7
+Fourier extraction h=2,3 H=6 all residues verified
+collision example a=1..4096 smaller valuation [S,F,tie] [0, 4095, 1]
+first ties [5]
+direct comparison m,a 1 1 v2(S),v2(F) 0 -2
+direct comparison m,a 7 2 v2(S),v2(F) -114 -114
+direct comparison m,a 85 1 v2(S),v2(F) -495 -494
+simultaneous block in [8192,16384], longest length 505
