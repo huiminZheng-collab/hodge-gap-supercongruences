@@ -1,0 +1,732 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[letterpaper,margin=1.02in,headheight=14pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{19,62,103}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\hypersetup{pdftitle={An elliptic surface of level 256 over all odd finite fields},
+pdfauthor={Anonymous},pdfsubject={Mordell-Weil lattices and Tate-Shafarevich groups in constant extensions}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Sha}{\mathrm{Sha}}
+\newcommand{\Fil}{\mathrm{Fil}}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+
+\newcommand{\Reg}{\operatorname{Reg}}
+\newcommand{\cris}{\mathrm{cris}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\MW}{\operatorname{MW}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\im}{\operatorname{im}}
+\title[A surface of level 256 over finite fields]{An elliptic surface of level 256 over all odd finite fields}
+\author{Anonymous}
+\date{20 December 2026. Research draft for independent review}
+\begin{document}
+\begin{abstract}
+We descend a four-dimensional modular factor from the sixteenth cyclotomic
+field by two small point counts. This gives an $L$-polynomial at every
+odd prime and in every constant extension. Assuming function-field BSD,
+the vanishing of a weight-three coefficient detects precisely the
+reductions with positive geometric Mordell--Weil rank. At such a prime
+the rescaled height lattices are $\langle 2\rangle\oplus\langle 4\rangle$
+and $D_4$ in odd and even degrees. We determine the Tate--Shafarevich
+groups in this tower. The supersingular reduction lattice is isometric to the
+transcendental lattice with form multiplied by $p$.
+We also relate the rank jump to the alternating
+fifth powers of normalized central binomial coefficients.
+\end{abstract}
+\maketitle
+
+\section{Statements and inputs}
+Write $k_r=\F_{p^r}$ for an odd prime $p$, and put $q=p^r$.
+With the point at infinity as origin in each equation, take
+\begin{equation}\label{curve}
+ E\colon v^2=u(1-4u^2),\qquad
+ \cA\colon W^2=2(1-2u)(uZ^2-1)(uZ+v).
+\end{equation}
+Let $K_r=k_r(E)$, and let $S$ be the smooth relatively minimal elliptic
+surface of $\cA$. For $A=\eta(8z)$, $B=\eta(16z)$, $C=\eta(32z)$ and
+$b=-2\sqrt{-2}$ define
+\[
+ f=\frac{B^{12}}{AC^5}+bA^5C+4\frac{B^{12}}{A^5 C}-4bAC^5
+   =\sum_{n\ge1}c_n e^{2\pi inz}.
+\]
+We use the newform calculation of \cite[\S3]{Main} and the comparison
+over $K=\Q(\zeta_{16})$ of \cite[\S3]{Surf}. The former gives weight three,
+level $256$, character $\chi_{-4}$ and coefficient field $\Q(\sqrt{-2})$.
+The supports show $\bar f=f\otimes\chi_{-4}$ at odd indices.
+
+Set $\eps=\chi_{-4}(p)$, $\delta=\chi_8(p)$ and take $\alpha,\beta$ to be the
+roots of $t^2-c_pt+\eps p^2$. Define
+\[
+ e_r=\eps^r,\qquad C_r=\delta^r(\alpha^r+\beta^r),\qquad
+ d_r=\gcd(2,r).
+\]
+
+\begin{theorem}\label{euler}
+With the convention $T=q^{-s}$, at every odd prime one has
+\[
+ L(\cA/K_r,T)
+ =(1-C_rT+e_rq^2T^2)(1-e_r C_rT+e_rq^2T^2).
+\]
+The descent to $\Q$ and this formula do not require BSD.
+\end{theorem}
+
+\noindent\textbf{External hypothesis (B).}
+We assume the function-field Birch and Swinnerton-Dyer rank identity
+for elliptic curves over global function fields of positive characteristic.
+This is a part of the result announced in \cite{OAI}. The implications
+of rank equality for finiteness and the leading term are classical
+\cite[p.~4]{BS}. Our arguments below are mathematical deductions.
+The new statements here have not been verified in Lean.
+
+\begin{theorem}\label{jump}
+Assume \textup{(B)}. Write $\Sha_r=\Sha(\cA/K_r)$. In every case
+$\cA(K_r)_{\rm tors}\simeq\Z/2\Z$.
+\begin{enumerate}
+\item If $c_p\ne0$, the geometric Mordell--Weil rank is zero and
+\[
+ \#\Sha_r=
+ \begin{cases}
+ (2q-C_r)^2/4,&e_r=1,\\
+ -C_r^2/2,&e_r=-1.
+ \end{cases}
+\]
+\item If $c_p=0$, then $p\equiv31\bmod32$.
+Equip the free quotient of $\cA(K_r)$ with the geometric height
+pairing multiplied by $2/p$. The results are
+\[
+\begin{array}{c|cccc}
+ &\text{rank}&\text{rescaled lattice}&\Reg_r&\#\Sha_r\\\hline
+ r\ {\rm odd}&2&\langle2\rangle\oplus\langle4\rangle&2p^2&p^{2(r-1)}\\
+ r\ {\rm even}&4&D_4&p^4/4&p^{2(r-2)}.
+\end{array}
+\]
+The regulator in the table uses the original geometric pairing.
+All geometric sections are defined over $k_2$. The groups have the
+following additive description compatible with constant extension:
+\[
+                 \Sha_r\simeq (k_r/k_{d_r})^{\oplus 2}.
+\]
+Here the quotient is of additive groups. In particular $\Sha_1$ and
+$\Sha_2$ are trivial.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{sum}
+Assume \textup{(B)} and the arithmetic comparison of \cite[Thm.~1.1]{Main}.
+For $\gamma_j=4^{-j}\binom{2j}j$ we have
+\[
+ p\mid \sum_{j=0}^{p-1}(-1)^j\gamma_j^5
+ \ \Longleftrightarrow\ c_p=0
+ \ \Longleftrightarrow\ \operatorname{rank}\cA(K_1)>0.
+\]
+The same holds with endpoint $(p-1)/2$. The geometric Picard number
+of $S$ is $26$ in this case and $22$ otherwise.
+\end{corollary}
+
+\section{Local models at odd primes}
+Let $a=2(1-2u)u^2$. In monic coordinates $x=aZ,y=aW$ the three
+roots are
+\[
+ \pm2(1-2u)u\sqrt u,\qquad -2(1-2u)uv .
+\]
+Over a geometric residue field the following calculations describe
+the pairwise root differences. A rescaling by $s^{2j},s^{3j}$ means
+$x=s^{2j}x_1,y=s^{3j}y_1$.
+\[
+\begin{array}{c|c|c|c|c}
+ \text{place}&s&\text{orders before rescaling}&j&\text{orders after}\\\hline
+ (0,0)&v&3,3,7&1&1,1,5\\
+ \infty&u/v&-7,-7,-5&-4&1,1,3\\
+ (1/2,0)&v&2,2,2&1&0,0,0
+\end{array}
+\]
+Indeed $u/v^2=(1-4u^2)^{-1}$ at zero, and
+$u(u/v)^2$ tends to $-1/4$ at infinity. The extra contact at zero
+comes from $(\sqrt{u})^2-v^2=4u^3$. Away from these places the roots
+stay distinct. These computations only require $2$ invertible.
+
+
+Here is a description of simultaneous resolution, including $p=3$.
+Etale locally, after translation the two singular cases have equations
+\[
+ y_1^2=x_1(x_1-s^{n+1}a_0)(x_1-sb_0),\quad a_0,b_0\text{ units},
+ \quad n=4,2.
+\]
+Blow up the triple branch point in the ruled surface. The chart
+$x_1=sx_2$ has sections $0,s^na_0,b_0$ and a new branch line at
+$s=0$. Blow up the remaining triple points, decreasing the contact
+by one at each step. There are $n+1$ branch exceptionals. Blow up each
+of the $n$ crossings of consecutive branch exceptionals and the three
+crossings with root sections. These last exceptionals are outside the
+branch. The normalized double cover is now smooth. The chain of
+$2n+1$ double components has four simple arms, including the transform
+of the original fibre, giving $I_{2n}^*$. The canonical discrepancies
+downstairs with half the branch are $1-\lfloor j/2\rfloor=0$ for
+multiplicities $j=2,3$, as required for the minimal resolution.
+All centres can be taken as relative sections or disjoint invariant
+unions of them. At zero $\sqrt u/v$ has a choice with residue $1$.
+At infinity $s\sqrt u$ has residue $\pm i/2$. Thus an unramified extension
+adjoining $i$ suffices and the construction descends to $\Z_p$.
+In particular $S$ has good reduction for every odd $p$.
+
+The fibre at zero is split. At infinity the two tips corresponding to
+the close pair interchange precisely when $e_r=-1$. This also follows
+from $\cA[2]$ over the maximal unramified local extension. It injects
+into the component group since the reduction is additive. Both groups
+have order four and the splitting fields of the roots give the action.
+Thus the product of Tamagawa factors is $16$ for $e_r=1$ and $8$
+for $e_r=-1$.
+
+Over the geometric constant field, prime-to-$p$ torsion injects at
+zero into the same group. Since $\operatorname{div}(u)=2(0,0)-2(O_E)$
+and $E$ has genus one, $u$ is not a square. Exactly one nonzero point
+of order two is rational over the geometric function field.
+The $j$-invariant has a pole of order eight at zero, by the displayed
+root differences. There is no point of order $p$. Otherwise quotient
+by its \'etale subgroup would have purely inseparable dual of degree
+$p$, forcing the original curve to be a Frobenius twist and $j$ a
+$p$th power. This proves the torsion assertion.
+
+The trivial lattice $B_0$ is generated by the fibre, zero section
+and components missing the section. Its intersection matrix has a
+unimodular plane and $D_{12}(-1)\oplus D_8(-1)$, of total determinant
+$-16$. The two Euler numbers are $14$ and $10$. The elliptic surface
+formulas \cite[\S6]{SS} in characteristic zero give
+\[
+ \chi(\cO_S)=2,\quad h^{1,0}=1,\quad h^{2,0}=2,\quad b_2=26.
+\]
+The complementary subspace $T_\ell=B_0^\perp$ in untwisted geometric
+$H^2$ has dimension four. Smooth proper base change transports this
+description to the good fibres for $\ell\ne p$.
+
+\section{Descent of the modular factor}
+We first give a representation argument, then describe a rational map
+explaining the twist geometrically.
+
+\subsection{The two small traces}
+For $t\in E(k_r)$ let $a_t=q+1-\#\cA_t(k_r)$ on a good fibre
+and $a_t=0$ on an additive fibre. If $F$ denotes geometric Frobenius
+over $k_1$, then
+\begin{equation}\label{tf}
+ \tr(F^r\mid T_\ell)=-\sum_{t\in E(k_r)}a_t .
+\end{equation}
+Indeed pullback and the section identify $H^1$ with that of $E$,
+and duality gives $H^3$. A bad fibre contributes
+$1+q\,\#\{\text{fixed components}\}$, by its tree of rational curves.
+The extra components therefore cancel the corresponding part of the
+trivial lattice in the trace formula. This proves \eqref{tf} also for
+a nonsplit fibre. Exponentiating the local trace series gives
+$L(\cA/K_r,T)=\det(1-F^rT\mid T_\ell)$.
+
+At both $p=3$ and $5$ the only good rational base points are
+$(\pm1/2,0)$. For the count use $x=uZ$ and
+\[
+ (uW)^2=2u(1-2u)(x^2-u)(x+v).
+\]
+At $u=1/2$ divide both sides by $v^2$ before specialization. The
+factor becomes $2/(1+2u)=1$. The two quadratic character sums are
+$0,0$ at $3$ and $-4,-4$ at $5$. Thus the two traces in \eqref{tf}
+are $0,-8$.
+
+\subsection{The rational descent}
+Work at $\ell=2$ over $\overline{\Q}_2$. Let $V$ be the two-dimensional
+representation attached to $f$, with the convention giving trace
+$c_p$ on geometric Frobenius. We use its absolute irreducibility
+as in \cite[\S2]{Tower}. Write $G=G_{\Q}$, $H=G_K$. The comparison
+in \cite[\S3]{Surf} identifies the restriction of $T_2$ to $H$ with
+two copies of $V|_H$, since $\chi_{-4}|_H=1$.
+
+For clarity, $V|_H$ is irreducible. It is semisimple since the conjugates
+of any simple $H$-submodule span $V$. On $\operatorname{End}_H(V)$
+the finite abelian group $G/H$ acts by conjugation. Any occurring
+character gives a self-twist of $V$ by that character or its inverse.
+Such a character is trivial at $3$ and $5$, since $c_3=b$ and $c_5=4$.
+These two residues generate $(\Z/16)^\times$. Hence the endomorphisms
+are scalars. The same character argument can be applied to semisimplifications
+if one only seeks Frobenius polynomials.
+
+Consequently evaluation gives $T_2=V\otimes\operatorname{Hom}_H(V,T_2)$,
+and the second factor is a sum of two characters $\mu_1,\mu_2$ of
+$G/H$. At $5$ their sum is $-8/4=-2$, so both have value $-1$.
+At $3$ their sum is zero. As $3^2=5^2\bmod16$, their values at $3$
+are $1,-1$. They are $\chi_8,\chi_{-8}$, the quadratic characters of
+discriminants $8,-8$. Thus
+\[
+             T_2\simeq\chi_8\otimes(V\oplus V_{\bar f}).
+\]
+This proves Theorem~\ref{euler} by taking powers of the four eigenvalues.
+In particular omitting the quadratic twist fails already at $p=5$.
+
+\subsection{An explicit map to the quadratic twist}
+Let $S'$ be given by \eqref{curve} with the factor $2$ removed from
+the right side. We exhibit a rational map over $\Q$ from the universal
+elliptic surface of level $\Gamma_1(256)$ to $S'$. On $X_1(256)$ let
+\[
+ H_0=A^{11}C^7/B^{18},\quad
+ \lambda=16A^8C^{16}/B^{24},\quad
+ 1-\lambda=A^{16}C^8/B^{24},\quad w=2A^6C^6/B^{12}.
+\]
+The theta identities of \cite[\S3]{Surf} give the two complementary
+expressions. The eta criterion for $H_0$ gives weight zero, the two
+sums $24,120$, and product of levels with their signed powers $2^{-4}$.
+Thus $H_0$ is a modular function on $X_0(256)$, defined over $\Q$ by
+its rational expansion at infinity \cite{Newman,RW}. We have
+$2H_0^2=w(1-\lambda)$ and $w^4=\lambda(1-\lambda)$.
+
+On the generic marked curve $(D,P)$ take $\pi:D\to D'=D/\langle16P\rangle$
+and $P'=\pi(P)$. In a monic cubic for $D'$ label the roots
+$e_1,e_3$ by $8P'$ and the unique nonzero two-torsion point in the
+cyclic subgroup $\pi(D[16])$. The two subgroups of order sixteen
+have trivial intersection and are defined over the base. Label the
+remaining root $e_2$. Analytically with $P=1/256$ and period ratio
+$z$, the quotient is multiplication by $16$ to period ratio $16z$.
+The image of $D[16]$ is generated by $z$. Thus $e_1,e_2,e_3$
+correspond to $1/2,(1+16z)/2,8z$, respectively.
+The half-period formula gives $(e_2-e_3)/(e_1-e_3)=\lambda$.
+In particular $\lambda$ and $w=2H_0^2/(1-\lambda)$ are rational
+over the modular function field. The tangent at $R=4P'$ has equation
+$y_D=m(x_D-e_1)$ with $m\ne0$. Substitution into the cubic and evaluation
+of the residual monic quadratic at $e_3$ give
+$m^2(e_1-e_3)=(e_3-x_R)^2$. Hence
+\[
+ X=(x_D-e_3)/(e_1-e_3),\qquad Y_0=y_D/(e_1-e_3)^{3/2}
+\]
+are available over that field, with $Y_0^2=X(X-1)(X-\lambda)$.
+Pull them back along $\pi$. The map to $S'$ is
+\[
+ u=w^2,\quad v=(1-2\lambda)w,\quad Z=(2X-1)/w,\quad
+ W'=4H_0Y_0\left(1-\frac{w^2}{1-\lambda}\right).
+\]
+Indeed $(1-\lambda)(1-w^2/(1-\lambda))^2=1-2u$,
+$uZ^2-1=4X(X-1)$ and $uZ+v=2w(X-\lambda)$. The map is dominant,
+with nonconstant base map and finite generic fibre map. Its composite
+with $W=\sqrt2\,W'$ is the map of \cite[\S3]{Surf}, up to inversion.
+The conjugation of $\sqrt2$ changes the sign of $W$. Fibrewise
+inversion acts by $-1$ on the two holomorphic two-forms and on their
+conjugates, which span the complex complement. This recovers the twist.
+
+
+\section{Detecting the rank jump}
+The weight-three regularity implication is classical.
+By Ulmer \cite[Thm.~1]{U95}, under \textup{(B)} the operator $U_p$
+on weight three at level $\Gamma_1(pN)$ is semisimple if $p\nmid N$.
+For a normalized newform $g$ of level $N$ and character $\chi$ its old
+plane with basis $g(z),g(pz)$ has matrix
+\[
+               \begin{pmatrix}a_p&1\\-\chi(p)p^2&0\end{pmatrix}.
+\]
+A repeated root would make this nonscalar matrix nonsemisimple.
+Together with Deligne's purity this gives $|a_p|<2p$ at every complex
+embedding. See also \cite[\S\S1,3]{CE} for the crystalline approach.
+In applying this implication the new input in \cite{OAI} is the BSD
+hypothesis. No priority claim for the implication is intended.
+
+Write $D_1,D_3,D_5,D_7$ for the four unsigned eta products in order,
+so $f=D_1+bD_3+4D_5-4bD_7$. For $j=p\bmod8$ put
+$h=[t^p]D_j$, where $t=e^{2\pi iz}$.
+Then $|c_p|^2=\kappa_j h^2$ with $\kappa_j=1,8,16,128$, respectively.
+For $j=1$, $h$ is even. Indeed, with $P(t)=\prod_{n\ge1}(1-t^n)$, Jacobi's identity gives
+\[
+ D_1=tP(t^{16})^{12}/(P(t^8)P(t^{32})^5)
+ \equiv tP(t^8)^3\equiv\sum_{n\ge0}t^{(2n+1)^2}\pmod2 .
+\]
+Thus if $p\mid h$ and $h\ne0$, one gets $|c_p|\ge 2p$ in the first
+case and $|c_p|>2p$ in the other three. Under \textup{(B)} we conclude
+\begin{equation}\label{unit}
+                  p\mid h\quad\Longleftrightarrow\quad c_p=0 .
+\end{equation}
+When $c_p=0$, the mod-four congruences of \cite[\S2]{Res} give
+$0\equiv(p+1)/s_j\bmod4$ where $(s_1,s_3,s_5,s_7)=(1,4,-2,8)$.
+Only $p\equiv31\bmod32$ survives.
+
+If $c_p\ne0$, then $c_p$ is a unit at every place above $p$ by
+\eqref{unit}. With $v(p)=1$, the two roots have valuations $0,2$.
+No power of either normalized root $\alpha/p,\beta/p$ is a root
+of unity. Theorem~\ref{euler} now gives analytic rank zero in all
+constant extensions. If $c_p=0$ then $\eps=-1$ and the roots are
+$p,-p$. We obtain
+\begin{equation}\label{Ljump}
+ L(\cA/K_r,T)=
+ \begin{cases}
+   (1-q^2T^2)^2 & r\text{ odd},\\
+   (1-qT)^4 & r\text{ even}.
+ \end{cases}
+\end{equation}
+The ranks follow by \textup{(B)}. A geometric section is defined over
+some finite extension. Thus the geometric rank is either $0$ or $4$.
+Shioda--Tate adds $22$ for the geometric Picard number. Finally, the
+criterion of \cite[Thm.~1.1]{Main} for either truncation is
+$p\mid\delta(c_p^2-\eps p^2)$, equivalently $p\mid h$.
+This proves Corollary~\ref{sum}.
+
+\section{Heights and the two smallest constant fields}
+Normalize the height pairing by dividing the N\'eron--Tate pairing
+by $\log q$. This is minus the intersection pairing after projection
+off $B_0$ by \cite[Prop.~4.3.1]{UJ}. It is unchanged by extending
+constants. Let $\Reg_r$ denote its determinant on the free quotient,
+equal to one in rank zero. There is no constant trace since $j$ is
+nonconstant. The genus factor is one, the differential height is
+$q^2$ and the squared torsion order is four. In the notation of
+\cite[pp.~3--4]{BS}, for $s_r=\operatorname{rank}\cA(K_r)$,
+\begin{equation}\label{bsd}
+ \left.\frac{L(\cA/K_r,T)}{(1-qT)^{s_r}}\right|_{T=q^{-1}}
+ =\frac{\tau_r\,\Reg_r\,\#\Sha_r}{4q^2},\qquad
+ \tau_r=\begin{cases}16&e_r=1,\\8&e_r=-1.\end{cases}
+\end{equation}
+In rank zero substitution yields both claimed formulas. In particular
+$-C_r^2/2$ is positive in the nonsplit case. For $c_p=0$ the two
+leading coefficients in \eqref{Ljump} are $4,1$, so
+\begin{equation}\label{prod}
+ \Reg_r\#\Sha_r=2q^2\quad(r\text{ odd}),\qquad
+ \Reg_r\#\Sha_r=q^2/4\quad(r\text{ even}).
+\end{equation}
+
+\begin{lemma}\label{even}
+Over any algebraic extension of the constant field, the height
+pairing multiplied by $2/p$ is even and integral on the free part.
+\end{lemma}
+\begin{proof}
+Work over the algebraic closure. We first compute
+$h^1(S,\Omega^1_S)=22$. The bundle $R^1\pi_*\cO_S$ for the elliptic
+fibration has degree $-2$, so $h^1(\cO_S)=1$ and $h^2(\cO_S)=2$.
+Every regular one-form comes from $E$. In fact a nonzero relative
+component on the generic fibre would split the cotangent extension
+there, since it would generate the relative differentials. The
+Kodaira--Spencer class would vanish. Equivalently the first order
+variation of the generic fibre along a base derivation would be trivial,
+forcing $dj=0$. The pole of order eight excludes this. Pullback along
+the zero section accounts for the remaining forms. Thus $h^0(\Omega^1_S)=1$,
+and by Serre duality $h^2(\Omega^1_S)=1$. In the lift
+$\chi(\Omega^1_S)=-20$, giving the assertion.
+
+The $22$ logarithmic first Chern classes from $B_0$ are independent
+in $H^1(\Omega^1_S)$. Indeed pull them back to the normalizations
+of the generating curves, taking a smooth fibre for the fibre class.
+The trace of the logarithmic class of a line bundle on a smooth
+projective curve is its degree in the ground field, by the residue
+description of the trace. The resulting matrix has determinant $-16$,
+a unit. Therefore these classes form a basis. Orthogonal projection
+off $B_0$ has coefficients in $\Z_{(p)}$. Any projected divisor has
+zero logarithmic class by the same tests. Pulling back to each
+normalized integral curve shows that its intersection with every
+divisor lies in $p\Z_{(p)}$.
+
+Finally, the only denominators away from $p$ come from the two
+root lattices. For $D_n$, $n=8,12$, the nonidentity simple arms
+give the vector or the two spin weights. Their squares are $1,n/4$,
+and their mutual products are in $\frac12\Z$
+\cite[\S11.8, Table~4]{SS}. Thus the unscaled height is half-integral
+with integral diagonal. Combining the two assertions proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of the lattice and order assertions in Theorem~\ref{jump}]
+Suppose $c_p=0$. Let $L_r$ be the lattice of the free quotient with the
+pairing of Lemma~\ref{even}. Write $D_r=\det L_r$ in this paragraph.
+From \eqref{prod},
+\[
+                  D_1\#\Sha_1=8,\qquad D_2\#\Sha_2=4 .
+\]
+A finite Tate--Shafarevich group of an elliptic curve over a global
+field has square order by the alternating Cassels--Tate pairing
+\cite{PS}. Only the prime $2$ matters here. An even binary Gram
+matrix has determinant $0$ or $3$ modulo four, ruling out $D_1=2$.
+In rank four $D_2=1$ is impossible. The ball of radius $\sqrt2$
+has volume $2\pi^2>16$, so Minkowski's theorem, with a slightly smaller
+radius, would give a nonzero vector of squared length less than two.
+Hence $D_1=8,D_2=4$ and both groups are trivial.
+
+Let $\Lambda$ be the geometric free quotient. The arithmetic
+Frobenius $g$ on sections satisfies $g^2=1$ on $\Lambda$ since $L_2$
+has full rank. There is no torsion obstruction to descent. If a
+section satisfies $g^rP=P+T$ for torsion $T$, specialize at the split
+additive fibre at zero. The component of $T$ must vanish and torsion
+injects there. Hence $\Lambda^{g^r}=L_r$ and all sections are defined
+over $k_2$. This gives the regulators at every level and, by
+\eqref{prod}, the asserted orders.
+
+Binary reduction gives $L_1=\langle2\rangle\oplus\langle4\rangle$.
+Indeed a reduced Gram matrix with diagonal $2a,2c$ and off-diagonal
+$h$ has $|h|\le a\le c$ and $8=4ac-h^2\ge3a^2$. Thus $a=1,h=0,c=2$.
+The automorphism
+\[
+ J:(u,v,Z,W)\longmapsto(u,-v,-Z,iW)
+\]
+is an isometry on sections, with $J^2=-1$ and $gJ=-Jg$ because
+$p\equiv3\bmod4$. Here $i^2=-1$. Thus $J$ exchanges the fixed and
+negative eigensublattices. Let $e,f$ be the orthogonal basis of
+$L_1$ of norms $2,4$, and $e'=Je,f'=Jf$.
+The sum of the two eigensublattices has index four in $\Lambda$.
+The quotient of $\Lambda$ by that sum is killed by two, by applying $1\pm g$.
+More precisely the gluing subgroup projects injectively to the
+discriminant group of each summand by primitivity. It is therefore
+the graph of an anti-isometry on their full two-torsion subgroups.
+The three nonzero classes $e/2,f/2,(e+f)/2$ have squares
+$1/2,1,3/2$ modulo $2\Z$. There is exactly one such anti-isometry.
+Consequently we adjoin
+\[
+                 (e+e'+f')/2,\qquad (f+f')/2 .
+\]
+In ordinary Euclidean coordinates take
+$e=(1,1,0,0)$, $e'=(1,-1,0,0)$, $f=(0,0,2,0)$, $f'=(0,0,0,2)$.
+Every displayed vector has even coordinate sum. The determinant
+is four, so the resulting lattice is all of $D_4$. In this realization
+\[
+ g(x)=(x_2,x_1,x_3,-x_4),\qquad
+ J(x)=(x_2,-x_1,-x_4,x_3).
+\]
+\end{proof}
+
+
+\section{The full group in the rank jump case}
+Continue with $c_p=0$, so $p\ge31$. We give the calculation over the
+finite fields themselves. Some integral preliminaries follow
+\cite[\S\S7--8]{Primary}, with a nonsplit trivial lattice and a
+different Frobenius relation. Put $W_r=W(k_r)$, let $\sigma$ denote
+Witt Frobenius, and write $M_r^j=H^j_{\cris}(S_{k_r}/W_r)$, with
+Frobenius $F=F_0\otimes\sigma$.
+
+\subsection{The integral complement}
+Comparison with the lift gives crystalline ranks $1,2,26,2,1$.
+The Hodge numbers computed in Lemma~\ref{even} and duality give just
+these sums in every degree. The crystalline reduction exact sequences
+\[
+ 0\to M_r^j/p\to H^j_{\rm dR}(S_{k_r}/k_r)\to M_r^{j+1}[p]\to0
+\]
+and the Hodge spectral sequence imply torsion freeness and degeneration.
+The conjugate spectral sequence also degenerates, by Cartier and
+the same dimensions. The reduction of crystalline Frobenius factors
+through the surjection onto $H^j(\cO)$ and the semilinear injection
+from the conjugate edge. In degree two it has rank two modulo $p$.
+
+The trivial part splits off integrally since its determinant is a
+unit. For the two exchanged components $D,D'$ take the classes of
+$D+D'$ and $i(D-D')$ over $W_2$, with $i^2=-1$. The latter notation
+means the scalar $i$ times a difference of classes. Both vectors
+descend, since $\sigma i=-i$. The determinant of this change of basis
+is a unit. On the descended trivial summand $F_0/p$ acts by signs.
+Write $T$ for its orthogonal complement in $M_1^2$.
+
+The rank computation over $k_2$ gives four independent sections
+modulo torsion. Together with the trivial classes they have nonsingular
+rational intersection matrix by the height formula. Their crystalline
+classes therefore span after inverting $p$. On these classes the square
+of Frobenius acts as $p^2$. This proves $F_0^2=p^2$ on $T$ integrally.
+The key here is the divisor basis. The characteristic polynomial alone
+would not justify the assertion.
+
+On $T/pT$, $\ker F_0=\im F_0$ has dimension two. Lift a basis
+of the quotient by this kernel to $a_1,a_2$ and put $b_j=F_0a_j$.
+These four vectors form an integral basis, with
+$F_0b_j=p^2a_j$.
+
+\subsection{A cokernel over Witt vectors}
+Write $X=S_{k_r}$ and $\mathcal C=R\varprojlim_n R\Gamma_{\rm fppf}
+(X,\mu_{p^n})$. By the Brauer comparison with section
+\cite[Prop.~5.3.1]{UJ}, $\Br(X)\simeq\Sha_r$. The group is finite by
+\textup{(B)}. Kummer theory makes $H^2_{\rm fppf}(X,\mu_{p^n})$ finite,
+since $\operatorname{Pic}(X)/p^n$ is finite. The first derived limit
+of these groups vanishes. In degree three the inverse limit of the
+Kummer sequences gives
+\[
+ 0\longrightarrow\Br(X)\{p\}\longrightarrow H^3(\mathcal C)
+ \longrightarrow T_p H^3_{\rm fppf}(X,\mathbb G_m)\longrightarrow0 .
+\]
+Indeed on $\Br(X)/p^n$ the transitions are natural projections,
+and on the torsion of $H^3(\mathbb G_m)$ they are multiplication
+by $p$. The right group is torsion free. Thus the torsion of
+$H^3(\mathcal C)$ is precisely $\Br(X)\{p\}$.
+
+The weight-one syntomic comparison \cite[Thms.~1.5, 4.5]{Gr} for smooth
+schemes over perfect fields gives a fibre sequence
+\[
+ \mathcal C\longrightarrow N^1R\Gamma_{\cris}(X/W_r)
+ \xrightarrow{\,F/p-1\,} R\Gamma_{\cris}(X/W_r).
+\]
+The cofiber of the inclusion of the first Nygaard piece is
+$R\Gamma(X,\cO_X)$ \cite[(5.1)--(5.2)]{Gr}.
+Since $M_r^{j-1}\to H^{j-1}(\cO_X)$ is surjective, the group
+$H^j(N^1R\Gamma_{\cris}(X/W_r))$ injects into $M_r^j$ with image
+\[
+ L_r^j=\ker\big(M_r^j\to H^j(\cO_X)\big)
+       =\{x\in M_r^j:F x\in pM_r^j\}.
+\]
+In particular $L_r^3$ is torsion free. The long exact sequence yields
+\begin{equation}\label{nyg}
+ \Sha_r\{p\}=\operatorname{coker}
+   (F/p-1:L_r^2\to M_r^2)_{\rm tors}.
+\end{equation}
+The target is the full crystalline lattice. On the trivial summand
+the maps are $\pm\sigma-1$. A lift of a normal basis makes $\sigma$
+a cyclic permutation. The cokernels are torsion free since $2$ is
+invertible.
+
+On each of the two remaining blocks the source has basis $(pa_j,b_j)$
+and the target $(a_j,b_j)$. The map on coordinates is
+\[
+       (x,y)\longmapsto (u,v)=\big(p(\sigma y-x),\sigma x-y\big).
+\]
+Replacing $u$ by $u+p\sigma v$ gives first coordinate
+$p(\sigma^2-1)x$. The cokernel is $W_r/pI_r$, where
+$I_r=(\sigma^2-1)W_r$. A normal basis shows that $W_r/I_r$ has no
+torsion. Hence the torsion is $I_r/pI_r$, and $\sigma^2-1$ induces
+\[
+              k_r/k_{d_r}=W_r/(pW_r+W_{d_r})
+                  \ \xrightarrow{\ \sim\ }\ I_r/pI_r.
+\]
+The order calculation in \eqref{prod} shows that there is no other
+primary part. This proves the remaining assertion of
+Theorem~\ref{jump}.
+
+\subsection{Descent and a test case}
+The bases for $T$ were chosen over $\Z_p$, so the identifications
+are compatible with inclusions and automorphisms of constants. In
+particular for $a\mid r$ the restriction is induced by $k_a\subset k_r$
+in each coordinate. It is injective since $k_a\cap k_{d_r}=k_{d_a}$.
+Since $\operatorname{res}\circ\operatorname{cor}
+=\sum_{\gamma\in\Gamma}\gamma$ for $\Gamma=\Gal(k_r/k_a)$,
+injectivity of restriction implies that
+corestriction is given by field trace. This map is surjective.
+For $n=r/a$ we obtain
+\[
+ \Sha_r^\Gamma/\operatorname{res}\Sha_a\simeq
+ \begin{cases}
+ 0,&p\nmid n,\\
+ (k_{d_a})^{\oplus2},&p\mid n .
+ \end{cases}
+\]
+Indeed $H^1(\Gamma,k_r)=0$ by the normal basis theorem, so the
+quotient is two copies of $H^1(\Gamma,k_{d_r})$. The generator
+acts on this last coefficient space by signs. On the negative part
+its difference from the identity is invertible. On the fixed part
+$k_{d_a}$ the norm is multiplication by $n$.
+
+For instance $c_{31}=0$ by the eta expansion. Then $\Sha_1=0$ but
+$\Sha_{31}^{\Gal(k_{31}/k_1)}\simeq(\Z/31\Z)^2$. This exhibits the
+failure of surjectivity onto invariants when the extension degree
+is divisible by the characteristic, under \textup{(B)}.
+
+\subsection*{Finite checks}
+The script \texttt{check\_surface.py} compares the trace formula
+with direct character sums over $45$ prime fields, $10$ quadratic,
+$3$ cubic and one quartic extension. For $p=31$ it obtains traces
+$0$ and $3844$ in degrees one and two. It also checks the two Gram
+determinants and the actions on the $24$ roots of $D_4$.
+The calculations serve to check signs and integral conventions.
+
+
+\section{A reduction lattice}
+For comparison with the rank-two example of Shioda and Sch\"utt
+\cite[Prop.~10]{Example}, write $T_{\C}$ here for the integral
+transcendental lattice of the complex surface, taken in torsion-free
+cohomology. At a prime with $c_p=0$ let $R_p$ be the orthogonal
+complement of the specialized characteristic-zero N\'eron--Severi
+lattice in the geometric special N\'eron--Severi lattice, with sign
+reversed. Write $M[t]$ for multiplication of the pairing by $t$.
+
+\begin{corollary}
+Assume \textup{(B)} and $c_p=0$. Then
+\[
+              T_{\C}\simeq D_4,\qquad R_p\simeq D_4[p].
+\]
+In the second identification the actions of $g,J$ are the same
+as in the height coordinates above.
+\end{corollary}
+\begin{proof}
+Over $\C$, the trivial lattice has full Picard rank by $h^{1,1}=22$.
+The geometric torsion is still of order two, by the additive fibre
+and the nonsquare $u$. The characteristic-zero N\'eron--Severi lattice
+$U$ is therefore obtained by adjoining the two-torsion section and
+has determinant $-4$. By \cite[Thms.~6.2, 6.3]{SS}, here and on the special fibre one can take
+torsion-free N\'eron--Severi lattices without changing these indices.
+Indeed a torsion divisor class must map under Shioda--Tate to torsion.
+The trivial lattice has no torsion, and the nonzero two-torsion section
+cannot be made numerically trivial by adding a trivial lattice element.
+It meets a nonidentity arm, giving a fundamental weight outside the
+$D_{12}$ root lattice at zero.
+
+The free integral cohomology in degree two is unimodular and the
+divisor lattice primitive by Lefschetz $(1,1)$. The canonical bundle formula gives $K_S\equiv 2[\mathrm{fibre}]$,
+so the form is even by Wu's formula. Hence $T_{\C}$ is
+positive even of rank four and determinant four. The isometry $J$
+has square equal to fibre inversion, acting by $-1$ on the two
+holomorphic two-forms and their conjugates. These exhaust the
+complexified complement since $h^{1,1}=22$. Thus the lattice is free of rank
+two over $\Z[i]$. The Hermitian form with real part the given form
+has integral Gaussian entries and determinant two, since the real
+determinant is its square. Extend a shortest nonzero vector to a
+Gaussian basis and reduce the second vector by a nearest Gaussian
+multiple. The diagonal is $2a,2c$ and the off-diagonal $z$ satisfies
+$c\ge a$ and $|z|^2\le 2a^2$. Thus $2=4ac-|z|^2\ge2a^2$, giving
+$a=c=1$ and $|z|^2=2$. This determines the form up to units. The
+lattice $D_4$ with the displayed $J$ has the same invariants.
+
+On the special fibre $U$ remains primitive by Shioda--Tate, since
+it already includes the full torsion. By the height discriminant
+formula \cite[(22)]{SS}, the geometric N\'eron--Severi lattice $N$
+has absolute determinant $16(p^4/4)/4=p^4$. In particular it is
+unimodular at two. The projection $N\to U^\vee$ is surjective at
+two by primitivity and unimodularity there, and $U$ is unimodular
+at every odd prime. Thus $[N:U\oplus U^\perp]=4$.
+
+The projected lattice $N/U$ is $D_4[p/2]$ up to sign, and $R_p$
+has index four in it. Its vectors have integral pairing with $N/U$,
+so their four coordinates all have the same parity. This condition
+already cuts out a sublattice of index four. The map
+\[
+ x\longmapsto (x_3+x_4,x_3-x_4,x_1+x_2,x_1-x_2)
+\]
+maps $D_4$ onto that sublattice, multiplies the pairing by two,
+and commutes with $g,J$. This proves both assertions.
+\end{proof}
+
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Main} Anonymous, \emph{Alternating fifth powers of normalized
+central binomial coefficients and a twisted symmetric square},
+release \texttt{d5-unweighted-2026-12-15}.
+\bibitem{Res} Anonymous, \emph{Nonordinary primes and an exact boundary law
+for alternating fifth powers},
+release \texttt{d5-residues-2026-12-15}.
+\bibitem{Tower} Anonymous, \emph{Extremal traces for a weight-three newform
+of level 256}, release \texttt{d5-extremal-2026-12-15}.
+\bibitem{Surf} Anonymous, \emph{An elliptic surface for the positive
+extremal trace at level 256},
+release \texttt{d5-surface-2026-12-15}.
+\bibitem{Primary} Anonymous, \emph{Two primary parts of the Tate--Shafarevich
+group at level 256}, release \texttt{d5-ramification-2026-12-15}.
+\bibitem{CE} R. Coleman and B. Edixhoven, \href{https://arxiv.org/abs/alg-geom/9611013}{\emph{On the semi-simplicity of the $U_p$-operator on modular forms}}.
+\bibitem{Gr} L. Grammatica, \href{https://arxiv.org/pdf/2507.08568v2\#page=28}{\emph{Some applications of the Nygaard filtration and quasisyntomic descent in positive characteristic}}, Theorem 4.5.
+\bibitem{OAI} OpenAI, \emph{The Tate conjecture for divisors in positive characteristic}, December 2026. See \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/386.md}{family 386, commit 25d68c07}, and the \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/Comparator.lean}{function-field statements}.
+\bibitem{PS} B. Poonen and M. Stoll, \href{https://arxiv.org/abs/math/9911267}{\emph{The Cassels--Tate pairing on polarized abelian varieties}}.
+\bibitem{RW} J. Rouse and J. J. Webb, \href{https://arxiv.org/abs/1311.1460}{\emph{On spaces of modular forms spanned by eta-quotients}}.
+\bibitem{Newman} D. Savitt, \href{https://math.jhu.edu/~savitt/papers/pdfs/newman.pdf}{\emph{An elementary proof of Newman's eta-quotient theorem}}.
+\bibitem{SS} M. Sch\"utt and T. Shioda, \href{https://arxiv.org/abs/0907.0298}{\emph{Elliptic surfaces}}.
+\bibitem{Example} T. Shioda and M. Sch\"utt, \href{https://arxiv.org/abs/math/0611103}{\emph{An interesting elliptic surface over an elliptic curve}}.
+\bibitem{U95} D. Ulmer, \href{https://doi.org/10.1155/S1073792895000262}{\emph{A construction of local points on elliptic curves over modular curves}}, IMRN 1995, 349--363.
+\href{https://dlulmer.github.io/research/papers/1995b.pdf\#page=2}{Author's version, Theorem 1}.
+\bibitem{UJ} D. Ulmer, \href{https://arxiv.org/abs/1203.5573}{\emph{CRM lectures on curves and Jacobians over function fields}}, Propositions 4.3.1 and 5.3.1.
+\bibitem{BS} D. Ulmer, \href{https://arxiv.org/abs/1806.01961}{\emph{On the Brauer--Siegel ratio for abelian varieties over function fields}}, pp.~3--4.
+\end{thebibliography}
+\end{document}

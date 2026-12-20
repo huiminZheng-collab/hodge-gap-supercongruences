@@ -1,0 +1,23 @@
+p= 3 r=1 trace=    0 good_fibres=   2
+p= 5 r=1 trace=   -8 good_fibres=   2
+p= 7 r=1 trace=    0 good_fibres=   6
+p=11 r=1 trace=    0 good_fibres=  10
+p=13 r=1 trace=  -40 good_fibres=  18
+p=17 r=1 trace=  -20 good_fibres=  14
+p=31 r=1 trace=    0 good_fibres=  30
+p= 3 r=2 trace=   20 good_fibres=  14
+p= 5 r=2 trace=  -68 good_fibres=  30
+p= 7 r=2 trace=  -60 good_fibres=  62
+p=11 r=2 trace=   84 good_fibres= 142
+p=13 r=2 trace=  124 good_fibres= 158
+p=17 r=2 trace= -956 good_fibres= 318
+p=19 r=2 trace= 1044 good_fibres= 398
+p=23 r=2 trace= 1860 good_fibres= 574
+p=29 r=2 trace=-2564 good_fibres= 798
+p=31 r=2 trace= 3844 good_fibres=1022
+p= 3 r=3 trace=    0 good_fibres=  26
+p= 5 r=3 trace=  472 good_fibres= 146
+p= 7 r=3 trace=    0 good_fibres= 342
+p= 3 r=4 trace= -124 good_fibres=  62
+counts_by_degree {1: 45, 2: 10, 3: 3, 4: 1} mismatches=0
+D4 roots=24 fixed_roots=2 Gram_determinants=4,8 gluing=unique

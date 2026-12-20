@@ -1,0 +1,9 @@
+p 3 L ((0, 348782), (491043, 0))
+degree 2 step 0 M 7 S,F (1161, 1026) sign -1
+degree 2 step 1 M 9 S,F (10935, 10935) sign 1
+degree 2 step 2 M 11 S,F (157464, 19683) sign -1
+p 5 L ((2513488, 0), (0, 241627135))
+degree 2 step 0 M 7 S,F (1750, 76375) sign -1
+degree 2 step 1 M 9 S,F (828125, 1125000) sign -1
+degree 1 step 0 M 6 S,F (2200, 13425) sign -1
+degree 1 step 1 M 8 S,F (268750, 121875) sign -1

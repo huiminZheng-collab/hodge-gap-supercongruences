@@ -1,5 +1,13 @@
 # Research releases
 
+## 20 December 2026 — An elliptic surface of level 256 over all odd finite fields
+
+[Paper](releases/d5-constant-fields-2026-12-20/paper/d5_constants.pdf) · [Arithmetic note](releases/d5-constant-fields-2026-12-20/filtered-differences.md) · [Sources and checks](releases/d5-constant-fields-2026-12-20/README.md) · [RFC 3161](releases/d5-constant-fields-2026-12-20/timestamp/VERIFICATION.md) · [ZIP](archives/d5-constant-fields-2026-12-20.zip) · [Checksum](archives/d5-constant-fields-2026-12-20.zip.sha256)
+
+The nine-page draft uses the earlier cyclotomic comparison to compute the L-polynomial over each constant extension. The rank jump, height lattices and Tate–Shafarevich groups are conditional on function-field BSD. The paper credits Ulmer's weight-three implication and records the external input from OpenAI family 386. Two accompanying notes develop higher differences for alternating sums and treat the reflection signs for even powers.
+
+The signed release manifest has SHA-256 716273572c3974f80e7d5f5206ed6df63eb7b389ed80b8b371d693818204739b. Sigstore dated this digest to 2026-12-20 03:42:56 UTC. Archive SHA-256 is d000eb425ef06d68c0c7eae1375368c17fcb4172ad9944cae9f7738c0dda7b59. Earlier frozen versions are unchanged.
+
 ## 20 December 2026 — An explicit quadratic correction for cubic supercongruences at split primes
 
 [Paper](releases/d3-quadratic-lift-2026-12-20/paper/d3_lift.pdf) · [Sources and checks](releases/d3-quadratic-lift-2026-12-20/README.md) · [RFC 3161](releases/d3-quadratic-lift-2026-12-20/timestamp/VERIFICATION.md) · [ZIP](archives/d3-quadratic-lift-2026-12-20.zip) · [Checksum](archives/d3-quadratic-lift-2026-12-20.zip.sha256)
