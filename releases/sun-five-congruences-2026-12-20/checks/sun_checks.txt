@@ -1,0 +1,14 @@
+old boundary h5 c5 1 4 A5 vs 25V/16 mod 125 25 75
+weighted 5 (48, -192) 20 5
+weighted 5 (63, -4032) 10 15
+Ramanujan sum 5 [8, 17, 10, 0, 0] 10
+weighted 7 (72, 576) 7 42
+weighted 13 (63, -4032) 65 104
+Ramanujan sum 13 [8, 160, 142, 80, 52, 65, 65, 0, 0, 0, 0, 0, 0] 65
+original convolution 0..250 matches the exact recurrence
+2.3 evaluations 159
+2.4 centers 53
+2.4 weighted pairs 155
+2.5 indices 259
+2.6 indices 92
+2.7 indices 59

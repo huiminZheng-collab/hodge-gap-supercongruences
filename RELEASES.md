@@ -1,5 +1,13 @@
 # Research releases
 
+## 20 December 2026 — Five congruences for a Legendrian sequence
+
+[Combined paper](releases/sun-five-congruences-2026-12-20/paper/sun_five.pdf) · [Revised 2.4](releases/sun-five-congruences-2026-12-20/paper/sun24_revised.pdf) · [Corrections](releases/sun-five-congruences-2026-12-20/CORRECTIONS.md) · [Sources and checks](releases/sun-five-congruences-2026-12-20/README.md) · [RFC 3161](releases/sun-five-congruences-2026-12-20/timestamp/VERIFICATION.md) · [ZIP](archives/sun-five-congruences-2026-12-20.zip) · [Checksum](archives/sun-five-congruences-2026-12-20.zip.sha256)
+
+This draft presents proofs of Z.-H. Sun’s Conjectures 2.3–2.7. It includes a replacement proof of 2.4, a prime-power estimate for mixed digit types in the truncated Clausen identity and a coefficient congruence for signed Laurent polynomials. The two PDFs share the corrected proof. The bibliography records previous treatments and external dependencies. Independent review is welcome.
+
+The signed release manifest has SHA-256 959eb82b42c58b7db60b2d3b16447597adfc902a8d318dcc32299d035722ee1d. Sigstore dated this digest to 2026-12-20 05:02:07 UTC. Archive SHA-256 is 990f5c6e4929d7108bb75c6af5c454dd2a8c1927572a16e19be141c75ba24f4b. Earlier frozen versions are unchanged.
+
 ## 20 December 2026 — All-layer supercongruences for the fourteen rigid hypergeometric data
 
 [Paper](releases/cy3-all-primes-2026-12-20/paper/cy3_layers.pdf) · [Sources and checks](releases/cy3-all-primes-2026-12-20/README.md) · [RFC 3161](releases/cy3-all-primes-2026-12-20/timestamp/VERIFICATION.md) · [ZIP](archives/cy3-all-primes-2026-12-20.zip) · [Checksum](archives/cy3-all-primes-2026-12-20.zip.sha256)

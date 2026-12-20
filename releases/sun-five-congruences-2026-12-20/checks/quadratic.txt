@@ -1,0 +1,4 @@
+quadratic and two-layer checks 451
+dash-stable 128 next degree odd 265 next degree even 186
+nonstable p=13 u=1/5 B1=845 B2=0 mod 2197
+nonstable p=13 u=1/10 B1=1859 B2=2028 mod 2197
