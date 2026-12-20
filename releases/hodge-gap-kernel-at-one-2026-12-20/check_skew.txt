@@ -1,0 +1,25 @@
+p d type entries uncorrected_failures vR_less_than_distance
+3 3 orbit 4 0 0
+3 4 orbit 4 1 0
+3 5 orbit 16 4 0
+3 7 orbit 36 6 0
+3 8 half 36 13 1
+3 9 orbit 64 6 0
+3 10 orbit 64 21 1
+3 11 orbit 100 38 2
+3 16 orbit 196 56 1
+3 20 orbit 324 80 4
+3 26 orbit 576 193 9
+3 32 orbit 900 275 11
+3 44 orbit 1764 687 18
+3 56 orbit 2916 1058 36
+5 6 orbit 16 4 0
+5 17 orbit 256 94 0
+5 22 orbit 400 101 1
+5 25 orbit 576 197 0
+5 30 orbit 784 276 1
+5 42 orbit 1600 643 3
+7 12 orbit 100 44 0
+7 45 orbit 1936 187 0
+11 26 orbit 576 238 0
+total 13244 4222 88

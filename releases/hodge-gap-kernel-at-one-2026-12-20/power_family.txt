@@ -1,0 +1,7 @@
+p k m q00 q10 sigma2_mod_p2 lambda_z_mod_p2 difference_mod_p2 E_scaled_mod_p3
+5 2 3 2 2 16 18 5 90
+5 3 3 2 2 16 18 5 75
+5 2 4 2 2 11 3 5 15
+5 3 4 2 2 11 3 5 75
+7 2 3 5 4 15 46 21 168
+7 3 3 5 4 15 46 21 322

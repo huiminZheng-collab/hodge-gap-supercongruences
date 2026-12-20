@@ -1,5 +1,13 @@
 # Research releases
 
+## 20 December 2026 — Low-degree kernels and corrected output lattices at one
+
+[Research notes](releases/hodge-gap-kernel-at-one-2026-12-20/README.md) · [Corrected lattice](releases/hodge-gap-kernel-at-one-2026-12-20/skew.md) · [First layer](releases/hodge-gap-kernel-at-one-2026-12-20/first-layer.md) · [Local ranges](releases/hodge-gap-kernel-at-one-2026-12-20/local.md) · [Earlier notes](releases/hodge-gap-small-primes-2026-12-20/README.md) · [RFC 3161](releases/hodge-gap-kernel-at-one-2026-12-20/timestamp/VERIFICATION.md) · [ZIP](archives/hodge-gap-kernel-at-one-2026-12-20.zip) · [Checksum](archives/hodge-gap-kernel-at-one-2026-12-20.zip.sha256)
+
+At one, an explicit correction gives the expected output lattice in every order at odd primes. Under the stated ordinary local geometric hypotheses, the predicted congruence holds in orders 3 through 31 for every actual gap, positive multiplier and layer. No auxiliary prime is needed. For extreme factors of dimension at least four at odd primes, a paired intersection test reduces all layers to the first even when the low translation map has a kernel. Three prime-power families pass preliminary digit tests but admit no gap above one. Integral projection and the sharp congruence remain open in general.
+
+The signed release manifest has SHA-256 90b7993079ac8f5e442a55ff63bc9bab6e273206b3eb91539d873deb380d7176. Sigstore dated this digest to 2026-12-20 12:51:31 UTC. Archive SHA-256 is a36dc8fc81deea16e3be621cff73d04f9ec71aaa2c2fe4f5bf4946731a049b7c. Earlier research packages are unchanged.
+
 ## 20 December 2026 — Small odd primes and integral splitting at one
 
 [Research notes](releases/hodge-gap-small-primes-2026-12-20/README.md) · [Lattice](releases/hodge-gap-small-primes-2026-12-20/lattice.md) · [Certified ranges](releases/hodge-gap-small-primes-2026-12-20/ranges.md) · [Geometric descent](releases/hodge-gap-descent-at-one-2026-12-20/README.md) · [Three-row test](releases/hodge-gap-multiplier-test-2026-12-20/README.md) · [RFC 3161](releases/hodge-gap-small-primes-2026-12-20/timestamp/VERIFICATION.md) · [ZIP](archives/hodge-gap-small-primes-2026-12-20.zip) · [Checksum](archives/hodge-gap-small-primes-2026-12-20.zip.sha256)
