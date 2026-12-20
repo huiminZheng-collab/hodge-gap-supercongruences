@@ -1,0 +1,16 @@
+block=00 main mod 9=[7, 0, 5, 5, 0, 7]
+c=0 carry=[[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+c=1 carry=[[1, 1, 1], [1, 2, 0], [1, 0, 0]]
+c=-1 carry=[[1, 2, 1], [2, 2, 0], [1, 0, 0]]
+block=01 main mod 9=[2, 6, 2, 7, 3, 7]
+c=0 carry=[[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+c=1 carry=[[2, 2, 2], [2, 1, 0], [2, 0, 0]]
+c=-1 carry=[[1, 2, 1], [2, 2, 0], [1, 0, 0]]
+block=11 main mod 9=[5, 7, 7, 7, 7, 5]
+c=0 carry=[[0, 0, 0], [0, 1, 0], [0, 0, 0]]
+c=1 carry=[[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+c=-1 carry=[[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+P=3 b=1 kernel and 1 entries verified
+P=9 b=4 kernel and 16 entries verified
+P=27 b=13 kernel and 169 entries verified
+P=81 b=40 kernel and 1600 entries verified

@@ -1,0 +1,9 @@
+order 74: explicit primitive mod 9 kernel witness verified
+order 74 cutoff 3 pairs 145 solution 15 Z rank 13
+final dimension 2 Z rank 0
+order 76 cutoff 3 pairs 176 solution 18 Z rank 16
+final dimension 2 Z rank 0
+order 78 cutoff 3 pairs 210 solution 33 Z rank 31
+final dimension 2 Z rank 0
+order 80 cutoff 3 pairs 247 solution 37 Z rank 35
+final dimension 2 Z rank 0

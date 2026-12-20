@@ -1,0 +1,6 @@
+k=3 bad shifts=80 multiple=2 direct=276 boundary probes=159 periodic=312
+k=4 bad shifts=242 multiple=6 direct=842 boundary probes=484 periodic=960
+k=5 bad shifts=728 multiple=18 direct=0 boundary probes=1457 periodic=2904
+k=6 bad shifts=2186 multiple=56 direct=0 boundary probes=4374 periodic=8736
+k=7 bad shifts=6560 multiple=168 direct=0 boundary probes=13123 periodic=26232
+k=8 bad shifts=19682 multiple=504 direct=0 boundary probes=39368 periodic=78720

@@ -1,5 +1,13 @@
 # Research releases
 
+## 20 December 2026 — Second-digit constraints and integral projection at one
+
+[Research notes](releases/hodge-gap-second-digit-2026-12-20/README.md) · [Uniform proof](releases/hodge-gap-second-digit-2026-12-20/uniform.md) · [Wider intervals](releases/hodge-gap-second-digit-2026-12-20/periodic.md) · [Order 74](releases/hodge-gap-second-digit-2026-12-20/case74.md) · [Earlier notes](releases/hodge-gap-projection-at-one-2026-12-20/README.md) · [RFC 3161](releases/hodge-gap-second-digit-2026-12-20/timestamp/VERIFICATION.md) · [ZIP](archives/hodge-gap-second-digit-2026-12-20.zip) · [Checksum](archives/hodge-gap-second-digit-2026-12-20.zip.sha256)
+
+At three let h count parameters with residues other than 0 and 1. The integral projection result covers every h = 2·3^t + 2b with t ≥ 3 and 1 ≤ b ≤ 3^(t−3). Both the low kernel and the kernel of the second-digit map can grow without bound. The proof uses periodic representatives, the actual digit commutator and induction on ternary valuations. Under the stated local geometric assumptions the predicted congruence at one holds for every positive multiplier and layer in this range. An order-74 example refutes universal injectivity of the second-digit map. The general conjecture remains open.
+
+The signed release manifest has SHA-256 d7042a8f16b8daf9e66c0bd4bd0a44b750adc5910c3c229810105ecc819f4490. Sigstore dated this digest to 2026-12-20 14:05:39 UTC. Archive SHA-256 is d713efa0b78d0fa2c27d0c07af19bb018e850dfe567c0df30b55298aac3fc52c. Earlier research packages are unchanged.
+
 ## 20 December 2026 — Orthogonal projection and overlapping reductions at one
 
 [Research notes](releases/hodge-gap-projection-at-one-2026-12-20/README.md) · [Removing pairs](releases/hodge-gap-projection-at-one-2026-12-20/center.md) · [Denominators](releases/hodge-gap-projection-at-one-2026-12-20/log-kernel.md) · [Overlap](releases/hodge-gap-projection-at-one-2026-12-20/overlap.md) · [Structural example](releases/hodge-gap-projection-at-one-2026-12-20/overlap-example.md) · [Earlier notes](releases/hodge-gap-kernel-at-one-2026-12-20/README.md) · [RFC 3161](releases/hodge-gap-projection-at-one-2026-12-20/timestamp/VERIFICATION.md) · [ZIP](archives/hodge-gap-projection-at-one-2026-12-20.zip) · [Checksum](archives/hodge-gap-projection-at-one-2026-12-20.zip.sha256)

@@ -1,0 +1,4 @@
+p=3 d=9 t=2 unknowns=19 low=20 shear=30 pivots=[10, 9] free=0
+p=3 d=27 t=4 unknowns=181 low=314 shear=411 pivots=[125, 38, 9, 9] free=0
+p=5 d=25 t=2 unknowns=155 low=234 shear=299 pivots=[102, 53] free=0
+p=7 d=49 t=3 unknowns=599 low=1089 shear=1211 pivots=[413, 137, 49] free=0
