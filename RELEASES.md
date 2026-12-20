@@ -1,5 +1,13 @@
 # Research releases
 
+## 20 December 2026 — A multiplier obstruction for hypergeometric truncations at one
+
+[Addendum](releases/hodge-gap-multiplier-test-2026-12-20/README.md) · [Direct sums](releases/hodge-gap-multiplier-test-2026-12-20/q13.txt) · [Three-row checks](releases/hodge-gap-multiplier-test-2026-12-20/gap2_test.txt) · [Companion descent notes](releases/hodge-gap-descent-at-one-2026-12-20/README.md) · [RFC 3161](releases/hodge-gap-multiplier-test-2026-12-20/timestamp/VERIFICATION.md) · [ZIP](archives/hodge-gap-multiplier-test-2026-12-20.zip) · [Checksum](archives/hodge-gap-multiplier-test-2026-12-20.zip.sha256)
+
+At 13 an infinite family of full-orbit parameters attains precision 2s for the standard quotients at every layer, while multiplier 2 fails at the first layer. The proof uses three rows of the digit operator and no conjectural Hodge input. This rules out an extrapolation from observed precision alone. It leaves the Roberts–Rodriguez Villegas conjecture intact.
+
+The signed release manifest has SHA-256 9b5a71b5f2d8c8c22c485d78a2a6c3c139217862a04079ed8728b52daaa8be54. Sigstore dated this digest to 2026-12-20 08:46:25 UTC. Archive SHA-256 is 03b578afcc1122c1996cfb5a33680b0255b85fe4316953fe42e3ebcbaf5379f7. Earlier research packages are unchanged.
+
 ## 20 December 2026 — Geometric descent for hypergeometric truncations at one
 
 [Research notes](releases/hodge-gap-descent-at-one-2026-12-20/README.md) · [Main theorem](releases/hodge-gap-descent-at-one-2026-12-20/descent.md) · [Geometric comparison](releases/hodge-gap-descent-at-one-2026-12-20/geometry.md) · [Certified ranges](releases/hodge-gap-descent-at-one-2026-12-20/ranges.md) · [RFC 3161](releases/hodge-gap-descent-at-one-2026-12-20/timestamp/VERIFICATION.md) · [ZIP](archives/hodge-gap-descent-at-one-2026-12-20.zip) · [Checksum](archives/hodge-gap-descent-at-one-2026-12-20.zip.sha256)

@@ -1,0 +1,11 @@
+3 {'all': 22, 'ordinary': 11, 'two_bounds': 3, 'nonzero_q01': 3, 'pass_one': 3, 'pass_both': 3, 'pass_one_only': 0, 'even_half': 3}
+5 {'all': 50, 'ordinary': 40, 'two_bounds': 10, 'nonzero_q01': 10, 'pass_one': 4, 'pass_both': 4, 'pass_one_only': 0, 'even_half': 2}
+7 {'all': 140, 'ordinary': 100, 'two_bounds': 13, 'nonzero_q01': 13, 'pass_one': 2, 'pass_both': 2, 'pass_one_only': 0, 'even_half': 1}
+11 {'all': 344, 'ordinary': 296, 'two_bounds': 12, 'nonzero_q01': 12, 'pass_one': 4, 'pass_both': 4, 'pass_one_only': 0, 'even_half': 1}
+13 {'all': 345, 'ordinary': 318, 'two_bounds': 17, 'nonzero_q01': 16, 'pass_one': 6, 'pass_both': 5, 'pass_one_only': 1}
+total {'all': 901, 'ordinary': 765, 'two_bounds': 55, 'nonzero_q01': 54, 'pass_one': 19, 'pass_both': 18, 'pass_one_only': 1, 'even_half': 7}
+both (2, 2, 2, 2, 2, 2, 2, 2) 3 [[2, 1, 1], [0, 0, 0], [1, 2, 0]]
+fail_one (2, 2, 2, 3) 5 [[2, 1, 1], [2, 1, 3], [0, 0, 0]]
+one_only (2, 2, 2, 2, 4) 13 [[11, 0, 10], [8, 0, 3], [0, 0, 12]]
+p=13 D= (2, 2, 2, 2, 4) N=1,2 terms ordered F(1),F(2),F(p),F(2p),F(p^2),F(2p^2) mod p^4 [1, 19302, 23021, 5479, 21818, 12260]
+N=2 cross difference mod p^2 91
