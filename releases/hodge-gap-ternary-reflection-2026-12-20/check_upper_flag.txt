@@ -1,0 +1,3 @@
+P=9 nonzero_nullity_pairs=2 diagonal_classes=2 PASS
+P=27 nonzero_nullity_pairs=12 diagonal_classes=2 PASS
+P=81 nonzero_nullity_pairs=50 diagonal_classes=2 PASS

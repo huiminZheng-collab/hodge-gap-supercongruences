@@ -1,0 +1,3 @@
+h=3..81 planes=5 nonzero prefix vectors=400
+h=83..243 planes=6 nonzero prefix vectors=480
+h=245..729 planes=12 nonzero prefix vectors=960

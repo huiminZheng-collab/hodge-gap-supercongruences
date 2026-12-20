@@ -1,0 +1,12 @@
+P=9 tests=5 large=7 shifts=7 inner=16 outer=13
+P=27 tests=22 large=25 shifts=22 inner=169 outer=182
+P=81 tests=75 large=79 shifts=67 inner=1600 outer=1890
+P=243 tests=236 large=241 shifts=202 inner=14641 outer=17908
+P=729 tests=721 large=727 shifts=607 inner=132496 outer=164255
+P=2187 tests=2178 large=2185 shifts=1822 inner=23989 outer=14818
+P=6561 tests=6551 large=6559 shifts=5467 inner=81934 outer=44846
+P=19683 tests=19672 large=19681 shifts=16402 inner=275473 outer=135014
+A=9 small_b=3 layers=12 binomials=15
+A=27 small_b=9 layers=54 binomials=198
+A=81 small_b=27 layers=216 binomials=2025
+A=243 small_b=81 layers=810 binomials=19116

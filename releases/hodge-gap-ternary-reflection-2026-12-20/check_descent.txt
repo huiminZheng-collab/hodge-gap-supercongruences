@@ -1,0 +1,4 @@
+h=3..54 reflections=36 prefixes=168 odd lines=10
+h=55..162 reflections=80 prefixes=1560 odd lines=12
+h=163..486 reflections=242 prefixes=14520 odd lines=24
+h=487..729 reflections=0 prefixes=0 odd lines=1

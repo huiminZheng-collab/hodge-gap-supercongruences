@@ -1,5 +1,13 @@
 # Research releases
 
+## 20 December 2026 — Ternary reflection and integral projection in every even order
+
+[Research notes](releases/hodge-gap-ternary-reflection-2026-12-20/README.md) · [Even orders](releases/hodge-gap-ternary-reflection-2026-12-20/descent.md) · [Reflection](releases/hodge-gap-ternary-reflection-2026-12-20/lift.md) · [Odd nullity two](releases/hodge-gap-ternary-reflection-2026-12-20/odd-plane.md) · [Earlier notes](releases/hodge-gap-short-intervals-2026-12-20/README.md) · [RFC 3161](releases/hodge-gap-ternary-reflection-2026-12-20/timestamp/VERIFICATION.md) · [ZIP](archives/hodge-gap-ternary-reflection-2026-12-20.zip) · [Checksum](archives/hodge-gap-ternary-reflection-2026-12-20.zip.sha256)
+
+At three the actual transfer at +1 has integral projection in every even order. The proof lifts reflected first-kernel columns modulo nine and descends two necessary conditions on the obstruction. The same integrality holds for odd orders with first nullity at most two, excluding retained order nine with no deleted pairs. Under the stated geometric and ordinarity hypotheses the congruence follows for every positive multiplier and layer. Higher odd nullities remain open in general. Two counterexamples concern stronger auxiliary transport rules only.
+
+The signed release manifest has SHA-256 48e235792cd56e180c240908184f01e8f16f7fa831a974c659f0fe783ec4dfd4. Sigstore dated this digest to 2026-12-20 15:35:27 UTC. Archive SHA-256 is cf7bc84b357f97f1a41ab4461436b4c65517600ed6642d81fa90f3b86497da53. Earlier research packages are unchanged.
+
 ## 20 December 2026 — Short intervals and integral projection at three
 
 [Research notes](releases/hodge-gap-short-intervals-2026-12-20/README.md) · [Triangle](releases/hodge-gap-short-intervals-2026-12-20/triangle.md) · [Paired rows](releases/hodge-gap-short-intervals-2026-12-20/beyond-flag.md) · [Reflection](releases/hodge-gap-short-intervals-2026-12-20/filtered-reflection.md) · [Earlier notes](releases/hodge-gap-second-digit-2026-12-20/README.md) · [RFC 3161](releases/hodge-gap-short-intervals-2026-12-20/timestamp/VERIFICATION.md) · [ZIP](archives/hodge-gap-short-intervals-2026-12-20.zip) · [Checksum](archives/hodge-gap-short-intervals-2026-12-20.zip.sha256)

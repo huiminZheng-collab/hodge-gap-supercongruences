@@ -1,0 +1,3 @@
+P=27 pairs=13 beta_vectors=10 diagonal_classes=2 PASS
+P=81 pairs=40 beta_vectors=91 diagonal_classes=2 PASS
+P=243 pairs=121 beta_vectors=820 diagonal_classes=2 PASS

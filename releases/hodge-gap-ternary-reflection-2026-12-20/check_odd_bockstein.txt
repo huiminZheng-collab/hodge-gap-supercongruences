@@ -1,0 +1,6 @@
+P 1 sizes 1 high pairings 1 Bockstein entries 1 PASS
+P 3 sizes 2 high pairings 3 Bockstein entries 5 PASS
+P 9 sizes 5 high pairings 15 Bockstein entries 55 PASS
+P 27 sizes 14 high pairings 105 Bockstein entries 1015 PASS
+nullities 1 0 1 2 3 2 1 0 1 2 3 4 5 6
+P 81 sizes 7 high pairings 152 Bockstein entries 4688 PASS
