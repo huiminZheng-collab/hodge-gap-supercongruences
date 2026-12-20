@@ -1,0 +1,52 @@
+p=5 tau 1 alpha=1/3,2/3,(1/2)^k. Precision 14
+at digit 1 base 4 x digits 1 4 2 0 3
+k 4 x 1122672580 v5 1 first loss 2 delta valuations 2 3 4 5 6 7 8 9 10
+  direct F_0..F_6 mod 6103515625: 1 1762775344 1515009361 3370681159 2116200346 5766643499 111408681
+  direct delta at first loss mod 5^(2s): 375
+at digit 2 base 64 x digits 4 2 0 3 1
+k 64 x 2784547100 v5 2 first loss 3 delta valuations 3 4 5 6 7 8 9 10 11
+  direct F_0..F_6 mod 6103515625: 1 2526019794 1443288936 3280353934 2991019221 5401365849 5470592231
+  direct delta at first loss mod 5^(2s): 3125
+at digit 3 base 264 x digits 4 2 0 3 1
+k 264 x 3435476750 v5 3 first loss 4 delta valuations 3 7 6 7 8 9 10 11 12
+  direct F_0..F_6 mod 6103515625: 1 3107660669 6062379186 3512625684 1874799846 1668843474 4903911356
+  direct delta at first loss mod 5^(2s): 234375
+at digit 4 base 1264 x digits 0 3 1 4 2
+k 3764 x 1334558125 v5 4 first loss 5 delta valuations 3 5 8 8 9 10 11 12 13
+  direct F_0..F_6 mod 6103515625: 1 2804461919 2324271061 2081990684 4150296721 2421850349 640863231
+  direct delta at first loss mod 5^(2s): 5859375
+at digit 5 base 1264 x digits 0 3 1 4 2
+k 13764 x 3695493750 v5 5 first loss 6 delta valuations 3 5 7 9 10 11 12 13 14
+at digit 6 base 1264 x digits 3 1 4 2 0
+k 1264 x 1049500000 v5 6 first loss 7 delta valuations 3 5 7 9 11 12 13 14 14
+at digit 7 base 251264 x digits 3 1 4 2 0
+k 251264 x 5141250000 v5 7 first loss 8 delta valuations 3 5 7 9 11 13 14 14 14
+at digit 8 base 1501264 x digits 1 4 2 0 3
+k 1501264 x 1185937500 v5 8 first loss 9 delta valuations 3 5 7 9 11 13 14 14 14
+All checks passed.
+p=5 tau -1 alpha=1/3,2/3,(1/2)^k. Precision 14
+at digit 1 base 5 x digits 4 0 1 2 3
+k 5 x 5131588345 v5 1 first loss 2 delta valuations 2 3 4 5 6 7 8 9 10
+  direct F_0..F_6 mod 6103515625: 1 5626620632 4238528374 1903542393 5716998801 3407429707 5068419024
+  direct delta at first loss mod 5^(2s): 375
+at digit 2 base 25 x digits 1 2 3 4 0
+k 25 x 5396953525 v5 2 first loss 3 delta valuations 2 5 5 6 7 8 9 10 11
+  direct F_0..F_6 mod 6103515625: 1 2583872932 483885599 1343035343 193734201 2242961382 2822352874
+  direct delta at first loss mod 5^(2s): 12500
+at digit 3 base 425 x digits 2 3 4 0 1
+k 425 x 5589963375 v5 3 first loss 4 delta valuations 2 4 6 7 8 9 10 11 12
+  direct F_0..F_6 mod 6103515625: 1 3536725182 916758224 212700593 5027723451 4505135507 609614249
+  direct delta at first loss mod 5^(2s): 78125
+at digit 4 base 1925 x digits 3 4 0 1 2
+k 1925 x 4552070625 v5 4 first loss 5 delta valuations 2 4 6 8 9 10 11 12 13
+  direct F_0..F_6 mod 6103515625: 1 4816288307 5340050099 281484343 1795612826 2821901757 307918624
+  direct delta at first loss mod 5^(2s): 5859375
+at digit 5 base 6925 x digits 2 3 4 0 1
+k 6925 x 2135396875 v5 5 first loss 6 delta valuations 2 4 6 8 10 11 12 13 14
+at digit 6 base 44425 x digits 2 3 4 0 1
+k 44425 x 2760343750 v5 6 first loss 7 delta valuations 2 4 6 8 10 12 13 14 14
+at digit 7 base 231925 x digits 4 0 1 2 3
+k 231925 x 1002265625 v5 7 first loss 8 delta valuations 2 4 6 8 10 12 14 14 14
+at digit 8 base 544425 x digits 3 4 0 1 2
+k 544425 x 106640625 v5 8 first loss 9 delta valuations 2 4 6 8 10 12 14 14 14
+All checks passed.

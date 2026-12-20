@@ -1,5 +1,13 @@
 # Research releases
 
+## 20 December 2026 — Hypergeometric truncations and the Hodge gap
+
+[Research notes](releases/hodge-gap-obstructions-2026-12-20/README.md) · [Scalar test](releases/hodge-gap-obstructions-2026-12-20/scalar.md) · [Geometric factors](releases/hodge-gap-obstructions-2026-12-20/geometric.md) · [Smooth fibers](releases/hodge-gap-obstructions-2026-12-20/smooth.md) · [RFC 3161](releases/hodge-gap-obstructions-2026-12-20/timestamp/VERIFICATION.md) · [ZIP](archives/hodge-gap-obstructions-2026-12-20.zip) · [Checksum](archives/hodge-gap-obstructions-2026-12-20.zip.sha256)
+
+These notes in Chinese give a resultant test for any target slope and examples with arbitrarily late first failure as the rank varies. At +1 a common linear factor can cause the undeformed resultant to give a false positive. At -1 the argument assumes an actual filtered Frobenius factor with the specified gap. The full Roberts–Rodriguez Villegas conjecture remains open in these notes. A companion reflection argument addresses the triangular boundary scalar left open in the preceding notebook. The package includes arithmetic checks and certificates for review.
+
+The signed release manifest has SHA-256 34f351f577c2f7cad91135f4792548522b9d2668c2ccb52a042a2507f87b0928. Sigstore dated this digest to 2026-12-20 08:15:20 UTC. Archive SHA-256 is 4df6e6b6ca9cf68cd8f7fc1967b54a01bdefd1e94e45794a2b5060c61e5088a0. Earlier research packages are unchanged.
+
 ## 20 December 2026 — Inert primes and two truncations of a Clausen square
 
 [Research notebook](releases/sun-inert-transfer-2026-12-20/README.md) · [Main argument](releases/sun-inert-transfer-2026-12-20/triangle.md) · [Tests](releases/sun-inert-transfer-2026-12-20/checks/) · [RFC 3161](releases/sun-inert-transfer-2026-12-20/timestamp/VERIFICATION.md) · [ZIP](archives/sun-inert-transfer-2026-12-20.zip) · [Checksum](archives/sun-inert-transfer-2026-12-20.zip.sha256)

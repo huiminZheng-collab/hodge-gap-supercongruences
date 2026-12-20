@@ -1,0 +1,19 @@
+p=5 k=4 r 2 l,m 1 1 j inf ord_t 2 norm mod 390625 10300 first 2 v 3
+  W [369660, 1] eta [10300]
+p=5 k=64 r 2 l,m 1 1 j inf ord_t 3 norm mod 390625 167250 first 3 v 5
+  W [147035, 1] eta [167250]
+p=5 negative k=25 r 2 l,m 1 1 j inf ord_t 3 norm mod 390625 312250 first 3 v 5
+  W [326520, 1] eta [312250]
+p=19 3,3,4 r 2 l,m 1 2 j inf ord_t 2 norm mod 16983563041 14664537668 first 2 v 3
+  W [5887991035, 8420643459, 1] eta [14340376122, 9138658532]
+p=5 k=4 r 3 l,m 3 2 j inf ord_t 1 norm mod 390625 0 first 1 v 2
+  W [257125, 285805, 1] eta [98125, 332125]
+p=5 CY3 r 3 l,m 2 1 j inf ord_t >=4 norm mod 390625 0 first undecided v None
+  W [25, 1] eta [0]
+synthetic nonintegral r 3 l,m 0 0 j 1 ord_t >=inf norm mod 390625 1 first 1 v 1
+  W [1] eta []
+synthetic Eisenstein + boundary r 3 l,m 1 1 j inf ord_t 2 norm mod 390625 103650 first 2 v 5
+  W [390620, 1] eta [103650]
+synthetic repeated roots + boundary r 3 l,m 2 2 j inf ord_t 1 norm mod 390625 0 first 1 v 2
+  W [25, 390615, 1] eta [390525, 20]
+All checks passed.

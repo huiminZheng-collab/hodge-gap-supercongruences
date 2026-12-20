@@ -1,0 +1,10 @@
+e=1 primitive generator=(2,), low coefficient first
+e=2 primitive generator=(1, 2), low coefficient first
+e=3 primitive generator=(0, 1, 1), low coefficient first
+full traces for tau=-1,1 respectively [[-709, -342033, -315945232], [133, 6821, -34075547]]
+tau=-1 pure polynomial [1, 709, 422357, 285965914, 156818197601, 97741670720941, 51185893014090757]
+mod 43 coefficients=[1, 21, 11, 4, 40, 14, 35] gcd degrees=[0, 0, 0], Frobenius^6 fixes x
+tau=1, Tate sign 1, pure traces [-36, -21740, -38902356] reciprocal check True
+tau=1, Tate sign -1, pure traces [302, -21740, -29248738] reciprocal check False
+tau=1 pure polynomial [1, 36, 11518, 13366548, 137858491849]
+mod 43 coefficients=[1, 36, 37, 41, 15] gcd degrees=[0, 0], Frobenius^4 fixes x

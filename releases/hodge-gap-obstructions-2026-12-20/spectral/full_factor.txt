@@ -1,0 +1,3 @@
+checked 1128 by sign {-1: 571, 1: 557} low lines 397 ordinary 1086
+stress p=5 r=3 reduced m 1 ell 2 W [7653175, 1] eta [9034125] mod 9765625
+unit root mod 125 69 F1 mod 125 94 error mod 125 25

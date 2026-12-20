@@ -1,0 +1,11 @@
+repeated + boundary p 5 r 3 m 2 l 2 j inf
+  precision 14 W [25, 6103515615, 1] E [30, 6103515615, 1] eta [6103515525, 20]
+  old resultant mod p^P 0 new 2000 v(new) 3 ord_t 1 bounds 1 2 first loss valuation 2
+  exact synthetic resultants 0 2000
+mixed k=4 p 5 r 3 m 2 l 3 j inf
+  precision 14 W [4354944625, 4533098305, 1] E [4354944630, 4533098305, 1] eta [4999707500, 2220644625]
+  old resultant mod p^P 0 new 2462812500 v(new) 7 ord_t 1 bounds 1 4 first loss valuation 2
+two thirds pairs and one fourths pair p 19 r 2 m 2 l 1 j inf
+  precision 14 W [388693760968257182, 745761695549318890, 1] E [388693760968257182, 745761695549318890, 1] eta [630034768811710298, 479976747114682823]
+  old resultant mod p^P 37278358098389274 new 37278358098389274 v(new) 2 ord_t 2 bounds 2 2 first loss valuation 3
+All checks passed.
