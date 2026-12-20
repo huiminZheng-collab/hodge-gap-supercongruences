@@ -1,0 +1,17 @@
+TWO_MOMENTS_OK split primes through 10000 609
+INDEPENDENT_EULER_NUMBERS_OK through 257 25
+EULER_ZEROS through 10000 [149, 241]
+QUARTER_HARMONIC_ZERO 2946901
+p 5 Sun minus cubic divided by p^(2r) mod p^2 [22, 7, 7, 7, 7, 7]
+p 13 Sun minus cubic divided by p^(2r) mod p^2 [133, 120, 120, 120]
+p 17 Sun minus cubic divided by p^(2r) mod p^2 [175, 277, 277]
+p 29 Sun minus cubic divided by p^(2r) mod p^2 [509, 161, 161]
+p 37 Sun minus cubic divided by p^(2r) mod p^2 [1339, 44]
+p 41 Sun minus cubic divided by p^(2r) mod p^2 [1657, 222]
+p 53 Sun minus cubic divided by p^(2r) mod p^2 [1588, 2383]
+p 61 Sun minus cubic divided by p^(2r) mod p^2 [2720, 1866]
+p 73 Sun minus cubic divided by p^(2r) mod p^2 [2036, 3496]
+p 97 Sun minus cubic divided by p^(2r) mod p^2 [1284, 3321]
+p 149 Sun minus cubic divided by p^(2r) mod p^2 [18625, 18774]
+p 241 Sun minus cubic divided by p^(2r) mod p^2 [26751, 22172]
+DIRECT_LAYER_CASES_OK 224

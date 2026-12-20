@@ -1,0 +1,404 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.03in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\hypersetup{pdftitle={The Euler number in deformed cubic supercongruences},pdfauthor={Anonymous}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\la}{\boldsymbol\lambda}
+\newcommand{\nv}{\boldsymbol\nu}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\br}[1]{\langle #1\rangle}
+\newcommand{\al}{\alpha}
+\title[The Euler number in cubic supercongruences]{The Euler number in deformed cubic supercongruences}
+\author{Anonymous}
+\date{20 December 2026}
+\begin{document}
+\begin{abstract}
+We evaluate the two coefficients of a quadratic correction for
+truncated cubic sums at primes $p\equiv1\bmod4$. A terminating
+transformation and Dixon summation separate the correction into an
+Euler number and a fixed ternary quadratic form. The resulting
+finite identity is independent of any recurrence. Combined with an
+all-depth recurrence it gives an exact criterion for a gain of one
+digit at every layer, including the comparison of a half-index
+Ap\'ery-like sequence with a cubic binomial sum. A fixed functional lifts the quadratic
+correction to $\Z_p$ and yields exact valuations at 149 and 241.
+\end{abstract}
+\maketitle
+
+\section{A finite identity}
+Let $p=4n+1$ be prime and $h=2n$. All finite identities below,
+unless otherwise stated, are in $\F_p$. Define
+\[
+ \al_d=\frac{\binom{2d}{d}}{4^d},\quad
+ L_d=\sum_{j=1}^d\frac1{2j-1},\quad
+ K_d=\sum_{1\le i<j\le d}\frac1{(2i-1)(2j-1)},\quad
+ F=\sum_{d=0}^h\al_d^3 .
+\]
+Use $H_j=\sum_{k=1}^j1/k$ and $H_j^{(2)}=\sum_{k=1}^j1/k^2$.
+The Euler numbers have generating series
+$\operatorname{sech}(t)=\sum_{m\ge0}E_m t^m/m!$.
+\begin{theorem}\label{finite}
+One has $F=(-1)^n(3n)!/(n!)^3\ne0$ and
+\[
+ \sum_{d=0}^h\al_d^3 K_d
+    =2\sum_{d=0}^h\al_d^3 L_d^2
+    =\frac{F}{12}H_n^{(2)}
+    =\frac{F}{3}E_{p-3}.
+\]
+In particular the correction in \cite[Theorem 1]{Base} is
+\begin{align}
+ C_p(\la)&=\sum_{d=0}^h\al_d^3
+   \left(K_d\sum_i\lambda_i^2
+           + L_d^2\sum_{i<j}\lambda_i\lambda_j\right)
+   =\frac{F E_{p-3}}{12} Q(\la),\label{form}\\
+ Q(\la)&=3\sum_{i=1}^3\lambda_i^2+
+                       (\lambda_1+\lambda_2+\lambda_3)^2.\notag
+\end{align}
+\end{theorem}
+
+Write $w_d=(-1)^d\binom hd^3$ and
+$\br{f}=\sum_{d=0}^h w_df_d$. Thus $w_d=\al_d^3=w_{h-d}$
+and $F=\br 1$. Put
+\[
+ U_d(x)=\frac{(-h+x)_d}{(-h)_d},\qquad D_d(x)=\frac{(1+x)_d}{d!},
+ \quad u_d=H_{h-d}-H_h,\quad v_d=H_d-H_h.
+\]
+Here $(a)_j$ is the rising factorial. The two variables in the
+following calculation are formal. All denominators in series
+expansions at the origin are units.
+
+\begin{lemma}\label{mixed}
+We have $\br{uv}=2\br{u^2}$.
+\end{lemma}
+\begin{proof}
+Use the terminating change of argument
+\[
+ {}_2F_1(-h,b;1;z)=
+ \frac{(1-b)_h}{h!}\,
+ {}_2F_1(-h,b;b-h;1-z).
+\]
+Indeed, Taylor expansion at $z=1$ and Chu--Vandermonde
+\cite[\S15.4]{DLMF} give the coefficient of $(1-z)^k$ as
+$(-1)^k(-h)_k(b)_k(1-b)_{h-k}/(k!\,h!)$.
+Apply the linear functional on polynomials of degree at most $h$
+taking $z^k$ to $(c)_k/k!$. It takes $(1-z)^k$ to
+$(1-c)_k/k!$ by the same summation. Set $b=-h+x$, $c=-h+y$.
+Since $b-h=1+x$ and $1-c=-h-y$ in $\F_p$, this gives
+\[
+ \br{U(x)U(y)}
+ =R(x)\br{U(x)U(-y)/D(x)},\qquad
+ R(x)=(1+h-x)_h/h!=U_h(-x).
+\]
+The last equality uses even $h$. We have $U'_d(0)=u_d$,
+$D'_d(0)=H_d$ and $R'(0)=H_h$.
+Taking the coefficient of $xy$ gives
+$\br{u^2}=\br{u(v-u)}$, as required.
+\end{proof}
+
+\section{The two free parameters in Dixon summation}
+We record the terminating formula in the precise normalization
+used below. The finite proof below avoids specializing
+a quotient of gamma functions at a pole.
+
+\begin{lemma}\label{dix}
+For indeterminates $b,c$ one has
+\[
+ \sum_{d=0}^{2n}(-1)^d\binom{2n}d
+    \frac{(b)_d(c)_d}{(1-2n-b)_d(1-2n-c)_d}
+ =\frac{(-1)^n(2n)!}{n!}
+   \frac{(1-2n-b-c)_n}{(1-2n-b)_n(1-2n-c)_n}.
+\]
+\end{lemma}
+\begin{proof}
+This is the terminating Dixon identity, cf.\ \cite[\S16.4]{DLMF}.
+For an elementary verification, multiply by $(b)_{2n}(c)_{2n}$.
+The left side becomes
+\[
+ \sum_{d=0}^{2n}(-1)^d\binom{2n}d
+     (b)_d(b)_{2n-d}(c)_d(c)_{2n-d}.
+\]
+For real $b,c>0$ take independent beta variables $X,Y$ of
+parameters $(b,b)$ and $(c,c)$. The expression is
+$(2b)_{2n}(2c)_{2n}\EE[(X-Y)^{2n}]$, by expanding
+$X-Y=X(1-Y)-Y(1-X)$ and using the beta integral.
+Symmetry gives zero odd moments about $1/2$. By substituting
+$t=(2X-1)^2$ in the integral one gets
+$\EE[(2X-1)^{2j}]=(1/2)_j/(b+1/2)_j$.
+Thus
+\[
+ \EE[(X-Y)^{2n}]
+ =\frac{(1/2)_n}{4^n}
+   \sum_{j=0}^n\binom nj\frac{1}{(b+1/2)_j(c+1/2)_{n-j}} .
+\]
+With $B=b+1/2$, $C=c+1/2$, the sum is
+$(B+C+n-1)_n/((B)_n(C)_n)$ by Chu--Vandermonde.
+Using $(2b)_{2n}=4^n(b)_n(b+1/2)_n$ and the analogous
+identity for $c$ gives $(2n)!(b)_n(c)_n(b+c+n)_n/n!$
+after multiplication by $(2b)_{2n}(2c)_{2n}$.
+This is the cleared right side. The polynomial identity holds
+over the rationals and admits reduction wherever the indicated
+denominators are invertible.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+Substitute $b=-h+x$, $c=-h+y$ in Lemma~\ref{dix}.
+At the origin the right side is $(-1)^n(3n)!/(n!)^3$.
+Reducing modulo $p$, write $W_d(x)=U_d(x)/D_d(-x)$.
+Since $1+h,\ldots,3n$ are the negatives of $h,\ldots,n+1$
+in the residue field, the identity becomes
+\[
+ \br{W(x)W(y)}
+ =F\frac{\prod_{j=n+1}^{h}(1+(x+y)/j)}
+          {\prod_{j=1}^n(1-x/j)(1-y/j)} .
+\]
+We have $H_h^{(2)}=0$ by reflection in the full nonzero
+residue system. Consequently the first derivatives at zero
+and the second logarithmic derivatives of $W_d$ are
+\[
+ t_d=W_d'(0)=u_d+v_d+H_h,\qquad
+ W_d''(0)-t_d^2=H_{h-d}^{(2)}+H_d^{(2)} .
+\]
+For the fraction on the right the first derivative in $x$ at
+the origin is $H_h$. Its mixed logarithmic derivative is
+$H_n^{(2)}$, and its pure second logarithmic derivative in $x$
+is $2H_n^{(2)}$. Comparing first, mixed and pure second
+derivatives gives, in order,
+\[
+ \br{u+v}=0,\qquad
+ \br{(u+v)^2}=F H_n^{(2)},\qquad
+ 2\br{H_d^{(2)}}= F H_n^{(2)} .
+\]
+For the third equality subtract the mixed derivative from
+the pure one and use reflection of $d$. By the same reflection
+$\br{u^2}=\br{v^2}$. Lemma~\ref{mixed} now yields
+$6\br{u^2}=F H_n^{(2)}$.
+Since $2L_d=u_d$ and $8K_d=u_d^2+H_{h-d}^{(2)}$
+by $2j-1=2(j-1-h)$ in $\F_p$, this proves both sum evaluations.
+
+Finally let $\mathcal E_m(x)$ denote the Euler polynomial, given by
+$2e^{xt}/(e^t+1)=\sum_{m\ge0}\mathcal E_m(x)t^m/m!$.
+For $m=p-3$ we have $\mathcal E_m(0)=0$ since $m$ is even and
+positive, and $\mathcal E_m(1/2)=2^{-m}E_m$.
+The identity $\mathcal E_m(x)+\mathcal E_m(x+1)=2x^m$
+shows by induction on coefficients that the polynomials are
+integral at odd primes. Telescoping gives
+\[
+ \tfrac12 H_n^{(2)}
+ =\sum_{j=0}^h(-1)^j j^m
+ =\tfrac12\mathcal E_m(h+1)
+ =2^{-m-1}E_m=2E_m .
+\]
+Here the first equality uses $H_h^{(2)}=0$. This completes
+the proof of \eqref{form}.
+\end{proof}
+
+\section{A criterion at every layer}
+Let $N$ be a positive odd integer and $\la\in\Z_p^3$. Define
+\[
+ S_N(\la)=\sum_{k=0}^{(N-1)/2}
+   \prod_{i=1}^3\frac{((1-N\lambda_i)/2)_k}{k!},\qquad
+ R_r(\la)=\frac{S_{p^r}(\la)}{S_{p^{r-1}}(\la)} .
+\]
+The following application uses the recurrence of \cite{Base}.
+The finite proof in Sections 1 and 2 does not use it.
+
+\begin{corollary}\label{layer}
+All the displayed layer quotients are units. For $r\ge1$,
+\[
+ R_r(\la)-R_r(\nv)
+ \equiv p^{2r}\frac{F E_{p-3}}{12}
+        \big(Q(\la)-Q(\nv)\big)\pmod{p^{2r+1}} .
+\]
+Thus the valuation is exactly $2r$ at every layer if the
+coefficient on the right is nonzero modulo $p$. Otherwise
+it is at least $2r+1$ at every layer.
+For $(1,0,0)$ and $(0,0,0)$ the gain occurs if and only if
+$p\mid E_{p-3}$. This is also the criterion for a gain
+simultaneously for all pairs of triples.
+\end{corollary}
+\begin{proof}
+For positive odd $M$ put $e=v_p(M)$. The split formula in
+\cite[Theorem 1]{Base}, with $\mu=-\Gamma_p(1/4)^4$, reads
+\[
+ S_{pM}(\la)\equiv
+ (\mu+p^2M^2 C_p(\la))S_M(\la)\pmod{p^{2e+3}} .
+\]
+Taking $M=1$ and zero displacement gives $\mu\equiv F\bmod p$.
+Since $S_1=1$, induction gives units at $M=p^{r-1}$.
+Divide, subtract and apply \eqref{form}. The indicated pair
+has difference of quadratic values four, a unit.
+\end{proof}
+
+Here $S_N(0,0,0)$ is the positive cubic sum and
+$S_N(1,0,0)=4^{1-N}G_{(N-1)/2}$ in the notation of
+\cite[\S2]{Sun}. The primes $149,241,2946901$ are known
+examples of the Euler divisibility condition \cite{Mes}.
+Each is $1\bmod4$. Corollary~\ref{exception} below gives exact valuations for the
+first two examples.
+At a nonexceptional prime the form is nondegenerate, with matrix
+$3I+\mathbf1\mathbf1^{\mathsf T}$ of determinant $54$.
+Consequently any two triples having the same quadratic value
+give the extra digit even there. One example is the pair
+$(1,0,0)$ and $(1/3,-2/3,-2/3)$, for which both values are four.
+
+
+\section{Higher digits from a fixed functional}
+The argument in this section uses the row estimates of \cite{Base}.
+It does not require a unit hypothesis for the starting sum.
+Write $\mu=-\Gamma_p(1/4)^4$ as above.
+
+\begin{theorem}\label{limit}
+There is a unique quadratic form $\mathcal C_p$ over $\Z_p$
+reducing to \eqref{form} such that for every positive odd $M$,
+with $e=v_p(M)$,
+\[
+ S_{pM}(\la)\equiv
+ (\mu+p^2M^2\mathcal C_p(\la))S_M(\la)\pmod {p^{3e+3}} .
+\]
+Consequently, for any two triples the numbers
+$A_r=p^{-2r}(R_r(\la)-R_r(\nv))$ satisfy
+\[
+ A_r\equiv \mathcal C_p(\la)-\mathcal C_p(\nv)\pmod{p^r},
+ \qquad A_{r+1}\equiv A_r\pmod{p^r}.
+\]
+\end{theorem}
+\begin{proof}
+We specify the exact inputs from \cite[Lemmas 4, 5, 8, Proposition 11
+and the proof of Theorem 1]{Base}. On $\mathcal O=\Z_p\langle a\rangle$,
+the integral restricted power series in $a$, write $J_M(f)$ for
+the sum defining $S_M(\la)$ with the summand multiplied by $f(k)$.
+It is integral and $J_M(1)=S_M(\la)$. The cancelled row operators
+$T_Y$ of \cite[\S2]{Base} group the index into $pa+d$ for $0\le d<p$.
+Their specialization $T=T_0$ is independent of $\la$, and
+\begin{align*}
+ T\mathcal O&\subseteq\Z_p+p\mathcal O,\qquad T1\equiv F\bmod p,\\
+ (T_Y-T)\mathcal O&\subseteq pY\mathcal O,\qquad
+ J_{pM}(f)\equiv J_M(T_M f)\pmod{p^3 M^3}.
+\end{align*}
+In fact the reduction of $Tf$ is the constant
+$\sum_{d=0}^h\al_d^3 f(d)\bmod p$.
+
+The split row division in \cite{Base}, before summation, gives
+\begin{equation}\label{res}
+ S_{pM}(\la)\equiv\mu S_M(\la)+p^2 M^2 J_M(B(\cdot,M;\la))
+ \pmod{p^3M^3},
+\end{equation}
+where $B\in\Z_p\langle a,Y\rangle$ for every triple and
+$B\equiv C_p(\la)\bmod p$ coefficientwise. More explicitly,
+with $s=\sum_i\lambda_i$, the residual function is
+\[
+ B(a,Y;\la)=
+ \frac{T_Y1-\mu-D_Y(u_0+Y s u_1)}{p^2Y^2},
+ \qquad
+ D_Y f=a^3 f(a)-\prod_i(a+(1-\lambda_iY)/2) f(a+1).
+\]
+The numerator vanishes to order two in $Y$ by the row division.
+The estimates $u_0,u_1\in p^3\mathcal O$ give the stated reduction
+and ensure that the telescoping term contributes zero modulo
+$p^3M^3$. The value $B(a,0;\la)$ is homogeneous quadratic in
+$\la$ since the parameters enter through $Y\lambda_i$ and the
+two primitives $u_0,u_1$ are independent of the triple. Its
+coefficients are integral, also seen by evaluating on basis
+vectors and their pairwise sums.
+
+We now construct a functional independent of the displacement.
+On integral $\Z_p$-linear functionals $L:\mathcal O\to\Z_p$
+with $L(1)=1$, define
+\[
+ \Phi(L)(f)=L(Tf)/L(T1).
+\]
+The denominator is a unit. If $L,L'$ agree modulo $p^j$ on all
+inputs, they agree modulo $p^{j+1}$ on $T\mathcal O$, since
+they agree exactly on constants. Hence their images under $\Phi$
+agree modulo $p^{j+1}$. Starting at evaluation at zero, the
+iterates converge uniformly to the unique fixed functional
+$L_*$. In particular $L_*(Tg)=0$ whenever $L_*(g)=0$, and then
+$Tg\in p\mathcal O$ by its constant reduction.
+
+For every $f\in\mathcal O$ we claim
+\[
+ J_M(f)\equiv S_M(\la)L_*(f)\pmod{p^e}.
+\]
+It suffices to prove $J_M(g)\in p^e\Z_p$ if $L_*(g)=0$.
+This is automatic at $e=0$. If $M=pN$, the row estimates give
+$J_M(g)\equiv J_N(Tg)\bmod p^e$ since $pN=M$.
+Now $Tg/p\in\mathcal O$ has zero $L_*$-value. Induction at
+$N$ proves the claim.
+
+Take $\mathcal C_p(\la)=L_*(B(\cdot,0;\la))$.
+The constant reduction of $B$ gives
+$B(\cdot,M;\la)-B(\cdot,0;\la)\in pM\mathcal O$.
+Also the nonconstant part of $B(\cdot,0;\la)$ is divisible by
+$p$, so the claim gives
+\[
+ J_M(B(\cdot,M;\la))\equiv S_M(\la)\mathcal C_p(\la)
+ \pmod{p^{e+1}}.
+\]
+Insert this in \eqref{res}. For $M=p^{r-1}$ the starting sum
+is a unit, so $p^{-2r}(R_r(\la)-\mu)$ determines $\mathcal C_p(\la)$
+modulo $p^r$ for every $r$. This proves uniqueness and both
+assertions about $A_r$.
+\end{proof}
+
+\begin{corollary}\label{exception}
+For the ordered pair $(1,0,0),(0,0,0)$ at $p=149$ and $p=241$,
+the valuation of the quotient difference is exactly $2r+1$
+for every $r\ge1$.
+\end{corollary}
+\begin{proof}
+Here are the two finite computations needed in addition to
+Theorem~\ref{limit}. Entries are least nonnegative residues.
+\[
+\begin{array}{c|rr|rr}
+ p&A_1\bmod p^2&A_2\bmod p^2&A_1/p\bmod p&A_2/p\bmod p\\ \hline
+149&18625&18774&125&126\\
+241&26751&22172&111&92
+\end{array}
+\]
+For reproducibility the following algorithm specifies just these
+calculations. For each $r=1,2$ use modulus $p^{2r+2}$.
+At each $N=p^r,p^{r-1}$ and each of the two triples start
+$u=1$, $v=0$, $z=1$. For $1\le k\le(N-1)/2$, set
+\[
+ a=\prod_i(2k-1-N\lambda_i),\quad b=8k^3,\quad
+ i_0=v_p(a),\quad j_0=v_p(b).
+\]
+Update $v\gets v+i_0-j_0$, then
+$u\gets u(a/p^{i_0})(b/p^{j_0})^{-1}$ and $z\gets z+p^v u$
+modulo the working modulus. Thus $v$ tracks the term valuation
+exactly and the unit part $u$ retains its precision even if
+$v$ later decreases. Use the four values of $z$ to form the
+two unit quotients, subtract, reduce and divide by $p^{2r}$.
+An implementation tracking each factor separately is included
+in \texttt{checks/layers.py}. Now $A_r\equiv A_2\bmod p^2$ for
+$r\ge2$, and both final columns are nonzero.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Base} \emph{From Dixon summation to deformed cubic
+supercongruences}, anonymous preprint, 20 December 2026,
+Theorem 1 and Sections 2--6. Release \texttt{d3-sun-transfer-2026-12-20},
+Git commit \texttt{37a604ae98184e7c34a4477c617a9419f8cb30e0}.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/15.4}{\S15.4}
+and \href{https://dlmf.nist.gov/16.4}{\S16.4}.
+\bibitem{Mes} R. Me\v{s}trovi\'c,
+\href{https://arxiv.org/abs/1212.3602}
+{\emph{A search for primes $p$ such that Euler number $E_{p-3}$
+is divisible by $p$}}, arXiv:1212.3602.
+\bibitem{Sun} Z.-H. Sun,
+\href{https://arxiv.org/abs/2004.07172}
+{\emph{New congruences involving Ap\'ery-like numbers}},
+arXiv:2004.07172v2.
+\end{thebibliography}
+\end{document}

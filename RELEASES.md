@@ -1,5 +1,13 @@
 # Research releases
 
+## 20 December 2026 — The Euler number in deformed cubic supercongruences
+
+[Paper](releases/d3-euler-obstruction-2026-12-20/paper/d3_euler.pdf) · [Sources and checks](releases/d3-euler-obstruction-2026-12-20/README.md) · [Base paper](releases/d3-sun-transfer-2026-12-20/paper/d3_transfer.pdf) · [RFC 3161](releases/d3-euler-obstruction-2026-12-20/timestamp/VERIFICATION.md) · [ZIP](archives/d3-euler-obstruction-2026-12-20.zip) · [Checksum](archives/d3-euler-obstruction-2026-12-20.zip.sha256)
+
+The finite correction factors into an Euler number and a quadratic form. A fixed functional lifts the correction to all digits. For the normalized Sun and cubic pair at split primes the quotient difference has valuation exactly 2r unless p divides the Euler number of index p−3. At 149 and 241 its valuation is exactly 2r+1 for every positive r. The layer argument uses the earlier preprint linked above.
+
+The signed release manifest has SHA-256 20271f4dd2aaa318c4f42db757f25b0fc253e7822265a0fb0c5009cb3be8047f. Sigstore dated this digest to 2026-12-20 00:03:47 UTC. Archive SHA-256 is 63dde500a03b738d001e9f271fd443d365e4e6bc1461231c8e3b1749e32685d4. Earlier frozen versions are unchanged.
+
 ## 20 December 2026 — From Dixon summation to deformed cubic supercongruences
 
 [Paper](releases/d3-sun-transfer-2026-12-20/paper/d3_transfer.pdf) · [Sources and checks](releases/d3-sun-transfer-2026-12-20/README.md) · [RFC 3161](releases/d3-sun-transfer-2026-12-20/timestamp/VERIFICATION.md) · [ZIP](archives/d3-sun-transfer-2026-12-20.zip) · [Checksum](archives/d3-sun-transfer-2026-12-20.zip.sha256)
