@@ -1,0 +1,7 @@
+p cases series-coefficients matrix-entries positive-loss boundary max-loss
+3 119 2485 199049 112 8 4
+5 157 1207 361690 135 4 2
+7 116 781 264111 71 4 2
+11 134 553 204131 19 2 1
+13 174 355 446087 12 2 1
+total 700 5381 1475068 349 20

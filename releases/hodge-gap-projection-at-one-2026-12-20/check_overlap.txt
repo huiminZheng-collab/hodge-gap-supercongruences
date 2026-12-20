@@ -1,0 +1,3 @@
+actual q0(1), q1(1), q0(z) 1 6 5
+dense 0 columns 58 pair checks 6728 projection checks 58 W quotient columns 2 K2 lifts 2 error / p = -e1 mod p
+dense 1 columns 58 pair checks 6728 projection checks 58 W quotient columns 2 K2 lifts 2 error / p = -e1 mod p

@@ -1,5 +1,13 @@
 # Research releases
 
+## 20 December 2026 — Orthogonal projection and overlapping reductions at one
+
+[Research notes](releases/hodge-gap-projection-at-one-2026-12-20/README.md) · [Removing pairs](releases/hodge-gap-projection-at-one-2026-12-20/center.md) · [Denominators](releases/hodge-gap-projection-at-one-2026-12-20/log-kernel.md) · [Overlap](releases/hodge-gap-projection-at-one-2026-12-20/overlap.md) · [Structural example](releases/hodge-gap-projection-at-one-2026-12-20/overlap-example.md) · [Earlier notes](releases/hodge-gap-kernel-at-one-2026-12-20/README.md) · [RFC 3161](releases/hodge-gap-projection-at-one-2026-12-20/timestamp/VERIFICATION.md) · [ZIP](archives/hodge-gap-projection-at-one-2026-12-20.zip) · [Checksum](archives/hodge-gap-projection-at-one-2026-12-20.zip.sha256)
+
+Let h count upper parameters with residues other than 0 and 1. At one, under the stated ordinary local geometric hypotheses, projection is integral and the predicted congruence holds for every actual extreme gap, positive multiplier and layer when h is at most the odd prime p, or h is at most 50 for p equal to 3, 5 or 7. A determinant test also covers repeated residues of unbounded order. An order-60 example shows why the paired lattice, exact correction and unit data alone are insufficient. The example changes the digit transfer. The general conjecture remains open.
+
+The signed release manifest has SHA-256 892023163274965d7e878dfc177ede26dd3c1692752eb24e2612ca2f05226f5e. Sigstore dated this digest to 2026-12-20 13:20:11 UTC. Archive SHA-256 is b96fa34541a66d2c35d56185e2fa79d57dc02787607a6af1c7e3ea13bfdae0cb. Earlier research packages are unchanged.
+
 ## 20 December 2026 — Low-degree kernels and corrected output lattices at one
 
 [Research notes](releases/hodge-gap-kernel-at-one-2026-12-20/README.md) · [Corrected lattice](releases/hodge-gap-kernel-at-one-2026-12-20/skew.md) · [First layer](releases/hodge-gap-kernel-at-one-2026-12-20/first-layer.md) · [Local ranges](releases/hodge-gap-kernel-at-one-2026-12-20/local.md) · [Earlier notes](releases/hodge-gap-small-primes-2026-12-20/README.md) · [RFC 3161](releases/hodge-gap-kernel-at-one-2026-12-20/timestamp/VERIFICATION.md) · [ZIP](archives/hodge-gap-kernel-at-one-2026-12-20.zip) · [Checksum](archives/hodge-gap-kernel-at-one-2026-12-20.zip.sha256)
