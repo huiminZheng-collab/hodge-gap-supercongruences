@@ -1,5 +1,13 @@
 # Research releases
 
+## 20 December 2026 — An explicit quadratic correction for cubic supercongruences at split primes
+
+[Paper](releases/d3-quadratic-lift-2026-12-20/paper/d3_lift.pdf) · [Sources and checks](releases/d3-quadratic-lift-2026-12-20/README.md) · [RFC 3161](releases/d3-quadratic-lift-2026-12-20/timestamp/VERIFICATION.md) · [ZIP](archives/d3-quadratic-lift-2026-12-20.zip) · [Checksum](archives/d3-quadratic-lift-2026-12-20.zip.sha256)
+
+This ten-page preprint identifies the entire correction from the earlier Euler note. A terminating transformation fixes the ratio of the two symmetric coefficients. The scalar can be evaluated to every precision by a quarter harmonic sum or an Euler number. The paper includes the proof of existence at split primes and computes the exact all-layer valuation for 2946901 as well as 149 and 241.
+
+The signed release manifest has SHA-256 e9d7d8864d2ceef45a69e21a1703d70d6f409833076a2c4c092d428a5429adcb. Sigstore dated this digest to 2026-12-20 00:15:28 UTC. Archive SHA-256 is 84774b89646ef932ab5569c90deb87a3fd7cf2f42c58d290517217a5ad629371. Earlier frozen versions are unchanged.
+
 ## 20 December 2026 — The Euler number in deformed cubic supercongruences
 
 [Paper](releases/d3-euler-obstruction-2026-12-20/paper/d3_euler.pdf) · [Sources and checks](releases/d3-euler-obstruction-2026-12-20/README.md) · [Base paper](releases/d3-sun-transfer-2026-12-20/paper/d3_transfer.pdf) · [RFC 3161](releases/d3-euler-obstruction-2026-12-20/timestamp/VERIFICATION.md) · [ZIP](archives/d3-euler-obstruction-2026-12-20.zip) · [Checksum](archives/d3-euler-obstruction-2026-12-20.zip.sha256)

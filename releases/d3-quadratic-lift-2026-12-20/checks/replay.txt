@@ -1,0 +1,8 @@
+EXACT_HESSIAN_OK 61 even degrees through 120
+LIFT_OK 836 cases, including 87 nonunit lower sums
+FULL_AND_EQUAL_FORM_OK 76 layers each
+BLOCK_AND_ALTERNATING_FORMULAS_OK 12 literal checks
+p 149 mu mod p 47 G mod p^2 4321 G/p mod p 29 ratio digit r=1 125 ratio digit r>=2 126
+p 241 mu mod p 177 G mod p^2 10363 G/p mod p 43 ratio digit r=1 111 ratio digit r>=2 92
+p 2946901 mu mod p 91204 G mod p^2 2060971205469 G/p mod p 699369 ratio digit r=1 94070 ratio digit r>=2 2175020
+EXCEPTIONAL_PRIMES_OK

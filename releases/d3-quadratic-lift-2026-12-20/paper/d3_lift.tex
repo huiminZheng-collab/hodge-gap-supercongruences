@@ -1,0 +1,841 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.03in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\hypersetup{pdftitle={An explicit quadratic correction for cubic supercongruences},pdfauthor={Anonymous}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Oa}{\mathcal O}
+\newcommand{\Latt}{\mathcal L}
+\newcommand{\la}{\boldsymbol\lambda}
+\newcommand{\zero}{\mathbf 0}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vpp}{v_p}
+\newcommand{\ag}{\alpha}
+\newcommand{\gm}{\Gamma_p}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\T}{\mathcal T}
+\newcommand{\nv}{\boldsymbol\nu}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\gmD}{\mathcal G}
+\title[Quadratic correction for cubic sums]{An explicit quadratic correction for cubic supercongruences at split primes}
+\author{Anonymous}
+\date{20 December 2026}
+\begin{document}
+\begin{abstract}
+For a truncated cubic sum with three displaced upper parameters,
+we determine the entire quadratic correction to its successive-layer
+recurrence at primes congruent to one modulo four. Its dependence
+on the parameters is through one fixed quadratic form. The scalar
+is a logarithmic derivative of Morita's gamma function and can be
+computed at every precision by a finite harmonic sum or an Euler
+number. The corrected congruence holds modulo $p^{3r}$ without a
+unit hypothesis on the starting sum. A fixed point of a terminating
+transformation supplies an exact relation between two second
+derivatives. We transfer that relation to the recurrence by
+interpolation. Applications include an equal-value criterion and
+exact valuations for the normalized half-index and cubic quotients
+at three exceptional primes.
+\end{abstract}
+\maketitle
+
+\section{The recurrence}
+Let $p\equiv1\bmod4$ be prime. For $N$ positive and odd and
+$\la\in\Z_p^3$ define
+\[
+ h_N=(N-1)/2,\qquad
+ B_k(N;\la)=\prod_{i=1}^3\frac{((1-N\lambda_i)/2)_k}{k!},
+ \qquad U_N(\la)=\sum_{k=0}^{h_N}B_k(N;\la),
+\]
+where $(b)_k=b(b+1)\cdots(b+k-1)$ and $(b)_0=1$.
+Each summand is integral by continuity of binomial polynomials.
+Write $\gm$ for Morita's gamma function. We use
+\[
+ \mu=-\gm(1/4)^4,\quad \gmD(x)=
+ \left(\frac{\gm'}{\gm}\right)'(x),\qquad
+ Q(\la)=3\sum_i\lambda_i^2+\Big(\sum_i\lambda_i\Big)^2 .
+\]
+All congruences in this paper are in $\Z_p$ unless otherwise indicated.
+
+\begin{theorem}\label{main}
+For every positive odd $m$, $r\ge1$ and $\la\in\Z_p^3$, putting
+$N=mp^r$, one has
+\begin{equation}\label{mainformula}
+ U_N(\la)\equiv
+ \mu\left(1+\frac{N^2}{48}\gmD(1/4)Q(\la)\right)U_{N/p}(\la)
+ \pmod{p^{3r}} .
+\end{equation}
+The scalar needed in this formula satisfies
+\begin{equation}\label{scalar}
+ \gmD(1/4)\equiv
+ \sum_{\substack{1\le j\le(p^r-1)/4\\p\nmid j}}\frac1{j^2}
+ \equiv 4 E_{\varphi(p^r)-2}\pmod{p^r},
+\end{equation}
+where $\operatorname{sech}(t)=\sum_{k\ge0}E_kt^k/k!$.
+For $\la=\zero$ the congruence also holds with both sums taken
+up to one less than their respective indices.
+\end{theorem}
+
+One may take $r=\vpp(N)$ to obtain the strongest assertion.
+In particular the formula applies when $U_{N/p}$ is divisible by
+$p$. When $m=1$, $U_1=1$ implies that all the sums are units.
+Write $R_r(\la)=U_{p^r}(\la)/U_{p^{r-1}}(\la)$.
+
+\begin{corollary}\label{comparison}
+For two triples,
+\[
+ R_r(\la)-R_r(\nv)\equiv
+ p^{2r}\frac{\mu}{48}\gmD(1/4)\big(Q(\la)-Q(\nv)\big)
+ \pmod{p^{3r}} .
+\]
+In particular equal quadratic values give congruence modulo
+$p^{3r}$ at every layer. If
+$t=\vpp(\gmD(1/4)(Q(\la)-Q(\nv)))<\infty$, the valuation of
+the difference is exactly $2r+t$ for $r>t$.
+\end{corollary}
+
+The pair $(1,-2,0)$ and $(2,0,0)$ illustrates the equality
+criterion. The two values of $Q$ are 16. Their sums of squares
+are 5 and 4 and their pairwise product sums are $-2$ and 0.
+This comparison distinguishes the two coefficients allowed by
+permutation symmetry alone.
+
+For the connection with \cite[\S2]{Sun} put
+\[
+ \ag_k=4^{-k}\binom{2k}k,\quad F_N=U_N(\zero)=\sum_{k=0}^{h_N}\ag_k^3,
+ \qquad H_N=U_N(1,0,0)=4^{1-N}G_{h_N},
+\]
+where $G_n=\sum_{k=0}^n 4^k\binom{2k}k\binom{2n-2k}{n-k}^2$.
+The last equality follows from Sun's Theorem 2.1, namely
+$G_n/16^n=\sum_{k=0}^n(-1)^k\binom nk\ag_k^2$.
+Section~\ref{exceptions} proves that
+\[
+ v_p\left(\frac{H_{p^r}}{H_{p^{r-1}}}-
+            \frac{F_{p^r}}{F_{p^{r-1}}}\right)=2r+1
+ \quad (p=149,241,2946901,\ r\ge1).
+\]
+
+\subsection*{Context and organization}
+At zero displacement the half-length statement includes the split
+part of Swisher's (H.3) \cite{Swisher}. Guo \cite{Guo} gives
+congruences modulo $p^{r+1}$ at both cutoffs for $m=1$.
+The harmonic-to-Euler congruence in \eqref{scalar} is the split
+case of Cai, Fu and Zhou \cite{CFZ}, extending Lehmer's congruence.
+We recall a short proof. An earlier treatment of Sun's inert
+half-indices \cite{Rows} uses cancelled digit blocks and a cubic
+difference operator. The two preceding notes \cite{Base,Lift}
+use those objects to obtain a symmetric quadratic correction,
+compute its reduction modulo $p$ and lift it by a fixed functional.
+
+Here we identify this lift at all precisions. We first give the
+identification assuming Proposition~\ref{exist}. The proof of
+that proposition is included in Sections~\ref{digits}--\ref{functional},
+specialized to split primes. This keeps the dependence on the
+earlier notes explicit and makes the argument complete within
+this paper.
+
+\begin{proposition}\label{exist}
+There exists a symmetric homogeneous quadratic form $\CC$ over
+$\Z_p$ such that for $N=mp^r$ as in Theorem~\ref{main},
+\begin{equation}\label{existsform}
+ U_N(\la)\equiv(\mu+N^2\CC(\la))U_{N/p}(\la)\pmod{p^{3r}}.
+\end{equation}
+The full-length zero-displacement assertion holds as well.
+\end{proposition}
+
+\section{A fixed point and an exact derivative relation}
+The first ingredient is a finite identity over the rationals. The
+two free lower parameters are essential in the calculation, even
+though they will both be set to one at the end.
+
+\begin{lemma}\label{hessian}
+For an even nonnegative integer $h$, set
+\[
+ f(u,v,s,t)=\sum_{k=0}^h
+ \frac{(-h)_k(h+1+u)_k(1/2+v)_k}
+      {k!(1+s)_k(1+t)_k}.
+\]
+At the origin the partial derivatives satisfy
+$f_v=0$ and $f_{vv}=4f_{uv}$.
+\end{lemma}
+\begin{proof}
+The terminating change of argument is
+\[
+ {}_2F_1(-h,b;d;z)=
+ \frac{(d-b)_h}{(d)_h}
+ {}_2F_1(-h,b;b-d-h+1;1-z).
+\]
+For verification, expand at $z=1$ and apply Chu--Vandermonde
+\cite[\S15.4]{DLMF}. The coefficient of $(1-z)^k$ is
+$(-1)^k(-h)_k(b)_k(d-b)_{h-k}/(k!(d)_h)$.
+Apply the linear functional taking $z^k$ to $(c)_k/(e)_k$.
+It takes $(1-z)^k$ to $(e-c)_k/(e)_k$ by the same summation.
+With $b=h+1+u$, $c=1/2+v$, $d=1+s$, $e=1+t$, this yields
+\[
+ f(u,v,s,t)=\frac{(-h+s-u)_h}{(1+s)_h}
+              f(u,t-v,u-s,t).
+\]
+The origin is fixed and the prefactor is one there since $h$
+is even. Differentiating in $v$ gives $f_v=0$ at that point.
+Differentiate the resulting identity once more, first in $u$
+and separately in $t$. The derivative of the prefactor contributes
+zero because $f_v=0$. We get
+\[
+ 2f_{uv}=-f_{vs},\qquad 2f_{vt}=-f_{vv}.
+\]
+Symmetry in $s,t$ gives $f_{vs}=f_{vt}$, proving the lemma.
+\end{proof}
+
+Take the displacement $\la=(1,-1+x,y)$. At index $N=p^j$ the
+sum $U_N(\la)$ is precisely
+$f(-Nx/2,-Ny/2,0,0)$ for $h=h_N$, which is even. For any
+power series $A(x,y)$ put
+\[
+ \mathcal D A=[y^2]A-2[xy]A .
+\]
+The conditions $[y]A=\mathcal D A=0$ are stable under
+products and under inversion when $A(0,0)$ is invertible. In fact
+the cross terms in both quadratic coefficients contain at least
+one factor $[y]$ of one of the two series. By Lemma~\ref{hessian}
+the two conditions therefore hold for
+$A_r(x,y)=R_r(1,-1+x,y)$.
+
+\begin{lemma}\label{interpolate}
+Assuming Proposition~\ref{exist}, $\CC$ is a scalar multiple of $Q$.
+\end{lemma}
+\begin{proof}
+We justify the transfer of the coefficient identity to the
+pointwise congruence \eqref{existsform}. For $N=p^j$ and
+$k\le h_N$,
+\[
+ B_k(N;\la)=\ag_k^3\prod_{i=1}^3\prod_{d=1}^k
+             \left(1-\frac{N\lambda_i}{2d-1}\right).
+\]
+Every $N/(2d-1)$ in the product is in $p\Z_p$. Thus the
+coefficients in total degree $i$ in $x,y$ are divisible by $p^i$.
+The same bound holds for the quotient $A_r$ by inversion
+of a series with unit constant term. The units follow from
+\eqref{existsform} starting at $U_1=1$.
+
+Consider $A_r-\mu-p^{2r}\CC(1,-1+x,y)$ on each of the lines
+$(x,y)=(z,0),(0,z),(z,z)$. Truncate each series after degree
+$3r-1$. The resulting polynomial takes values in $p^{3r}\Z_p$
+at every $z\in\Z_p$ since the discarded terms already do so.
+Its coefficients in the basis $\binom{z}{i}$ are in $p^{3r}\Z_p$
+by finite differences. Hence its ordinary coefficients are
+divisible by $p^{3r-v_p((3r-1)!)}$. The three quadratic coefficients
+recover $[y^2]$ and $[xy]$ by integer linear combinations.
+Since $\mathcal D A_r=0$, it follows that
+\[
+ v_p\big(\mathcal D\CC(1,-1+x,y)\big)
+ \ge r-v_p((3r-1)!)\ge r-\frac{3r-1}{p-1}.
+\]
+This tends to infinity for every prime considered, including five.
+Writing $\CC=a\sum_i\lambda_i^2+b\sum_{i<j}\lambda_i\lambda_j$,
+we get $a-2b=0$. Thus $\CC=(a/4)Q$.
+\end{proof}
+
+\section{Determining the scalar}
+We collect the needed gamma facts, starting from
+$\gm(n)=(-1)^n\prod_{1\le j<n,\ p\nmid j}j$ for positive integers.
+This formula extends continuously to $\Z_p$ because the product
+of the units modulo any positive power of $p$ is $-1$.
+The step quotient $\gm(x+1)/\gm(x)$ is $-x$ on units and $-1$
+otherwise. It gives
+\[
+ \gm(x)\gm(1-x)=(-1)^{a_p(x)},
+ \quad 1\le a_p(x)\le p,\quad a_p(x)\equiv x\bmod p
+\]
+by checking on integers and using continuity.
+
+Here and below a restricted series over $\Z_p$ has coefficients
+tending to zero. To recall local analyticity, write
+$P_j(z)=\sum_{\ell=0}^{z-1}\ell^j$ as a polynomial, with
+$P_0(z)=z$. Expansion into falling factorials shows that $P_j$
+has degree $j+1$ and denominator loss at most
+$\lfloor\log_p(j+1)\rfloor$. Indeed the discrete primitive of
+a falling factorial of order $k$ is the one of order $k+1$
+divided by $k+1$.
+For any $x\in\Z_p$ set $I=\{0\le i<p:x+i\in\Z_p^\times\}$ and
+$C=-\prod_{i\in I}(x+i)\equiv1\bmod p$. Grouping into blocks for
+nonnegative integers $z$ yields
+\[
+ \log\frac{\gm(x+pz)}{\gm(x)}
+ = z\log C +\sum_{j\ge1}\frac{(-1)^{j-1}p^j}{j}P_j(z)
+                        \sum_{i\in I}(x+i)^{-j}.
+\]
+The series converges in $p\Z_p\langle z\rangle$ by the preceding
+bound. Exponentiation and continuity prove analyticity on this
+disc. Reflection gives equal logarithmic derivatives at $x,1-x$
+and $\gmD(x)=-\gmD(1-x)$.
+
+\begin{lemma}\label{diagonal}
+For $\one=(1,1,1)$ and $N=p^r$,
+\begin{align}
+ R_r(\one)
+ &=(-1)^{(p-1)/4}
+   \frac{\gm((1+3N)/4)}{\gm((3+N)/4)^3}\label{ratio}\\
+ &=\mu\left(1+\frac38 N^2\gmD(1/4)\right)+O(N^3)
+                  \qquad (r\longrightarrow\infty).\notag
+\end{align}
+In particular each $U_N(\one)$ is a unit.
+\end{lemma}
+\begin{proof}
+By the alternating binomial cube identity of Dixon \cite{Dixon},
+with $n=(N-1)/4$,
+\[
+ U_N(\one)=\sum_{k=0}^{2n}(-1)^k\binom{2n}k^3
+         =(-1)^n(3n)!/(n!)^3 .
+\]
+If $n'=(N/p-1)/4$, the floors of $n/p$ and $3n/p$ are $n'$
+and $3n'$. Removing multiples of $p$ gives \eqref{ratio}, since
+$n-n'=(p-1)N/(4p)$ has the parity of $(p-1)/4$. This proves
+the unit assertion starting at one.
+At $N=0$ the analytic right side of \eqref{ratio} equals
+$\mu$ by reflection and $a_p(1/4)=(3p+1)/4$.
+The first logarithmic derivative in $N$ vanishes by reflection.
+The second is
+$(9\gmD(1/4)-3\gmD(3/4))/16=3\gmD(1/4)/4$.
+This gives the expansion. The constant in the $p$-adic error
+bound may depend on $p$.
+\end{proof}
+
+\begin{lemma}\label{harmonic}
+Formula \eqref{scalar} holds.
+\end{lemma}
+\begin{proof}
+The step relation gives $\gmD(x+1)-\gmD(x)=-x^{-2}$ on units
+and zero on $p\Z_p$. Together with reflection it gives
+$\gmD(0)=\gmD(1)=0$. The sum of the inverse squares of all
+units modulo $P=p^r$ is zero modulo $P$ by multiplication
+by two, since $p\ge5$. Summing the step relation proves
+$\gmD(a+P)\equiv\gmD(a)\bmod P$ at integers. By density,
+$\gmD$ is integral and congruent inputs give congruent outputs
+modulo $P$ on $\Z_p$. Now use $1/4\equiv(3P+1)/4\bmod P$.
+The negative sum up to $3(P-1)/4$ equals the sum up to $(P-1)/4$
+modulo $P$ by reflection in the complete residue system,
+omitting multiples of $p$ throughout.
+
+For the last congruence, cf.\ \cite{CFZ,CD}, put $k=\varphi(P)-2$,
+$h=(P-1)/2$ and denote the quarter sum by $D$. We have $k\ge r$.
+Thus $j^k$ reduces to $j^{-2}$ on units and zero elsewhere.
+The half sum is zero modulo $P$ by reflection, so
+$\sum_{j=0}^h(-1)^j j^k\equiv D/2\bmod P$.
+The Euler polynomial $\mathcal E_k(x)$ satisfies
+$\mathcal E_k(x)+\mathcal E_k(x+1)=2x^k$ and has coefficients
+integral at odd primes, by descending comparison.
+Its generating series $2e^{xt}/(1+e^t)$ gives
+$\mathcal E_k(0)=0$ for positive even $k$ and
+$\mathcal E_k(1/2)=2^{-k}E_k$. Telescoping the alternating
+sum therefore gives
+$D/2\equiv\mathcal E_k(h+1)/2\equiv2E_k\bmod P$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} given Proposition~\ref{exist}]
+By Lemma~\ref{interpolate}, $\CC$ is a multiple of $Q$.
+Apply \eqref{existsform} to $\one$ at $N=p^r$, divide by the
+unit $U_{N/p}(\one)$, subtract $\mu$ and divide by $N^2$.
+Taking the limit in Lemma~\ref{diagonal} gives
+$\CC(\one)=3\mu\gmD(1/4)/8$.
+Since $Q(\one)=18$, the multiple is $\mu\gmD(1/4)/48$.
+Now use Lemma~\ref{harmonic}. Corollary~\ref{comparison}
+follows by division by units and subtraction.
+\end{proof}
+\section{Digit rows and their coefficients}\label{digits}
+We prove Proposition~\ref{exist} in the next three sections.
+We include the relevant split arguments of \cite{Base,Lift}.
+Put $h=h_p$, $\Oa=\Z_p\langle a\rangle$ with its Gauss norm, and
+$\Latt=\Z_p+p\Oa$. We suppress $\la$ when fixed. Define
+\begin{align*}
+ J_M(f)&=\sum_{k=0}^{h_M} B_k(M;\la)f(k),\\
+ (D_M f)(a)&=a^3 f(a)-\prod_{i=1}^3(a+(1-\lambda_iM)/2)f(a+1).
+\end{align*}
+We also allow $M\in\Z_p$ in $D_M$ and in the row formulas below.
+For $Y\in\Z_p$ put $A_i=(1-p\lambda_i Y)/2$ and
+\[
+ V(a;Y)=\prod_{i=1}^3\prod_{\ell=0}^{a-1}
+ \frac{\prod_{0\le j<p,\ j\ne h}(p\ell+j+A_i)}
+      {\prod_{j=1}^{p-1}(p\ell+j)},\qquad
+ w_d(a;Y)= V(a;Y)\prod_{i=1}^3\frac{(pa+A_i)_d}{(pa+1)_d}.
+\]
+The initial definition of $V$ uses integers $a\ge0$.
+Write
+\[
+ (T_Y f)(a)=\sum_{d=0}^{p-1} w_d(a;Y)f(pa+d),\qquad
+ T=T_0,\qquad S_Y=T_Y 1,\qquad S=S_0 .
+\]
+Thus the argument $Y$ of $T_Y$ is the \emph{lower} index.
+All weights at $Y=0$ are independent of $\la$.
+
+\begin{lemma}\label{end}
+For $M$ a positive odd integer and $f\in\Oa$,
+\[
+ J_M(D_M f)\in M^3\Z_p,\qquad
+ J_{pM}(f)-J_M(T_M f)\in p^3M^3\Z_p.
+\]
+Both errors vanish when at least one $\lambda_i=1$.
+For full cutoffs $0\le k<M$ and $\la=\zero$, the second error
+vanishes and the first is still in $M^3\Z_p$.
+\end{lemma}
+\begin{proof}
+In the first formula telescope the ratio of successive summands.
+Only the upper endpoint remains. At $k=h_M$ the three upper
+factors are $(1-\lambda_i)M/2$. At the full cutoff one can
+instead use $-M^3B_M(M;\zero)f(M)$.
+For the second formula cancellation gives the polynomial identity
+\[
+ B_{pa+d}(pM;\la)=B_a(M;\la)w_d(a;M).
+\]
+Each numerator omits exactly the indices $j=h$ in the complete
+blocks, while the denominator omits multiples of $p$. The final
+row with $a=h_M$ is missing digits $d>h$. For each such digit
+the product contains all three factors $pM(1-\lambda_i)/2$,
+and all remaining denominators are units. Full cutoffs use all digits.
+\end{proof}
+
+\subsection*{Coefficient bounds}
+For a series in $Y$ let $[Y^j]$ denote coefficient extraction.
+Let $b(i)=i-\lfloor\log_p i\rfloor$ for $i>0$ and $b(0)=0$.
+
+\begin{lemma}\label{weights}
+The $w_d$ belong to $\Z_p\langle a,Y\rangle$. For each $Y\in\Z_p$
+the coefficient of $a^i$ in $w_d(a;Y)$ is divisible by $p^i$.
+For $f\in\Oa$, the coefficients in $a$ of $T f$ and of
+$[Y]T_Y f$ have valuations at least $i$ and $b(i)$ respectively
+in degree $i$. Moreover $[Y]T_Y f\in p\Oa$ and
+\[
+ T_Y f=T f+Y [Y]T_Y f+p^2Y^2 R_f(a,Y),
+ \qquad R_f\in\Z_p\langle a,Y\rangle .
+\]
+The coefficients of $[Y]T_Y f$ in degrees one and
+two have valuations at least two and three, respectively.
+In degree three the bound is four.
+Also
+\[
+ [Y^2]T_Y f\in p^2\Latt,\qquad
+       \sum_{j\ge3}Y^j[Y^j]T_Y f\in p^3Y^3\Z_p\langle a,Y\rangle .
+\]
+\end{lemma}
+
+\begin{proof}
+For a single numerator with $A\equiv1/2\bmod p$, the complete
+product in $V$ is
+\[
+ \frac{\gm(A+pa)}{\gm(A)}
+ \frac{\gm(1)}{\gm(1+pa)}.
+\]
+Approximate $A$ by $1+L$, with $L$ nonnegative integral. The
+expression becomes
+$\prod_{1\le j\le L,\ p\nmid j}(1+pa/j)$.
+A coefficientwise convergent subsequence of the polynomials in
+$X=pa$ exists by compactness of $\Z_p$. It gives a series
+in $\Z_p[[X]]$ with the prescribed values, uniquely so by
+analyticity in $a$. This proves the asserted pure degree bound,
+including the digit factors. Substitution $f(pa+d)$ preserves it.
+
+We verify the parameter estimates directly. In the logarithm of
+$V(a;Y)/V(a;0)$ each numerator contributes the series
+\[
+ -\sum_{m\ge1}\frac{(p\lambda_iY/2)^m}{m}
+   \sum_{r\ge0}(-p)^r\binom{m+r-1}r
+        L_{m+r}\,P_r(a),
+\quad
+ L_b=\sum_{\substack{0\le j<p\\j\ne h}}(j+1/2)^{-b},
+ \quad P_r(a)=\sum_{\ell=0}^{a-1}\ell^r .
+\]
+Here $P_r$ is the power sum polynomial used in Section~3.
+As $L_b\equiv0\bmod p$ unless $(p-1)\mid b$, the terms
+have valuation at least
+\[
+ m+r-\vpp(m)-\lfloor\log_p(r+1)\rfloor
+            +{\bf1}_{p-1\nmid m+r}.
+\]
+This tends to infinity with $m+r$. For $m=1$ and degree
+$i>0$ in $a$, we need $r+1\ge i$, so the bound is at least
+$b(i)$ since $b$ is nondecreasing. For $i=1,2,3$ it is at
+least $2,3,4$ respectively. For $m\ge2$ the bound is at
+least three, using $L_2$ at $m=2,r=0$. Exponentiation preserves
+the linear bounds and gives valuation at least three in
+all higher orders in $Y$, since the entire logarithm is in
+$p^2$ and $v_p(k!)\le(k-1)/(p-1)$.
+
+The finite digit product outside $V$ has coefficients in degree
+$a^iY^j$ divisible by $p^{i+j}$. Multiplication proves all the
+claims, including the assertions for arbitrary $f$.
+\end{proof}
+
+\begin{lemma}\label{small}
+For $1\le i<p-1$, $\vpp([a^i]S)\ge i+1$.
+\end{lemma}
+\begin{proof}
+In the compactness argument at $Y=0$ take $L=(p^n-1)/2$.
+Modulo $(p,X^{p-1})$ each complete group of residues in that
+product contributes one, leaving $(1+X)_h/h!$ per numerator.
+Since $1/2=1+h$ in the residue field, after multiplying by
+the digit factors the series for $S$ reduces to
+\[
+ \frac1{(h!)^3}\sum_{d\in\F_p}(1+X+d)_h^3.
+\]
+Before truncation the summand is a polynomial in $X+d$ of
+degree $3h<2(p-1)$. Summing each power of $d$ leaves only
+the exponent $p-1$. For $p\le k<2(p-1)$ the coefficient
+$\binom{k}{p-1}$ vanishes modulo $p$, so the displayed sum
+is constant. Finally $X=pa$.
+\end{proof}
+
+\section{First-order division and reflection}
+Write $P=S_Y$ and $s=\sum_i\lambda_i$.
+Every coefficient of $Y^j$ in $P$ is symmetric homogeneous
+of degree $j$ in $\la$. Thus
+\[
+ P=P_0+YsP_1+Y^2P_{\ge2},\qquad P_0=S.
+\]
+Take $P_1$ from $\la=(1,0,0)$. By Lemma~\ref{weights},
+$P_{\ge2}\in p^2\Z_p\langle a,Y\rangle$ and $P_{\ge2}/p^2$
+is constant in both variables modulo $p$.
+Put $D=D_0$, $Af(a)=(a+1/2)^2 f(a+1)/2$.
+Then $D_Y=D+YsA+O(Y^2)$ with integral coefficients.
+
+\begin{lemma}\label{div}
+There are $u_0,u_1\in p^3\Oa$ independent of $\la$ and
+affine polynomials $r_0,r_1$ in $a$ satisfying
+\[
+ P_0=D u_0+r_0,\qquad P_1=A u_0+D u_1+r_1.
+\]
+\end{lemma}
+\begin{proof}
+Use a formal parameter $Z$ with $Z^2=0$. On $a^k$ the leading
+term of $(D+ZA)a^k$ is $(-(2k+3)+Z)a^{k+2}/2$.
+Thus a polynomial modulo $Z^2$ admits unique division with
+remainder of degree at most one in $a$. Set
+\[
+ B(i)=\vpp((2i-1)!!),\qquad L(i)=\lfloor\log_p(2i-1)\rfloor.
+\]
+For an input monomial $a^i$ with $i\ge2$, the losses in the constant and
+linear parts in $Z$ of the quotient and remainder are at most
+$B(i)$ and $B(i)+L(i)$, respectively. For an input $Za^i$
+only the bound $B(i)$ is needed. Indeed descending elimination
+along any path uses each pivot at most once. Taking the term
+linear in $Z$ may use one additional copy of one pivot.
+All off-diagonal entries are integral.
+
+Since $B(i)\le i/(p-1)+L(i)/2$ by counting odd multiples of each
+$p^j$, these divisions extend termwise to both input coefficients
+of valuation at least $i-O(\log(i+2))$ in degree $i$.
+The answer is continuous under polynomial approximation with
+such a uniform bound. The quotients converge in $\Q_p\langle a\rangle$.
+We apply the procedure to $P_0+ZP_1$.
+
+For $p\ge5$ and $i\ge5$ one has $i-B(i)-L(i)\ge3$.
+Indeed both losses are largest at five, and for $i\ge10$
+the bound $3i/4-(3/2)\log_5(2i)\ge3$ suffices.
+For $5\le i\le9$ the values of $B(i)$ at five are $1,1,1,2,2$,
+and $L(i)=1$. Since $b(i)\ge i-L(i)$, the contributions
+from $i\ge5$ are in $p^3$ by Lemma~\ref{weights}.
+
+For $i=2,3,4$ the bounds for the two inputs are respectively
+$3,4,4$ in these degrees, by Lemmas~\ref{weights} and \ref{small}.
+The only possible nonunit pivot in degrees two to four for
+$p\equiv1\bmod4$ is $-5/2$ at five. Thus the required
+bounds hold, except possibly for the contribution of $P_0$
+to $u_1$ from degrees three and four at $p=5$.
+For these terms the argument so far gives $u_1\in5^2\Oa$.
+We finish this estimate using the next reflection calculation,
+which requires only convergence of the division.
+\end{proof}
+
+\begin{lemma}\label{reflection}
+Both affine remainders in Lemma~\ref{div} are constant.
+The deferred estimate $u_1\in5^3\Oa$ holds.
+\end{lemma}
+\begin{proof}
+For the diagonal displacement $\la=\one$ write $R=(Y-1)/2$,
+so $D_Y f=a^3 f(a)-(a-R)^3 f(a+1)$. Let $P^-,P^+$ be the
+parts of the row $P$ for $d\le h$ and $d>h$. The latter
+has a genuine factorization $P^+=(a-R)^3 C(a,Y)$, since in
+each of the three numerator products the exceptional term is
+$p(a-R)$. In particular the coefficients of $C$ in orders
+zero and one in $Y$ have valuations at least $i-O(\log(i+2))$
+in degree $i$ in $a$ by the proof of Lemma~\ref{weights},
+with these factors removed.
+
+For positive odd $Y$ the upper masses before cancellation are
+$(-1)^k\binom{h_{pY}}k^3$. Reflect $k=pa+d$ to $h_{pY}-k$.
+Since $h_{pY}=pR+h$ and $h$ is even, the signs of reflection
+on the two levels agree. The lower digits reflect into
+row $R-a$ and the upper digits into row $R-a-1$ when present.
+The ratio of two successive lower masses is $(a-R)^3/(a+1)^3$.
+Consequently
+\[
+ P^-(R-a,Y)=P^-(a,Y),\quad
+ P^+(R-a,Y)=\frac{a^3}{(a-1-R)^3}P^+(a-1,Y)=a^3C(a-1,Y)
+\]
+for $1\le a\le R$. These integer pairs are dense in $\Z_p^2$
+since $R$ can be chosen arbitrarily large in a prescribed
+residue class. Continuity and uniqueness of analytic series
+give
+\begin{equation}\label{refl}
+ P(R-a,Y)-P(a,Y)=D_Y(C(a-1,Y)).
+\end{equation}
+
+Reflection of the argument carries $D_Y f$ to
+$D_Y(f(R+1-a))$. For polynomials, division modulo $Y^2$
+therefore commutes with reflection on the affine remainder,
+and uses the shifted reflection on the quotient. This remains
+true on the series being divided: approximate the input by
+polynomials and apply the bounds of Lemma~\ref{div}.
+Translation and reflection modulo $Y^2$ preserve the uniform
+coefficient bound $i-O(\log(i+2))$. On the right of
+\eqref{refl} approximate $C$ itself first, so the remainder is
+zero and the quotient is $C(a-1,Y)$ modulo $Y^2$.
+Use $Z=3Y$ in this division over $\Q_p$.
+The remainder $r_0+3Yr_1$ is invariant under $a\mapsto R-a$,
+so the two linear coefficients in $a$ vanish. The quotient
+in degree zero in $Y$ satisfies
+\[
+ u_0(1/2-a)-u_0(a)=C(a-1,0).
+\]
+
+At $p=5$ we have $C(a,0)\in5^4\Oa$. After removing
+$5^3(a+1/2)^3$ from the two upper digits, their reductions are
+constant in $a$ and their ratio is $((3+1/2)/4)^3=-1\bmod5$.
+Write $g$ for the quotient by $D$ of the part of $P_0$ of degree
+at most four. The contributions to $u_0$ from degree $i\ge5$
+are in $5^4$ since $i-B(i)\ge4$. The coefficient of $a^2$
+in $g$ is in $5^4$ because its pivot $-7/2$ is a unit.
+The shifted reflection just proved now gives
+$g\equiv g(0)\bmod 5^4$, since $g$ is affine modulo $5^4$.
+To obtain the linear quotient contribution of these low degrees
+divide $-Ag$ by $D$. Its constant-input part $-g(0)A(1)$ has
+degree two with unit pivot and coefficients in $5^3$.
+The remaining part loses at most one power. This supplies the
+deferred estimate and completes the proof.
+\end{proof}
+
+\begin{lemma}\label{scalars}
+One has $r_0=\mu$ and $r_1=0$.
+\end{lemma}
+\begin{proof}
+In the diagonal displacement take $Y=M$ with $M$ tending to
+zero through powers of $p$. By Lemmas~\ref{div} and \ref{reflection},
+\[
+ P(a,M)=r_0+3Mr_1+D_M(u_0+3Mu_1)+M^2V_2(a,M)
+\]
+with $V_2$ integral analytic. Apply $J_M$. The endpoints vanish
+by Lemma~\ref{end}, so division by the unit $U_M(\one)$ gives
+$r_0+3Mr_1+O(M^2)$ for the ratio. Lemma~\ref{diagonal}
+gives $\mu+O(M^2)$. Take the limit, then subtract the constants,
+divide by $M$ and take the limit again.
+\end{proof}
+
+\section{Construction of the quadratic form}\label{functional}
+\begin{proof}[Proof of Proposition~\ref{exist}]
+Put
+\[
+ B(a,Y;\la)=
+ \frac{T_Y1-\mu-D_Y(u_0+Ys u_1)}{p^2Y^2}.
+\]
+Here $B$ without a subscript denotes the residual function.
+The numerator vanishes through degree one in $Y$ by the
+preceding lemmas. Higher coefficients of $T_Y1$ are divisible
+by $p^2$, and the terms from the primitives are in $p^3\Oa$.
+Thus $B\in\Z_p\langle a,Y\rangle$ and its reduction modulo $p$
+is constant in $a,Y$. The series $B(a,0;\la)$ is a symmetric
+homogeneous quadratic form in $\la$ since each displacement
+enters with a factor $Y$. Its coefficients are integral,
+as seen also by evaluations on basis vectors and their pairwise sums.
+By the two estimates of Lemma~\ref{end}, with
+$u_0,u_1\in p^3\Oa$, we have
+\begin{equation}\label{res}
+ U_{pM}(\la)\equiv\mu U_M(\la)+p^2M^2 J_M(B(\cdot,M;\la))
+                       \pmod{p^3 M^3}.
+\end{equation}
+At zero displacement $B=0$, and for the full cutoff the same
+argument has only the telescope error. This proves the
+full-length assertion.
+
+For any $f\in\Oa$ the reduction of $Tf$ is the constant
+$\sum_{d=0}^h\ag_d^3 f(d)\bmod p$ by the row formulas.
+Thus $T\Oa\subseteq\Z_p+p\Oa$, and $T1$ reduces to a unit by
+Lemma~\ref{diagonal} at $N=p$, since $\ag_d^3$ reduces to
+$(-1)^d\binom hd^3$.
+We construct a functional independent of the displacement.
+On integral $\Z_p$-linear functionals $L:\mathcal O\to\Z_p$
+with $L(1)=1$, define
+\[
+ \Phi(L)(f)=L(Tf)/L(T1).
+\]
+The denominator is a unit. If $L,L'$ agree modulo $p^j$ on all
+inputs, they agree modulo $p^{j+1}$ on $T\mathcal O$, since
+they agree exactly on constants. Hence their images under $\Phi$
+agree modulo $p^{j+1}$. Starting at evaluation at zero, the
+iterates converge uniformly to the unique fixed functional
+$L_*$. In particular $L_*(Tg)=0$ whenever $L_*(g)=0$, and then
+$Tg\in p\mathcal O$ by its constant reduction.
+
+With $e=v_p(M)$, for every $f\in\mathcal O$ we claim
+\[
+ J_M(f)\equiv U_M(\la)L_*(f)\pmod{p^e}.
+\]
+It suffices to prove $J_M(g)\in p^e\Z_p$ if $L_*(g)=0$.
+This is automatic at $e=0$. If $M=pN$, the row estimates give
+$J_M(g)\equiv J_N(Tg)\bmod p^e$ since $pN=M$.
+Here $(T_N-T)g\in pN\Oa$ by Lemma~\ref{weights}.
+Now $Tg/p\in\mathcal O$ has zero $L_*$-value. Induction at
+$N$ proves the claim.
+
+Take $\CC(\la)=L_*(B(\cdot,0;\la))$.
+The constant reduction of $B$ gives
+$B(\cdot,M;\la)-B(\cdot,0;\la)\in pM\mathcal O$.
+Also the nonconstant part of $B(\cdot,0;\la)$ is divisible by
+$p$, so the claim gives
+\[
+ J_M(B(\cdot,M;\la))\equiv U_M(\la)\CC(\la)
+ \pmod{p^{e+1}}.
+\]
+Insert this in \eqref{res}. The error has valuation at least
+$3e+3$. Taking $M=mp^{r-1}$ proves Proposition~\ref{exist}.
+\end{proof}
+
+\section{Exact valuations at three Euler primes}\label{exceptions}
+Define $\delta_r=R_r(1,0,0)-R_r(\zero)$. Theorem~\ref{main} gives
+\[
+ p^{-2r}\delta_r\equiv \frac{\mu}{12}\gmD(1/4)\pmod{p^r}.
+\]
+For $p\nmid E_{p-3}$ this implies $v_p(\delta_r)=2r$ for every
+$r\ge1$. At the following three primes the first digit vanishes.
+
+\begin{corollary}\label{three}
+For $p\in\{149,241,2946901\}$ and every $r\ge1$,
+$v_p(\delta_r)=2r+1$.
+\end{corollary}
+\begin{proof}
+These primes satisfying $p\mid E_{p-3}$ were recorded in
+\cite{Mes}. The cases $149,241$ were also treated by direct
+second-layer computation in \cite{Lift}. We give the entire
+finite calculation needed here, using only sums of length
+linear in $p$. In the table each entry after the first column
+is reduced modulo $p$. Write $g=\gmD(1/4)$.
+\[
+ \begin{array}{r|r|r|r|r}
+ p & \mu & g/p & \delta_1/p^3 & \delta_r/p^{2r+1},\ r\ge2\\\hline
+ 149 &47&29&125&126\\
+ 241 &177&43&111&92\\
+ 2946901 &91204&699369&94070&2175020
+ \end{array}
+\]
+For $n=(p-1)/4$, $\mu\bmod p$ is $(-1)^n(3n)!/(n!)^3$
+by Lemma~\ref{diagonal} and Theorem~\ref{main}. To compute
+$g$ modulo $p^2$, group the quarter sum of \eqref{scalar}
+at $r=2$ into $n$ complete blocks and $n$ further terms.
+The complete inverse-cube sum vanishes modulo $p$ by pairing.
+Thus
+\[
+ g\equiv n\sum_{j=1}^{p-1}j^{-2}
+       +\sum_{j=1}^n(j^{-2}-2pn j^{-3})\pmod{p^2}.
+\]
+An independent short formula is
+$g\equiv 2\sum_{j=1}^{2n}(-1)^j j^{-2}\bmod p^2$.
+Indeed twice the alternating half sum at modulus $p^2$ equals
+the quarter sum, with multiples of $p$ omitted. Group the
+half sum into $2n$ complete blocks and a tail of length $2n$.
+The complete blocks contribute
+$2pn\sum_{j=1}^{p-1}(-1)^j j^{-3}$, since
+$\sum_{a=0}^{2n-1}(-1)^aa=-n$.
+By pairing $j,p-j$ this cancels the term
+$-4pn\sum_{j=1}^{2n}(-1)^j j^{-3}$ in the tail.
+All these computations are modulo $p^2$.
+
+Finally the following loop gives the first-layer column without
+forming $U_{p^2}$. All updates are modulo $p^4$. Initialize
+$D=f=b=1$, $z=0$. For $k=1,\ldots,2n$ put $j=2k-1$, $w=(2k)^3$,
+and update in order
+\[
+ D\gets wD,\qquad f\gets j^3 f,\qquad
+ b\gets (j-p)j^2 b,\qquad z\gets wz+b-f.
+\]
+Then $f/D$ and $b/D$ are the current terms of $F_p$ and $H_p$,
+and $z/D$ is their running difference in the order $H_p-F_p$.
+Divide the least residue of $z/D$ by $p^3$. The final column
+is $\mu(g/p)/12\bmod p$ by the congruence above for $r\ge2$.
+Both relevant columns are nonzero in every row.
+The accompanying \texttt{checks/exceptions.py} implements
+these computations, including trial division for primality.
+\end{proof}
+
+\subsection*{Independent checks}
+For the finite tests in \texttt{checks/lift.py}, the multiplier
+$\mu$ is computed as the unit root of
+$X^2-(4x^2-2p)X+p^2$ for $p=x^2+4y^2$.
+Indeed if $\omega$ is the Teichm\"uller character and
+$\chi=\omega^{-(p-1)/4}$, the Jacobi sum $J(\chi,\chi)$ equals
+$-\gm(1/4)^2/\gm(1/2)$ by the Gauss sum quotient and
+Gross--Koblitz \cite[Theorem 4.2]{Mc}. Its square is $\mu$
+because $\gm(1/2)^2=-1$. It is a Gaussian integer of norm
+$p$, with odd real part by pairing $t$ with $1-t$, leaving
+$\chi(1/4)=\pm1$. The trace of its square is therefore
+$4x^2-2p$. This description is only needed to explain the
+independent choice of multiplier in the tests.
+
+The arguments concern split primes and the positive cubic data.
+The inert and alternating cases require separate analysis.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Base} \emph{From Dixon summation to deformed cubic
+supercongruences}, anonymous preprint, 20 December 2026,
+release \texttt{d3-sun-transfer-2026-12-20},
+Git commit \texttt{37a604ae98184e7c34a4477c617a9419f8cb30e0}.
+\bibitem{Lift} \emph{The Euler number in deformed cubic supercongruences},
+anonymous preprint, 20 December 2026,
+release \texttt{d3-euler-obstruction-2026-12-20},
+Git commit \texttt{27d4fe8aacd8dc264ccbc2c2c60cf8bbaa7a7b94}.
+\bibitem{CFZ} T. X. Cai, X. D. Fu and X. Zhou,
+\emph{A congruence involving the quotients of Euler and its
+applications (II)}, Acta Arith. \textbf{130} (2007), 203--214.
+\bibitem{CD} J. B. Cosgrave and K. Dilcher,
+\href{https://www.impan.pl/shop/publication/transaction/download/product/82378}
+{\emph{On a congruence of Emma Lehmer related to Euler numbers}},
+Acta Arith. \textbf{161} (2013), (1.3).
+\bibitem{Dixon} A. C. Dixon, \emph{On the sum of the cubes of the
+coefficients in a certain expansion by the binomial theorem},
+Messenger of Mathematics \textbf{20} (1891), 79--80.
+See also \href{https://mathworld.wolfram.com/DixonsIdentity.html}{Dixon's identity}.
+\bibitem{Guo} V. J. W. Guo,
+\href{https://arxiv.org/pdf/2310.15207\#page=4}
+{\emph{Dwork-type $q$-congruences through the $q$-Lucas theorem}},
+arXiv:2310.15207, (1.9)--(1.10).
+\bibitem{Mc} D. McCarthy,
+\href{https://dermotmccarthymath.github.io/publications/Dwork.pdf\#page=6}
+{\emph{The number of $\F_p$-points on Dwork hypersurfaces and
+hypergeometric functions}}, Theorem 4.2.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/15.4}{\S15.4}
+and \href{https://dlmf.nist.gov/16.4}{\S16.4}.
+\bibitem{Mes} R. Me\v{s}trovi\'c,
+\href{https://arxiv.org/abs/1212.3602}
+{\emph{A search for primes $p$ such that Euler number $E_{p-3}$
+is divisible by $p$}}, arXiv:1212.3602.
+\bibitem{Sun} Z.-H. Sun,
+\href{https://arxiv.org/pdf/2004.07172v2\#page=9}
+{\emph{New congruences involving Ap\'ery-like numbers}},
+arXiv:2004.07172v2, \S2.
+\bibitem{Swisher} H. Swisher,
+\href{https://arxiv.org/pdf/1504.01028\#page=16}
+{\emph{On the supercongruence conjectures of van Hamme}},
+arXiv:1504.01028, \S7, (H.3).
+\bibitem{Rows} \href{https://arxiv.org/abs/2609.23355}
+{\emph{A two-step supercongruence for an Ap\'ery-like sequence}},
+arXiv:2609.23355 (2026).
+\end{thebibliography}
+\end{document}
