@@ -1,0 +1,7 @@
+k=2 diagonal=17 triangle_shifts=22 short_shifts=7 lower=6
+k=3 diagonal=57 triangle_shifts=67 short_shifts=22 lower=24
+k=4 diagonal=178 triangle_shifts=202 short_shifts=67 lower=78
+k=5 diagonal=542 triangle_shifts=607 short_shifts=202 lower=240
+k=6 diagonal=1635 triangle_shifts=1822 short_shifts=607 lower=726
+k=7 diagonal=4915 triangle_shifts=5467 short_shifts=1822 lower=2184
+k=8 diagonal=14756 triangle_shifts=16402 short_shifts=5467 lower=6558

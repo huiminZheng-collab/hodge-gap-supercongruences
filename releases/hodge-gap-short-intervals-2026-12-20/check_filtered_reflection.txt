@@ -1,0 +1,4 @@
+h=3..54 sizes=52 generators=31 vectors=61
+h=55..162 sizes=108 generators=84 vectors=439
+h=163..486 sizes=324 generators=276 vectors=3821
+h=487..1458 sizes=972 generators=876 vectors=33967

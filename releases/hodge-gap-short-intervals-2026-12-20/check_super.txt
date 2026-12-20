@@ -1,0 +1,4 @@
+A=9 sizes=6 early=44 full=84 entries=39
+A=27 sizes=18 early=341 full=792 entries=333
+A=81 sizes=54 early=2852 full=7236 entries=2943
+A=243 sizes=162 early=24965 full=65448 entries=26325

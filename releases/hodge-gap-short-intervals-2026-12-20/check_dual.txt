@@ -1,0 +1,5 @@
+Dropping the support condition A=27 b=12 Q=3 s=3 [0, 2, 2]
+A 9 layer-parity tests 20 nonzero binomial tests 25 PASS
+A 27 layer-parity tests 102 nonzero binomial tests 374 PASS
+A 81 layer-parity tests 424 nonzero binomial tests 3975 PASS
+A 243 layer-parity tests 1610 nonzero binomial tests 37996 PASS

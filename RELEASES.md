@@ -1,5 +1,13 @@
 # Research releases
 
+## 20 December 2026 — Short intervals and integral projection at three
+
+[Research notes](releases/hodge-gap-short-intervals-2026-12-20/README.md) · [Triangle](releases/hodge-gap-short-intervals-2026-12-20/triangle.md) · [Paired rows](releases/hodge-gap-short-intervals-2026-12-20/beyond-flag.md) · [Reflection](releases/hodge-gap-short-intervals-2026-12-20/filtered-reflection.md) · [Earlier notes](releases/hodge-gap-second-digit-2026-12-20/README.md) · [RFC 3161](releases/hodge-gap-short-intervals-2026-12-20/timestamp/VERIFICATION.md) · [ZIP](archives/hodge-gap-short-intervals-2026-12-20.zip) · [Checksum](archives/hodge-gap-short-intervals-2026-12-20.zip.sha256)
+
+At three let h count parameters with residues other than 0 and 1. Integral projection for the actual transfer at +1 holds throughout h = 2P + 2b with P = 3^t, t ≥ 1 and 1 ≤ b < P/2. The proof combines a triangular vanishing region, a support bound on Pascal matrix tests and a paired-row identity for the second digit. Under the stated local geometric hypotheses the predicted congruence follows at every positive multiplier and layer. A separate reflection gives the first kernel for all retained orders. General integral projection at three remains open.
+
+The signed release manifest has SHA-256 e4935d5a0b96e75784f00a17b8aff294fae333846088c79091a70b08816c5388. Sigstore dated this digest to 2026-12-20 14:41:39 UTC. Archive SHA-256 is 4aad154686e53c0f1edaf3f4cf4b0864c4e5f1e1ee06340483c62895bf6f09a4. Earlier research packages are unchanged.
+
 ## 20 December 2026 — Second-digit constraints and integral projection at one
 
 [Research notes](releases/hodge-gap-second-digit-2026-12-20/README.md) · [Uniform proof](releases/hodge-gap-second-digit-2026-12-20/uniform.md) · [Wider intervals](releases/hodge-gap-second-digit-2026-12-20/periodic.md) · [Order 74](releases/hodge-gap-second-digit-2026-12-20/case74.md) · [Earlier notes](releases/hodge-gap-projection-at-one-2026-12-20/README.md) · [RFC 3161](releases/hodge-gap-second-digit-2026-12-20/timestamp/VERIFICATION.md) · [ZIP](archives/hodge-gap-second-digit-2026-12-20.zip) · [Checksum](archives/hodge-gap-second-digit-2026-12-20.zip.sha256)

@@ -1,0 +1,10 @@
+P=27 sizes=4 generators=3
+P=81 sizes=13 generators=12
+P=243 sizes=40 generators=39
+k=2 upper_tests=0 calibration=ok final=ok
+k=3 upper_tests=10 calibration=ok final=ok
+k=4 upper_tests=38 calibration=ok final=ok
+k=5 upper_tests=120 calibration=ok final=ok
+k=6 upper_tests=364 calibration=ok final=ok
+k=7 upper_tests=1094 calibration=ok final=ok
+k=8 upper_tests=3282 calibration=ok final=ok

@@ -1,0 +1,4 @@
+A=9 sizes=4 columns=46 rank=36 rows=72
+A=27 sizes=13 columns=442 rank=351 rows=702
+A=81 sizes=40 columns=4060 rank=3240 rows=6480
+A=243 sizes=121 columns=36784 rank=29403 rows=58806

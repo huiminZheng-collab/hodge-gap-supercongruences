@@ -1,0 +1,7 @@
+k=2 rows=16 exceptional=9 multiple=0 deep=3 representative checks=240
+k=3 rows=52 exceptional=27 multiple=1 deep=4 representative checks=2184
+k=4 rows=160 exceptional=81 multiple=2 deep=5 representative checks=19680
+k=5 rows=484 exceptional=243 multiple=6 deep=6 representative checks=177144
+k=6 rows=1456 exceptional=729 multiple=19 deep=7 representative checks=34992
+k=7 rows=4372 exceptional=2187 multiple=56 deep=8 representative checks=122472
+k=8 rows=13120 exceptional=6561 multiple=168 deep=9 representative checks=419904

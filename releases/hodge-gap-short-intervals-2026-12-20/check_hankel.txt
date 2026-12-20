@@ -1,0 +1,7 @@
+eps 0 orders 201 first 4 last 404 full rank 46 max nullity 40 PASS
+eps 1 orders 201 first 3 last 403 full rank 23 max nullity 41 PASS
+P 1 families 2 basis vectors 2 PASS
+P 3 families 6 basis vectors 8 PASS
+P 9 families 18 basis vectors 50 PASS
+P 27 families 54 basis vectors 392 PASS
+P 81 families 162 basis vectors 3362 PASS
