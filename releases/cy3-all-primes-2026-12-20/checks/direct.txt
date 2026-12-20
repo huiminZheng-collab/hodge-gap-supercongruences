@@ -1,0 +1,93 @@
+nonunit 3.1 3
+unit 3.1 5 Hankel valuations (capped at 12) 3 6 9 12
+nonunit 3.1 7
+nonunit 3.1 11
+unit 3.1 13 Hankel valuations (capped at 8) 3 6
+nonunit 3.2 5
+unit 3.2 7 Hankel valuations (capped at 10) 3 6 9
+nonunit 3.2 11
+unit 3.2 13 Hankel valuations (capped at 8) 3 6
+unit 3.3 3 Hankel valuations (capped at 16) 3 6 9 12 15 16
+nonunit 3.3 5
+nonunit 3.3 7
+unit 3.3 11 Hankel valuations (capped at 8) 3 6
+nonunit 3.3 13
+unit 3.4 5 Hankel valuations (capped at 12) 4 7 10 12
+nonunit 3.4 7
+nonunit 3.4 11
+unit 3.4 13 Hankel valuations (capped at 8) 3 6
+unit 4.1 3 Hankel valuations (capped at 22) 3 6 9 12 15 18
+unit 4.1 5 Hankel valuations (capped at 16) 3 6 9 12
+unit 4.1 7 Hankel valuations (capped at 13) 3 6 9
+nonunit 4.1 11
+unit 4.1 13 Hankel valuations (capped at 10) 3 6
+unit 4.2 5 Hankel valuations (capped at 16) 3 6 9 12
+unit 4.2 7 Hankel valuations (capped at 13) 3 6 9
+unit 4.2 11 Hankel valuations (capped at 10) 3 6
+unit 4.2 13 Hankel valuations (capped at 10) 4 7
+unit 4.3 3 Hankel valuations (capped at 22) 3 6 9 12 15 18
+unit 4.3 5 Hankel valuations (capped at 16) 3 6 9 12
+unit 4.3 7 Hankel valuations (capped at 13) 3 6 9
+nonunit 4.3 11
+unit 4.3 13 Hankel valuations (capped at 10) 3 6
+unit 4.4 5 Hankel valuations (capped at 16) 4 7 10 13
+unit 4.4 7 Hankel valuations (capped at 13) 3 6 9
+unit 4.4 11 Hankel valuations (capped at 10) 4 7
+unit 4.4 13 Hankel valuations (capped at 10) 3 6
+unit 4.5 2 Hankel valuations (capped at 31) 4 7 10 13 16 19 22 25 28
+nonunit 4.5 5
+unit 4.5 7 Hankel valuations (capped at 13) 3 6 9
+unit 4.5 11 Hankel valuations (capped at 10) 4 8
+unit 4.5 13 Hankel valuations (capped at 10) 3 6
+nonunit 4.6 5
+unit 4.6 7 Hankel valuations (capped at 13) 4 8 12
+nonunit 4.6 11
+unit 4.6 13 Hankel valuations (capped at 10) 4 8
+unit 4.7 5 Hankel valuations (capped at 16) 4 7 10 13
+unit 4.7 7 Hankel valuations (capped at 13) 4 8 12
+unit 4.7 11 Hankel valuations (capped at 10) 3 6
+unit 4.7 13 Hankel valuations (capped at 10) 3 6
+unit 4.8 3 Hankel valuations (capped at 22) 4 7 10 13 16 19
+nonunit 4.8 5
+unit 4.8 7 Hankel valuations (capped at 13) 3 6 9
+unit 4.8 11 Hankel valuations (capped at 10) 3 6
+unit 4.8 13 Hankel valuations (capped at 10) 3 6
+unit 4.9 5 Hankel valuations (capped at 16) 4 7 10 13
+unit 4.9 7 Hankel valuations (capped at 13) 3 6 9
+unit 4.9 11 Hankel valuations (capped at 10) 3 6
+unit 4.9 13 Hankel valuations (capped at 10) 3 6
+unit 4.10 5 Hankel valuations (capped at 16) 5 8 11 14
+unit 4.10 7 Hankel valuations (capped at 13) 3 6 9
+unit 4.10 11 Hankel valuations (capped at 10) 3 6
+unit 4.10 13 Hankel valuations (capped at 10) 3 6
+unit 4.11 2 Hankel valuations (capped at 31) 5 8 11 14 17 20 23 26 29
+unit 4.11 3 Hankel valuations (capped at 22) 3 6 9 12 15 18
+unit 4.11 7 Hankel valuations (capped at 13) 4 8 11
+unit 4.11 11 Hankel valuations (capped at 10) 3 6
+unit 4.11 13 Hankel valuations (capped at 10) 3 6
+unit 4.12 3 Hankel valuations (capped at 22) 3 6 9 12 15 18
+unit 4.12 5 Hankel valuations (capped at 16) 4 7 10 13
+unit 4.12 7 Hankel valuations (capped at 13) 4 7 10
+unit 4.12 11 Hankel valuations (capped at 10) 3 6
+unit 4.12 13 Hankel valuations (capped at 10) 3 6
+unit 4.13 3 Hankel valuations (capped at 22) 5 8 11 14 17 20
+unit 4.13 7 Hankel valuations (capped at 13) 4 7 10
+unit 4.13 11 Hankel valuations (capped at 10) 3 6
+unit 4.13 13 Hankel valuations (capped at 10) 4 8
+unit 4.14 5 Hankel valuations (capped at 16) 4 7 10 13
+unit 4.14 7 Hankel valuations (capped at 13) 4 7 10
+unit 4.14 11 Hankel valuations (capped at 10) 4 7
+unit 4.14 13 Hankel valuations (capped at 10) 3 6
+degree p pairs comparisons sharp
+3 3 1 72 0
+3 5 2 100 0
+3 7 1 37 0
+3 11 1 26 0
+3 13 3 84 0
+4 2 2 208 0
+4 3 6 432 30
+4 5 9 450 34
+4 7 14 518 61
+4 11 11 286 42
+4 13 14 392 78
+TOTAL 18 families with unit cases, 176266 partial sums, 64 unit pairs, 2605 comparisons, 245 sharp

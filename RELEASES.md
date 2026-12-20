@@ -1,5 +1,13 @@
 # Research releases
 
+## 20 December 2026 — All-layer supercongruences for the fourteen rigid hypergeometric data
+
+[Paper](releases/cy3-all-primes-2026-12-20/paper/cy3_layers.pdf) · [Sources and checks](releases/cy3-all-primes-2026-12-20/README.md) · [RFC 3161](releases/cy3-all-primes-2026-12-20/timestamp/VERIFICATION.md) · [ZIP](archives/cy3-all-primes-2026-12-20.zip) · [Checksum](archives/cy3-all-primes-2026-12-20.zip.sha256)
+
+This eight-page draft treats equation (3) of Roberts and Rodriguez Villegas at every ordinary prime away from the parameter denominators. A lattice argument controls full truncations with arbitrary multipliers. A twisted Kummer action identifies the unit root, using the prime trace theorem of Long, Tu, Yui and Zudilin at primes above five. The paper credits the earlier three-term result of Blanco Gómez for that range and treats the admissible cases at 2, 3 and 5 explicitly. The appendix concerns arithmetic convergence in rank three.
+
+The signed release manifest has SHA-256 9f020d8f54393be24124ddf23103295672cf9ba4bbaaf2da71b54c35d342b31d. Sigstore dated this digest to 2026-12-20 04:10:44 UTC. Archive SHA-256 is 33e67795ee2eeb552c14afcb175b8ef8de9b06a0775d5a376bb14dab84da8868. Earlier frozen versions are unchanged.
+
 ## 20 December 2026 — Differential independence of binomial layer series
 
 [Paper](releases/layer-independence-2026-12-20/paper/layer_independence.pdf) · [Sources and checks](releases/layer-independence-2026-12-20/README.md) · [RFC 3161](releases/layer-independence-2026-12-20/timestamp/VERIFICATION.md) · [ZIP](archives/layer-independence-2026-12-20.zip) · [Checksum](archives/layer-independence-2026-12-20.zip.sha256)

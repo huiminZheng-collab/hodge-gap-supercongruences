@@ -1,0 +1,634 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[letterpaper,margin=1.02in,headheight=14pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{19,62,103}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\hypersetup{pdftitle={All-layer supercongruences for the fourteen rigid hypergeometric data},
+pdfauthor={Anonymous},pdfsubject={Ordinary unit roots and full truncations including small primes}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\vv}{v_2}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Latt}{\mathcal L}
+\newcommand{\Zp}{\mathbb Z_p}
+\newcommand{\Qp}{\mathbb Q_p}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\Fq}{\mathbb F_q}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\N}{\operatorname{N}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\g}{\Gamma_p}
+\title[All-layer supercongruences for fourteen hypergeometric data]{All-layer supercongruences for the fourteen rigid hypergeometric data}
+\author{Anonymous}
+\date{20 December 2026. Research draft for independent review}
+\begin{document}
+\begin{abstract}
+For each of the fourteen rigid hypergeometric Calabi--Yau data,
+we give a proof of the ordinary full-truncation congruence of
+Roberts and Rodriguez Villegas at all primes away from the parameter
+denominators. The proof puts the digit operator on an integral
+lattice on which its image is constant modulo $p^3$. At 2 and 3
+one quadratic vector must be divided by $p$. A permutation of
+Kummer factors gives an extension-field trace comparison, including
+primes that do not split in the parameter field. We separate the
+convergence argument from the identification of the unit root.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Let $\alpha=(a,1-a,b,1-b)$ where $a,b$ range independently over
+$1/2,1/3,1/4,1/6$ up to interchange, or
+\[
+ (a,b)=(1/5,2/5),\quad (1/8,3/8),\quad
+ (1/10,3/10),\quad (1/12,5/12).
+\]
+Write $m$ for the least common denominator and set
+\[
+ A_n=\prod_{u\in\alpha}\frac{(u)_n}{n!},\qquad
+ F(N)=\sum_{0\le n<N}A_n,\qquad F_s=F(p^s).
+\]
+Products and sums over $\alpha$ always include multiplicities.
+Write $a_p$ and $\chi_\alpha$ for the weight-four newform coefficient
+and quadratic character of \cite[Table~1]{LTYZ}. The character is
+allowed to be trivial.
+
+\begin{theorem}\label{main}
+For every prime $p\nmid m$ one has $F_1\equiv a_p\bmod p$.
+If this residue is nonzero, all $F_s$ are units and, writing
+$\gamma_p$ for the unit root of $X^2-a_pX+p^3$, one has
+\[
+ F(Np^s)-\gamma_p F(Np^{s-1})\in p^{3s}\Zp
+             \qquad(N,s\ge1).
+\]
+In particular $F_s/F_{s-1}\equiv\gamma_p\bmod p^{3s}$.
+\end{theorem}
+
+The case $N=1$ is the four-parameter prediction \cite[(3)]{RRV}.
+Blanco G\'omez \cite[Theorems~1.1--1.2]{BG} gives the result
+for $p>5$ by a stronger three-term identity. See his Remark~10.1
+on small primes. We borrow his index transfer and the idea of using
+a residue at infinity. The finite products below adapt the construction
+in \cite[\S4]{D6}. We work on the infinite-dimensional lattice
+directly, without division by the telescoping operator.
+For the identification, compare \cite[Appendix~A]{LTYZ} and
+\cite[Proposition~4.24]{LT}. The prime-field trace
+identity of \cite{LTYZ} is used only for $p>5$. The extension to the other primes
+uses a single virtual Galois representation. We construct the action over $\Q$ explicitly and need no assertion
+about extending invariant representations. No claim of priority
+is made. The general conjecture of \cite[\S4]{RRV} remains outside
+this result.
+
+\section{Digit weights from balanced products}
+Fix $p\nmid m$. For $l\ge0$ put $P=p^l$ and let $n_{u,l}$ be the
+least nonnegative representative of $u-1\bmod P$. Write
+$b_u=[-u]_p$ in $\{0,\ldots,p-1\}$ and $u'=(u+b_u)/p$.
+The operation $u\mapsto u'$ permutes $\alpha$, since multiplication
+modulo one by any unit modulo $m$ does so. We have
+\[
+ \sum_u n_{u,l}=2(P-1),\qquad
+ n_{u,l}=p n_{u',l-1}+n_{u,1}\quad(l\ge1).
+\]
+The first equality follows by pairing $u$ and $1-u$.
+
+Set
+\[
+ R_l(z)=\frac{\prod_u\prod_{1\le j\le n_{u,l}}(z+j)}
+                    {\prod_{0\le j<P}(z+j)^2},\qquad
+ V_l(X)=\frac{\prod_u\prod_{1\le j\le n_{u,l},\,p\nmid j}(X+j)}
+                    {\prod_{1\le j<P,\,p\nmid j}(X+j)^2}.
+\]
+Let $H_l(X)=X^{-2}R_l(1/X)$.
+Both $H_l,V_l$ are units in $\Zp[[X]]$. For $l\ge1$,
+\[
+ H_{l+1}\equiv H_l,\qquad V_{l+1}\equiv V_l\pmod{p^l}
+\]
+coefficientwise. Indeed each new product on top consists in total
+of $2(p-1)$ complete blocks of length $P$, as does the bottom.
+Within each block take $1+jX$ for $H_l$, or $X+j$ with $p\nmid j$
+for $V_l$. Block products coincide modulo $P$, with unit constant
+terms. Write $H,V$ for the limits. For $0\le t<p$ set
+\[
+ \Psi(z)=z^{-2}H(1/z),\quad c=V(0)\in\Zp^\times,\quad
+ f(X)=V(X)/c,\quad
+ \phi_t(X)= f(X)\prod_u\frac{(X+u)_t}{(1+X)_t}
+       .
+\]
+In particular $\phi_t\in\Zp[[X]]$. For every integer $k\ge0$,
+\begin{equation}\label{digit}
+                 \phi_t(pk)=A_{pk+t}/A_k .
+\end{equation}
+In fact shifting the unit products in $V_l(pk)/V_l(0)$ by $pk$
+leaves, for each $u$, just the unit factors from $n_{u,l}+1$
+through $n_{u,l}+pk$ divided by those from $1$ through $pk$.
+The complete denominator blocks give ratio one in the limit.
+As $n_{u,l}+1\to u$, we get the unit factors of $A_{pk}$.
+Its omitted factors give $A_k$ by the permutation $u\mapsto u'$.
+The remaining $t$ factors give \eqref{digit}. This also proves
+$A_n\in\Zp$ by induction.
+
+Let $\A=\Qp\langle z\rangle$ be the Tate algebra with its coefficient
+supremum norm and $\A^0$ its unit ball. Define
+\[
+  \U h(z)=\sum_{t=0}^{p-1}\phi_t(pz)h(t+pz),\qquad
+  S_N(h)=\sum_{k<N,\ k\ge0} A_k h(k).
+\]
+Then $S_N(\U h)=S_{pN}(h)$ and
+\begin{equation}\label{row}
+ [z^j]\U h\in p^j\Zp\quad(h\in\A^0),\qquad
+ F_s=(\U^s1)(0).
+\end{equation}
+For the bound expand each polynomial first, then use density.
+
+\section{A stable kernel at every prime}
+Let $\res$ denote extraction of the coefficient of $z^{-1}$.
+The functional $\Lambda(h)=\res(h\Psi)$ is continuous of norm
+at most one on $\A$. Put $\lambda_j=\Lambda(z^j)$. In particular
+$\lambda_0=0,\lambda_1=1$ and
+\begin{equation}\label{lam}
+ \lambda_2=1-e_2(\alpha),
+\end{equation}
+where $e_2$ is the second elementary symmetric polynomial.
+Indeed, with $P=p^l$ the ratio
+\[
+ \frac{R_l(z+1)}{R_l(z)}=
+ \frac{\prod_u(z+1+n_{u,l})}{(z+1)^4}
+                       \left(\frac z{z+P}\right)^2
+\]
+tends formally at infinity to $\prod_u(z+u)/(z+1)^4$.
+Comparing the coefficient of $z^{-2}$ in $\Psi(z+1)/\Psi(z)$
+gives $3-\lambda_2=2+e_2(\alpha)$.
+
+\begin{lemma}\label{reslemma}
+One has $\Lambda(\U h)=p c^{-1}\Lambda(h)$ on $\A$.
+\end{lemma}
+\begin{proof}
+First take $h$ polynomial. In the Laurent completion for the norm
+$\|\sum a_j z^j\|=\sup_j|a_j|_p p^{j/2}$ the following identity
+holds with the right side expanded at infinity:
+\[
+ \res_z \sum_{t=0}^{p-1} h(pz+t)p^2 R_l(pz+t)
+                       =p\res_y h(y) R_l(y).
+\]
+Indeed all finite poles are integral. A pole at $b$ contributes
+only when $t\equiv b\bmod p$, since otherwise the expansion uses
+nonnegative powers. In that class only the simple-pole part contributes,
+with factor $p^2/p$. Next
+\[
+ p^2R_l(pz)=R_{l-1}(z)V_l(pz)
+              \longrightarrow c\Psi(z) f(pz).
+\]
+For the translate by $t$ use the displayed ratio $t$ times.
+All the factors $pz+j+1$ for $0\le j<t$ have unit constant term.
+The factors $(pz+j)/(pz+j+P)$ tend to one, also for $j=0$
+by expansion in negative powers. Thus $p^2 R_l(pz+t)$ tends to
+$c\Psi(z)\phi_t(pz)$ in this norm. Passing to residues proves
+the lemma for polynomials. Both sides are continuous on $\A$.
+\end{proof}
+
+\section{The integral lattice}
+Put $B_j=z^j-\lambda_j z$ for $j\ge2$. Every element of
+$\ker\Lambda$ is uniquely its constant plus a converging sum
+$\sum_{j\ge2}h_jB_j$, where $h_j=[z^j]h$.
+Use the following closed $\Zp$-lattices in that kernel:
+\[
+\begin{array}{c|l}
+ &\text{generators of }\Latt\text{, taking closed span}\\\hline
+ p\ge5&1,\ B_2,\ B_3,\ p B_j\ (j\ge4)\\
+ p=2,3&1,\ B_2/p,\ B_j\ (j\ge3).
+\end{array}
+\]
+Write $\Latt_0=\{h\in\Latt:h(0)=0\}$.
+\begin{proposition}\label{lattice}
+For every $N\ge1$ one has $S_N(\Latt)\subset\Zp$ and
+\[
+                 \U\Latt\subset\Zp\cdot1+p^3\Latt_0 .
+\]
+\end{proposition}
+\begin{proof}
+For integral polynomials $h$ put
+$\mathcal H_h(X)=\sum_t \phi_t(X)h(t+X)$, so $\U h(z)=\mathcal H_h(pz)$.
+Define over $\Fp$
+\[
+ D(Y)=\prod_u\binom{Y+n_{u,1}}{n_{u,1}},\qquad
+ C_h(X)=\sum_{t\in\Fp}D(X+t)h(X+t).
+\]
+Then
+\begin{equation}\label{tracepoly}
+ \mathcal H_h(X)\equiv C_h(X)(1-X^{p-1})^{-2}\pmod p .
+\end{equation}
+Indeed $V_1(X)/V_1(0)\equiv D(X)(1-X^{p-1})^{-2}$ and
+$D(X)\prod_u(X+u)_t/(1+X)_t\equiv D(X+t)$.
+The polynomial $C_h$ is invariant under translation by 1, hence
+a polynomial in $X^p-X$ by division by this monic invariant.
+Its degree is at most $p-1+\deg h$ since $\deg D=2(p-1)$ and
+$\sum_{t\in\Fp}t^i=0$ for $0\le i<p-1$ (also for $i=0$).
+
+For $p\ge5$ and $\deg h\le3$, this degree is less than $2p$.
+Consequently $[X^2]\mathcal H_h\equiv0\bmod p$. For inputs $pB_j$
+the extra $p$ gives the same conclusion. Now \eqref{row} gives
+all the remaining bounds in degrees at least three. The linear
+coefficient is forced by Lemma~\ref{reslemma}. Integrality of $S_N$
+is automatic here.
+
+For $p=2,3$ the row bound already works for all integral generators,
+since degree two only needs valuation two. We show
+\begin{equation}\label{small}
+ D(t)B_2(t)=0\quad(t\in\Fp),\qquad
+                    \mathcal H_{B_2}\equiv0\bmod p .
+\end{equation}
+At $p=2$ the residues of the parameters are two zeros and two ones.
+Thus $B_2=Y^2\bmod 2$ by \eqref{lam}, and $D=(1+Y)^2$.
+The two translates of $D B_2$ agree modulo two.
+At $p=3$ either some pair has residues $0,1$, whence $D$ vanishes
+at both nonzero points, or every parameter is $2\bmod3$.
+In the latter case $D=(1+Y)^4$ and $B_2=Y^2-Y\bmod3$.
+This proves the first assertion. Hence $C_{B_2}$ has zero constant
+and degree at most four, so is a multiple of $X^3-X$ at $p=3$.
+But $\Lambda(\U B_2)=0$ gives
+$p[X]\mathcal H_{B_2}\equiv0\bmod p^2$ by \eqref{row} and
+$\lambda_1=1$. Formula \eqref{tracepoly} therefore makes the multiple
+zero. This proves \eqref{small}. It gives the row bounds for $B_2/p$
+even after dividing by $p$. Finally $A_{pk+t}\equiv A_k D(t)\bmod p$
+by \eqref{digit}. Thus $A_n B_2(n)/p$ is always integral.
+\end{proof}
+
+\begin{corollary}\label{limit}
+If $F_1$ is a unit, there is $\mu\in\Zp^\times$ with
+$F(Np^s)-\mu F(Np^{s-1})\in p^{3s}\Zp$ for all $N,s\ge1$.
+\end{corollary}
+\begin{proof}
+On $1+p^3\Latt_0$ put $a(h)=(\U h)(0)$ and
+$T(h)=\U h/a(h)$. The denominator is a unit since
+$a(h)\equiv F_1\bmod p^3$. Proposition~\ref{lattice} gives
+$T(h)\in1+p^3\Latt_0$. If $h-h'\in p^j\Latt_0$, then
+$T(h)-T(h')\in p^{j+3}\Latt_0$ by subtracting their nonconstant
+parts divided by their respective units.
+Starting at $h_0=1$, get $h_i=T^i(1)=\U^i1/F_i$ and
+$h_i-h_{i-1}\in p^{3i}\Latt_0$. Thus $F_i$ are units,
+$h_i\to h_\infty$ and $\U h_\infty=\mu h_\infty$ with
+$\mu=a(h_\infty)$. Since $F_s/F_{s-1}=a(h_{s-1})\equiv\mu\bmod p^{3s}$,
+we have $\U^s1-\mu\U^{s-1}1\in p^{3s}\Latt$.
+Apply $S_N$. No assumption on $F(N)$ is needed for this difference.
+\end{proof}
+
+\section{Periodic digits and character sums}
+For $q=p^r$ let $\omega$ be the Teichm\"uller character on $\Fq^\times$,
+and $\omega_e$ the compatible one on $\mathbb F_{q^e}^\times$.
+All characters, including trivial ones, are extended by zero at zero.
+Let $\sigma$ permute the labels $u$ by multiplication by $q^{-1}$
+modulo one, keeping separate copies of repeated full orbits.
+For each cycle $O$ choose a representative $u$ and put $e=|O|$,
+$\psi_O=\omega_e^{(q^e-1)u}$. Define
+\begin{equation}\label{count}
+ H_q=-\sgn(\sigma)
+ \sum_{\substack{x_O\in\mathbb F_{q^e}^{\times}\\
+                    \prod_O\N_{\mathbb F_{q^e}/\Fq}(x_O)=1}}
+                         \prod_O\psi_O(1-x_O).
+\end{equation}
+The $e$ within each factor refers to that cycle. Conjugating a
+representative by $q$ leaves its contribution unchanged by a change
+of variables. Changing the compatible root-of-unity identification
+permutes the cycles since $\alpha$ is rational as a multiset.
+
+\begin{proposition}\label{period}
+Taking the sum of diagonal entries in the monomial basis of $\A$,
+\[
+                  \tr(\U^r)=H_q+\frac{q^4}{1-q}.
+\]
+\end{proposition}
+\begin{proof}
+The row bounds ensure convergence. For $h\mapsto W(z)h(k+qz)$
+the trace is $W(k/(1-q))/(1-q)$. Indeed the $n$th diagonal entry
+is $\sum_{j=0}^n [z^j]W\binom nj k^j q^{n-j}$.
+Reordering is permitted by coefficient decay of $W$ and $|q|_p<1$.
+The binomial series gives the formula.
+
+For $0\le k\le q-1$ write $k=\sum_{i=0}^{r-1}t_i p^i$.
+Put $x_0=k/(q-1)$, $x_{i+1}=(x_i+t_i)/p$, so $x_r=x_0$.
+In the branch $z\mapsto k+qz$ the argument starts at $-x_r$
+at the fixed point and passes successively to $-x_{r-1},\ldots,-x_0$.
+Its weight is
+$W_k=\prod_i\phi_{t_i}(-px_{i+1})$.
+
+Use Morita's continuous $p$-adic gamma function, with
+$\g(0)=1$, and $\g(y+1)/\g(y)$ equal to $-y$ on units and
+$-1$ on nonunits. These rules imply
+$(\g(y)\g(1-y))^2=1$ by stepping from zero and continuity,
+including at 2. For $X=pz$, $z\in\Zp$, we have
+\[
+ \phi_t(X)=
+ \prod_u\frac{\g(1)\g(u+X+t)}{\g(u)\g(1+X+t)}
+ \prod_{u:\,t>b_u}p(u'+z).
+\]
+This holds first at nonnegative integers $z$ by removing the
+multiples of $p$ as in \eqref{digit}, then by continuity.
+
+For each $(i,u)$ let $c_{i,u}=\ind_{x_i>u}$ in the real ordering.
+Then $u-x_i=p(u'-x_{i+1})+t_i-b_u$ is a nonunit exactly when
+$t_i=b_u$. Also
+\[
+ c_{i+1,u'}=\ind_{t_i>b_u}+\ind_{t_i=b_u}c_{i,u}.
+\]
+Consequently, with indices cyclic and $C=\sum c_{i,u}$,
+\[
+ \prod_{i,u:\,t_i>b_u}p(u'-x_{i+1})
+       =p^C\prod_{i,u:\,c_{i,u}=1,\ t_i\ne b_u}(u-x_i).
+\]
+Indeed reindex $\prod_{c_{i,u}=1}p(u-x_i)$ and cancel just the
+factors with $c_{i,u}=1,t_i=b_u$. These are nonzero.
+Stepping the gamma arguments to fractional parts now gives
+\begin{equation}\label{wk}
+ W_k=\prod_{i,u}
+     (-p)^{c_{i,u}}
+       \frac{\g(\{u-x_i\})\g(x_i)}{\g(u)} .
+\end{equation}
+For $x_i=u$ no step occurs. At $k=q-1$ all $x_i=1$, giving
+$W_{q-1}=q^4$.
+
+For $0\le k<q-1$, put $\chi_O=\omega^{-k}\circ\N_{\mathbb F_{q^e}/\Fq}$.
+For characters $B,A$ with $A$ nontrivial, write $J(B,A)=\sum_y B(y)A(1-y)$.
+The change $y=-v/(1-v)$ gives
+\[
+ J(B,A)=B(-1)\frac{g(B)g((BA)^{-1})}{g(A^{-1})},
+\]
+where $g(B)=\sum_y B(y)\zeta_p^{\operatorname{Tr}(y)}$ uses the
+absolute trace. In particular the convention of \cite[(7)]{Binary}
+is $\tau=-g$. The product character in this Gauss quotient
+is $A^{-1}$, so the formula works also for $B=1$ or $BA=1$.
+For $Q=p^n$, $0\le y<1$ with $(Q-1)y$ integral, we use
+Gross--Koblitz \cite{GK,Robert,Binary} in the convention
+\[
+  g(\omega_Q^{-(Q-1)y})
+  =-\pi^{(p-1)\sum_{j=0}^{n-1}\{p^j y\}}
+                   \prod_{j=0}^{n-1}\g(\{p^j y\}),
+ \qquad\pi^{p-1}=-p .
+\]
+Here $\omega_Q$ denotes the character of the field of size $Q$ and
+$\pi$ is chosen for the additive character as in the formula.
+Apply this with $Q=q^e$, $B=\chi_O$, $A=\psi_O$.
+The three arguments are $x_0,\{u-x_0\},u$. For a fixed residue
+$j\equiv-i\bmod r$ the fractional part of $p^jx_0$ is $x_i$,
+and the corresponding upper parameters run over $p^{-i}O$ modulo
+one. Over all cycles this is the original multiset. The exponent
+difference at a pair is $x_i+\{u-x_i\}-u=c_{i,u}$. Since
+$\prod_O\chi_O(-1)=\omega^{-k}(-1)^4=1$, we obtain
+\[
+ W_k=\prod_O\big(-J(\chi_O,\psi_O)\big).
+\]
+Character orthogonality now gives
+$\sum_{k<q-1}W_k/(1-q)=H_q$, since
+$(-1)^{\#\text{cycles}}=\sgn(\sigma)$ in degree four.
+\end{proof}
+
+\section{One comparison over the rational field}
+Let $P_r$ denote the sum of $r$th powers of the roots of
+$X^2-a_pX+p^3$.
+\begin{proposition}\label{geom}
+For all $p\nmid m$ and $r\ge1$,
+\[
+                H_{p^r}=P_r+(\chi_\alpha(p)p)^r .
+\]
+\end{proposition}
+\begin{proof}
+For $p>5$, $r=1$, \eqref{wk} and the orthogonality calculation give
+\[
+ H_p=\frac{\chi_\alpha(p)}{1-p}
+ \sum_{k=0}^{p-2}(-p)^{\#\{u:u<k/(p-1)\}}
+ \frac{\prod_u\g(\{u-k/(p-1)\})}{\g(1-k/(p-1))^4}.
+\]
+Here $\prod_u\g(u)=\chi_\alpha(p)$ by \cite[Lemma~4 and (25)]{LTYZ}.
+The result at these primes is exactly \cite[Theorem~2,
+Proposition~3 and (40)--(41)]{LTYZ}. We explain why this
+prime-field identity determines the powers, including the small
+primes. This step also accounts for the permutation sign in
+\eqref{count}.
+
+\subsection*{A twisted action}
+Fix an auxiliary prime $\ell\nmid mp$. Index the parameters by
+$i$ and write $u_i=b_i/d_i$ in lowest terms. Over
+$S=\operatorname{Spec}\Z[1/(m\ell)]$ take the open variety
+\[
+ X:\ \prod_{i=1}^4 x_i=1,\ x_i\ne0,1,\qquad
+ Y\longrightarrow X:\ y_i^{d_i}=1-x_i .
+\]
+The cover is finite \'{e}tale. On a geometric fiber let
+$D_0=\prod_i\mu_{d_i}$ act by multiplying the $y_i$.
+Choose a compatible identification of these roots with coefficient
+roots in $\overline{\Q}_\ell$ and put $\delta(h)=\prod_i h_i^{b_i}$.
+Take the $\delta$-part for deck pullbacks, with projector
+$|D_0|^{-1}\sum_h\delta(h)^{-1}h^*$.
+
+For $g\in\Gal(\overline{\Q}/\Q)$ let $\sigma_g$ multiply the labels
+by the inverse cyclotomic character modulo $m$ as above. Let
+$T_g$ apply $g$ on points followed by this permutation, moving
+the entry $i$ to $\sigma_g i$. These actions compose since the
+permutations are rational and commute. They preserve the indicated
+character part, since $(T_g hT_g^{-1})_{\sigma_g i}=g(h_i)$ and
+$\delta(T_g hT_g^{-1})=\delta(h)$. Use the cohomology action by
+inverse pullback, so that a geometric Frobenius trace is computed
+by pullback of the point Frobenius with its permutation. Take the
+negative of the alternating sum of the compactly supported cohomology
+of the geometric generic fiber on this character part and tensor
+with $g\mapsto\sgn(\sigma_g)$. This defines a virtual representation.
+
+\subsection*{Specialization}
+Here are details ensuring good reduction of the compactly supported
+cohomology. The ratios $x_i=Z_i/Z_{i+1}$ with cyclic indices identify
+$X$ with the complement in $\mathbb P^3$ of the hyperplanes
+$Z_i=0$ and $Z_i=Z_{i+1}$. Their intersections are described by
+setting coordinates equal or zero, so the intersection lattice and
+the dimensions are unchanged in every characteristic. Blow up all
+distinct point intersections and then the strict transforms of the
+distinct line intersections. These centers at each step are smooth
+and disjoint over $S$. This gives a smooth proper compactification
+with relative simple normal crossings boundary. Indeed incomparable
+linear intersections separate when their intersection is blown up.
+At a flag point--line--plane take relative coordinates in which
+the flag has equations $(x,y,z),(y,z),(z)$. The corresponding
+chart $y=xu,z=xuv$ gives boundary $xuv=0$. Shorter flags give the
+same calculation with fewer components. This is the full arrangement
+construction of \cite{Li} on the fibers.
+
+For completeness, work locally over a strict henselian trait at a
+prime of $S$, with boundary coordinates $t_j$. Each $1-x_i$ is a
+unit times a monomial in the $t_j$ with possibly negative exponents.
+After extracting $d_i$th roots of the units \'{e}tale locally, the
+finite map $t_j=s_j^m$ trivializes the cover on the open complement.
+Thus the direct image local system of the cover there is a summand
+of a finite sum of direct images of the constant sheaf under these
+power maps, by the regular representation of their deck group.
+For the extension by zero of the constant sheaf upstairs, specialization
+to nearby cycles is an isomorphism. Indeed it is resolved by the
+constant sheaf of the ambient chart and the alternating complex of
+constant sheaves on the closed boundary intersections, exact on
+stalks by the simplex complex. Each intersection is smooth over
+the trait. Apply smooth base change and proper compatibility of
+nearby cycles for the closed immersions, then for the finite map,
+and take summands. Finally apply proper compatibility to the
+compactification \cite[XIII, (2.1.7.1)--(2.1.7.3)]{SGA}. Thus the compactly supported cohomology
+is unramified and specializes to the indicated fiber cohomology.
+Indeed the specialization maps are those for the intrinsic complex
+$R(f_Y)_!\overline{\Q}_\ell$, with $f_Y:Y\to S$. They are natural
+for the automorphisms of the open variety, including the deck maps
+after the finite \'{e}tale base change adjoining the $m$th roots of unity. In particular the permutations need not extend
+to this choice of compactification. The cyclotomic action modulo $m$
+is itself unramified here.
+
+\subsection*{Fixed points and the sign}
+Write $T$ for the $q$th power point map followed by $\sigma$.
+In the projected trace use the compact-support trace formula
+\cite{Milne} for $hT$. This is an ordinary Frobenius on a finite-field
+form: some power of $hT$ is the corresponding pure Frobenius power,
+since the group of deck transformations and permutations is finite
+and the Frobenius action on it has finite order. Finite Galois
+descent applies to the affine variety. At a fixed base point choose
+a lift $y$ with $Ty=h_0 y$. The projected fixed-point average is
+$\delta(h_0)$, since for each possible lift the unique compensating
+$h$ has $\delta(h)^{-1}=\delta(h_0)$. Independence of the lift uses
+the invariance of $\delta$ proved above.
+
+On a cycle of length $e$ the base point is specified by
+$x\in\mathbb F_{q^e}^\times$, $x\ne1$, with successive coordinates
+$x^q,x^{q^2},\ldots$. The product constraint is the product of the
+norms. Choose successive $y$-coordinates by the same powering.
+The return to the first coordinate gives the deck factor
+$(1-x)^{(q^e-1)/d_i}$, with character value $\psi_O(1-x)$.
+This proves \eqref{count} for the trace of the virtual representation,
+including the minus sign and the sign twist.
+
+\subsection*{Density}
+By \cite[Table~1]{LTYZ}, all prime divisors of the newform level
+and the conductor of $\chi_\alpha$ divide $m$. Compare the virtual
+representation with the weight-four modular representation in
+the convention of geometric Frobenius polynomial
+$X^2-a_pX+p^3$ \cite{Deligne}, plus $\chi_\alpha\otimes\overline{\Q}_\ell(-1)$ with Frobenius eigenvalue $\chi_\alpha(p)p$.
+Their continuous traces agree at every prime greater than five
+away from $m\ell$. Chebotarev density gives equality as class
+functions, hence equality on every geometric Frobenius power at
+$p\nmid m\ell$. We can choose $\ell$ separately for each $p$.
+\end{proof}
+
+\section{Reading off the unit root}
+From \eqref{row} the trace of $\U$ modulo $p$ is just $F_1$.
+The two propositions give $F_1\equiv a_p\bmod p$.
+In the ordinary case let $h=h_\infty$ from Corollary~\ref{limit}
+and let $E$ be the projection $f\mapsto f(0)h$. Here
+$h\in1+p\A^0$ even for the enlarged small-prime lattice.
+The operator $(1-E)\U$ maps $\A^0$ into $p\A^0$ by \eqref{row}.
+Since $(1-E)\U E=0$,
+\[
+ \U^r=E\U^r+((1-E)\U)^r,\qquad
+                       \tr(\U^r)\equiv\mu^r\bmod p^r .
+\]
+Indeed the first operator on the right has rank one and trace
+$(\U^rh)(0)$, and the diagonal sum for the second converges by
+subtraction from the two convergent traces. Its entries lie in
+$p^r\Zp$. The second modular root has valuation three. Thus
+Propositions~\ref{period} and \ref{geom} imply
+$\mu^r\equiv\gamma_p^r\bmod p^r$ for all $r\ge1$.
+Dividing the congruence at $r+1$ by that at $r$ gives equality
+of the two units modulo $p^r$ for every $r$. This proves
+Theorem~\ref{main}.
+
+\subsection*{Checks and limits}
+For $p=2,3,5$ there are respectively $2,6,12$ admissible data.
+The accompanying finite-field check computes \eqref{count} over
+$\Fq$ for $q=p,p^2$. It obtains $17$ ordinary pairs and checks
+four layers of each by direct rational summation. At 2 the two
+triples $(H_2,H_4,a_2)$ are $(-1,-3,-3)$ and $(-1,-11,1)$.
+The checks infer $a_p$ from $H_p$ and the quadratic character. They
+check conventions and play no role in the proof.
+The construction singles out the gap three of these rank-four
+data. An arbitrary Hodge gap does not by itself supply the integral
+lattice of Proposition~\ref{lattice}.
+
+\appendix
+\section{A rank-three arithmetic variant}
+For comparison replace the parameters by the triple
+$(1/2,u,1-u)$ with $u=1/2,1/3,1/4,1/6$. Keep $p\nmid m$,
+so $p$ is odd. Define $A_n,F,\U$ as before using this triple.
+We claim that if $F_1$ is a unit then there is a unit $\mu$ such that
+\[
+ F(Np^s)-\mu F(Np^{s-1})\in p^{2s}\Zp\qquad(N,s\ge1).
+\]
+Only the convergence assertion is intended here.
+
+Define the analogue of $f$ using the normalized products
+\[
+ f_l(X)=\prod_{v\in\alpha}\prod_{1\le j\le n_{v,l},\,p\nmid j}(1+X/j).
+\]
+A coefficientwise convergent subsequence exists by compactness.
+The factor of $f_l(pk)$ for each $v$ equals
+\[
+ \frac{\prod_{1\le j\le pk,\,p\nmid(n_{v,l}+j)}(n_{v,l}+j)}
+      {\prod_{1\le j\le pk,\,p\nmid j}j}
+\]
+by shifting. Thus the limit gives \eqref{digit} by the same
+permutation of parameters. For $l\ge1$ the products modulo $p$ equal
+\[
+ D(X)(1-X^{p-1})^{3(p^{l-1}-1)/2}
+\]
+by counting the full unit blocks in each numerator.
+The coefficient of $X$ in the second factor vanishes, and so
+does the coefficient of $X^2$ even for $p=3$ and $l\ge2$.
+For $h=1,z$ the polynomial $\sum_t D(X+t)h(X+t)$ now has degree at
+most $(p-1)/2+1<p$, hence is constant by translation invariance.
+It follows as in \eqref{tracepoly} that
+$[X^j]\mathcal H_h\equiv0\bmod p$ for $j=1,2$.
+Thus for the closed span of $1,z,pz^j$ ($j\ge2$) the image under
+$\U$ is constant modulo $p^2$ times that same lattice, by
+\eqref{row}. Repeat the normalization in Corollary~\ref{limit}
+with exponent two.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{D6} Anonymous, \emph{A three-term relation for sixth powers of normalized central binomial coefficients and the weight-six unit root},
+research draft, release \texttt{d6-unit-root-2026-12-15}.
+\bibitem{BG} R. Blanco G\'omez, \emph{A three-term relation for truncated
+hypergeometric sums at $z=1$ and the supercongruences of Roberts and
+Rodriguez Villegas modulo $p^{3s}$}, preprint, 2026,
+\href{https://doi.org/10.5281/zenodo.25032501}{Zenodo 25032501}.
+\bibitem{Deligne} P. Deligne, Formes modulaires et repr\'esentations
+$\ell$-adiques, S\'eminaire Bourbaki, Exp. 355, Lecture Notes in
+Math. \textbf{179} (1971), 139--172.
+\bibitem{Binary} F. Golo\u glu, G. McGuire and R. Moloney,
+\href{https://www.impan.pl/shop/publication/transaction/download/product/82372}{Binary Kloosterman sums using Stickelberger's theorem and the Gross--Koblitz formula},
+Acta Arith. \textbf{148} (2011), \S7.
+\bibitem{GK} B. H. Gross and N. Koblitz, Gauss sums and the $p$-adic
+$\Gamma$-function, Ann. Math. \textbf{109} (1979), 569--581.
+\bibitem{Li} L. Li, \href{https://arxiv.org/abs/math/0611412}{Wonderful compactification of an arrangement of subvarieties},
+Michigan Math. J. \textbf{58} (2009), 535--563.
+\bibitem{LT} L. Long and F.-T. Tu,
+\href{https://alozano.clas.uconn.edu/wp-content/uploads/sites/490/2021/07/Part-IV.pdf}{Hypergeometric functions, character sums and applications}, Part IV.
+\bibitem{LTYZ} L. Long, F.-T. Tu, N. Yui and W. Zudilin,
+\href{https://arxiv.org/abs/1705.01663v4}{Supercongruences for rigid hypergeometric Calabi--Yau threefolds}, arXiv:1705.01663v4.
+\bibitem{Milne} J. S. Milne, \href{https://www.jmilne.org/math/CourseNotes/LEC.pdf\#page=166}{Lectures on \'{E}tale Cohomology}, Theorem~29.8.
+\bibitem{Robert} A. M. Robert,
+\href{https://www.numdam.org/article/RSMUP_2001__105__157_0.pdf}{The Gross--Koblitz formula revisited},
+Rend. Sem. Mat. Univ. Padova \textbf{105} (2001), 157--170.
+\bibitem{RRV} D. P. Roberts and F. Rodriguez Villegas,
+\href{https://arxiv.org/abs/1803.10834}{Hypergeometric supercongruences},
+2017 MATRIX Annals, Springer (2019), 435--439.
+\bibitem{SGA} P. Deligne and N. Katz (eds.), \emph{Groupes de monodromie en g\'eom\'etrie alg\'ebrique II}, SGA 7 II, Lecture Notes in Math. \textbf{340} (1973), \href{https://grothendiecksga.com/read/sga7/en/13-2.html}{Exp. XIII, \S2}.
+\end{thebibliography}
+\end{document}
