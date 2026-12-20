@@ -1,0 +1,11 @@
+p=5 representatives, ordinary, two determinants, all layers 505 378 35 5
+p=7 first-layer example [[4, 3, 3], [0, 0, 2], [4, 3, 6]]
+p d 5 7 threshold multisets 10 index pairs 7 exceptional pairs 0
+p d 5 8 threshold multisets 15 index pairs 14 exceptional pairs 1
+p d 5 9 threshold multisets 15 index pairs 34 exceptional pairs 0
+p d 7 9 threshold multisets 35 index pairs 34 exceptional pairs 0
+p d 7 10 threshold multisets 56 index pairs 64 exceptional pairs 2
+p d 7 11 threshold multisets 56 index pairs 190 exceptional pairs 0
+p d 11 13 threshold multisets 462 index pairs 1124 exceptional pairs 0
+p d 11 14 threshold multisets 792 index pairs 2109 exceptional pairs 8
+p d 11 15 threshold multisets 792 index pairs 6931 exceptional pairs 0

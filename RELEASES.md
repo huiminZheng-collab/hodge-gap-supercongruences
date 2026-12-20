@@ -1,5 +1,13 @@
 # Research releases
 
+## 20 December 2026 — Small odd primes and integral splitting at one
+
+[Research notes](releases/hodge-gap-small-primes-2026-12-20/README.md) · [Lattice](releases/hodge-gap-small-primes-2026-12-20/lattice.md) · [Certified ranges](releases/hodge-gap-small-primes-2026-12-20/ranges.md) · [Geometric descent](releases/hodge-gap-descent-at-one-2026-12-20/README.md) · [Three-row test](releases/hodge-gap-multiplier-test-2026-12-20/README.md) · [RFC 3161](releases/hodge-gap-small-primes-2026-12-20/timestamp/VERIFICATION.md) · [ZIP](archives/hodge-gap-small-primes-2026-12-20.zip) · [Checksum](archives/hodge-gap-small-primes-2026-12-20.zip.sha256)
+
+Under the stated filtered geometric hypotheses at one, a self-dual lattice gives a sufficient finite-field criterion for integral projection in arbitrary order. For gap two the predicted precision holds through order 24 at all permitted ordinary primes, for every positive multiplier and layer. Two-dimensional extreme factors give the full bound for all odd p below d minus one. With the same rational factor realized at the auxiliary primes, the calculations identify gaps and give the all-layer congruences for all 724,860 orbit multisets of orders three through thirty. The general conjecture remains open.
+
+The signed release manifest has SHA-256 5512cb213517ea5627f60f3fa2689aacff613d7d80213e1ff5384f5a306e6f98. Sigstore dated this digest to 2026-12-20 09:17:14 UTC. Archive SHA-256 is f9384226bd1424d3407817846c35aa36050d30d8d93cd2daac89119c8bac1df7. Earlier research packages are unchanged.
+
 ## 20 December 2026 — A multiplier obstruction for hypergeometric truncations at one
 
 [Addendum](releases/hodge-gap-multiplier-test-2026-12-20/README.md) · [Direct sums](releases/hodge-gap-multiplier-test-2026-12-20/q13.txt) · [Three-row checks](releases/hodge-gap-multiplier-test-2026-12-20/gap2_test.txt) · [Companion descent notes](releases/hodge-gap-descent-at-one-2026-12-20/README.md) · [RFC 3161](releases/hodge-gap-multiplier-test-2026-12-20/timestamp/VERIFICATION.md) · [ZIP](archives/hodge-gap-multiplier-test-2026-12-20.zip) · [Checksum](archives/hodge-gap-multiplier-test-2026-12-20.zip.sha256)
