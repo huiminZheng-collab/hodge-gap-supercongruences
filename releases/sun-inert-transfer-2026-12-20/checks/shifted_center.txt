@@ -1,0 +1,15 @@
+p 5 standard, actual upper sums / p^5 mod p^2 9 18
+rank two 5 (A2+p)/p^3 mod p 2
+p 7 standard, actual upper sums / p^5 mod p^2 20 32
+rank two 7 (A2+p)/p^3 mod p 2
+p 13 standard, actual upper sums / p^5 mod p^2 83 17
+rank two 13 (A2+p)/p^3 mod p 11
+p 23 standard, actual upper sums / p^5 mod p^2 184 437
+rank two 23 (A2+p)/p^3 mod p 12
+p 29 standard, actual upper sums / p^5 mod p^2 360 603
+rank two 29 (A2+p)/p^3 mod p 24
+p 31 standard, actual upper sums / p^5 mod p^2 266 673
+rank two 31 (A2+p)/p^3 mod p 11
+original 5 L mod p^(3s_max+4) [1, 69931579675, 86012018775, 52994960625, 60261406875]
+original 7 L mod p^(3s_max+4) [1, 8263060200115, 8680874929601, 20271293349573, 22352044099161]
+p=7 m=1 s=3 four term error mod 7^9 28824005 = 5 * 7^8

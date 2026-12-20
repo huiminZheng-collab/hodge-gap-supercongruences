@@ -1,5 +1,13 @@
 # Research releases
 
+## 20 December 2026 — Inert primes and two truncations of a Clausen square
+
+[Research notebook](releases/sun-inert-transfer-2026-12-20/README.md) · [Main argument](releases/sun-inert-transfer-2026-12-20/triangle.md) · [Tests](releases/sun-inert-transfer-2026-12-20/checks/) · [RFC 3161](releases/sun-inert-transfer-2026-12-20/timestamp/VERIFICATION.md) · [ZIP](archives/sun-inert-transfer-2026-12-20.zip) · [Checksum](archives/sun-inert-transfer-2026-12-20.zip.sha256)
+
+This supplement to the five-congruence draft gives two-step recurrences for arbitrary positive multipliers at primes 5 or 7 modulo 8. It reduces a proposed stronger bound for the triangular sum to a single scalar for each prime. Vanishing to all orders remains open. A proposed four-term recurrence for that sum fails at seven. These notes in Chinese include the exact arguments and reproducible computations for review.
+
+The signed release manifest has SHA-256 42ec68a540ed35ace4541ab38ffa695c3ecbfbc1b7bfbb79e2c6f0e7c3031efc. Sigstore dated this digest to 2026-12-20 05:23:27 UTC. Archive SHA-256 is dc244fba59eacd9a7000413081f5f5b6d6cff52e66fcd2c35ddeeba0777bc776. The companion paper below is unchanged.
+
 ## 20 December 2026 — Five congruences for a Legendrian sequence
 
 [Combined paper](releases/sun-five-congruences-2026-12-20/paper/sun_five.pdf) · [Revised 2.4](releases/sun-five-congruences-2026-12-20/paper/sun24_revised.pdf) · [Corrections](releases/sun-five-congruences-2026-12-20/CORRECTIONS.md) · [Sources and checks](releases/sun-five-congruences-2026-12-20/README.md) · [RFC 3161](releases/sun-five-congruences-2026-12-20/timestamp/VERIFICATION.md) · [ZIP](archives/sun-five-congruences-2026-12-20.zip) · [Checksum](archives/sun-five-congruences-2026-12-20.zip.sha256)
