@@ -1,0 +1,12 @@
+rank two 3 (2, 2, 2, 2) gamma mod 27 23 a(0..q) mod p [0, 0]
+rank two 3 (2, 2, 4) gamma mod 27 4 a(0..q) mod p [0]
+rank two 3 (4, 4) gamma mod 27 19 a(0..q) mod p [0]
+rank two 3 (5,) gamma mod 27 7 a(0..q) mod p [0]
+rank two 3 (8,) gamma mod 27 25 a(0..q) mod p [0]
+rank two 3 (10,) gamma mod 27 1 a(0..q) mod p [0]
+row correction p 3 cases 6 nonzero defect 6
+rank two 5 (2, 2, 2, 2, 2, 2) gamma mod 3125 3051 a(0..q) mod p [0, 0, 0]
+row correction p 5 cases 32 nonzero defect 32
+row correction p 7 cases 98 nonzero defect 98
+row correction p 11 cases 574 nonzero defect 574
+rank-two support values 10

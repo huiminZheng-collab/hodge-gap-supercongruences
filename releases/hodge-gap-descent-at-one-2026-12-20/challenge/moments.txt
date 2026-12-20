@@ -1,0 +1,9 @@
+total pure traces 6152 certificates 1392
+d 5 power sums 28
+d 6 power sums 78
+d 7 power sums 120
+d 8 power sums 315
+d 9 power sums 424
+d 10 power sums 1012
+d 11 power sums 1270
+d 12 power sums 2905

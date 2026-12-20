@@ -1,0 +1,11 @@
+d 6 p 3 prec 9 pure polynomial degrees 2 2
+d 8 p 5 prec 20 pure polynomial degrees 4 2
+d 10 p 5 prec 24 pure polynomial degrees 4 4
+d 12 p 3 prec 41 pure polynomial degrees 6 4
+d 14 p 5 prec 47 pure polynomial degrees 6 6
+d 16 p 3 prec 70 pure polynomial degrees 8 6
+d 18 p 3 prec 78 pure polynomial degrees 8 8
+d 20 p 5 prec 107 pure polynomial degrees 10 8
+d 22 p 3 prec 117 pure polynomial degrees 10 10
+d 24 p 3 prec 152 pure polynomial degrees 12 10
+matched 20 pure factors

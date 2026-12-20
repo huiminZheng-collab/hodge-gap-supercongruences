@@ -1,0 +1,11 @@
+(5,) p 2 r 3 threshold 0 digits 12 unit 3001 minima [4, 7, 10, 12]
+(3, 3) p 2 r 3 threshold 0 digits 12 unit 1557 minima [4, 7, 10, 12]
+(5,) p 3 r 3 threshold 0 digits 12 unit 15208 minima [3, 6, 9, 12]
+(8,) p 3 r 3 threshold 0 digits 12 unit 100978 minima [3, 6, 9, 12]
+(10,) p 3 r 3 threshold 0 digits 12 unit 491320 minima [4, 7, 10, 12]
+(4, 4) p 3 r 3 threshold 0 digits 12 unit 272368 minima [4, 7, 10, 12]
+(2, 2, 4) p 3 r 3 threshold 0 digits 12 unit 227263 minima [3, 6, 9, 12]
+(2, 2, 2, 2) p 3 r 3 threshold 1 digits 12 unit 304178 minima [3, 6, 9, 12]
+(2, 2, 2, 2, 2, 2) p 3 r 5 threshold 1 digits 40 unit 10052714280678254678 minima [6, 11, 16, 21, 26, 31, 36, 40]
+(2, 2, 2, 2, 2, 2) p 5 r 5 threshold 2 digits 40 unit 5278819198075810725216559301 minima [5, 10, 15, 20, 25, 30, 35, 40]
+progression checks 3616

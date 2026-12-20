@@ -1,0 +1,9 @@
+d 5 verified 14 including all half
+d 6 verified 39 excluding all half
+d 7 verified 40 including all half
+d 8 verified 105 excluding all half
+d 9 verified 106 including all half
+d 10 verified 253 excluding all half
+d 11 verified 254 including all half
+d 12 verified 581 excluding all half
+total 1392

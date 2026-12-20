@@ -1,0 +1,12 @@
+ordinary (5,) p 2 r 3 prec 14 unit 11193 test minima [5, 8, 11, 14] nodes 30
+ordinary (5,) p 3 r 3 prec 14 unit 3203854 test minima [3, 6, 9, 12] nodes 30
+ordinary (8,) p 3 r 3 prec 14 unit 2226742 test minima [3, 6, 9, 12] nodes 30
+ordinary (10,) p 3 r 3 prec 14 unit 2085643 test minima [5, 8, 11, 14] nodes 30
+ordinary (3, 3) p 2 r 3 prec 14 unit 13845 test minima [4, 7, 10, 13] nodes 30
+ordinary (4, 4) p 3 r 3 prec 14 unit 2398132 test minima [4, 7, 10, 13] nodes 30
+ordinary (2, 2, 4) p 3 r 3 prec 14 unit 2353027 test minima [3, 6, 9, 12] nodes 30
+ordinary (2, 2, 2, 2) p 3 r 3 prec 14 unit 2429942 test minima [3, 6, 9, 12] nodes 30
+ordinary (2, 2, 2, 2, 2, 2) p 3 r 5 prec 42 unit 10052714280678254678 test minima [6, 11, 16, 21, 26, 31, 36, 41] nodes 180
+ordinary (2, 2, 2, 2, 2, 2) p 5 r 5 prec 42 unit 223557547623578587824825934301 test minima [5, 10, 15, 20, 25, 30, 35, 40] nodes 180
+initial tests: eligible, ordinary, layers, weighted nodes 10 10 48 600
+normalized row checks 149 endpoint p=d 9

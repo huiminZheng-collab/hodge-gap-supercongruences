@@ -1,0 +1,32 @@
+d 4 p 3 degree 2 kappa 5 ordinary 1 mmax 6 excess capped at 6 1 1 1 1 1 1
+d 4 p 5 degree 2 kappa 7 ordinary 1 mmax 10 excess capped at 6 1 0 0 0 0 1 0 0 0 0
+d 4 p 7 degree 2 kappa 7 ordinary 1 mmax 14 excess capped at 6 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+d 4 p 11 degree 2 kappa 7 ordinary 0 mmax 22 excess capped at 6 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+d 4 p 13 degree 2 kappa 7 ordinary 1 mmax 26 excess capped at 6 1 1 2 1 1 1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1
+d 4 p 17 degree 2 kappa 7 ordinary 1 mmax 34 excess capped at 6 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+d 4 p 19 degree 2 kappa 7 ordinary 1 mmax 38 excess capped at 6 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+d 4 p 23 degree 2 kappa 7 ordinary 1 mmax 46 excess capped at 6 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+d 6 p 3 degree 2 kappa 9 ordinary 1 mmax 6 excess capped at 6 2 5 2 2 3 2
+d 6 p 5 degree 2 kappa 10 ordinary 1 mmax 10 excess capped at 6 0 0 0 0 0 0 0 0 0 0
+d 6 p 7 degree 2 kappa 11 ordinary 1 mmax 14 excess capped at 6 0 0 0 0 2 0 0 0 0 0 0 1 0 0
+d 6 p 11 degree 2 kappa 11 ordinary 1 mmax 22 excess capped at 6 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+d 6 p 13 degree 2 kappa 11 ordinary 1 mmax 26 excess capped at 6 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+d 6 p 17 degree 2 kappa 11 ordinary 1 mmax 34 excess capped at 6 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+d 6 p 19 degree 2 kappa 11 ordinary 1 mmax 38 excess capped at 6 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+d 6 p 23 degree 2 kappa 11 ordinary 0 mmax 46 excess capped at 6 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+d 8 p 3 degree 4 kappa 19 ordinary 1 mmax 6 excess capped at 6 2 2 2 2 2 2
+d 8 p 5 degree 4 kappa 19 ordinary 1 mmax 10 excess capped at 6 2 2 2 2 2 2 2 2 2 2
+d 8 p 7 degree 4 kappa 20 ordinary 1 mmax 14 excess capped at 6 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+d 8 p 11 degree 4 kappa 22 ordinary 1 mmax 6 excess capped at 6 0 0 0 0 0 0
+d 8 p 13 degree 4 kappa 22 ordinary 1 mmax 3 excess capped at 6 0 0 0
+d 10 p 3 degree 4 kappa 25 ordinary 1 mmax 6 excess capped at 6 2 2 2 2 2 2
+d 10 p 5 degree 4 kappa 25 ordinary 1 mmax 10 excess capped at 6 3 3 3 3 3 3 3 3 3 3
+d 10 p 7 degree 4 kappa 26 ordinary 1 mmax 14 excess capped at 6 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+d 10 p 11 degree 4 kappa 28 ordinary 1 mmax 6 excess capped at 6 0 0 0 0 0 0
+d 10 p 13 degree 4 kappa 28 ordinary 1 mmax 3 excess capped at 6 0 0 0
+d 12 p 3 degree 6 kappa 41 ordinary 1 mmax 6 excess capped at 6 3 3 3 3 3 3
+d 12 p 5 degree 6 kappa 41 ordinary 1 mmax 6 excess capped at 6 3 3 3 3 3 3
+d 14 p 3 degree 6 kappa 49 ordinary 1 mmax 6 excess capped at 6 3 3 3 3 3 3
+d 14 p 5 degree 6 kappa 49 ordinary 1 mmax 6 excess capped at 6 3 3 3 3 3 3
+d 16 p 3 degree 8 kappa 70 ordinary 1 mmax 6 excess capped at 6 5 5 5 5 5 5
+recurrences 500 sharp 368

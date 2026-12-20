@@ -1,5 +1,13 @@
 # Research releases
 
+## 20 December 2026 — Geometric descent for hypergeometric truncations at one
+
+[Research notes](releases/hodge-gap-descent-at-one-2026-12-20/README.md) · [Main theorem](releases/hodge-gap-descent-at-one-2026-12-20/descent.md) · [Geometric comparison](releases/hodge-gap-descent-at-one-2026-12-20/geometry.md) · [Certified ranges](releases/hodge-gap-descent-at-one-2026-12-20/ranges.md) · [RFC 3161](releases/hodge-gap-descent-at-one-2026-12-20/timestamp/VERIFICATION.md) · [ZIP](archives/hodge-gap-descent-at-one-2026-12-20.zip) · [Checksum](archives/hodge-gap-descent-at-one-2026-12-20.zip.sha256)
+
+The notes identify digit transfer at +1 on a Kummer realization. A stable subspace containing the top Hodge line gives cancellation of the entire quotient polynomial, including the non-extreme pure factors. With the stated polarized filtered factor and ordinary hypotheses, the predicted precision follows at primes at least the parameter count and at 2. A finite test deals with the remaining primes. The notes include an inversion argument for all-half data and certificates covering parameter counts 3 through 12 in the compatible rational setting. The general Roberts–Rodriguez Villegas conjecture remains open here. This is a research draft for independent review.
+
+The signed release manifest has SHA-256 e6ed81ff14b0c3da6338e844214373b3bfc1c4e582b481a3112faec90100b82e. Sigstore dated this digest to 2026-12-20 08:39:57 UTC. Archive SHA-256 is 595ec649b8be27986f22947466c16836586d256348fb7dbff4522b6ff0699734. Earlier research packages are unchanged.
+
 ## 20 December 2026 — Hypergeometric truncations and the Hodge gap
 
 [Research notes](releases/hodge-gap-obstructions-2026-12-20/README.md) · [Scalar test](releases/hodge-gap-obstructions-2026-12-20/scalar.md) · [Geometric factors](releases/hodge-gap-obstructions-2026-12-20/geometric.md) · [Smooth fibers](releases/hodge-gap-obstructions-2026-12-20/smooth.md) · [RFC 3161](releases/hodge-gap-obstructions-2026-12-20/timestamp/VERIFICATION.md) · [ZIP](archives/hodge-gap-obstructions-2026-12-20.zip) · [Checksum](archives/hodge-gap-obstructions-2026-12-20.zip.sha256)
