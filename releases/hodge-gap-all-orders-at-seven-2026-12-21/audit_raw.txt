@@ -1,0 +1,5 @@
+middle: all 49 splits agree on g2,g3,g4,D23,D24 and 7b2=1225 mod 2401
+six deletions (48, 27, 26, 0, 5) minors [7, 28, 35] order of degree 8 29
+six deletions (342, 27, 26, 0, 5) minors [7, 28, 35] order of degree 8 29
+six deletions (48, 321, 26, 0, 5) minors [7, 28, 35] order of degree 8 29
+six deletions (48, 27, 320, 0, 5) minors [7, 28, 35] order of degree 8 29

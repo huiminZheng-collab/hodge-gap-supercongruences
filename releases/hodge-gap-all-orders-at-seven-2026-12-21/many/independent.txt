@@ -1,0 +1,3 @@
+a=1 small t start 408
+a=1 small t h=2 pass,linear,seed,second,combined 28 5508 10133 35 4
+a=1 small t h=3 pass,linear,seed,second,combined 0 0 1196 7 1

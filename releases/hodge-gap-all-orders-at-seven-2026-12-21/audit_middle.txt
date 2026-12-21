@@ -1,0 +1,5 @@
+untransformed lifts 49 (18, 20, 20) 147 294 {(94, 340, 193, 1, 44)} Pi [800, 781, 427, 1]
+screen 3 Counter({'all': 430, 'even': 68, 'poly': 9, 'linear': 1, 'cubic': 1})
+screen 4 Counter({'all': 2010, 'even': 324, 'poly': 6, 'linear': 1})
+screen 5 Counter({'all': 8323, 'even': 46})
+Hasse trace screen {3: [(1, 0, 4), (1, 0, 46)]}

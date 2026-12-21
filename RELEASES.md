@@ -1,5 +1,13 @@
 # Research releases
 
+## 21 December 2026 — All orders at seven under the geometric hypotheses at one
+
+[Research notes](releases/hodge-gap-all-orders-at-seven-2026-12-21/README.md) · [Theorem and proof](releases/hodge-gap-all-orders-at-seven-2026-12-21/septenary-theorem.md) · [Joint rank test](releases/hodge-gap-all-orders-at-seven-2026-12-21/bridge.md) · [Two columns](releases/hodge-gap-all-orders-at-seven-2026-12-21/two-columns.md) · [Checks](releases/hodge-gap-all-orders-at-seven-2026-12-21/REVIEW.md) · [RFC 3161](releases/hodge-gap-all-orders-at-seven-2026-12-21/timestamp/VERIFICATION.md) · [ZIP](archives/hodge-gap-all-orders-at-seven-2026-12-21.zip) · [Checksum](archives/hodge-gap-all-orders-at-seven-2026-12-21.zip.sha256)
+
+At the ordinary prime seven and argument +1 the all-layer congruence holds for all positive multipliers under the indicated comparison, filtration and polarization assumptions on an actual stable factor. The proof combines slope restrictions, digit calculations and the earlier descent and bounded-order results. The general integral projection problem remains open.
+
+The signed release manifest has SHA-256 65dfcd11f8c0fa429c7146d132d14b1c4df46e9cc0df0d50dca731cd25218548. Sigstore dated this digest to 2026-12-21 01:52:38 UTC. Archive SHA-256 is 8b4c2624e3bee90969d0f3c3486501bd4876ca71584a8aa1c06ed0d92c8c2f52. Earlier release packages are unchanged.
+
 ## 21 December 2026 — All orders at five under the geometric hypotheses at one
 
 [Research notes](releases/hodge-gap-all-orders-at-five-2026-12-21/README.md) · [Theorem and proof](releases/hodge-gap-all-orders-at-five-2026-12-21/quinary-theorem.md) · [Left eigenvectors](releases/hodge-gap-all-orders-at-five-2026-12-21/left-spectrum.md) · [Stable images](releases/hodge-gap-all-orders-at-five-2026-12-21/shared-line.md) · [Checks](releases/hodge-gap-all-orders-at-five-2026-12-21/AUDIT.md) · [RFC 3161](releases/hodge-gap-all-orders-at-five-2026-12-21/timestamp/VERIFICATION.md) · [ZIP](archives/hodge-gap-all-orders-at-five-2026-12-21.zip) · [Checksum](archives/hodge-gap-all-orders-at-five-2026-12-21.zip.sha256)
