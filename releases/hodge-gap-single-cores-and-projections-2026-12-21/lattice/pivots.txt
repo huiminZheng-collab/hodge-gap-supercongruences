@@ -1,0 +1,17 @@
+rational family 7 g 4 rank 3 last unit 2 missing (2,)
+rational family 13 g 7 rank 6 last unit 6 missing (6,)
+rational family 23 g 12 rank 11 last unit 11 missing (11,)
+rational family 29 g 15 rank 14 last unit 14 missing (14,)
+rational family 31 g 16 rank 15 last unit 15 missing (15,)
+rational family 37 g 19 rank 18 last unit 17 missing (17,)
+rational family 47 g 24 rank 23 last unit 23 missing (23,)
+rational family 53 g 27 rank 26 last unit 26 missing (26,)
+rational family 61 g 31 rank 30 last unit 30 missing (30,)
+rational family 71 g 36 rank 35 last unit 35 missing (35,)
+rational family 79 g 40 rank 39 last unit 39 missing (39,)
+rational family 101 g 51 rank 50 last unit 50 missing (50,)
+p 5 orders 6 17 ordinary 59 [('leading', 15), ('open', 5), ('square', 39)]
+p 7 orders 8 20 ordinary 391 [('isotropy', 1), ('leading', 119), ('open', 5), ('rectangle', 3), ('square', 262), ('support', 1)]
+p 11 orders 12 17 ordinary 1869 [('leading', 567), ('square', 1302)]
+p 13 orders 14 17 ordinary 3817 [('leading', 1199), ('square', 2618)]
+PASS

@@ -1,0 +1,5 @@
+passes 1 digits (0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0) Y mod 169 156
+passes 2 digits (78, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0) Y mod 2197 1690
+passes 3 digits (923, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0) Y mod 28561 19773
+passes 4 digits (25090, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0) Y mod 371293 199927
+PASS

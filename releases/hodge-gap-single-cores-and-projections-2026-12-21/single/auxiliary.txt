@@ -1,0 +1,56 @@
+W=0 and selected W=1 6 3 p11 120
+W=0 and selected W=1 6 4 p11 120
+W=0 and selected W=1 6 5 p11 360
+W=0 and selected W=1 12 3 p11 120
+W=0 and selected W=1 12 4 p11 120
+W=0 and selected W=1 12 5 p11 360
+small 5 29 1 p11 480
+large 5 29 1 z>=10 p 11 tests 53240 remain 0 q 23 tests 0
+large 5 29 1 y>=10,z<10 p 11 tests 4840 remain 0 q 23 tests 0
+small 5 46 1 p11 480
+large 5 46 1 z>=10 p 11 tests 53240 remain 0 q 23 tests 0
+large 5 46 1 y>=10,z<10 p 11 tests 4840 remain 0 q 23 tests 0
+small 5 52 1 p11 480
+large 5 52 1 z>=10 p 11 tests 53240 remain 0 q 23 tests 0
+large 5 52 1 y>=10,z<10 p 11 tests 4840 remain 0 q 23 tests 0
+phase checks 5200
+small 6 2 11 total 11999 survivors [(0, 0, 1), (2, 1, 1), (112, 1, 1)] p5 tests 4
+large 2 6 2 z>=10 p 11 tests 26620 remain 0 q 23 tests 0
+large 2 6 2 y>=10,z<10 p 11 tests 2420 remain 0 q 23 tests 0
+small 7 2 11 total 12000 survivors [] p5 tests 0
+large 2 7 2 z>=10 p 11 tests 26620 remain 0 q 23 tests 0
+large 2 7 2 y>=10,z<10 p 11 tests 2420 remain 0 q 23 tests 0
+small 8 2 11 total 12000 survivors [] p5 tests 0
+large 2 8 2 z>=10 p 11 tests 26620 remain 0 q 23 tests 0
+large 2 8 2 y>=10,z<10 p 11 tests 2420 remain 0 q 23 tests 0
+small 9 2 11 total 12000 survivors [] p5 tests 0
+large 2 9 2 z>=10 p 11 tests 26620 remain 0 q 23 tests 0
+large 2 9 2 y>=10,z<10 p 11 tests 2420 remain 0 q 23 tests 0
+small 11 1 13 total 16600 survivors [(1, 0, 0), (157, 0, 0)] p5 tests 6
+large 2 11 1 z>=10 p 7 tests 37044 remain 54 q 13 tests 474552
+large 2 11 1 y>=10,z<10 p 7 tests 8820 remain 18 q 13 tests 6084
+small 12 2 11 total 12000 survivors [] p5 tests 0
+large 2 12 2 z>=10 p 11 tests 26620 remain 0 q 23 tests 0
+large 2 12 2 y>=10,z<10 p 11 tests 2420 remain 0 q 23 tests 0
+small 13 1 11 total 12000 survivors [(109, 0, 0)] p5 tests 2
+large 2 13 1 z>=10 p 11 tests 26620 remain 0 q 23 tests 0
+large 2 13 1 y>=10,z<10 p 11 tests 2420 remain 0 q 23 tests 0
+small 14 2 11 total 12000 survivors [(0, 9, 9), (11, 9, 9), (110, 9, 9)] p5 tests 5
+large 2 14 2 z>=10 p 11 tests 26620 remain 2 q 23 tests 24334
+large 2 14 2 y>=10,z<10 p 11 tests 2420 remain 0 q 23 tests 0
+small 16 1 11 total 12000 survivors [] p5 tests 0
+large 2 16 1 z>=10 p 11 tests 26620 remain 0 q 23 tests 0
+large 2 16 1 y>=10,z<10 p 11 tests 2420 remain 0 q 23 tests 0
+small 18 2 11 total 12000 survivors [] p5 tests 0
+large 2 18 2 z>=10 p 11 tests 26620 remain 0 q 23 tests 0
+large 2 18 2 y>=10,z<10 p 11 tests 2420 remain 0 q 23 tests 0
+small 22 1 13 total 16600 survivors [(1, 0, 1), (157, 0, 1)] p5 tests 6
+large 2 22 1 z>=10 p 7 tests 37044 remain 18 q 13 tests 158184
+large 2 22 1 y>=10,z<10 p 7 tests 8820 remain 6 q 13 tests 2028
+small 24 2 11 total 12000 survivors [(7, 9, 9), (106, 9, 9), (117, 9, 9)] p5 tests 5
+large 2 24 2 z>=10 p 11 tests 26620 remain 2 q 23 tests 24334
+large 2 24 2 y>=10,z<10 p 11 tests 2420 remain 0 q 23 tests 0
+small 42 1 11 total 12000 survivors [] p5 tests 0
+large 2 42 1 z>=10 p 11 tests 26620 remain 0 q 23 tests 0
+large 2 42 1 y>=10,z<10 p 11 tests 2420 remain 0 q 23 tests 0
+Auxiliary checks passed.

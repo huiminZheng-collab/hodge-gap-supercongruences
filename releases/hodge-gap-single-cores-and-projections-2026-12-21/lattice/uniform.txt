@@ -1,0 +1,12 @@
+determinants 985392315727/1210104000000 13613259472793/7351381800000
+13 K 12 q3 12 delta 10 after O2 4
+17 K 14 q3 6 delta 0 after O2 9
+19 K 10 q3 1 delta 7 after O2 17
+23 K 10 q3 10 delta 22 after O2 11
+29 K 18 q3 14 delta 24 after O2 10
+31 K 30 q3 5 delta 24 after O2 9
+37 K 26 q3 7 delta 35 after O2 17
+41 K 7 q3 22 delta 26 after O2 6
+43 K 10 q3 9 delta 6 after O2 28
+47 K 16 q3 26 delta 36 after O2 13
+PASS

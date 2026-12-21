@@ -1,5 +1,13 @@
 # Research releases
 
+## 21 December 2026 — Single cores at five and integral projections
+
+[Statements and hypotheses](releases/hodge-gap-single-cores-and-projections-2026-12-21/README.md) · [Single cores](releases/hodge-gap-single-cores-and-projections-2026-12-21/single/README.md) · [Integral projection theorem](releases/hodge-gap-single-cores-and-projections-2026-12-21/lattice/COMPLEMENT.md) · [Corrections and review](releases/hodge-gap-single-cores-and-projections-2026-12-21/REVIEW.md) · [RFC 3161](releases/hodge-gap-single-cores-and-projections-2026-12-21/timestamp/VERIFICATION.md) · [ZIP](archives/hodge-gap-single-cores-and-projections-2026-12-21.zip) · [Checksum](archives/hodge-gap-single-cores-and-projections-2026-12-21.zip.sha256)
+
+At argument one with complete primitive upper orbits, all lower parameters one and order at least five, assume the stated good-prime comparisons for an actual stable polarized extreme summand. Combining the single-core proof with earlier results gives first positive Hodge grade one if the denominators are prime to five and some entry differs from one half. For a single higher denominator and at least three deletions, five alone suffices. Separately, at every odd prime a complement calculation proves integrality on the paired lattice for a family of arbitrary prime powers.
+
+The signed release manifest has SHA-256 ec9e172d9711f6331b3426fc86d43ebca4168f081b3d6a3a0ebc095468dfac58. Sigstore dated this digest to 2026-12-21 15:06:55 UTC. Archive SHA-256 is eb77ac2eb92c00c763baa869c684dc853b2de37c5e008e75d2182217bbcb391f. Earlier releases are unchanged.
+
 ## 21 December 2026 — Mixed cores at five and affine precision
 
 [Results and assumptions](releases/hodge-gap-mixed-cores-at-five-2026-12-21/README.md) · [Crossing equations](releases/hodge-gap-mixed-cores-at-five-2026-12-21/joint/README.md) · [Basis lemma](releases/hodge-gap-mixed-cores-at-five-2026-12-21/exchange/README.md) · [Review](releases/hodge-gap-mixed-cores-at-five-2026-12-21/REVIEW.md) · [RFC 3161](releases/hodge-gap-mixed-cores-at-five-2026-12-21/timestamp/VERIFICATION.md) · [ZIP](archives/hodge-gap-mixed-cores-at-five-2026-12-21.zip) · [Checksum](archives/hodge-gap-mixed-cores-at-five-2026-12-21.zip.sha256)
