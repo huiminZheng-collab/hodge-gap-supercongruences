@@ -1,0 +1,9 @@
+first [(0, 10), (1, 16), (2, 7), (3, 10), (3, 11)] 114 Counter({(0, 1): 33, (1, 1): 33, (0, 0): 24, (1, 0): 24})
+sample 3 1710 small y 240 unique mod110 1710 hits 0
+sample 4 2574 small y 0 unique mod110 2574 hits 0
+sample intersection 202
+witness (0, 10, 90) (2310, 1330, 90)
+witness (2, 22, 63) (882, 1232, 1273)
+witness (2, 26, 59) (882, 686, 1819)
+CRT 133100 44
+PASS

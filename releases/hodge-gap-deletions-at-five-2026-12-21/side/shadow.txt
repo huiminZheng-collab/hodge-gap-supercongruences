@@ -1,0 +1,27 @@
+p=7 sizes [(0, 48), (2, 1722), (3, 378), (4, 101), (5, 39), (6, 10)] total 2298
+p=5 w survivors [5, 10, 15, 20]
+W 4 (k,i,det) (3, 2, 3)
+W 6 (k,i,det) (3, 0, 3)
+W 7 (k,i,det) (3, 2, 3)
+W 8 (k,i,det) (3, 2, 3)
+W 9 (k,i,det) (4, 3, 4)
+W 11 (k,i,det) (4, 2, 3)
+W 12 (k,i,det) (3, 2, 3)
+W 13 (k,i,det) (3, 2, 1)
+W 14 (k,i,det) (3, 0, 2)
+W 16 (k,i,det) None
+W 17 (k,i,det) (3, 2, 2)
+W 18 (k,i,det) (3, 0, 4)
+W 19 (k,i,det) (3, 2, 4)
+W 21 (k,i,det) (3, 2, 3)
+W 22 (k,i,det) (3, 0, 1)
+W 23 (k,i,det) (4, 3, 1)
+Q 5 shadow determinant 1
+Q 25 shadow determinant 1
+Q 125 shadow determinant 1
+W 16 k 7 A_i,C_i 4 0
+W 36 k 7 A_i,C_i 1 1
+W 56 k 7 A_i,C_i 3 2
+W 76 k 27 A_i,C_i 4 0
+W 96 k 7 A_i,C_i 2 4
+PASS

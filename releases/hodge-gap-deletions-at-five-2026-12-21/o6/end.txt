@@ -1,0 +1,59 @@
+16 labels: words, distinct clipped losses 16384 4630
+core 23 mult 4 label losses and counts {(1, 3, 4): 4}
+det/25 mod5 4 x,w mod5^10 (1561059, 6058205) mod625 (434, 80)
+phase 0 det17 2 size,det (17, 2) i,H_i0,H_i1 (16, 1, 1)
+phase 1 det17 4 size,det (17, 4) i,H_i0,H_i1 (16, 3, 3)
+  first unit beyond 16 (66, 2)
+phase 2 det17 0 size,det (66, 2) i,H_i0,H_i1 (16, 4, 4)
+phase 3 det17 3 size,det (17, 3) i,H_i0,H_i1 (16, 2, 2)
+core 84 mult 4 label losses and counts {(1, 3, 4): 4}
+det/25 mod5 4 x,w mod5^10 (2318184, 1599201) mod625 (59, 451)
+phase 0 det17 2 size,det (17, 2) i,H_i0,H_i1 (16, 1, 1)
+phase 1 det17 4 size,det (17, 4) i,H_i0,H_i1 (16, 3, 3)
+  first unit beyond 16 (66, 2)
+phase 2 det17 0 size,det (66, 2) i,H_i0,H_i1 (16, 4, 4)
+phase 3 det17 3 size,det (17, 3) i,H_i0,H_i1 (16, 2, 2)
+core 88 mult 2 label losses and counts {(1, 3, 4): 4}
+det/25 mod5 4 x,w mod5^10 (1188659, 5136634) mod625 (534, 384)
+phase 0 det17 2 size,det (17, 2) i,H_i0,H_i1 (16, 1, 1)
+phase 1 det17 4 size,det (17, 4) i,H_i0,H_i1 (16, 3, 3)
+  first unit beyond 16 (66, 3)
+phase 2 det17 0 size,det (66, 3) i,H_i0,H_i1 (16, 4, 4)
+phase 3 det17 3 size,det (17, 3) i,H_i0,H_i1 (16, 2, 2)
+core 132 mult 2 label losses and counts {(1, 3, 4): 4}
+det/25 mod5 4 x,w mod5^10 (8418359, 126984) mod625 (234, 109)
+phase 0 det17 2 size,det (17, 2) i,H_i0,H_i1 (16, 1, 1)
+phase 1 det17 4 size,det (17, 4) i,H_i0,H_i1 (16, 3, 3)
+  first unit beyond 16 (266, 3)
+phase 2 det17 0 size,det (316, 2) i,H_i0,H_i1 (16, 4, 4)
+phase 3 det17 3 size,det (17, 3) i,H_i0,H_i1 (16, 2, 2)
+core 164 mult 1 label losses and counts {(1, 4, 4): 2}
+det/25 mod5 4 x,w mod5^10 (8870219, 3523439) mod625 (219, 314)
+phase 0 det17 2 size,det (17, 2) i,H_i0,H_i1 (16, 1, 2)
+phase 1 det17 4 size,det (17, 4) i,H_i0,H_i1 (16, 3, 4)
+  first unit beyond 16 (26, 3)
+phase 2 det17 0 size,det (26, 3) i,H_i0,H_i1 (21, 2, 1)
+phase 3 det17 3 size,det (17, 3) i,H_i0,H_i1 (16, 2, 3)
+core 176 mult 1 label losses and counts {(1, 3, 4): 4}
+det/25 mod5 4 x,w mod5^10 (4339159, 181634) mod625 (409, 384)
+phase 0 det17 2 size,det (17, 2) i,H_i0,H_i1 (16, 1, 1)
+phase 1 det17 4 size,det (17, 4) i,H_i0,H_i1 (16, 3, 3)
+  first unit beyond 16 (66, 3)
+phase 2 det17 0 size,det (66, 3) i,H_i0,H_i1 (16, 4, 4)
+phase 3 det17 3 size,det (17, 3) i,H_i0,H_i1 (16, 2, 2)
+core 258 mult 1 label losses and counts {(1, 3, 4): 4}
+det/25 mod5 4 x,w mod5^10 (9512384, 2676307) mod625 (509, 57)
+  first unit beyond 16 (66, 4)
+phase 0 det17 0 size,det (66, 4) i,H_i0,H_i1 (16, 4, 4)
+phase 1 det17 3 size,det (17, 3) i,H_i0,H_i1 (16, 2, 2)
+phase 2 det17 2 size,det (17, 2) i,H_i0,H_i1 (16, 1, 1)
+phase 3 det17 4 size,det (17, 4) i,H_i0,H_i1 (16, 3, 3)
+core 294 mult 1 label losses and counts {(1, 3, 4): 4}
+det/25 mod5 4 x,w mod5^10 (9550684, 9058082) mod625 (59, 582)
+  first unit beyond 16 (66, 2)
+phase 0 det17 0 size,det (66, 2) i,H_i0,H_i1 (16, 4, 4)
+phase 1 det17 3 size,det (17, 3) i,H_i0,H_i1 (16, 2, 2)
+phase 2 det17 2 size,det (17, 2) i,H_i0,H_i1 (16, 1, 1)
+phase 3 det17 4 size,det (17, 4) i,H_i0,H_i1 (16, 3, 3)
+minimum canonical w 126984
+PASS

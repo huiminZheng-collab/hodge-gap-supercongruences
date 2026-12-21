@@ -1,5 +1,13 @@
 # Research releases
 
+## 21 December 2026 — Hodge degrees at one and deletion counts at five
+
+[Research notes](releases/hodge-gap-deletions-at-five-2026-12-21/README.md) · [Geometric hypotheses](releases/hodge-gap-deletions-at-five-2026-12-21/framework.md) · [Logarithmic rows](releases/hodge-gap-deletions-at-five-2026-12-21/support.md) · [One deletion](releases/hodge-gap-deletions-at-five-2026-12-21/one.md) · [Positive sums](releases/hodge-gap-deletions-at-five-2026-12-21/snf/POSITIVE-SUMS.md) · [Checks](releases/hodge-gap-deletions-at-five-2026-12-21/REVIEW.md) · [RFC 3161](releases/hodge-gap-deletions-at-five-2026-12-21/timestamp/VERIFICATION.md) · [ZIP](archives/hodge-gap-deletions-at-five-2026-12-21.zip) · [Checksum](archives/hodge-gap-deletions-at-five-2026-12-21.zip.sha256)
+
+For complete primitive upper orbits at +1 with lower parameters one, assume the stated filtered comparisons for a stable polarized summand, order at least five and at least one upper parameter different from a half. With zero or one deletion at five, the first positive Hodge degree is one under the indicated good-prime comparisons. At five alone a gap of at least two permits at most 35 deletions, or at most 15 when the higher core is a multiple of a single orbit. The remaining cases are open in these notes.
+
+The signed release manifest has SHA-256 54605c32c06b34a2cb8f3babb7a856999ddd16925cbfd014aaaa869f2663dc64. Sigstore dated this digest to 2026-12-21 12:57:31 UTC. Archive SHA-256 is 6605126183d87daedb12c88b0f064620caee8343dc6cffb1591929e4047f3392. Earlier release packages are unchanged.
+
 ## 21 December 2026 — All orders at seven under the geometric hypotheses at one
 
 [Research notes](releases/hodge-gap-all-orders-at-seven-2026-12-21/README.md) · [Theorem and proof](releases/hodge-gap-all-orders-at-seven-2026-12-21/septenary-theorem.md) · [Joint rank test](releases/hodge-gap-all-orders-at-seven-2026-12-21/bridge.md) · [Two columns](releases/hodge-gap-all-orders-at-seven-2026-12-21/two-columns.md) · [Checks](releases/hodge-gap-all-orders-at-seven-2026-12-21/REVIEW.md) · [RFC 3161](releases/hodge-gap-all-orders-at-seven-2026-12-21/timestamp/VERIFICATION.md) · [ZIP](archives/hodge-gap-all-orders-at-seven-2026-12-21.zip) · [Checksum](archives/hodge-gap-all-orders-at-seven-2026-12-21.zip.sha256)

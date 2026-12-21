@@ -1,0 +1,27 @@
+first [(0, 10), (1, 16), (2, 7), (3, 10), (3, 11)] 114 Counter({(0, 1): 33, (1, 1): 33, (0, 0): 24, (1, 0): 24})
+five rows [(0, 10), (3, 10)]
+relevant after five rows 53240 of 133100
+old survivors by pair at 5 and first failure at 11
+((0, 10), (7, 'ratio')) 6
+((0, 10), (8, 'ratio')) 4
+((0, 10), (9, 'ratio')) 2
+((1, 16), (0, 'pass')) 2
+((1, 16), (7, 'ratio')) 2
+((2, 7), (0, 'pass')) 2
+((2, 7), (7, 'first')) 4
+((2, 7), (7, 'ratio')) 6
+((2, 7), (8, 'ratio')) 2
+((3, 10), (7, 'ratio')) 8
+((3, 11), (7, 'first')) 2
+((3, 11), (7, 'ratio')) 2
+((3, 11), (8, 'ratio')) 2
+old survivors by first failures at 5 and 11
+((0, 'pass'), (7, 'ratio')) 14
+((0, 'pass'), (8, 'ratio')) 4
+((0, 'pass'), (9, 'ratio')) 2
+((5, 'ratio'), (0, 'pass')) 4
+((5, 'ratio'), (7, 'first')) 6
+((5, 'ratio'), (7, 'ratio')) 10
+((5, 'ratio'), (8, 'ratio')) 4
+final survivors 0
+PASS

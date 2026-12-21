@@ -1,0 +1,7 @@
+five, first unit square [(0, 2), (2, 108), (3, 22), (4, 1)]
+powers of five modulo 110 [5, 15, 25, 45, 75]
+first power tested 11
+eleven 0 2 tested 610 remaining 0
+first power tested 6
+eleven 1 1 tested 610 remaining 0
+PASS

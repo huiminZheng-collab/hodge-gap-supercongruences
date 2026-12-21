@@ -1,0 +1,14 @@
+small 971 [(5, 916), (7, 52), (11, 1), (13, 2)]
+w 1 remaining x [22, 23, 24, 82, 83, 84]
+w 2 remaining x []
+w 3 remaining x []
+w 4 remaining x [17]
+w 5 remaining x [10, 15, 20, 35]
+p=7 w=4,5 357
+p 7 y 0 exponents 21
+p 13 y 1 exponents 39
+x 22 V(1)-V(0) mod 125 [25, 25]
+x 24 V(1)-V(0) mod 125 [25, 75]
+x 82 V(1)-V(0) mod 125 [100, 100]
+x 84 V(1)-V(0) mod 125 [100, 25]
+PASS

@@ -1,0 +1,13 @@
+SUMMARY (5, 7, 11, 13) 8828557 0
+intermediate (3, 5, 7, 9) 36 20
+SUMMARY (3, 5, 7, 9) 468571 20
+SUMMARY (3, 5, 9, 11) 1395292 0
+SUMMARY (3, 7, 9, 11) 500512 0
+intermediate (3, 5, 7, 11) 39 1
+intermediate (3, 5, 7, 11) 38 1
+intermediate (3, 5, 7, 11) 37 9
+intermediate (3, 5, 7, 11) 36 46
+SUMMARY (3, 5, 7, 11) 25332886 57
+distinct survivors before H16 77
+no survivor on 36 60
+PASS
