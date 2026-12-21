@@ -1,0 +1,9 @@
+h 3 beta 1 passing words 8 digits [(8, 273434), (7, 12262), (7, 73071), (9, 1491583)]
+h 3 beta 2 passing words 8 digits [(8, 273434), (7, 12262), (7, 73071), (9, 1491583)]
+h 3 beta 3 passing words 8 digits [(8, 273434), (7, 12262), (7, 73071), (9, 1491583)]
+h 3 beta 4 passing words 8 digits [(8, 273434), (7, 12262), (7, 73071), (9, 1491583)]
+h 11 beta 1 passing words 0 digits None
+h 11 beta 2 passing words 2 digits [(10, 8728413), (9, 233842), (9, 1529545), (11, 34966512)]
+h 11 beta 3 passing words 0 digits None
+h 11 beta 4 passing words 0 digits None
+PASS

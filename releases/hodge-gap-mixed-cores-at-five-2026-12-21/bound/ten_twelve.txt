@@ -1,0 +1,8 @@
+eligible 255 maximum denominator 588
+a 12 positive 305102 saved 12169
+a 12 counts by (h,q,s) [((10, 25, 2), 7)] exceptions 0
+a 11 positive 664226 saved 26536
+a 11 counts by (h,q,s) [((9, 25, 2), 389), ((9, 125, 2), 104), ((9, 125, 3), 20)] exceptions 0
+a 10 positive 280426 saved 56108
+a 10 counts by (h,q,s) [] exceptions 0
+PASS

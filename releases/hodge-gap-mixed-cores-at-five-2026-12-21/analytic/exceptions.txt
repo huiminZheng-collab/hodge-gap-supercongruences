@@ -1,0 +1,32 @@
+h 0 profiles 80 cover [(15, (1, 3, 5, 7)), (15, (1, 3, 9, 11)), (12, (1, 3, 5, 9)), (13, (1, 5, 7, 11))]
+h 3 profiles 41 cover [(12, (1, 3, 5, 9)), (10, (1, 3, 5, 7)), (11, (1, 3, 7, 9))]
+h 4 profiles 27 cover [(11, (1, 3, 5, 7)), (12, (1, 3, 5, 9)), (11, (1, 3, 7, 9))]
+h 5 profiles 15 cover [(12, (1, 3, 5, 7)), (11, (1, 3, 5, 9))]
+h 6 profiles 9 cover [(12, (1, 3, 5, 9)), (11, (1, 3, 5, 7))]
+h 7 profiles 8 cover [(8, (1, 3, 5, 7))]
+h 8 profiles 4 cover [(9, (1, 3, 5, 7))]
+sparse root patterns [((16, 6), 6), ((17, 7), 2), ((18, 8), 2), ((20, 0), 1), ((21, 0), 1), ((23, 3), 1), ((24, 4), 1), ((25, 0), 4), ((25, 5), 1), ((26, 0), 4), ((26, 6), 1), ((27, 7), 1), ((28, 3), 4), ((28, 8), 1), ((29, 4), 4), ((30, 5), 4), ((31, 6), 4), ((32, 7), 4), ((33, 8), 4)]
+no residue 4 0 []
+direct [((16, 6), 3475), ((25, 0), 404), ((26, 0), 25), ((28, 3), 23), ((29, 4), 22), ((30, 5), 21), ((31, 6), 20), ((32, 7), 19), ((33, 8), 18)] survivors 0 []
+halves 363935 281283
+paired 20 0 109685 373 16-label survivors 36
+full profiles 20 52986
+maximal 20 346
+full 20 1 [(6, 6, 6, 8, 9, 12, 12, 13, 16, 17, 18, 18, 19, 24)]
+paired 21 0 929532 599 16-label survivors 52
+full profiles 21 86900
+maximal 21 525
+full 21 0 []
+paired 23 3 8360110 1 16-label survivors 0
+paired 24 4 12123361 0 16-label survivors 0
+paired 25 5 11297341 0 16-label survivors 0
+paired 26 6 6787063 0 16-label survivors 0
+paired 27 7 2662688 0 16-label survivors 0
+paired 28 8 685624 0 16-label survivors 0
+last profile (0, 2, 2, 13, 14, 17, 999, 999, 999, 999) precision 16 rows (1, 3, 5)
+residues 80815975730 120261582363 107112954868 X,W 80815975750 227374537250 t 125
+beta 1 size 21 tail determinant 2 row 20 columns 1 1
+beta 2 size 21 tail determinant 3 row 20 columns 2 2
+beta 3 size 21 tail determinant 4 row 20 columns 3 3
+beta 4 size 270 tail determinant 4 row 20 columns 4 4
+all exceptions excluded

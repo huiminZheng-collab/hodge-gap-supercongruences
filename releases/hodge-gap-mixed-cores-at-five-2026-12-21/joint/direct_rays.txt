@@ -1,0 +1,11 @@
+weight 2 mixed 28
+weight 3 mixed 152
+weight 4 mixed 592
+weight 5 mixed 1978
+weight 6 first [(5, 271)] second [(5, 5)] direct raw tests 18 remaining 0
+weight 7 first [(5, 486)] second [(5, 18)] direct raw tests 44 remaining 0
+weight 8 first [(3, 3), (4, 498)] second [(4, 16)] direct raw tests 36 remaining 0
+weight 9 first [(4, 2), (5, 1702), (7, 1134)] second [(5, 69), (7, 54)] direct raw tests 273 remaining 0
+weight 10 first [(0, 57), (5, 651), (8, 4), (9, 844)] second [(5, 20), (8, 2), (9, 37)] direct raw tests 131 remaining 0
+weight 11 first [(0, 30), (6, 1030), (7, 774), (9, 12488), (10, 608)] second [(6, 40), (7, 23), (9, 505), (10, 16)] direct raw tests 1309 remaining 0
+PASS

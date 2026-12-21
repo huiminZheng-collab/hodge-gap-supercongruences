@@ -1,0 +1,6 @@
+weight 6 primary [(5, 271)] secondary [(5, 5)] left 0 []
+weight 7 primary [(5, 486)] secondary [(5, 18)] left 0 []
+weight 8 primary [(3, 3), (4, 498)] secondary [(4, 16)] left 0 []
+weight 9 primary [(4, 2), (5, 1702), (7, 1134)] secondary [(5, 69), (7, 54)] left 0 []
+weight 10 primary [(0, 57), (5, 651), (8, 4), (9, 844)] secondary [(5, 20), (8, 2), (9, 37)] left 0 []
+weight 11 primary [(0, 30), (6, 1030), (7, 774), (9, 12488), (10, 608)] secondary [(6, 40), (7, 23), (9, 505), (10, 16)] left 0 []

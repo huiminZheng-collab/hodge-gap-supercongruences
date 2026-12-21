@@ -1,0 +1,5 @@
+p <= 2 {'tested': 500, 'points': 23768, 'direction checks': 3126, 'solvable': 214}
+p <= 3 {'tested': 1000, 'points': 41162, 'direction checks': 5945, 'solvable': 422}
+p <= 5 {'tested': 1500, 'points': 73102, 'direction checks': 8754, 'solvable': 654}
+p <= 7 {'tested': 2000, 'points': 155898, 'direction checks': 11535, 'solvable': 873}
+PASS

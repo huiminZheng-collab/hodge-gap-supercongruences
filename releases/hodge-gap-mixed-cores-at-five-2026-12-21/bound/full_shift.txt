@@ -1,0 +1,35 @@
+phase 1 direct matrix size 21 det 2 row a [1, 1]
+phase 2 direct matrix size 21 det 3 row a [2, 2]
+phase 3 direct matrix size 21 det 4 row a [3, 3]
+phase 4 direct matrix size 270 det 4 row a [4, 4]
+reduced full-shift determinants 6206 pass
+census 6 [(0, 5), (5, 271)] 276
+census 7 [(5, 486)] 486
+census 8 [(3, 3), (4, 498)] 501
+census 9 [(4, 2), (5, 1702), (7, 1134)] 2838
+census 10 [(0, 57), (5, 651), (8, 4), (9, 844)] 1556
+census 11 [(0, 30), (6, 1030), (7, 774), (9, 12488), (10, 608)] 14930
+census 12 [(8, 4204), (10, 105)] 4309
+census 13 [(3, 18), (9, 21328), (11, 35023)] 56369
+census 14 [(4, 12), (10, 1447), (12, 3814)] 5273
+census 15 [(5, 1660), (10, 1654), (11, 49277), (13, 175005)] 227596
+census 16 [(6, 3475)] 3475
+census 17 [] 0
+census 18 [] 0
+census 19 [] 0
+census 20 [(0, 109685)] 109685
+census 21 [(0, 929532)] 929532
+census 22 [] 0
+census 23 [(3, 8360110)] 8360110
+census 24 [(4, 12123361)] 12123361
+census 25 [(0, 404), (5, 11297341)] 11297745
+census 26 [(0, 25), (6, 6787063)] 6787088
+census 27 [(7, 2662688)] 2662688
+census 28 [(3, 23), (8, 685624)] 685647
+census 29 [(4, 22)] 22
+census 30 [(5, 21)] 21
+census 31 [(6, 20)] 20
+census 32 [(7, 19)] 19
+census 33 [(8, 18)] 18
+census 34 [] 0
+census 35 [] 0

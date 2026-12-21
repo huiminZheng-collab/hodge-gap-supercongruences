@@ -1,5 +1,13 @@
 # Research releases
 
+## 21 December 2026 — Mixed cores at five and affine precision
+
+[Results and assumptions](releases/hodge-gap-mixed-cores-at-five-2026-12-21/README.md) · [Crossing equations](releases/hodge-gap-mixed-cores-at-five-2026-12-21/joint/README.md) · [Basis lemma](releases/hodge-gap-mixed-cores-at-five-2026-12-21/exchange/README.md) · [Review](releases/hodge-gap-mixed-cores-at-five-2026-12-21/REVIEW.md) · [RFC 3161](releases/hodge-gap-mixed-cores-at-five-2026-12-21/timestamp/VERIFICATION.md) · [ZIP](archives/hodge-gap-mixed-cores-at-five-2026-12-21.zip) · [Checksum](archives/hodge-gap-mixed-cores-at-five-2026-12-21.zip.sha256)
+
+For complete primitive upper orbits at +1, order at least five and lower entries one, assume all denominators are prime to five, the stated filtered comparisons and a stable polarized extreme summand. Two distinct denominators above five force the first positive Hodge degree to be one. Multiplicities are unbounded. Five alone suffices from six deletions onwards. Smaller cases can also require good primes 11, 13 or 23. A separate linear lemma over any p-adic integer ring recovers feasible binary labels and sharp common precision for affine constraints.
+
+The signed release manifest has SHA-256 e97d3b5ef67d1409ca7e0e28d25c846ad693ee8c102eb732593e80536cf9d151. Sigstore dated this digest to 2026-12-21 13:57:07 UTC. Archive SHA-256 is b5f6a29b7253f7ccfd2a82bf3316e2be64ca74d380c5cad245a1b6948dc6f12b. Earlier releases are unchanged.
+
 ## 21 December 2026 — Hodge degrees at one and deletion counts at five
 
 [Research notes](releases/hodge-gap-deletions-at-five-2026-12-21/README.md) · [Geometric hypotheses](releases/hodge-gap-deletions-at-five-2026-12-21/framework.md) · [Logarithmic rows](releases/hodge-gap-deletions-at-five-2026-12-21/support.md) · [One deletion](releases/hodge-gap-deletions-at-five-2026-12-21/one.md) · [Positive sums](releases/hodge-gap-deletions-at-five-2026-12-21/snf/POSITIVE-SUMS.md) · [Checks](releases/hodge-gap-deletions-at-five-2026-12-21/REVIEW.md) · [RFC 3161](releases/hodge-gap-deletions-at-five-2026-12-21/timestamp/VERIFICATION.md) · [ZIP](archives/hodge-gap-deletions-at-five-2026-12-21.zip) · [Checksum](archives/hodge-gap-deletions-at-five-2026-12-21.zip.sha256)

@@ -1,0 +1,13 @@
+eligible 255 maximum denominator 588
+a 15 positive 25468 saved 3
+a 15 long, Q2, parity, minors [3, 0, 0, 0]
+a 14 positive 59579 saved 83
+a 14 long, Q2, parity, minors [83, 21, 0, 0]
+a 13 positive 136465 saved 1095
+(7, 8, 13, 16, 18, 23, 42) x,y,z [6911, 5736, 3774] n3,n2 14 15 X,W lower bounds 6925 9525 q 25 large size 63
+(14, 17, 18, 18, 28, 42, 42) x,y,z [7136, 4492, 15068] n3,n2 14 15 X,W lower bounds 7150 19575 q 25 large size 63
+(6, 7, 11, 12, 13, 14, 46) x,y,z [4488, 12651, 837] n3,n2 12 12 X,W lower bounds 4500 13500 q 125 large size 263
+(6, 6, 7, 7, 7, 8, 9, 18, 18, 33) x,y,z [9663, 15092, 13920] n3,n2 12 13 X,W lower bounds 9675 29025 q 25 large size 63
+(6, 8, 8, 12, 12, 24, 24, 31) x,y,z [6236, 15001, 3737] n3,n2 14 12 X,W lower bounds 6250 18750 q 3125 large size 6263
+a 13 long, Q2, parity, minors [1094, 226, 102, 5]
+PASS

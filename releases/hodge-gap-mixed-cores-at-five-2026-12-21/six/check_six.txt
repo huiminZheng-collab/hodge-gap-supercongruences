@@ -1,0 +1,9 @@
+eligible [42] [7, 12]
+k 0 Q2,Q3,Q4 mod 25 (20, 15, 0)
+k 1 Q2,Q3,Q4 mod 25 (5, 20, 15)
+k 2 Q2,Q3,Q4 mod 25 (15, 0, 5)
+Q3 mod 125 75
+at eleven [5, 0, 7, 1]
+k 3 Q2,Q3,Q4 mod 25 (0, 5, 20)
+k 4 Q2,Q3,Q4 mod 25 (10, 10, 10)
+PASS

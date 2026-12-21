@@ -1,0 +1,8 @@
+ALL WORDS 262144 distinct systems 52986 passing 2
+Passing in degree order ['10101011010101010100', '10101011010101010101']
+representative (58064214413230, 91215232285488, 16586605142368) valuations [20, 20, 20, 7, 6, 3, 4, 3, 4, 3]
+representative (45857183163230, 65122702988613, 8346859048618) valuations [20, 20, 18, 7, 6, 3, 4, 3, 4, 3]
+coordinate differences [17, 16, 16]
+required (20, 18, 18, 7, 6, 3, 3, 3, 3, 2) sharp coordinate digits x,y,z,y+z [17, 16, 16, 18] residues [80815975730, 120261582363, 107112954868, 990313990356]
+required (20, 18, 18, 7, 6, 3, 0, 0, 0, 0) sharp coordinate digits x,y,z,y+z [17, 16, 16, 18] residues [80815975730, 120261582363, 107112954868, 990313990356]
+PASS
