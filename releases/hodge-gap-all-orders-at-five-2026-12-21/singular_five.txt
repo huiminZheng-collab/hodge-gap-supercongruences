@@ -1,0 +1,3 @@
+a 3 rows 170 even test 8 base classes 8 lifted [((9, 14, 18), (98, 7, 13))]
+remaining root polynomial [7, 37, 30, 1] G0 50 Q2 100
+a 4 rows 613 even test 5 base classes 5 lifted []

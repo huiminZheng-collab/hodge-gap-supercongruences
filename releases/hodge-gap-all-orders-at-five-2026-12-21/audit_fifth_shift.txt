@@ -1,0 +1,4 @@
+orbits {6: (0, 0), 7: (1, 2), 8: (1, 0), 9: (1, 2), 12: (0, 2), 14: (2, 0), 18: (2, 0), 24: (2, 2)}
+h 2 changes 160 raw q5 failures 160 centered or c5 failures 0
+h 3 changes 160 raw q5 failures 160 centered or c5 failures 0
+h 4 changes 160 raw q5 failures 160 centered or c5 failures 0

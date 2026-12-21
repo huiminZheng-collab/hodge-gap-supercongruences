@@ -1,0 +1,1 @@
+first failure by stage, then survivors [4100, 984, 34, 7] [700, 140, 35, 0]

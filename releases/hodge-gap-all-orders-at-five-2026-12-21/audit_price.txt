@@ -1,0 +1,3 @@
+H [3, 3, 7, 8]
+direct catalog and independent scaled log and Jordan checks 377
+residual branches {(6, 'large34'): 25, (5, 'large2'): 2, (5, 'finite'): 1, (5, 'large34'): 50}

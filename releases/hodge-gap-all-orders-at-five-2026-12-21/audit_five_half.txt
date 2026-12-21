@@ -1,0 +1,2 @@
+orders 753 from 6 through 1006, then 6250 and 9375
+ranks (a,w,stable), mu exclusions, d=6 case Counter({(1, 1, 1): 574, (2, 2, 2): 166, 'mu': 8, (2, 2, 3): 2, (1, 2, 2): 2, 'six': 1})

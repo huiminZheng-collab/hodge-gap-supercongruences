@@ -1,0 +1,4 @@
+nonhalf orbit rows [(7, 8, 12, 12, 12, 12)]
+free exponent classes modulo 125 25
+representative fourth coefficient / 125 mod 5 [(1, 6), (2, 10), (3, 5), (4, 4)]
+survivors 0

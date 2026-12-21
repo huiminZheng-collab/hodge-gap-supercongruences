@@ -1,0 +1,11 @@
+initial residues 20
+orders [6, 11] origin (0, 0, 0) power 0
+  exponent 0 admissible next digits [(4, 0, 0)]
+  exponent 1 admissible next digits [(4, 0, 0)]
+orders [6, 11, 18] origin (24, 0, 0) power 2
+  exponent 2 admissible next digits [(4, 0, 0)]
+  exponent 3 admissible next digits [(4, 0, 0)]
+  exponent 4 admissible next digits [(3, 0, 0)]
+  exponent 5 admissible next digits [(3, 0, 0)]
+orders [6, 11, 18, 25] origin (11874, 0, 0) power 6
+  exponent 6 admissible next digits []

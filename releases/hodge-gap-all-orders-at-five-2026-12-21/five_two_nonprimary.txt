@@ -1,0 +1,2 @@
+representatives 441 excluded by m1,m2,m3 [353, 66, 17]
+primary [(5, 5), (10, 0), (10, 20), (15, 15), (20, 10)]

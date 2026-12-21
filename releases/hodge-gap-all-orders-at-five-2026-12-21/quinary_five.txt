@@ -1,0 +1,4 @@
+m 6 k mod 625 125 L3 mod 125 25
+m 12 k mod 625 240 L3 mod 125 75
+residual branches [(('finite', (6, 6, 6, 6, 6)), 1), (('large2', (6, 6, 6, 6, 6)), 1), (('large2', (12, 12, 12, 12, 12)), 1), (('large34', (13, 26)), 25), (('large34', (16, 48)), 25)]
+survivors 0

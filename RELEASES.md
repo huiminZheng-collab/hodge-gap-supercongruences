@@ -1,5 +1,13 @@
 # Research releases
 
+## 21 December 2026 — All orders at five under the geometric hypotheses at one
+
+[Research notes](releases/hodge-gap-all-orders-at-five-2026-12-21/README.md) · [Theorem and proof](releases/hodge-gap-all-orders-at-five-2026-12-21/quinary-theorem.md) · [Left eigenvectors](releases/hodge-gap-all-orders-at-five-2026-12-21/left-spectrum.md) · [Stable images](releases/hodge-gap-all-orders-at-five-2026-12-21/shared-line.md) · [Checks](releases/hodge-gap-all-orders-at-five-2026-12-21/AUDIT.md) · [RFC 3161](releases/hodge-gap-all-orders-at-five-2026-12-21/timestamp/VERIFICATION.md) · [ZIP](archives/hodge-gap-all-orders-at-five-2026-12-21.zip) · [Checksum](archives/hodge-gap-all-orders-at-five-2026-12-21.zip.sha256)
+
+At the ordinary prime five and argument +1 the all-layer congruence holds for all positive multipliers under the indicated comparison, filtration and polarization assumptions on an actual stable factor. The proof combines slope restrictions, digit calculations and the earlier descent and bounded-order results. The general integral projection problem remains open.
+
+The signed release manifest has SHA-256 a2fcd24b597a167238d466f46173ce3bf019ccba693905634a9b02b371ada7b4. Sigstore dated this digest to 2026-12-21 01:03:31 UTC. Archive SHA-256 is f182d0328b7ba9dbeccd7279a8ee15f713085e023500b3efc74fef6619aaaf79. Earlier release packages are unchanged.
+
 ## 21 December 2026 — All orders at three under the geometric hypotheses at one
 
 [Research notes](releases/hodge-gap-all-orders-at-three-2026-12-21/README.md) · [Theorem and proof](releases/hodge-gap-all-orders-at-three-2026-12-21/ternary-theorem.md) · [Moment obstruction](releases/hodge-gap-all-orders-at-three-2026-12-21/moment-obstruction.md) · [Centered iterates](releases/hodge-gap-all-orders-at-three-2026-12-21/jordan-and-iterates.md) · [Checks](releases/hodge-gap-all-orders-at-three-2026-12-21/AUDIT.md) · [RFC 3161](releases/hodge-gap-all-orders-at-three-2026-12-21/timestamp/VERIFICATION.md) · [ZIP](archives/hodge-gap-all-orders-at-three-2026-12-21.zip) · [Checksum](archives/hodge-gap-all-orders-at-three-2026-12-21.zip.sha256)

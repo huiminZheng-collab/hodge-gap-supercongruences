@@ -1,0 +1,6 @@
+free (223, 7, 13) initial and shifted minors [50, 0, 0, 0] conditional third coefficient 250
+free (98, 132, 13) initial and shifted minors [50, 0, 0, 0] conditional third coefficient 250
+free (98, 32, 113) initial and shifted minors [50, 0, 0, 0] conditional third coefficient 250
+free (98, 57, 88) initial and shifted minors [50, 0, 0, 0] conditional third coefficient 250
+free (98, 82, 63) initial and shifted minors [50, 0, 0, 0] conditional third coefficient 250
+free (98, 107, 38) initial and shifted minors [50, 0, 0, 0] conditional third coefficient 250

@@ -1,0 +1,28 @@
+[0] {'first': 12, 'nonordinary': 5, 'stable': 3}
+[1] {'first': 12, 'nonordinary': 5, 'cycle': 2, 'exceptional': 1}
+[2] {'nonordinary': 5, 'first': 12, 'invertible': 1, 'cycle': 2}
+[3] {'first': 12, 'nonordinary': 5, 'cycle': 1, 'invertible': 1, 'exceptional': 1}
+range(4, 24) {'first': 240, 'nonordinary': 100, 'cycle': 32, 'stable': 4, 'invertible': 24}
+t,u 1 0 second digits [3, 0, 2, 4, 1]
+t,u 1 1 second digits [3, 0, 2, 4, 1]
+t,u 3 0 second digits [0, 2, 4, 1, 3]
+t,u 3 1 second digits [0, 2, 4, 1, 3]
+t,u 3 2 second digits [0, 2, 4, 1, 3]
+t,u 3 3 second digits [0, 2, 4, 1, 3]
+t=3 u 0 obstructions [15, 15, 15, 15, 15, 15, 15]
+t=3 u 2 obstructions [20, 20, 20, 20, 20, 20, 20]
+t=3 u 3 obstructions [5, 5, 5, 5, 5, 5, 5]
+residual mixed gap-three data [(22, 1), (13, 7), (8, 12), (23, 17), (18, 22)]
+persistent first coordinate 23 0 1 2 2
+persistent first coordinate 23 1 0 2 2
+persistent first coordinate 1 1 2 1 1
+half residues and second seed, nine entries
+4 0 1 2 2 0 0 0 0 0 0
+11 3 1 2 1 0 0 0 3 1 2
+16 2 0 0 3 0 0 0 2 4 3
+18 1 2 4 3 0 0 0 4 3 1
+22 2 0 0 0 0 4 2 4 3 4
+23 0 0 0 2 0 0 0 3 1 1
+half determinant 11 [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+half determinant 16 [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+half determinant 18 [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
