@@ -1,0 +1,15 @@
+3 24 at depth 5 none left
+4 59 at depth 2 none left
+5 125 at depth 2 none left
+6 267 at depth 1 none left
+7 162 at depth 1 none left
+8 115 at depth 1 none left
+9 80 at depth 1 none left
+10 51 at depth 1 none left
+11 31 at depth 1 none left
+12 16 at depth 1 none left
+13 8 at depth 1 none left
+14 2 at depth 1 none left
+15 3 at depth 1 none left
+17 1 at depth 1 none left
+nonhalf lists tested = 944

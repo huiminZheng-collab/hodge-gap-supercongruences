@@ -1,0 +1,17 @@
+h<51, a = 1 cases = 72 {'order at s=3': 55, 'order at s=5': 1, 'order at s=4': 14, 'recurrence mod 3': 1, 'minor mod 9': 1}
+h<51, a = 2 cases = 238 {'order at s=2': 228, 'order at s=3': 8, 'order at s=4': 2}
+a=1 m = 4 odd progressions = 81 {'order at s=4': 15, 'order at s=3': 63, 'order at s=5': 3}
+a=1 m = 5 odd progressions = 81 {'order at s=3': 63, 'order at s=4': 15, 'recurrence mod 3': 3}
+minor needed for m,k = 8 25 value = 3
+a=1 m = 8 odd progressions = 81 {'order at s=3': 63, 'order at s=4': 15, 'minor mod 9': 1, 'recurrence mod 3': 2}
+a 2 lists 10
+layer 1 precision 2 surviving 10 [((4, 4), 3, 1), ((4, 5), 1, 1), ((5, 5), 5, 1), ((7,), 1, 1), ((4, 8), 1, 1)]
+layer 2 precision 5 surviving 10 [((4, 4), 27, 3), ((4, 5), 25, 3), ((5, 5), 41, 3), ((7,), 25, 3), ((4, 8), 25, 3)]
+layer 3 precision 9 surviving 10 [((4, 4), 1323, 6), ((4, 5), 619, 6), ((5, 5), 203, 6), ((7,), 1051, 6), ((4, 8), 25, 6)]
+layer 4 precision 13 surviving 2 [((14,), 5479, 9), ((20,), 15251, 9)]
+layer 5 precision 17 surviving 2 [((14,), 792799, 12), ((20,), 133349, 12)]
+layer 6 precision 21 surviving 2 [((14,), 10358737, 15), ((20,), 15013697, 15)]
+layer 7 precision 25 surviving 2 [((14,), 354732505, 18), ((20,), 416783093, 18)]
+a=2 m = 14 k = 354732505 mod 774840978 b_3..b_6 [2, 2, 2, 1] recurrence mod 3
+a=2 m = 20 k = 416783093 mod 774840978 b_3..b_6 [2, 0, 1, 2] recurrence mod 3
+No surviving family at a=1,2.

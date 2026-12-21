@@ -1,0 +1,6 @@
+finite a = 1 cases = 72 {'valuation': 70, 'mod3': 1, 'mod9': 1}
+finite a = 2 cases = 238 {'valuation': 238}
+single classes modulo 486 {'valuation': 711, 'mod3': 15, 'mod9': 3}
+double lift (14,) 354732505 mod 774840978 mod3
+double lift (20,) 416783093 mod 774840978 mod3
+double classes by z=1 only {'valuation': 8, 'mod3': 2}

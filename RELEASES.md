@@ -1,5 +1,13 @@
 # Research releases
 
+## 21 December 2026 — All orders at three under the geometric hypotheses at one
+
+[Research notes](releases/hodge-gap-all-orders-at-three-2026-12-21/README.md) · [Theorem and proof](releases/hodge-gap-all-orders-at-three-2026-12-21/ternary-theorem.md) · [Moment obstruction](releases/hodge-gap-all-orders-at-three-2026-12-21/moment-obstruction.md) · [Centered iterates](releases/hodge-gap-all-orders-at-three-2026-12-21/jordan-and-iterates.md) · [Checks](releases/hodge-gap-all-orders-at-three-2026-12-21/AUDIT.md) · [RFC 3161](releases/hodge-gap-all-orders-at-three-2026-12-21/timestamp/VERIFICATION.md) · [ZIP](archives/hodge-gap-all-orders-at-three-2026-12-21.zip) · [Checksum](archives/hodge-gap-all-orders-at-three-2026-12-21.zip.sha256)
+
+At the ordinary prime three and argument +1 the all-layer gap congruence follows for every positive multiplier under the stated local comparison, filtration and polarization hypotheses on an actual stable factor. These notes use the earlier even-order theorem. For odd retained order they constrain the possible gap directly. The proof includes finite integer checks and leaves general odd-order integral projection open.
+
+The signed release manifest has SHA-256 625d65e542a191e81680ac1d2a9a6977810c1205eb241f88acc084c92acf8865. Sigstore dated this digest to 2026-12-21 00:15:16 UTC. Archive SHA-256 is da2ef7d0a99234f7a48adfc0963343dbdb785d305fd09c2f57dee20b5b44651b. Earlier release packages are unchanged.
+
 ## 20 December 2026 — Ternary reflection and integral projection in every even order
 
 [Research notes](releases/hodge-gap-ternary-reflection-2026-12-20/README.md) · [Even orders](releases/hodge-gap-ternary-reflection-2026-12-20/descent.md) · [Reflection](releases/hodge-gap-ternary-reflection-2026-12-20/lift.md) · [Odd nullity two](releases/hodge-gap-ternary-reflection-2026-12-20/odd-plane.md) · [Earlier notes](releases/hodge-gap-short-intervals-2026-12-20/README.md) · [RFC 3161](releases/hodge-gap-ternary-reflection-2026-12-20/timestamp/VERIFICATION.md) · [ZIP](archives/hodge-gap-ternary-reflection-2026-12-20.zip) · [Checksum](archives/hodge-gap-ternary-reflection-2026-12-20.zip.sha256)
